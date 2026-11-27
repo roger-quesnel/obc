@@ -1,0 +1,1112 @@
+[
+ {
+  "id": "kasetsart-dc-energy",
+  "name": "Kasetsart University data center energy dataset (Energy Informatics 2024 data note, cchantra/energydata)",
+  "operator_facility": "Kasetsart University data center (Office of Computer Services), Bangkok",
+  "country": "Thailand",
+  "facility_type": "enterprise",
+  "cooling_architecture": "Room CRAC units (CRAC1..n on ADB panel), fixed setpoint, ceiling temp sensors not used for control; tropical climate",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://api.openalex.org/works/doi:10.1186/s42162-024-00327-1",
+   "https://energyinformatics.springeropen.com/articles/10.1186/s42162-024-00327-1",
+   "https://raw.githubusercontent.com/cchantra/energydata/master/README.md",
+   "https://raw.githubusercontent.com/cchantra/energydata/master/power_test.csv.gz"
+  ],
+  "doi": "10.1186/s42162-024-00327-1",
+  "access_friction": "None for the 3-month power_test.csv.gz. The full ~1-year data in the repo's raw/ and csv/ folders is only a SharePoint link (o365ku-my.sharepoint.com, in Git LFS README.txt files), and both links return 'Sorry, you cannot access this document' (checked 2026-11-27). Ask the author (Chantana Chantrapornchai, Kasetsart Univ.).",
+  "license_terms": "Paper CC BY 4.0; repo license not stated (README has none)",
+  "format": "gzip CSV (long format: Timestamp, dev_name, ~57 Circutor CVM-C10 registers)",
+  "total_size": "power_test.csv.gz 21.8 MB (3-month sample); full 1-year raw in repo folders, size unknown",
+  "time_span": "sample starts 2018-05-16 14:41; paper says 3-month sample published, ~1 year collected",
+  "sampling_interval": "~14-15 s per meter (observed)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "CRAC electrical feed (meter on ADB panel)",
+    "count": "2 in sample (ADB1_CRAC3, ADB1_CRAC4)"
+   },
+   {
+    "class": "rack load center / UPS distribution board feeds (ULC under UDB1/UDB2)",
+    "count": "2 in sample (UDB1_ULC_5, UDB2_ULC_6); 25 meters installed total"
+   }
+  ],
+  "points": [
+   {
+    "class": "3-phase power meter",
+    "native_name": "Active_Threephase_Power",
+    "unit": "kW (per paper)",
+    "notes": "also L1/L2/L3_Active_Power, Apparent_threephase_power, Inductive/Capacitive powers"
+   },
+   {
+    "class": "3-phase power meter",
+    "native_name": "Consumed_active_energy_kW / Consumed_active_energy_W",
+    "unit": "kWh + Wh remainder counter",
+    "notes": "paper target column 'Consumed active energy kW' (cumulative)"
+   },
+   {
+    "class": "3-phase power meter",
+    "native_name": "L1_Current, L2_Current, L3_Current, Neutral_Current_N",
+    "unit": "A",
+    "notes": ""
+   },
+   {
+    "class": "3-phase power meter",
+    "native_name": "L1_Phase_voltage.., L1L2_Voltage..",
+    "unit": "V",
+    "notes": "~231 V LN / 400 V LL"
+   },
+   {
+    "class": "3-phase power meter",
+    "native_name": "Threephase_Power_Factor, L1_Power_Factor, Cos_L1..",
+    "unit": "-, Cos in x100",
+    "notes": ""
+   },
+   {
+    "class": "3-phase power meter",
+    "native_name": "L1_voltage__THD, L1_current__THD, L1_Frequency, Maximum_demand_*",
+    "unit": "%, Hz, A/kW/kVA",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "branch",
+  "topology": "Paper Fig 2: UPS1/UPS2 -> IUDB/OUDB -> UDB1 (ULC1,3,5,7,9,11) & UDB2 (ULC2,4,...,12) rack load centers; ADB feeds all CRACs; NDB feeds NLC1-4 network",
+  "events_alarms_faults": "none labelled; power outages / logger disconnections create gaps (paper)",
+  "linked_workload_weather": "paper mentions server workload logging in InfluxDB but not shown published; no weather",
+  "quality_problems": "Negative/non-increasing counter values, gaps from network/power outages (paper); PF sign negative",
+  "status": "Confirmed",
+  "verification": "Opened paper (data availability -> github), fetched first 300 kB of power_test.csv.gz via range request, parsed header and 5,491 rows, 2026-11-27 | GitHub check 2026-11-27: blobless clone lists power_test.csv.gz (21.8 MB), examples/CRAC3, CRAC4, ULC5, ULC6 *.out.csv.gz (~150-180 KB each, 1-min resampled; CRAC3 = 45,388 rows 2018-05-16..06-17, columns Var1 timestamp, Var50 value), examples/powertest_*.out.csv in LFS (31 MB each), notebooks; raw/ and csv/ hold only README.txt pointing to SharePoint.",
+  "sample": "/home/user/samples/kasetsart-dc-energy/power_test_head.csv: 58 columns as listed; 4 devices (UDB1_ULC_5, UDB2_ULC_6, ADB1_CRAC3, ADB1_CRAC4); ~15 s; 2018-05-16 14:41 to 2018-05-17 02:10",
+  "smallest_useful_subset": "Whole power_test.csv.gz (21.8 MB) = ~3 months for 2 CRAC + 2 rack load-center meters: curl -L -o power_test.csv.gz https://raw.githubusercontent.com/cchantra/energydata/master/power_test.csv.gz",
+  "synthetic_model_value": "Real 15-s three-phase electrical telemetry for CRAC units next to rack-row load centers in a tropical enterprise DC: good for CRAC compressor cycling vs IT load coupling and power-quality point templates.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "ilager-ucc23-melbourne-cloud",
+  "name": "Data-driven analysis of a cloud data center: workload, energy and temperature (UCC 2023 dataset)",
+  "operator_facility": "Production research cloud data center (University of Melbourne, hosts qh2-rcc*; paper authors TU Wien/Monash/Melbourne)",
+  "country": "Australia",
+  "facility_type": "enterprise",
+  "cooling_architecture": "not stated in dataset; per-host inlet temperature recorded",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/10069401",
+   "https://api.openalex.org/works/W4393928178",
+   "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3603166.3632137"
+  ],
+  "doi": "10.5281/zenodo.10069401 (paper 10.1145/3603166.3632137)",
+  "access_friction": "none (Zenodo open)",
+  "license_terms": "CC BY 4.0 (Zenodo); paper CC BY",
+  "format": "CSV",
+  "total_size": "dataset1_combined.csv 613 MB, dataset2_combined.csv 184 MB",
+  "time_span": "dataset1 2018-10-09 to 2019-05-30; dataset2 2019-02-01 to 2019-06-20 (seen in head/tail range reads); paper: up to nine months, >26,000 cores, ~1300 VMs",
+  "sampling_interval": "10 min",
+  "processing": "aggregated (10-min means)",
+  "equipment_classes": [
+   {
+    "class": "server (physical host)",
+    "count": "hundreds (paper: >26,000 cores)"
+   }
+  ],
+  "points": [
+   {
+    "class": "server",
+    "native_name": "Power",
+    "unit": "W (not stated; values 88-196)",
+    "notes": "host power, likely BMC/IPMI"
+   },
+   {
+    "class": "server",
+    "native_name": "Inlet_Temperature",
+    "unit": "degC",
+    "notes": "dataset1 only"
+   },
+   {
+    "class": "server",
+    "native_name": "CPU1_Temperature, CPU2_Temperature",
+    "unit": "degC",
+    "notes": ""
+   },
+   {
+    "class": "server",
+    "native_name": "Fan_speed1..Fan_speed4",
+    "unit": "RPM",
+    "notes": "dataset1 only"
+   },
+   {
+    "class": "server",
+    "native_name": "CPU_Load, Ram, Ram_Used, CPU_cores, CPU_cores_used, No_Of_Running_vms, Network_RX, Network_TX",
+    "unit": "load avg, GB, count, bytes",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "host names only (qh2-rcc###); no rack map published",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "VM counts and core usage per host; no weather",
+  "quality_problems": "Many empty power/temperature cells in dataset2; host label has trailing space in dataset1",
+  "status": "Confirmed",
+  "verification": "Zenodo API record, 400 kB head range reads of both CSVs and 3 kB tail reads, 2026-11-27",
+  "sample": "/home/user/samples/ilager-ucc23-clouddc/dataset1_combined_head.csv (18 cols, host qh2-rcc120, 10-min, 2018-10-09 11:20 to 2018-10-21 13:50; Power 88-147, Inlet 16.8-19.0 degC, fans 6.6k-8.4k); dataset2_combined_head.csv (13 cols, no inlet/fan)",
+  "smallest_useful_subset": "Rows for ~20 hosts over 2-3 weeks from dataset1_combined.csv; file is sorted by host, so a range read of the first ~50 MB (curl -r 0-50000000 https://zenodo.org/api/records/10069402/files/dataset1_combined.csv/content) yields several hosts' full 7-month series",
+  "synthetic_model_value": "Real per-server power + inlet temp + fan RPM + CPU temp aligned with VM load at 10-min, months long: strong for IT-side load-to-power-to-heat models that roll up to PDU outlets.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "aau-psnc-small-dc-kpi",
+  "name": "Field validation of KPI-informed energy efficiency improvements in two small data centers (AAU + PSNC)",
+  "operator_facility": "Aalborg University pilot server room (Denmark) and Poznan Supercomputing and Networking Center (Poland)",
+  "country": "Denmark; Poland",
+  "facility_type": "lab",
+  "cooling_architecture": "small air-cooled rooms; retrofit tests with blanking (filler) plates and separating wall",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/22797094",
+   "https://zenodo.org/api/records/22797095/files/AAU.tar.xz/content",
+   "https://zenodo.org/api/records/22797095/files/PSNC.tar.xz/content"
+  ],
+  "doi": "10.5281/zenodo.22797094",
+  "access_friction": "none",
+  "license_terms": "CC BY 4.0",
+  "format": "CSV in tar.xz",
+  "total_size": "0.5 MB",
+  "time_span": "AAU: 16 test runs of 24 h (time 0-1438 min); PSNC: one 48 h series (0-2870 min); calendar dates not given",
+  "sampling_interval": "AAU 2 min; PSNC 10 min",
+  "processing": "aggregated (averages) + derived KPIs",
+  "equipment_classes": [
+   {
+    "class": "rack inlet/outlet sensors (averaged)",
+    "count": "unknown"
+   },
+   {
+    "class": "cooling unit supply/return",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "rack",
+    "native_name": "Inlet Temp Avg, Outlet Avg Temp",
+    "unit": "degC (not stated)",
+    "notes": ""
+   },
+   {
+    "class": "cooling",
+    "native_name": "Cooling Supply Average, Cooling Return Average",
+    "unit": "degC",
+    "notes": ""
+   },
+   {
+    "class": "power",
+    "native_name": "P_IT, P_DC",
+    "unit": "kW (not stated; ~0.5-0.8 / ~2 kW)",
+    "notes": "AAU only"
+   },
+   {
+    "class": "KPI",
+    "native_name": "RCI_HI, RCI_LO, RTI, RHI, RI, PUE, CoP, LI",
+    "unit": "-",
+    "notes": "derived"
+   }
+  ],
+  "finest_granularity": "room",
+  "topology": "none in files",
+  "events_alarms_faults": "configuration labels (Baseline/Plate/Wall/PlateWall) and IT load steps 25-100%",
+  "linked_workload_weather": "IT load level per test",
+  "quality_problems": "No absolute timestamps or units; very short",
+  "status": "Confirmed",
+  "verification": "Zenodo record + downloaded and parsed both archives, 2026-11-27",
+  "sample": "/home/user/samples/aau-psnc-small-dc/x/ (16 AAU CSVs 720 rows x 14 cols; PSNC_Dataset.csv 288 rows x 11 cols)",
+  "smallest_useful_subset": "Entire 0.5 MB dataset (no 2-week span exists)",
+  "synthetic_model_value": "Controlled intervention experiments (containment/blanking at 4 load levels) useful to validate the direction/magnitude of inlet/return temperature responses; too short for seasonal training.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "kuzay-aircooled-dc-dib2022",
+  "name": "Numerical and experimental dataset for an air-cooled data center (Data in Brief 2022, Kuzay et al.)",
+  "operator_facility": "Small enterprise data center, Turkey (Design and Simulation Tech. / Eskisehir; APC InRow + NetBotz instrumented)",
+  "country": "Turkey",
+  "facility_type": "enterprise",
+  "cooling_architecture": "APC InRow RD (DX) in-row cooler, cold/hot aisle, retrofit with containment door",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/6793216",
+   "https://zenodo.org/api/records/19735846/files/data.tar.xz/content"
+  ],
+  "doi": "10.5281/zenodo.6793216 (papers 10.1016/j.csite.2022.102228; Data in Brief 2022)",
+  "access_friction": "none",
+  "license_terms": "CC BY 4.0",
+  "format": "text: one Python-dict-like line per timestamp (SNMP names), plus CSV profiles, OpenFOAM cases",
+  "total_size": "data.tar.xz 2.8 MB (experimental); OpenFOAM archives ~310 MB",
+  "time_span": "2022-06-03, ~2 h per design (12:40-14:40 retrofitted, 15:00-17:00 previous)",
+  "sampling_interval": "10 s bursts (irregular)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "in-row cooler (APC InRow RD)",
+    "count": "1 group"
+   },
+   {
+    "class": "rack exhaust temperature probes (NetBotz)",
+    "count": "~12 per rack (20U-42U)"
+   }
+  ],
+  "points": [
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusSupplyAirTempMetric[C]",
+    "unit": "C",
+    "notes": "PowerNet-MIB names"
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusReturnAirTempMetric[C]",
+    "unit": "C",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusSuctionTempMetric[C]",
+    "unit": "C",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusEvaporatorFanSpeed[%]",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusCoolDemand[KWh], airIRG2GroupStatusCoolOutput[KWh]",
+    "unit": "kW labelled KWh",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2GroupStatusAirFlowMetric[L/s], airIRG2GroupStatusMinRackInletTempMetric[C]",
+    "unit": "L/s, C",
+    "notes": ""
+   },
+   {
+    "class": "rack sensor",
+    "native_name": "Temperature (Cabin 3 - Back - 34U) ...",
+    "unit": "C",
+    "notes": "NetBotz; 'Temperature (1)' = 0.0 dead channel"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "STL geometry of room (baseline and retrofitted) in archive",
+  "events_alarms_faults": "door opened vs closed (containment) scenarios",
+  "linked_workload_weather": "none",
+  "quality_problems": "Very short; timestamp jumps (12:40:20 -> 14:40:00) suggest irregular logging; dead channel 0.0",
+  "status": "Confirmed",
+  "verification": "Zenodo record; downloaded data.tar.xz (2.8 MB), parsed 4 txt logs, 2026-11-27",
+  "sample": "/home/user/samples/kuzay-aircooled-dc/x/data/ (inrow_cooler_sensor_*.txt ~717 records, netbotz_*.txt ~721 records, exhaust_temp.csv)",
+  "smallest_useful_subset": "data.tar.xz (2.8 MB) only; no 2-week span exists",
+  "synthetic_model_value": "Gives real APC InRow PowerNet point names/units and rack-height exhaust profiles paired with CFD geometry; template for in-row cooler point sets, not for long-horizon dynamics.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "ntu-tdc2-aircooled-tropical-dc",
+  "name": "An Air-Cooled Tropical Data Center (TDC2.0) Dataset - NTU Singapore",
+  "operator_facility": "NTU Singapore (Rui Tan group) air-cooled DC testbed, 521 servers running real workloads; sensing by Ascenix Pte Ltd",
+  "country": "Singapore",
+  "facility_type": "research testbed",
+  "cooling_architecture": "Direct-expansion CRAC units (CM/CP/EF = compressor/condenser/evaporator fan meters per vendor doc), refrigerant line temps/pressures, supply-air velocity sensors",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://researchdata.ntu.edu.sg/api/search?q=data%20center&type=dataset&per_page=20",
+   "https://researchdata.ntu.edu.sg/api/datasets/:persistentId/?persistentId=doi:10.21979/N9/BLBQ2T",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/114660",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/114645",
+   "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3632775.3661973"
+  ],
+  "doi": "10.21979/N9/BLBQ2T (paper: e-Energy 2024, 10.1145/3632775.3661973)",
+  "access_friction": "None (no login). Single 1.52 GB zip; server ignores HTTP Range, so the whole zip must be streamed (I streamed the first ~339 MB and parsed local headers)",
+  "license_terms": "CC BY-NC 4.0 (non-commercial)",
+  "format": "zip of tab-separated CSV, one file per device per day; folder <rack>-<PDU A/B>/<YYYY-MM>/PMxx-YYYY-MM-DD.csv",
+  "total_size": "1.52 GB zip (~30,500+ entries seen in first 22%)",
+  "time_span": "2022-09 to 2023-03 (folder months; README fig)",
+  "sampling_interval": "30 s (SNMP polled at :00/:30)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack PDU (Rack Clever PDU, A/B feeds)",
+    "count": ">=8 seen (R0501-R0504 PA/PB); README fig also lists R0601-PA/PB"
+   },
+   {
+    "class": "PDU outlet",
+    "count": "24 per PDU (PM01-PM24) + PDU aggregate PM-<rack>-<feed>"
+   },
+   {
+    "class": "rack temp/RH probes",
+    "count": "6 per rack (THFT/THFM/THFB front, THBT/THBM/THBB back)"
+   },
+   {
+    "class": "DX CRAC (via SensorGW-1..5)",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "PDU outlet",
+    "native_name": "PMxx: Power",
+    "unit": "kW",
+    "notes": "columns Date Time | Power | Voltage | Current | Power Factor | Energy (no header row in files)"
+   },
+   {
+    "class": "PDU outlet",
+    "native_name": "Voltage",
+    "unit": "V",
+    "notes": ""
+   },
+   {
+    "class": "PDU outlet",
+    "native_name": "Current",
+    "unit": "A",
+    "notes": ""
+   },
+   {
+    "class": "PDU outlet",
+    "native_name": "Power Factor",
+    "unit": "-",
+    "notes": ""
+   },
+   {
+    "class": "PDU outlet",
+    "native_name": "Energy",
+    "unit": "kWh",
+    "notes": "cumulative"
+   },
+   {
+    "class": "PDU",
+    "native_name": "PM-R05xx-PA/PB aggregate: Power, Voltage, Current, PF, Energy",
+    "unit": "kW, V, A, -, kWh",
+    "notes": ""
+   },
+   {
+    "class": "rack sensor",
+    "native_name": "THFT/THFM/THFB/THBT/THBM/THBB: Temp, Humidity",
+    "unit": "C, %",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "SAT1 (supply air temp), SATH1/2, RATH1/2 (supply/return T+RH), OATH1/2 (outdoor)",
+    "unit": "C, %",
+    "notes": "SensorGW-1/2 per vendor structure doc"
+   },
+   {
+    "class": "CRAC",
+    "native_name": "SAAV1, SAAV2 velocity",
+    "unit": "m/s",
+    "notes": ""
+   },
+   {
+    "class": "CRAC refrigerant",
+    "native_name": "T-DL-1, T-EL-1, T-LL-1, T-SL-1 (discharge/evap/liquid/suction line temps); PS-DL-1.. pressures",
+    "unit": "C, PSI",
+    "notes": "SensorGW-3/4"
+   },
+   {
+    "class": "CRAC electrical",
+    "native_name": "CM, CP, EF (three-phase): Power, L1, L2, L3, Energy; CF, DEHUM01 (single phase): Power, VoltValue, AmpValue, PF, Energy",
+    "unit": "W, V, A, %, kWh",
+    "notes": "SensorGW-5"
+   }
+  ],
+  "finest_granularity": "outlet",
+  "topology": "testbed-schematic-diagram.pdf and test-plan.xlsx referenced by README (inside zip; not yet extracted); rack/PDU/outlet given by folder+file names",
+  "events_alarms_faults": "test plan with supply air temp/RH/airflow setpoint changes per period (test-plan.xlsx)",
+  "linked_workload_weather": "outdoor temp/RH (OATH); servers run real-world application workloads (no workload trace seen)",
+  "quality_problems": "No header rows; mixed timestamps (:01/:31 jitter); some outlets near-zero load (0.007 kW); PB feeds have fewer files per month (missing days?)",
+  "status": "Confirmed",
+  "verification": "Dataverse API metadata, README.pdf, streamed first 339 MB of zip and parsed local headers; extracted data_csv_file_structures.pdf and R0501-PA files for Sept 2022, 2026-11-27",
+  "sample": "/home/user/samples/ntu-tdc2/R0501-PA/2022-09/ (PM01 daily files 2022-09-01..30, PM01-PM24 + PM-R0501-PA + THF*/THB* for 2022-09-01; 2880 rows/day, 30 s); /home/user/samples/ntu-tdc2/data_csv_file_structures.pdf",
+  "smallest_useful_subset": "Must download whole zip (1.52 GB, no range support): curl -L -o TDC2.zip https://researchdata.ntu.edu.sg/api/access/datafile/114645 ; then unzip 'TDC2.0 Dataset/R0501-P*/2022-09/*' 'TDC2.0 Dataset/SensorGW-*/2022-09/*' (~2 PDUs x 25 files x 30 days, roughly 100 MB uncompressed). Alternatively stream and stop after first ~340 MB which already contains R0501-R0503 Sept-Feb.",
+  "synthetic_model_value": "Best find: public per-outlet rack PDU power/V/A/PF/kWh at 30 s for months, A/B feeds, with rack front/back T/RH and DX CRAC refrigerant/electrical points from the same room; maps almost 1:1 onto Haystack outlet points.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "ntu-tdc1-free-cooled-tropical-dc",
+  "name": "An Air Free-Cooled Tropical Data Center (TDC1.0) Dataset - NTU Singapore",
+  "operator_facility": "NTU Singapore air free-cooled DC testbed (3 server rooms, 12 racks, 60 kW rating)",
+  "country": "Singapore",
+  "facility_type": "research testbed",
+  "cooling_architecture": "Air free-cooling (fans, dampers, heater for RH control, cooling coils), supply temp setpoint tests 25-37 C",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://researchdata.ntu.edu.sg/api/datasets/:persistentId/?persistentId=doi:10.21979/N9/R1KU6R",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/80820",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/80974",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/80920",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/80855",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/80777",
+   "https://researchdata.ntu.edu.sg/api/access/datafile/80736"
+  ],
+  "doi": "10.21979/N9/R1KU6R (paper 10.1109/TSUSC.2021.3132927)",
+  "access_friction": "none; per-file download (328 files)",
+  "license_terms": "CC BY-NC 4.0",
+  "format": "Dataverse .tab (TSV with header)",
+  "total_size": "1.26 GB total; controlled-test files ~0.1-1.5 MB, uncontrolled (Fixed/Adaptive ventilation) 2-36 MB each",
+  "time_span": "2018-2019 (e.g. test 25: 2018-11-02 13:00 to 2018-11-03 19:00)",
+  "sampling_interval": "5 s (rack/aircon/temp), 60 s outdoor",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack power feeds",
+    "count": "8 (R1-1..R4-2, 4 racks x 2 feeds)"
+   },
+   {
+    "class": "air-con/coil power",
+    "count": "3 phases + total"
+   },
+   {
+    "class": "rack inlet/outlet T/RH probes",
+    "count": "3 heights x front/back x 2 racks"
+   }
+  ],
+  "points": [
+   {
+    "class": "rack",
+    "native_name": "R1-1, R1-2, ... R4-2 (Energy_Rack)",
+    "unit": "kW (not stated; 0.09-1.5)",
+    "notes": "rack feed power"
+   },
+   {
+    "class": "cooling",
+    "native_name": "AC-P1, AC-P2, AC-P3, AC-Total, Light, DDC, General, Damper, FirePanel (Energy_AirCon)",
+    "unit": "kW (not stated)",
+    "notes": ""
+   },
+   {
+    "class": "cooling control",
+    "native_name": "RA-TEMP-Control, RA-TEMP-SP (Temp_Control)",
+    "unit": "C",
+    "notes": "controlled temp and setpoint"
+   },
+   {
+    "class": "rack",
+    "native_name": "Cold-R1-High-TEMP, Cold-R1-Mid-TEMP, Cold-R1-Low-TEMP ...",
+    "unit": "C",
+    "notes": "also Hot-*, RH_*, DP_Rack_* (differential pressure), AirFlow_Control"
+   },
+   {
+    "class": "weather",
+    "native_name": "OA-TEMP, OA-RH, OA-Dewpoint",
+    "unit": "C, %, C",
+    "notes": ""
+   },
+   {
+    "class": "other",
+    "native_name": "Energy_Fan, Energy_Heater, Energy_PUE, Chemical (corrosive gases), PM2.5",
+    "unit": "",
+    "notes": "not opened"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "README describes 2 racks instrumented at 3 heights front/back; paper has layout",
+  "events_alarms_faults": "13 controlled supply-temperature setpoint tests (25-37 C) + fixed vs adaptive ventilation runs",
+  "linked_workload_weather": "outdoor T/RH/dewpoint included",
+  "quality_problems": "Units not in headers; controlled tests ~30 h each",
+  "status": "Confirmed",
+  "verification": "Dataverse API file list, README.pdf read, downloaded 5 files of controlled test 25, 2026-11-27",
+  "sample": "/home/user/samples/ntu-tdc1/T25_*.tab (21,601 rows at 5 s, 2018-11-02 13:00 to 2018-11-03 19:00)",
+  "smallest_useful_subset": "Uncontrolled tests/Fixed ventilation: Energy_Rack.tab (36 MB, file id 81002), Energy_AirCon.tab (24 MB, 80735), Temp_Control.tab (16 MB, 80911), Temp_Cold_Rack_1.tab (33 MB, 80878), Outside_Temp_RH.tab (1.8 MB, 80836) via https://researchdata.ntu.edu.sg/api/access/datafile/<id> (~110 MB; span not verified but size implies weeks)",
+  "synthetic_model_value": "Real 5-s rack-feed power and cooling/fan/damper power with setpoint step tests in a tropical free-cooled room: excellent for setpoint-response dynamics and outdoor-weather coupling.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "leeds-cold-air-bypass",
+  "name": "Cold air bypass within contained aisle data centres - experimental bypass measurements (Univ. Leeds)",
+  "operator_facility": "University of Leeds lab + Digiplex commercial DC (co-funder)",
+  "country": "UK",
+  "facility_type": "lab",
+  "cooling_architecture": "aisle containment (cold aisle), raised floor; bypass leakage tests",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://doi.org/10.5518/45",
+   "https://archive.researchdata.leeds.ac.uk/36/",
+   "https://archive.researchdata.leeds.ac.uk/36/1/readme.txt",
+   "https://archive.researchdata.leeds.ac.uk/36/2/measured_bypass_data.xlsx"
+  ],
+  "doi": "10.5518/45 (paper 10.1016/j.apenergy.2016.03.076)",
+  "access_friction": "none (embargo elapsed)",
+  "license_terms": "CC BY 4.0",
+  "format": "xlsx",
+  "total_size": "~100 kB (3 xlsx)",
+  "time_span": "one-off experiments, 2015-2016",
+  "sampling_interval": "n/a (spot air-speed readings)",
+  "processing": "raw + calculations",
+  "equipment_classes": [
+   {
+    "class": "containment leakage / server flow tests",
+    "count": "single rack and test DC cube"
+   }
+  ],
+  "points": [
+   {
+    "class": "airflow",
+    "native_name": "air speeds; flow rate required through rack (m3/s) = IT power/(dT x cp x rho)",
+    "unit": "m/s, m3/s",
+    "notes": "sheets: Bypass data, Test DC Leakage data, Repeat readings"
+   },
+   {
+    "class": "server",
+    "native_name": "server system curves (flow vs pressure)",
+    "unit": "m3/s, Pa",
+    "notes": "server_system_curves_data.xlsx (not opened)"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "Not a time series",
+  "status": "Confirmed",
+  "verification": "Opened Leeds repository page, readme.txt, parsed measured_bypass_data.xlsx sheets, 2026-11-27",
+  "sample": "/home/user/samples/leeds-bypass/measured_bypass_data.xlsx (3 sheets: Bypass data 117x56, Test DC Leakage data 91x53, Repeat readings 97x56)",
+  "smallest_useful_subset": "all 3 xlsx (<100 kB)",
+  "synthetic_model_value": "Physical parameters (containment leakage, server fan curves) for calibrating airflow/bypass in a physics prior; not telemetry.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "rise-heatwise-ocp-windtunnel",
+  "name": "RISE ICE Lulea server wind-tunnel: air vs two-phase direct-to-chip (ZutaCore) hybrid cooling of 9 OCP servers (HEATWISE)",
+  "operator_facility": "RISE Research Institutes of Sweden, ICE data center lab, Lulea (server wind tunnel)",
+  "country": "Sweden",
+  "facility_type": "lab",
+  "cooling_architecture": "wind-tunnel air cooling with liquid-to-air cooler; retrofitted two-phase direct-to-chip (ZutaCore HyperCool) with heat rejection unit",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/23237929",
+   "https://zenodo.org/api/records/23237930/files/HEATWISE_OCP_zenodo_package.zip/content"
+  ],
+  "doi": "10.5281/zenodo.23237929 (paper 10.1016/j.csite.2026.107650)",
+  "access_friction": "none",
+  "license_terms": "CC BY 4.0",
+  "format": "CSV + DATA_DICTIONARY.csv + CASES.csv + README.md",
+  "total_size": "1.4 MB zip (5.5 MB unzipped)",
+  "time_span": "2024-09-20 to 2024-09-23 (hybrid), 2024-10-31 to 2024-11-05 (air)",
+  "sampling_interval": "5 min",
+  "processing": "aggregated (5-min), cleaned by included script",
+  "equipment_classes": [
+   {
+    "class": "server (OCP, 2x Xeon E5-2678 v3)",
+    "count": "9"
+   },
+   {
+    "class": "wind tunnel / cooler",
+    "count": "1"
+   },
+   {
+    "class": "two-phase DTC + heat rejection unit",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "servers",
+    "native_name": "total_server_power_W (source: 'Total power (energy meter)')",
+    "unit": "W",
+    "notes": "metered aggregate of 9 servers"
+   },
+   {
+    "class": "server",
+    "native_name": "cpu_power_W__srvN_cpuM, cpu_temp_C__srvN_cpuM, DIMM/PCH temps, cpu_utilisation_pct__srvN",
+    "unit": "W, degC, %",
+    "notes": "IPMI"
+   },
+   {
+    "class": "air side",
+    "native_name": "server_inlet_air_temp_tunnel_C, inlet_temp_setpoint_C, tunnel_temp_after_cooler_C, onewire_temp_after_servers__probe1..8",
+    "unit": "degC",
+    "notes": "also airflow, differential pressure, humidity"
+   },
+   {
+    "class": "two-phase loop",
+    "native_name": "refrigerant and heat-rejection-unit columns (ocp_hybrid_cooling_5min.csv)",
+    "unit": "see dictionary",
+    "notes": "227 columns total"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "9 servers in one tunnel; probe-to-server mapping not documented",
+  "events_alarms_faults": "8 test cases (inlet 25-45 C, dP 2-10 kPa) with IT load stepped 100% -> idle",
+  "linked_workload_weather": "stress-ng utilisation",
+  "quality_problems": "Time zone not stated; server 1 utilisation missing in hybrid file",
+  "status": "Confirmed",
+  "verification": "Zenodo record, downloaded zip, read CASES.csv and DATA_DICTIONARY.csv, parsed both main CSVs, 2026-11-27",
+  "sample": "/home/user/samples/rise-heatwise-ocp/x/zenodo_package/ (ocp_air_cooling_5min.csv 1333x219, 2024-10-31 10:00 to 2024-11-05 01:00; ocp_hybrid_cooling_5min.csv 739x227)",
+  "smallest_useful_subset": "whole package (1.4 MB); no 2-week span",
+  "synthetic_model_value": "Well-documented controlled inlet-temperature/pressure sweeps for server power, fan and CPU temperature response, useful to parameterize IT-side thermal and power response (incl. liquid-cooled variant).",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "sdata26-ai-gpu-node-training-workloads",
+  "name": "High-resolution AI data center training workloads on single and multiple GPU nodes (Scientific Data 2026)",
+  "operator_facility": "H100 and B200 8-GPU nodes (host data center not identified in what I read) + RTX 3060 workstations",
+  "country": "not stated (seen)",
+  "facility_type": "other",
+  "cooling_architecture": "not included (paper: ambient and cooling configuration not included)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://www.nature.com/articles/s41597-026-07496-6",
+   "https://api.figshare.com/v2/articles/31654879",
+   "https://ndownloader.figshare.com/files/62953543"
+  ],
+  "doi": "10.6084/m9.figshare.31654879 (paper 10.1038/s41597-026-07496-6)",
+  "access_friction": "none; one 210 MB zip, Range supported (206)",
+  "license_terms": "CC BY 4.0",
+  "format": "zip of CSV per training session",
+  "total_size": "210 MB zip (151 entries; ~18-20 MB per node CSV)",
+  "time_span": "sessions of minutes-hours, 2025 (e.g. 2025-09-17)",
+  "sampling_interval": "sub-second (~0.1 s, irregular)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "GPU server node (8x B200 / 8x H100)",
+    "count": "32 sessions"
+   },
+   {
+    "class": "consumer GPU PC (RTX 3060)",
+    "count": "40 sessions"
+   }
+  ],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "gpuN_power_W, gpuN_Power_TDP, gpuN_temp_C, gpuN_utilization_percent, gpuN_mem_used_MB",
+    "unit": "W, %, C, %, MB",
+    "notes": "N=0..7"
+   },
+   {
+    "class": "node",
+    "native_name": "cpu_utilization_percent, cpu_freq_MHz, cpu_power_W, cpu_temp_C",
+    "unit": "%, MHz, W, C",
+    "notes": "cpu_power_W empty on B200 sample"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "none",
+  "events_alarms_faults": "session labels (model, batch size, parallelism)",
+  "linked_workload_weather": "workload labelled per file",
+  "quality_problems": "GPU-reported power only (no wall/PDU meter seen); CPU power blank in sample",
+  "status": "Confirmed",
+  "verification": "Read paper data availability, figshare API, zip central directory via 256 kB tail range, decompressed first ~53 kB of one B200 CSV, 2026-11-27",
+  "sample": "/home/user/samples/ai-gpu-node-workloads/B200_imagegen_head.csv (2,049 rows, ~60 cols, 2025-09-17 14:18:31 onward, ~0.1 s)",
+  "smallest_useful_subset": "Range-extract a few node CSVs (offsets from central directory) ~20 MB each; no 2-week span exists",
+  "synthetic_model_value": "Sub-second AI training GPU power transients for 8-GPU nodes, useful to shape outlet-level load fluctuation for AI racks (with PSU efficiency assumptions).",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "grid5000-kwollect-pdu-wattmetre",
+  "name": "Grid'5000 Kwollect metrics: pdu_outlet_power_watt and wattmetre_power_watt (+ public reference-repository PDU/outlet mapping)",
+  "operator_facility": "Grid'5000 (Inria/CNRS/RENATER), 12 sites incl. Lyon, Nancy, Lille, Nantes, Rennes, Grenoble, Toulouse",
+  "country": "France (and Luxembourg, Belgium/Louvain)",
+  "facility_type": "research testbed",
+  "cooling_architecture": "varies by site machine room; not described in metrics",
+  "tier": 1,
+  "access_mode": "API",
+  "urls": [
+   "https://www.grid5000.fr/w/Monitoring_Using_Kwollect",
+   "https://api.grid5000.fr/stable/sites/lyon/metrics?metrics=wattmetre_power_watt",
+   "https://api.grid5000.fr/stable/sites/lyon/metrics/dashboard",
+   "https://gitlab.inria.fr/grid5000/reference-repository",
+   "https://gitlab.inria.fr/api/v4/projects/grid5000%2Freference-repository/repository/tree?path=input/grid5000/sites/lyon&per_page=50"
+  ],
+  "doi": "Kwollect paper 10.1109/INFOCOMWKSHPS51825.2021.9484540",
+  "access_friction": "Metrics API and Grafana dashboard need a Grid'5000 account (API returned 401, dashboard 302 to login); accounts are for academic users via registration. Reference-repository (topology) is readable without login via the GitLab API.",
+  "license_terms": "not stated for metrics; Grid'5000 usage policy applies (account holders)",
+  "format": "JSON from REST API (timestamp, device_id, metric_id, value, labels); YAML topology",
+  "total_size": "n/a (live API, request size limited)",
+  "time_span": "rolling history (retention not stated on page)",
+  "sampling_interval": "wattmetre: 1 s averages by default, 20 ms on demand; PDU outlet: per PDU polling (not stated)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack PDU (APC AP8886, EMAB20 etc.)",
+    "count": "dozens across sites (wiki lists e.g. lyon pdu3a/pdu3b, nancy gros-pdu1..8, nantes pdu-Z1-*, lille pdu-b1p1..)"
+   },
+   {
+    "class": "dedicated wattmetre (Omegawatt) per node port",
+    "count": "several hundred nodes"
+   }
+  ],
+  "points": [
+   {
+    "class": "PDU outlet",
+    "native_name": "pdu_outlet_power_watt",
+    "unit": "W",
+    "notes": "'Power consumption reported by PDU, in watt'"
+   },
+   {
+    "class": "PDU outlet",
+    "native_name": "pdu_outlet_power_voltamp",
+    "unit": "VA",
+    "notes": "apparent power (lyon, toulouse)"
+   },
+   {
+    "class": "node wattmeter",
+    "native_name": "wattmetre_power_watt",
+    "unit": "W",
+    "notes": "labels._device_orig e.g. wattmetre1-port6"
+   },
+   {
+    "class": "node",
+    "native_name": "prometheus node/GPU metrics, BMC temps (on demand)",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "outlet",
+  "topology": "reference-repository input/grid5000/sites/<site>/pdus.yaml maps PDU port -> node uid, wattmetre module/channel, phase, bank, rack row comment (e.g. lyon pdu1a 'Rangee 9, 1ere armoire, PDU gauche', APC AP8886)",
+  "events_alarms_faults": "OAR job ids can filter metrics; no fault labels",
+  "linked_workload_weather": "job-level (OAR) association",
+  "quality_problems": "Request size limits; outlet coverage varies per site",
+  "status": "Probable",
+  "verification": "Read Kwollect wiki page (metric names, PDU list); API 401 and dashboard redirect confirm auth wall; downloaded lyon pdus.yaml via unauthenticated GitLab API, 2026-11-27",
+  "sample": "/home/user/samples/grid5000-refrepo/lyon_pdus.yaml (10 devices: pdu1a/1b/2a/2b/3a/3b, wattmetre1, wattmetrev3-1/-2/-hydra; port->uid/phase mapping)",
+  "smallest_useful_subset": "With an account: GET https://api.grid5000.fr/stable/sites/lyon/metrics?metrics=pdu_outlet_power_watt&start_time=<t0>&end_time=<t0+1d> repeated per day for 14+ days (respect request limits)",
+  "synthetic_model_value": "Only source found with documented per-outlet PDU power plus outlet->node->phase topology in a public repository; ideal to template outlet/phase hierarchy if account access is obtained.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "g5k-dspl-wattmetre-export",
+  "name": "Grid'5000 wattmetre export inside 'Dynamic Software Product Line for Improving Energy Efficiency of Cloud Applications' (Zenodo)",
+  "operator_facility": "Grid'5000 Lyon (taurus nodes)",
+  "country": "France",
+  "facility_type": "research testbed",
+  "cooling_architecture": "not stated",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/19231920",
+   "https://zenodo.org/api/records/19231920/files/TeaStore.zip/content"
+  ],
+  "doi": "10.5281/zenodo.19231920",
+  "access_friction": "none",
+  "license_terms": "CC BY 4.0",
+  "format": "zip of Kwollect JSON (energy_<N>.json) + summary CSVs",
+  "total_size": "TeaStore.zip 2.9 MB + SPLOT_Repository.zip 5.3 MB",
+  "time_span": "2026-03 runs, seconds each (sample run 11 s)",
+  "sampling_interval": "1 s",
+  "processing": "raw (API dump)",
+  "equipment_classes": [
+   {
+    "class": "node wattmetre port",
+    "count": "few (taurus-7 seen)"
+   }
+  ],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "wattmetre_power_watt",
+    "unit": "W",
+    "notes": "fields timestamp, device_id, metric_id, value, labels._device_orig"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "device_id + wattmetre port label",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "per-run workload configuration",
+  "quality_problems": "Very short runs; experiment-specific",
+  "status": "Confirmed",
+  "verification": "Zenodo record; downloaded TeaStore.zip and parsed 1 of 360 energy JSONs, 2026-11-27",
+  "sample": "/home/user/samples/g5k-dspl-wattmetre/energy_sample.json (11 rows, taurus-7, 2026-03-20T11:41:06+01:00..11:41:16, 92-108 W)",
+  "smallest_useful_subset": "not suitable for 2-week span; use as Kwollect format sample",
+  "synthetic_model_value": "Shows the exact public Kwollect record format and real node wattmeter values; format reference only.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "opendc-m3sa-capsule-fp-reality",
+  "name": "OpenDC-M3SA reproducibility capsule (TU Delft/VU AtLarge): 'fp-reality' measured cluster power + SURF/Marconi/Solvinity traces",
+  "operator_facility": "AtLarge Research (VU Amsterdam / TU Delft); reality trace from a cluster with host ids r10n1..r27n31 (SURFsara-style naming; inputs/surfsara)",
+  "country": "Netherlands",
+  "facility_type": "research testbed",
+  "cooling_architecture": "not stated",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records?q=opendc&size=25&sort=mostrecent",
+   "https://zenodo.org/api/records/19072789",
+   "https://zenodo.org/api/records/19072789/files/opendc-m3sa-reproducibility-capsule.zip/content",
+   "https://zenodo.org/api/records/1343622"
+  ],
+  "doi": "10.5281/zenodo.19072789",
+  "access_friction": "none; zip supports Range so members can be extracted individually",
+  "license_terms": "CC BY 4.0",
+  "format": "Parquet (OpenDC trace format: tasks/fragments, host output) inside zip",
+  "total_size": "153 MB zip; fp-reality/host.parquet 1.26 MB",
+  "time_span": "168 h (7 days) in fp-reality; calendar date not given (timestamp is ms offset)",
+  "sampling_interval": "30 s",
+  "processing": "aggregated (all hosts summed into one 'host' string)",
+  "equipment_classes": [
+   {
+    "class": "cluster aggregate (1,857 node ids concatenated)",
+    "count": "1 series"
+   }
+  ],
+  "points": [
+   {
+    "class": "cluster",
+    "native_name": "power_draw",
+    "unit": "W (14.5k-28.3k)",
+    "notes": "measured 'reality' used to validate simulation"
+   },
+   {
+    "class": "cluster",
+    "native_name": "energy_usage",
+    "unit": "J (not stated)",
+    "notes": ""
+   },
+   {
+    "class": "workload",
+    "native_name": "tasks.parquet / fragments.parquet (surfsara, marconi-22, solvinity-13)",
+    "unit": "",
+    "notes": "CPU usage fragments"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "host ids rXXnYY imply rack/node naming",
+  "events_alarms_faults": "failure scenarios json (marconi/solvinity)",
+  "linked_workload_weather": "carbon_2022.parquet (grid carbon intensity) + workload traces",
+  "quality_problems": "Origin of 'reality' power not documented in metadata (README not read); aggregated",
+  "status": "Confirmed",
+  "verification": "Listed zip central directory via 512 kB range, extracted fp-reality/host.parquet and read schema, 2026-11-27",
+  "sample": "/home/user/samples/opendc-m3sa/fp-reality_host.parquet (20,159 rows x 4: host, power_draw, energy_usage, timestamp; 30 s; 7 days)",
+  "smallest_useful_subset": "Range-extract experiments/experiment1/footprinter/raw-output/fp-reality/seed=0/host.parquet (329 kB compressed at zip offset 50082602) plus inputs/surfsara/*.parquet (1.6 MB)",
+  "synthetic_model_value": "A week of real 30-s aggregate cluster power aligned with the job trace that produced it; useful to validate workload-to-power aggregation, but it is aggregated above rack level. SURF channel likely has the raw source.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "chameleon-power-monitoring",
+  "name": "Chameleon Cloud power monitoring (IPMI/DCMI node power and temperature, RAPL tools)",
+  "operator_facility": "Chameleon Cloud (UChicago / TACC / NCAR and other sites)",
+  "country": "USA",
+  "facility_type": "research testbed",
+  "cooling_architecture": "not stated",
+  "tier": 2,
+  "access_mode": "API",
+  "urls": [
+   "https://chameleoncloud.readthedocs.io/en/latest/technical/power_monitoring/index.html",
+   "https://trovi.chameleoncloud.org/artifacts/?limit=500"
+  ],
+  "doi": "",
+  "access_friction": "Requires a Chameleon project/allocation (PI eligibility, federated login); data is collected on the user's own reserved bare-metal nodes; no public infrastructure-wide export found",
+  "license_terms": "not stated",
+  "format": "ipmitool dcmi power reading output / Prometheus-Grafana",
+  "total_size": "n/a",
+  "time_span": "n/a",
+  "sampling_interval": "user-defined",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "server node (BMC)",
+    "count": "per reservation"
+   }
+  ],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "ipmitool dcmi power reading",
+    "unit": "W",
+    "notes": "docs say 'Automatic power and temperature data collection via IPMI/DCMI'"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "Docs note software-based estimation models may include overhead",
+  "status": "Probable",
+  "verification": "Read power monitoring docs page; scanned 500 Trovi artifacts for power/energy: only tooling (MINCER, Zeus), no shared PDU/infrastructure power data, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "Not public; would require own allocation and measurement campaign",
+  "synthetic_model_value": "Low for this catalog: no shared facility telemetry; only usable as a self-measurement platform.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "ate2026-dublin-commercial-dc-submetered",
+  "name": "5-year sub-metered cooling data of an anonymised commercial data centre in Dublin (Applied Thermal Engineering 2026, 'A virtual model of data centre cooling')",
+  "operator_facility": "Anonymised commercial-scale data centre, Dublin; authors TU Dublin and Trinity College Dublin",
+  "country": "Ireland",
+  "facility_type": "colo",
+  "cooling_architecture": "chilled water with free cooling (per abstract: chilled water flow rates, ambient conditions, IT load)",
+  "tier": 1,
+  "access_mode": "request",
+  "urls": [
+   "https://api.crossref.org/works?filter=alternative-id:S1359431126006484&rows=3",
+   "https://api.openalex.org/works/doi:10.1016/j.applthermaleng.2026.130340",
+   "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.applthermaleng.2026.130340?fields=title,abstract,openAccessPdf,externalIds",
+   "https://arrow.tudublin.ie/engschmecro/30"
+  ],
+  "doi": "10.1016/j.applthermaleng.2026.130340",
+  "access_friction": "Data not deposited as far as I can see; full text (CC BY) not reachable here because arrow.tudublin.ie PDF and ScienceDirect return bot challenges, so the data availability statement was NOT read. Contact: corresponding authors at TU Dublin (Younis Osama Abdelsalam, Sajad Alimohammadi) / TCD (Tim Persoons).",
+  "license_terms": "paper CC BY; data terms unknown",
+  "format": "unknown (model is Excel-based)",
+  "total_size": "unknown",
+  "time_span": "5 years (abstract)",
+  "sampling_interval": "'high-resolution' (abstract), unknown",
+  "processing": "unknown",
+  "equipment_classes": [
+   {
+    "class": "chilled-water / CRAC sub-meters",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "cooling",
+    "native_name": "chilled water flow rates; ambient conditions; IT electrical load (abstract wording)",
+    "unit": "",
+    "notes": "abstract also cites sub-metering faults detected"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "",
+  "events_alarms_faults": "sub-metering faults identified (abstract)",
+  "linked_workload_weather": "ambient conditions",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "Crossref PII lookup -> DOI; OpenAlex abstract and locations; S2 metadata; Arrow repository landing page OK but PDF behind Cloudflare challenge, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "Ask authors for 2+ weeks of CRAC/chilled water sub-meter data plus IT load",
+  "synthetic_model_value": "If obtainable, a rare multi-year commercial site cooling sub-meter record; worth a request.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "binghamton-es2-lab",
+  "name": "Binghamton University ES2 research data center lab experiments (CRAH, rear-door HX, containment)",
+  "operator_facility": "Binghamton University ES2 (NSF IUCRC Energy-Smart Electronic Systems) data center lab",
+  "country": "USA",
+  "facility_type": "lab",
+  "cooling_architecture": "raised-floor CRAH, cold/hot aisle containment, rear door heat exchanger tests",
+  "tier": 1,
+  "access_mode": "request",
+  "urls": [
+   "https://api.openalex.org/works/doi:10.1109/itherm.2016.7517617"
+  ],
+  "doi": "10.1109/ITHERM.2016.7517617 (example paper)",
+  "access_friction": "No dataset deposit found: OpenAlex type:dataset with Binghamton lineage returned no DC data; papers are ASME/IEEE ITherm without data links. Would need contact with ES2 lab (Binghamton Mechanical Engineering).",
+  "license_terms": "not stated",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "",
+  "equipment_classes": [
+   {
+    "class": "CRAH / RDHx test rig",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "RDHx",
+    "native_name": "water supply/return temperature, flow (pump speed); 36-sensor air velocity/temperature grid (abstract)",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "OpenAlex searches 'ES2 data center Binghamton', 'Binghamton data center CRAH experiments', datasets by institution lineage I123946342, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Controlled CRAH/RDHx experiments would be valuable for cooling dynamics, but nothing public found.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "gatech-ceetherm-lab",
+  "name": "Georgia Tech CEETHERM Data Center Laboratory measurements (e.g. chiller failure event)",
+  "operator_facility": "Georgia Tech CEETHERM Data Center Laboratory",
+  "country": "USA",
+  "facility_type": "lab",
+  "cooling_architecture": "raised-floor CRAC/CRAH with chilled water (perimeter cooled)",
+  "tier": 1,
+  "access_mode": "request",
+  "urls": [
+   "https://api.openalex.org/works/doi:10.1115/imece2011-65573"
+  ],
+  "doi": "10.1115/IMECE2011-65573 (example); 10.1016/j.apenergy.2018.01.031",
+  "access_friction": "No deposit found; data only in ASME/Applied Energy papers; contact the CEETHERM lab (GT Mechanical Engineering)",
+  "license_terms": "not stated",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "",
+  "equipment_classes": [
+   {
+    "class": "CRAC/CRAH, chiller",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "room",
+  "topology": "",
+  "events_alarms_faults": "chiller failure -> shutdown -> restore sequence (paper)",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "OpenAlex 'CEETHERM data center laboratory' (3 hits) and datasets by GT lineage I130701444 (none relevant), 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "A real chiller-failure transient would be a valuable fault label; not public.",
+  "channel": "literature-testbeds"
+ },
+ {
+  "id": "ibm-mmt-measurement-management",
+  "name": "IBM Measurement and Management Technology (MMT) distributed DC sensing (DOE Recovery Act final report)",
+  "operator_facility": "IBM Research (T.J. Watson) and DOE demonstration sites",
+  "country": "USA",
+  "facility_type": "enterprise",
+  "cooling_architecture": "raised-floor CRAC; dense distributed sensing",
+  "tier": 1,
+  "access_mode": "request",
+  "urls": [
+   "https://api.openalex.org/works/doi:10.2172/1044604"
+  ],
+  "doi": "10.2172/1044604",
+  "access_friction": "Final technical report only (OSTI); no data deposit found; OpenAlex datasets with IBM Watson lineage: none relevant",
+  "license_terms": "not stated",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "",
+  "equipment_classes": [
+   {
+    "class": "CRAC",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "room",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "OpenAlex abstract of OSTI report; OpenAlex dataset search by institution I4210114115, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Methodology reference for CRAC-level provisioning; no public series.",
+  "channel": "literature-testbeds"
+ }
+]

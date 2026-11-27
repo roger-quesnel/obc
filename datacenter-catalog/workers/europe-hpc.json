@@ -1,0 +1,1660 @@
+[
+ {
+  "id": "cineca-m100-exadata",
+  "name": "M100 ExaData (Marconi100 holistic ExaMon dataset)",
+  "operator_facility": "CINECA / University of Bologna (ExaMon), Marconi100, CINECA data center room F, Casalecchio di Reno (Bologna)",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "Hybrid: air (6 Vertiv CRAC units 'cdz1..cdz6' with free-cooling coil) + liquid rear-door heat exchanger (RDHx) loop controlled by redundant Schneider PLC/HMI panels Q101/Q102; chillers on site (Tot_chiller)",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/7588815",
+   "https://zenodo.org/api/records/7589131",
+   "https://zenodo.org/api/records/7589320",
+   "https://zenodo.org/api/records/7589942/files/22-01.tar/content",
+   "https://zenodo.org/api/records/7589131/files/21-06.tar/content",
+   "https://zenodo.org/api/records/7588815/files/20-12.tar/content",
+   "https://gitlab.com/api/v4/projects/ecs-lab%2Fexadata/repository/tree?recursive=true&per_page=100",
+   "https://gitlab.com/ecs-lab/exadata/-/raw/main/documentation/plugins/vertiv.md",
+   "https://gitlab.com/ecs-lab/exadata/-/raw/main/documentation/plugins/schneider.md",
+   "https://gitlab.com/ecs-lab/exadata/-/raw/main/documentation/plugins/logics.md",
+   "https://gitlab.com/ecs-lab/exadata/-/raw/main/documentation/plugins/ipmi.md",
+   "https://gitlab.com/ecs-lab/exadata/-/raw/main/documentation/plugins/weather.md",
+   "https://gitlab.com/ecs-lab/exadata/-/raw/main/documentation/racks_spatial_distribution.md",
+   "https://gitlab.com/ecs-lab/exadata/-/raw/main/data_extraction/M100_metrics.csv",
+   "https://www.nature.com/articles/s41597-023-02174-3",
+   "https://api.openalex.org/works/doi:10.1038/s41597-023-02174-3"
+  ],
+  "doi": "10.5281/zenodo.7588815 (+ 7589131, 7589320, 7589630, 7589942, 7590061, 7590308, 7590547, 7590555, 7590565, 7590574, 7590583); paper 10.1038/s41597-023-02174-3",
+  "access_friction": "None (anonymous Zenodo download), but each month is a single uncompressed .tar of 0.2-16 GB; facility plugins sit near the END of each tar. HTTP Range requests on the tar work (tar headers are 512-byte, members are plain Parquet), so single metric files can be extracted remotely without downloading the month.",
+  "license_terms": "CC-BY-4.0 on all Zenodo records; companion code repo gitlab.com/ecs-lab/exadata LICENCE file says CC BY-SA 2.0 Generic",
+  "format": "Hive-partitioned Parquet (year_month=YY-MM/plugin=<p>/metric=<m>/a_0.parquet) inside one tar per month; columns timestamp (timestamp[ms, UTC]), value, plus plugin tag columns (vertiv: device; schneider: panel; logics: panel, device; ipmi: node)",
+  "total_size": "49.9 TB uncompressed per paper; ~470 GB of tars on Zenodo across 12 records (e.g. 22-01.tar 15,846,123,520 B)",
+  "time_span": "2020-03 to 2022-09 (31 months). Facility plugins: logics/schneider effectively empty in 2020 (20-12: logics files ~1.6 KB, one row each; schneider dir empty); vertiv, schneider, logics populated by 2021-06 and 2022-01 (checked); 22-09 has vertiv+schneider (walk stopped before logics)",
+  "sampling_interval": "vertiv 10 s per device (observed); schneider 20 s per panel (observed); logics ~61 s (observed); ipmi 20 s per node (doc); weather 10 min (doc)",
+  "processing": "raw (re-timed/cleaned, anonymized node/job info per paper)",
+  "equipment_classes": [
+   {
+    "class": "CRAC (Vertiv, 'CDZ')",
+    "count": "6 (cdz1-cdz6)"
+   },
+   {
+    "class": "RDHx liquid cooling loop PLC/HMI panels (Schneider)",
+    "count": "2 (Q101, Q102) redundant twins; pumps p101-p104; 3-way valves TY141/TY142"
+   },
+   {
+    "class": "electrical panel multimeters (Logics, Modbus)",
+    "count": "61 panel/device pairs in Potenza_attiva 22-01 (panels qe-cdz-1, qe-cdz-2, smartlink_180, smartlink_181) + 'generals' totals"
+   },
+   {
+    "class": "compute node BMC (IPMI)",
+    "count": "980 nodes in 49 racks"
+   },
+   {
+    "class": "weather (OpenWeatherMap)",
+    "count": "1 site"
+   }
+  ],
+  "points": [
+   {
+    "class": "CRAC",
+    "native_name": "Return_Air_Temperature",
+    "unit": "°C",
+    "notes": "vertiv; device cdz1..6; 22-01 mean ~24 °C"
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Supply_Air_Temperature",
+    "unit": "°C",
+    "notes": "vertiv; 22-01 range 8.7-24.1"
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Supply_Air_Temperature_Set_Point",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Actual_Return_Air_Temperature_Set_Point",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Return_Humidity",
+    "unit": "%RH",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Humidity_Set_Point",
+    "unit": "%RH",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Actual_Return_Humidity_Set_Point",
+    "unit": "%RH",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Adjusted_Humidity",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Fan_Speed",
+    "unit": "%",
+    "notes": "22-01 observed 60-100"
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Compressor_Utilization",
+    "unit": "%",
+    "notes": "22-01 observed 0-50"
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Dehumidifier_Utilization",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Humidifier_Utilization",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Reheat_Utilization",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Filter_Pressure_Drop",
+    "unit": "Pa",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Underflow_Static_Pressure",
+    "unit": "Pa",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Free_Cooling_Status",
+    "unit": "_",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Free_Cooling_Valve_Open_Position",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Free_Cooling_Fluid_Temperature",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Hot_Water___Hot_Gas_Valve_Open_Position",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Ext_Air_Sensor_A_Temperature / _B_ / _C_",
+    "unit": "°C",
+    "notes": "external air sensors per unit"
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Ext_Air_Sensor_A_Humidity / _B_ / _C_",
+    "unit": "%RH",
+    "notes": ""
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Temp_mandata / T_mandata_hmi",
+    "unit": "°C (x10)",
+    "notes": "supply water temp; 21-06 ~180 => 18.0 °C; Temp_mandata absent in 22-01 listing, T_mandata_hmi present"
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Temp_ritorno / T_ritorno_hmi",
+    "unit": "°C (x10)",
+    "notes": "return water; 21-06 ~240-245 => 24 °C"
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Set_temperatura",
+    "unit": "°C (x10)",
+    "notes": "setpoint 180"
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Delta_temp",
+    "unit": "°C (x10)",
+    "notes": "constant 60 in 21-06 (likely a configured delta)"
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Portata_attiva / Portata_1_hmi",
+    "unit": "m3/h (x10)",
+    "notes": "flow; 21-06 ~990 => 99 m3/h"
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Portata_1 / Portata_2",
+    "unit": "m3/h (x50)",
+    "notes": ""
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Pos_valvola1 / Pos_valvola_2",
+    "unit": "% (x100)",
+    "notes": "21-06 ~7228 => 72%"
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Posizione_ty141 / ty142",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Rif_inverter",
+    "unit": "% (x100)",
+    "notes": "pump inverter reference"
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Out_pid_pompe / Out_pid_val",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.In_marcia_p101..p104 / Stato_p10x / P10x_fault",
+    "unit": "int",
+    "notes": "pump run/status/fault"
+   },
+   {
+    "class": "RDHx loop alarms",
+    "native_name": "PLC_PLC_Q101.Alm_max_t_mandata, Alm_max_t_ritorno, Alm_min_portata, Alm_max_portata, Alm_inverter_p10x, Alm_nostart_p10x, Alm_TY141",
+    "unit": "int",
+    "notes": ""
+   },
+   {
+    "class": "RDHx loop",
+    "native_name": "PLC_PLC_Q101.Ore_lavoro_p10x / V_ore_tot_p10x",
+    "unit": "hours",
+    "notes": "pump run-hour counters"
+   },
+   {
+    "class": "electrical panel / breaker",
+    "native_name": "Potenza_attiva",
+    "unit": "kW",
+    "notes": "per panel/device; e.g. qe-cdz-1 i1..i16 (CRAC feeders), qe-cdz-2 qf_8_3.., smartlink_180/181 qf_x_y"
+   },
+   {
+    "class": "electrical panel / breaker",
+    "native_name": "Corrente, Corrente_L1, Corrente_L2, Corrente_L3",
+    "unit": "A",
+    "notes": ""
+   },
+   {
+    "class": "electrical panel / breaker",
+    "native_name": "Tensione, Volt1, Volt2, Volt3",
+    "unit": "V",
+    "notes": ""
+   },
+   {
+    "class": "electrical panel / breaker",
+    "native_name": "Fattore_di_potenza",
+    "unit": "COS",
+    "notes": ""
+   },
+   {
+    "class": "electrical panel / breaker",
+    "native_name": "Frequenza",
+    "unit": "Hz",
+    "notes": ""
+   },
+   {
+    "class": "electrical panel / breaker",
+    "native_name": "Energia",
+    "unit": "kWh",
+    "notes": ""
+   },
+   {
+    "class": "electrical panel",
+    "native_name": "Potenza, Mw, Mwh, Mvar, Mvarh",
+    "unit": "kW/MW/MWh/MVAR/MVARh",
+    "notes": "Mw..Mvarh nearly empty in 22-01 (~1.7 KB files)"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Tot",
+    "unit": "kW",
+    "notes": "22-01 mean 981 kW; panel 'generals', device 'pue'"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Tot_ict",
+    "unit": "kW",
+    "notes": "IT, mean 801 kW"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Tot_cdz",
+    "unit": "kW",
+    "notes": "CRACs, mean 21 kW"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Tot_chiller",
+    "unit": "kW",
+    "notes": "mean 133 kW"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Tot_qpompe",
+    "unit": "kW",
+    "notes": "liquid-cooling pumps, mean 22.8 kW"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Tot_servizi",
+    "unit": "kW",
+    "notes": "auxiliary"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Pue / pue (devices 'pue', 'pue_sala_n')",
+    "unit": "_",
+    "notes": "pue_sala_n has spikes to 565 (bad values)"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "pt, pit",
+    "unit": "W",
+    "notes": "total / IT power"
+   },
+   {
+    "class": "facility totals",
+    "native_name": "Dcie",
+    "unit": "_",
+    "notes": ""
+   },
+   {
+    "class": "node",
+    "native_name": "total_power",
+    "unit": "W",
+    "notes": "ipmi; plus psX_input_power W, psX_input_voltag V, psX_output_curre A, ambient °C (node inlet), pcie °C, fanX_Y RPM, pX_power W, gpuX_core_temp °C"
+   },
+   {
+    "class": "weather",
+    "native_name": "temp, humidity, dew_point, pressure, wind_speed, clouds, ...",
+    "unit": "°C, %, hPa, m/s",
+    "notes": "OpenWeatherMap current values, 10 min"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "Rack X/Y grid positions for 49 racks and node->rack mapping (racks_spatial_distribution.md, racks_position.jpg); node vertical position by node ID. No published mapping of CRAC cdz1..6 or breakers to racks; Logics panel/device names are breaker IDs (e.g. qf_9_3).",
+  "events_alarms_faults": "Nagios plugin (node health/alerts, used as anomaly labels); Schneider PLC alarm bits; Logics Bad_values/Comlost/Status flags",
+  "linked_workload_weather": "Slurm + job_table (job-level, PM100 derived), ganglia OS metrics, weather_pub (temp, humidity, etc., 10 min)",
+  "quality_problems": "Facility plugins absent/empty in early months (2020); Italian metric names, scaled integers (x10, x50, x100) in schneider; vertiv 22-01 ~72 gaps >1 min per CRAC, max gap ~10 h; logics device coverage varies (some breakers <100 rows/month); pue_sala_n outliers; metric sets change between months (e.g. Temp_ritorno present in 21-06 but not in 22-01).",
+  "status": "Confirmed",
+  "verification": "2026-11-27: opened Zenodo API for all 12 monthly records; walked tar headers via HTTP Range for 20-04, 20-12 (complete), 21-06 and 22-01 (complete), 22-09 (partial, to schneider); range-extracted and read Parquet for 4 vertiv, 7 schneider, 8 logics metrics; read gitlab plugin docs and Scientific Data paper text.",
+  "sample": "/home/user/samples/cineca-m100-exadata/: 22-01_vertiv_Return_Air_Temperature.parquet (full month, cols timestamp[ms,UTC], value float, device; 6 devices, 10 s, 2022-01-01..2022-01-31, 1,577,526 rows); 22-01_vertiv_{Supply_Air_Temperature,Fan_Speed,Compressor_Utilization}_first7days.parquet; 21-06_schneider_*.parquet (timestamp, value int32, panel Q101/Q102; 20 s; 2021-06-01..06-30); 22-01_logics_Tot*.parquet, _Pue (timestamp, value float, panel, device; ~61 s); 22-01_logics_Potenza_attiva_first3days.parquet; manifest_22-01_facility_members.txt / manifest_21-06_... list every facility member with byte size and tar data offset.",
+  "smallest_useful_subset": "One month of one facility plugin: 22-01 vertiv_pub = 25 files, 34,328,742 B total (6 CRACs, 10 s, full January incl. weekends). Fetch e.g. `curl -r 11084573184-11086072153 https://zenodo.org/api/records/7589942/files/22-01.tar/content -o Return_Air_Temperature.parquet` (offsets/sizes for every member in manifest_22-01_facility_members.txt; offset = data start, end = offset+size-1). 22-01 schneider_pub = 164 files 55,204,783 B; 22-01 logics_pub = 37 files 48,675,299 B. For summer: 21-06 (record 7589131) vertiv 34,370,764 B, schneider 52,775,407 B, logics 45,044,279 B.",
+  "synthetic_model_value": "Best public European source of CRAC-level points (supply/return air, setpoints, fan %, compressor %, free-cooling valve) aligned with liquid-loop PLC points, per-breaker kW/A/V/PF and facility PUE components at 10-60 s; directly maps to Haystack ahu/crac, chilledWater loop, elec-meter points.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "cineca-m100-time-aggregated",
+  "name": "M100 dataset: time-aggregated data for anomaly detection",
+  "operator_facility": "CINECA / UniBo, Marconi100",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "as M100 (air CRAC + RDHx)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/7541722"
+  ],
+  "doi": "10.5281/zenodo.7541722",
+  "access_friction": "50 tar files, one per rack (0.27-0.59 GB each)",
+  "license_terms": "CC-BY-4.0",
+  "format": "Parquet, one file per node inside per-rack tars",
+  "total_size": "24.8 GB (50 tars)",
+  "time_span": "per record: same period as M100 (2020-03..2022-09) (not inspected)",
+  "sampling_interval": "15-min aggregates (avg, std, min, max) of IPMI metrics per record description",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "compute node BMC",
+    "count": "~980"
+   }
+  ],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "IPMI metrics aggregated (avg/std/min/max), e.g. total_power, ambient",
+    "unit": "W, °C",
+    "notes": "per description; plus Nagios anomaly label column"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "rack per tar file; rack X/Y from gitlab racks_spatial_distribution.md",
+  "events_alarms_faults": "Nagios anomaly labels per 15-min row (per description)",
+  "linked_workload_weather": "no (see M100 main)",
+  "quality_problems": "not inspected",
+  "status": "Probable",
+  "verification": "2026-11-27: opened Zenodo API record (file list, description); no file opened.",
+  "sample": "",
+  "smallest_useful_subset": "One rack tar, e.g. 0.tar 269,844,480 B (smallest besides other.tar 81,920 B)",
+  "synthetic_model_value": "Rack-grouped node power/inlet-temp aggregates with fault labels; useful for rack-level roll-ups and anomaly injection.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "cineca-pm100",
+  "name": "PM100: job power consumption dataset (Marconi100)",
+  "operator_facility": "CINECA / UniBo, Marconi100",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "as M100",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/10127767"
+  ],
+  "doi": "10.5281/zenodo.10127767",
+  "access_friction": "none",
+  "license_terms": "CC-BY-4.0",
+  "format": "single Parquet job_table.parquet",
+  "total_size": "287,154,521 B; 231,238 rows",
+  "time_span": "2020-05..2020-10 (end_time stats 2020-05-06..2020-10-13)",
+  "sampling_interval": "per-job power arrays at 20 s (per digital-twin literature; array spacing not verified)",
+  "processing": "filtered (exclusive-node jobs), anonymized",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "980"
+   }
+  ],
+  "points": [
+   {
+    "class": "job/node",
+    "native_name": "node_power_consumption",
+    "unit": "W (list<int32>)",
+    "notes": "per job"
+   },
+   {
+    "class": "job/node",
+    "native_name": "cpu_power_consumption",
+    "unit": "W (list<int32>)",
+    "notes": ""
+   },
+   {
+    "class": "job/node",
+    "native_name": "mem_power_consumption",
+    "unit": "W (list<int32>)",
+    "notes": ""
+   },
+   {
+    "class": "job",
+    "native_name": "nodes, start_time, end_time, num_gpus_alloc, partition, job_state ...",
+    "unit": "",
+    "notes": "Slurm fields"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "node ids -> rack via M100 racks_spatial_distribution",
+  "events_alarms_faults": "job_state",
+  "linked_workload_weather": "workload yes",
+  "quality_problems": "eligible_time min = 1970-01-01 (sentinel)",
+  "status": "Confirmed",
+  "verification": "2026-11-27: read Parquet footer/schema of job_table.parquet via HTTP range (footer 18,585 B).",
+  "sample": "",
+  "smallest_useful_subset": "whole file 287 MB (single file)",
+  "synthetic_model_value": "Job-to-node power series to drive realistic IT load profiles feeding rack PDU synthesis.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "cineca-marconi-a2-hazardnet",
+  "name": "HazardNet dataset: Marconi A2 node inlet/outlet air temperature and power",
+  "operator_facility": "CINECA / UniBo (ExaMon), Marconi A2 (KNL partition)",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "air-cooled room (per HazardNet thermal hazard study)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/10050368"
+  ],
+  "doi": "10.5281/zenodo.10050368",
+  "access_friction": "none",
+  "license_terms": "CC-BY-4.0",
+  "format": "gzip CSV, wide: column 'index' (timestamp) + one column per node (e.g. r065c01s01 = rack r065, chassis c01, slot s01)",
+  "total_size": "1,020,892,729 B (Power 492 MB, Inlet 227 MB, Outlet 302 MB gz)",
+  "time_span": "2019-01-14 18:10 .. 2019-12-31 (per description; first rows seen 2019-01-14 18:10)",
+  "sampling_interval": "10 min (observed)",
+  "processing": "aggregated (10-min means)",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "3312 in 46 racks (r065..r110)"
+   }
+  ],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "Marconi_A2_Inlet_Air_Temp columns rXXXcYYsZZ",
+    "unit": "not stated (values 15.9-48 => °C)",
+    "notes": ""
+   },
+   {
+    "class": "node",
+    "native_name": "Marconi_A2_Outlet_Air_Temp columns",
+    "unit": "not stated (°C)",
+    "notes": ""
+   },
+   {
+    "class": "node",
+    "native_name": "Marconi_A2_Power_Consumption columns",
+    "unit": "not stated (values 0-507 => W)",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "node name encodes rack/chassis/slot; rack physical layout not in record (see HazardNet GitHub)",
+  "events_alarms_faults": "none in data",
+  "linked_workload_weather": "no",
+  "quality_problems": "units not stated; zeros present in power",
+  "status": "Confirmed",
+  "verification": "2026-11-27: range-downloaded first 2 MB of each gz, decompressed partial stream, parsed 224-351 rows.",
+  "sample": "/home/user/samples/cineca-marconi-a2-hazardnet/*.head.csv (first ~50 rows, 3313 cols, 10-min, from 2019-01-14 18:10)",
+  "smallest_useful_subset": "Need whole gz (no random access): Inlet 226,811,864 B for inlet temps of all 3312 nodes for 2019",
+  "synthetic_model_value": "Rack-resolved inlet/outlet air temperature + power for 46 racks for a full year: good for rack thermal fields and hot-spot modelling.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "cineca-marconi-examon-snapshot",
+  "name": "Examon data from Marconi HPC system (snapshot, Jan & May 2020)",
+  "operator_facility": "CINECA / UniBo, Marconi",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/4537850",
+   "https://zenodo.org/api/records/4275738"
+  ],
+  "doi": "10.5281/zenodo.4537850",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0 (4275738 metadata-only record has no license/files)",
+  "format": "7z of CSVs",
+  "total_size": "43,262,912 B",
+  "time_span": "January and May 2020 (per description)",
+  "sampling_interval": "5-min avg/var (source 5-10 s) per description",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "subset of Marconi nodes"
+   }
+  ],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "avg:<metric> / var:<metric> (core load, room temperature, fan speed, memory r/w)",
+    "unit": "not stated",
+    "notes": "per description"
+   },
+   {
+    "class": "node",
+    "native_name": "Label",
+    "unit": "",
+    "notes": "Nagios failure label"
+   },
+   {
+    "class": "node",
+    "native_name": "Jobs",
+    "unit": "count",
+    "notes": "jobs finished in last 30 min"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "Nagios failure label per row",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "2026-11-27: opened Zenodo API record; archive not downloaded (budget).",
+  "sample": "",
+  "smallest_useful_subset": "whole 43 MB 7z",
+  "synthetic_model_value": "Small labelled node-level set with room temperature; minor value given M100.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "lrz-hpc-oda-coolmuc3-infra",
+  "name": "HPC-ODA Dataset Collection - Infrastructure Management segment (CooLMUC-3)",
+  "operator_facility": "Leibniz Supercomputing Centre (LRZ), CooLMUC-3, Garching",
+  "country": "Germany",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water direct liquid cooling (100% liquid, per readme) with per-rack cooling units (RCU), primary/secondary loops",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/3701440",
+   "https://zenodo.org/api/records/3701440/versions?size=25",
+   "https://zenodo.org/api/records/4671477/files/HPC-ODA_Dataset_Collection.zip/content"
+  ],
+  "doi": "10.5281/zenodo.3701440 (v1.0); 10.5281/zenodo.4671477 (v1.1, adds DEEP-EST segment)",
+  "access_friction": "single 1.56 GB zip; members individually extractable via HTTP range on the zip central directory",
+  "license_terms": "CC-BY-4.0",
+  "format": "CSV per sensor: Time (ns epoch), Value",
+  "total_size": "infrastructure_management segment: 3 racks x 31 sensors, ~3.7-4.3 MB per CSV uncompressed (~0.3-0.6 MB compressed)",
+  "time_span": "2019-12-14 00:00:10 .. 2019-12-31 22:59:50 (rack0, observed; ~18 days incl. weekends)",
+  "sampling_interval": "10 s (observed)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack cooling unit (warm-water CDU-like, SNMP)",
+    "count": "3 (rack0-2)"
+   },
+   {
+    "class": "rack PDU (DCDB PDU plugin)",
+    "count": "3 racks; 15 power channels powerA01..C05 + 3 pb-power phases per rack"
+   },
+   {
+    "class": "chassis power",
+    "count": "2 per rack (cs1, cs2)"
+   }
+  ],
+  "points": [
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.cool-flow",
+    "unit": "not stated (values 0-180)",
+    "notes": ""
+   },
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.cool-power",
+    "unit": "not stated (0-1390, likely W heat removed)",
+    "notes": "response 'removed heat' derived from it"
+   },
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.cool-priInletTemp / cool-priReturnTemp",
+    "unit": "not stated (x1e5 °C: 4050000 = 40.5 °C)",
+    "notes": "primary loop"
+   },
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.cool-secInletTemp / cool-secReturnTemp",
+    "unit": "not stated (x1e5 °C)",
+    "notes": "secondary loop"
+   },
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.cool-secInletPres / cool-secReturnPres",
+    "unit": "not stated (170 / 120)",
+    "notes": ""
+   },
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.cool-setTemp",
+    "unit": "not stated (4500000 = 45 °C)",
+    "notes": ""
+   },
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.cool-valve",
+    "unit": "not stated (1000-10000, likely 0.01 %)",
+    "notes": ""
+   },
+   {
+    "class": "rack cooling unit",
+    "native_name": "rack0.rcu-power",
+    "unit": "not stated (49-146, W)",
+    "notes": ""
+   },
+   {
+    "class": "rack PDU",
+    "native_name": "rack0.powerA01..A05, powerB01..B05, powerC01..C05",
+    "unit": "not stated (285-992, W)",
+    "notes": "PDU plugin; naming suggests phase A/B/C x 5 outlets/chassis - not documented"
+   },
+   {
+    "class": "rack PDU",
+    "native_name": "rack0.pb-powerA / pb-powerB / pb-powerC",
+    "unit": "not stated (~270-337)",
+    "notes": "per-phase"
+   },
+   {
+    "class": "chassis",
+    "native_name": "rack0.cs1-power / cs2-power",
+    "unit": "not stated (2668-8339, W)",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "PDU",
+  "topology": "3 racks; per-rack sub-directories; no outlet-to-node mapping",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "no",
+  "quality_problems": "Units/scaling not documented in readme (temperatures x1e5 in CooLMUC-3 vs x1e3 in DEEP-EST); short span (18 days, winter only)",
+  "status": "Confirmed",
+  "verification": "2026-11-27: listed zip central directory via range; extracted all 31 rack0 sensor CSVs + readme PDF (~11 MB transfer); read readme sections 2.4, 2.6.",
+  "sample": "/home/user/samples/lrz-hpc-oda/coolmuc3_rack0_infra_2019-12-14_15_wide.csv (2 days, 31 sensor columns, 10 s); HPC-ODA_Readme.pdf; readme.txt",
+  "smallest_useful_subset": "infrastructure_management/sensors/rack0/*.csv (31 files, ~4.6 MB compressed) gives the whole 18-day span incl. 2 weekends: `python3 rzip.py <zip url> get outdir <member names>` (range-based central-directory extraction).",
+  "synthetic_model_value": "Rare public rack-level warm-water cooling-unit points (pri/sec temps, flow, valve, setpoint, heat removed) co-sampled with rack PDU channel power at 10 s.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "jsc-deep-est-hpc-oda",
+  "name": "HPC-ODA v1.1 - DEEP-EST temperature segment (JSC)",
+  "operator_facility": "Jülich Supercomputing Centre (JSC), DEEP-EST modular system (CM and ESB modules), via LRZ DCDB",
+  "country": "Germany",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water direct liquid cooling, one rack cooling unit per module rack (rcu01 CM, rcu02 ESB); DAM module air-cooled (not included)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/4671477/files/HPC-ODA_Dataset_Collection.zip/content"
+  ],
+  "doi": "10.5281/zenodo.4671477",
+  "access_friction": "inside the 1.56 GB zip; range-extractable",
+  "license_terms": "CC-BY-4.0",
+  "format": "CSV Time(ns),Value per sensor",
+  "total_size": "deepest_temperature_cn ~1329 members, esb 636, gpu 545 (small CSVs 0.1-0.5 MB)",
+  "time_span": "CM rcu01: 2020-11-03 07:39 .. 2020-11-04 03:38 (observed, ~20 h); controlled experiments with secondary inlet setpoints 35-45 °C",
+  "sampling_interval": "10 s",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack cooling unit",
+    "count": "2"
+   },
+   {
+    "class": "compute node sockets",
+    "count": "16 CM nodes x2, 16 ESB nodes (+GPU)"
+   }
+  ],
+  "points": [
+   {
+    "class": "rack cooling unit",
+    "native_name": "deepest.cn.rcu01.cool-flow / cool-power / cool-priInletTemp / cool-priReturnTemp / cool-secInletTemp / cool-secReturnTemp / cool-secInletPres / cool-secReturnPres / cool-setTemp / cool-valve",
+    "unit": "not stated (temps x1000 °C, e.g. 39127 = 39.1 °C; valve 15-100 %)",
+    "notes": ""
+   },
+   {
+    "class": "node socket",
+    "native_name": "CPU temperature, energy, perf counters per socket",
+    "unit": "not stated",
+    "notes": "DCDB sysfs/perfevent/procfs"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "1 rack per module",
+  "events_alarms_faults": "setpoint step experiments (labels in control_experiments/)",
+  "linked_workload_weather": "application labels (Coral-2 MPI apps)",
+  "quality_problems": "very short (hours/day); designed experiment not normal operations; esb_73C/78C secReturnTemp files 73 B (empty)",
+  "status": "Confirmed",
+  "verification": "2026-11-27: extracted deepest.cn.rcu01 10 CSVs + readme via range; read readme 2.6.",
+  "sample": "/home/user/samples/lrz-hpc-oda/deepest_cn_rcu01_wide.csv (10 sensors, 10 s, 2020-11-03/04)",
+  "smallest_useful_subset": "No >=2-week span exists; whole segment is ~1 day.",
+  "synthetic_model_value": "Step-response data of a warm-water rack CDU to setpoint changes; useful for cooling-loop dynamics, not for long-term patterns.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "surf-lisa-machine-metrics-2020",
+  "name": "SURF Machine Metric Dataset [2019-12-29, 2020-08-07] (Lisa, Prometheus, 327 metrics)",
+  "operator_facility": "SURF (SURFsara), Lisa cluster, Amsterdam",
+  "country": "Netherlands",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/4459519",
+   "https://raw.githubusercontent.com/sara-nl/SURFace/master/README.md",
+   "https://raw.githubusercontent.com/sara-nl/SURFace/master/power_consumption_analysis.ipynb",
+   "https://raw.githubusercontent.com/sara-nl/SURFace/master/rack_temp_noenc.py"
+  ],
+  "doi": "10.5281/zenodo.4459519",
+  "access_friction": "single 42.6 GB tar.gz (no random access; stream from start - members are ordered by metric, so later metrics require reading far into the gzip)",
+  "license_terms": "CC-BY-4.0",
+  "format": "tar.gz of Parquet: processed-surf-dataset/<metric>/<start>_<end>.parquet (one per day); index = unix seconds, columns = MultiIndex (node 'r30n1', device e.g. '0:GeForce GTX 1080 Ti')",
+  "total_size": "42,612,300,037 B",
+  "time_span": "2019-12-29 .. 2020-08-07",
+  "sampling_interval": "15 s (observed in GPU temp file)",
+  "processing": "raw; invalid values set to NaN",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "~340 nodes, rack-prefixed names rNNnM"
+   }
+  ],
+  "points": [
+   {
+    "class": "GPU",
+    "native_name": "nvidia_gpu_temperature_celsius",
+    "unit": "°C",
+    "notes": "observed"
+   },
+   {
+    "class": "node",
+    "native_name": "surfsara_power_usage",
+    "unit": "not stated (W)",
+    "notes": "referenced in SURFace notebook"
+   },
+   {
+    "class": "node",
+    "native_name": "surfsara_ambient_temp",
+    "unit": "not stated (°C)",
+    "notes": "referenced in rack_temp_noenc.py"
+   },
+   {
+    "class": "node",
+    "native_name": "node_exporter metrics (327 total)",
+    "unit": "various",
+    "notes": "per description"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "node names encode rack (r30n1 = rack 30 node 1); names changed vs. 3878143",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "job data in companion SURF archive",
+  "quality_problems": "huge single gzip; one-day files have gaps (e.g. missing 1578610800 day)",
+  "status": "Confirmed",
+  "verification": "2026-11-27: streamed first 16 MB of the tar.gz, listed members, read one daily Parquet (4079 rows x 128 cols, 15 s, 2019-12-30).",
+  "sample": "/home/user/samples/surf-lisa-2020/nvidia_gpu_temperature_celsius_1577660400_1577746785.parquet",
+  "smallest_useful_subset": "Not separable without streaming: first metric directory (nvidia_gpu_temperature_celsius, ~0.2-0.4 MB/day) is at the start of the stream; `curl -s <url> | tar -xz --wildcards 'processed-surf-dataset/nvidia_gpu_temperature_celsius/*'` and stop after the directory ends (~30-60 MB transfer for 2+ months). surfsara_power_usage location in stream unknown.",
+  "synthetic_model_value": "Rack-named node power, ambient (inlet) temperature and GPU telemetry at 15 s for 7 months - good for rack roll-up of IT load and inlet temps.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "surf-lisa-surface-2020",
+  "name": "Beneath the SURFace: Lisa trace archive (encrypted Parquet)",
+  "operator_facility": "SURF, Lisa (and Cartesius description)",
+  "country": "Netherlands",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/3878143"
+  ],
+  "doi": "10.5281/zenodo.3878143",
+  "access_friction": "single 22 GB tar 'encryptedParq.tar' (identifiers encrypted per name)",
+  "license_terms": "CC-BY-4.0",
+  "format": "tar of Parquet",
+  "total_size": "22,225,080,320 B",
+  "time_span": "~7.5 months 2020 (per description)",
+  "sampling_interval": "15 s (per description)",
+  "processing": "anonymized (encrypted identifiers)",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "Lisa nodes"
+   }
+  ],
+  "points": [
+   {
+    "class": "GPU",
+    "native_name": "NVML power, temperature, fan speed",
+    "unit": "",
+    "notes": "per description"
+   },
+   {
+    "class": "node",
+    "native_name": "IPMI power and temperature",
+    "unit": "",
+    "notes": "per description"
+   },
+   {
+    "class": "job",
+    "native_name": "Slurm logs",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "'information about datacenter topology and organization' per description",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "2026-11-27: opened Zenodo API record; superseded in practice by 4459519 (327 metrics).",
+  "sample": "",
+  "smallest_useful_subset": "not determined",
+  "synthetic_model_value": "Earlier version of 4459519; use 4459519 instead.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "surf-lisa-generic-ml-2022",
+  "name": "Generic and ML Workloads in an HPC Datacenter (SURF Lisa 2022)",
+  "operator_facility": "SURF, Lisa (338 nodes)",
+  "country": "Netherlands",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/13685426",
+   "https://zenodo.org/api/records/13685426/files/node_hardware_info.parquet/content"
+  ],
+  "doi": "10.5281/zenodo.13685426 (concept 11028933)",
+  "access_friction": "prom_table_cleaned.zip 10.2 GB (Spark-partitioned Parquet inside deflated zip; not range-readable per part)",
+  "license_terms": "CC-BY-4.0",
+  "format": "Parquet (zip)",
+  "total_size": "17.16 GB total (slurm 19.7 MB, prom 10.2 GB, joined 6.9 GB, hw info 8.8 KB)",
+  "time_span": "Slurm 2021-12..2022-11; Prometheus 2022-06..2022-11 (per description)",
+  "sampling_interval": "30 s (per description)",
+  "processing": "cleaned; timestamps Europe/Amsterdam local; v3 fixed 2 h lag (timestamp_seconds partially invalid)",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "343 rows in node_hardware_info (r10n1...)"
+   }
+  ],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "Prometheus attributes (>90) incl. CPU/GPU power and temperatures",
+    "unit": "not stated",
+    "notes": "per description"
+   },
+   {
+    "class": "node",
+    "native_name": "node_hardware_info: cpu_tdp_per_socket, gpu_tdp_per_card, cpu_t_case_max, gpu_temp_max ...",
+    "unit": "W, °C",
+    "notes": "observed"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "node names encode rack (r10n1)",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "Slurm jobs joined",
+  "quality_problems": "timestamp_seconds partially invalid (per description)",
+  "status": "Probable",
+  "verification": "2026-11-27: opened Zenodo record, listed prom zip central directory (Spark part files), downloaded and read node_hardware_info.parquet (343x19).",
+  "sample": "/home/user/samples/surf-lisa-2022/node_hardware_info.parquet",
+  "smallest_useful_subset": "slurm_table_cleaned.zip 19.7 MB (jobs only); power requires prom zip 10.2 GB",
+  "synthetic_model_value": "Recent rack-named node power/temperature + jobs at 30 s for 5 months.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "cines-adastra-jobs-telemetry",
+  "name": "Adastra jobs with power telemetry (MI250 / GENOA)",
+  "operator_facility": "GENCI/CINES, Adastra (HPE Cray EX), Montpellier",
+  "country": "France",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated (HPE Cray EX, direct liquid cooled)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/21834931",
+   "https://zenodo.org/api/records/21834931/files/AdastaJobsMix_90days.parquet/content"
+  ],
+  "doi": "10.5281/zenodo.21834931 (also 15-day 10.5281/zenodo.14007065, 30-day 10.5281/zenodo.15536397)",
+  "access_friction": "none",
+  "license_terms": "CC-BY-4.0",
+  "format": "Parquet (one row per job; power arrays as list<double>)",
+  "total_size": "1,745,886,467 B; 110,644 jobs (90-day); 15-day 1.2 MB; 30-day 3.3 MB",
+  "time_span": "2026-01-26 .. 2026-05-26 (eligible/end_time stats, 90-day file)",
+  "sampling_interval": "20 s resampled (per description; raw from Cray pm_counters)",
+  "processing": "resampled, wrong values re-calculated",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "node ids 0..897"
+   }
+  ],
+  "points": [
+   {
+    "class": "job/node",
+    "native_name": "node_power_consumption",
+    "unit": "not stated (W)",
+    "notes": "list<double>"
+   },
+   {
+    "class": "job/node",
+    "native_name": "cpu_power_consumption",
+    "unit": "not stated",
+    "notes": ""
+   },
+   {
+    "class": "job/node",
+    "native_name": "mem_power_consumption",
+    "unit": "not stated",
+    "notes": ""
+   },
+   {
+    "class": "job",
+    "native_name": "nodes, partition (genoa, mi250), start_time, end_time, num_gpus_alloc ...",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "node index only; no rack map",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "workload yes",
+  "quality_problems": "units not stated; per-job not per-node arrays (ambiguous whether summed)",
+  "status": "Confirmed",
+  "verification": "2026-11-27: read Parquet footer/schema + column stats via HTTP range (20 KB).",
+  "sample": "",
+  "smallest_useful_subset": "30-day file (15536397) 3.3 MB, or 90-day 1.75 GB",
+  "synthetic_model_value": "Modern GPU-HPC job power profiles (MI250) to drive IT load in synthetic halls.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "llnl-last-power-provisioning",
+  "name": "LLNL LAST Power-Provisioning-Dataset (incl. HLRS Hawk, CSC LUMI, CINECA Marconi-100 system power)",
+  "operator_facility": "HLRS Hawk (Stuttgart), CSC LUMI (Kajaani), CINECA Marconi-100 (+ US systems)",
+  "country": "Germany; Finland; Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://hpcrl.github.io/ICS2025-webpage/program/Proceedings_ICS25/ics25-80.pdf",
+   "https://github.com/LLNL/last (git clone, Power-Provisioning-Dataset/README.md)",
+   "https://media.githubusercontent.com/media/LLNL/LAST/main/Power-Provisioning-Dataset/Hawk_power_15_min.csv",
+   "https://media.githubusercontent.com/media/LLNL/LAST/main/Power-Provisioning-Dataset/Lumi_power_10_min.csv"
+  ],
+  "doi": "paper 10.1145/3721145.3734532",
+  "access_friction": "Git LFS files (fetch via media.githubusercontent.com)",
+  "license_terms": "CC-BY-4.0 (README)",
+  "format": "CSV timestamp_secs, measured_kW",
+  "total_size": "Hawk 465,312 B; LUMI 354,668 B; Marconi100 13,411,599 B",
+  "time_span": "Hawk 2023-02-28..2023-12-31; LUMI 2023-11-07..2024-03-14; Marconi-100 2021-03-19..2022-09-28 (paper table)",
+  "sampling_interval": "Hawk 15 min; LUMI 10 min; Marconi-100 60 s",
+  "processing": "raw system-level",
+  "equipment_classes": [
+   {
+    "class": "system power (UPS/sub-distribution level)",
+    "count": "1 per system"
+   }
+  ],
+  "points": [
+   {
+    "class": "system",
+    "native_name": "measured_kW",
+    "unit": "kW",
+    "notes": "Hawk mean 2662, 1502 leading zeros; LUMI mean 3814, 2127-5808"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "Hawk: three rack-sets on flywheel UPS (paper Table 5)",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "HPL/HPCG benchmark runs with power capping (hlrs_hpl_hpcg_data, lumi_hpcg_data)",
+  "quality_problems": "Hawk ~1500 leading zero rows (README)",
+  "status": "Confirmed",
+  "verification": "2026-11-27: read paper PDF table 1; cloned repo (blob-less), read README; downloaded Hawk and LUMI CSVs.",
+  "sample": "/home/user/samples/llnl-last-power-provisioning/Hawk_power_15_min.csv, Lumi_power_10_min.csv",
+  "smallest_useful_subset": "Hawk_power_15_min.csv (465 KB, 10 months)",
+  "synthetic_model_value": "Only public whole-system power series for LUMI and Hawk; anchors facility-level totals.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "epcc-archer2-hpc-jeep",
+  "name": "HPC-JEEP: Energy usage on ARCHER2 and DiRAC COSMA (+ energy-based charging dataset)",
+  "operator_facility": "EPCC, ARCHER2, Advanced Computing Facility, Edinburgh",
+  "country": "United Kingdom",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/7128646",
+   "https://zenodo.org/api/records/7701495",
+   "https://zenodo.org/api/records/7788498"
+  ],
+  "doi": "10.5281/zenodo.7128646; 10.5281/zenodo.7701495",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "tar.gz with CSV (Slurm accounting extracts) + SCUA analysis tool",
+  "total_size": "185,294,175 B (WP1); 42,872,413 B (WP2)",
+  "time_span": "not determined (2022)",
+  "sampling_interval": "per job (Slurm ConsumedEnergy)",
+  "processing": "aggregated",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "job",
+    "native_name": "Slurm accounting energy per job step",
+    "unit": "J/kWh",
+    "notes": "per README; raw_data/analysed_data dirs"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "2026-11-27: opened records; streamed first 4 MB of WP1 tar.gz: README.md, ARCHER2/ProjectAreas.csv, raw_data/, analysed_data/, scua/ tool.",
+  "sample": "",
+  "smallest_useful_subset": "WP1 tar.gz 185 MB",
+  "synthetic_model_value": "Job-level energy only; no cabinet/cooling series.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "epcc-archer2-cabinet-power",
+  "name": "ARCHER2 compute cabinet power (Graphite/Grafana)",
+  "operator_facility": "EPCC, ARCHER2",
+  "country": "United Kingdom",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 3,
+  "access_mode": "request",
+  "urls": [
+   "https://cug.org/proceedings/cug2023_proceedings/includes/files/pres112s2.pdf"
+  ],
+  "doi": "",
+  "access_friction": "internal only; contact EPCC (ARCHER2 service)",
+  "license_terms": "not stated",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "2026-11-27: web search; opened CUG2023 slides pres112s2.pdf: 'Power draw of all compute cabinets (Mountain) is logged into a Graphite database and visualized using Grafana', mean 3220 kW; cabinet power is logged to Graphite and shown in Grafana; no public dataset found on Zenodo or archer2.ac.uk.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Would be tier 2 cabinet-level power if released.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "enea-cresco6-portici",
+  "name": "ENEA CRESCO6 data center environmental / cooling / node sensor data",
+  "operator_facility": "ENEA Portici research centre, CRESCO6 (434 nodes)",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "air-cooled room, hot aisle; 3 air conditioners (per Leeds Beckett paper)",
+  "tier": 1,
+  "access_mode": "request",
+  "urls": [
+   "https://iris.enea.it/handle/20.500.12079/81413",
+   "https://iris.enea.it/handle/20.500.12079/57201",
+   "https://eprints.leedsbeckett.ac.uk/id/eprint/8790/7/ExploratoryDataAnalysisForDataCenterEnergyManagementAM-KOR.pdf",
+   "https://api.openalex.org/works?search=CRESCO6%20data%20center"
+  ],
+  "doi": "",
+  "access_friction": "no public release found; contact ENEA authors (M. Chinnici, D. De Chiara) / Leeds Beckett (A.-L. Kor)",
+  "license_terms": "not stated",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "2026-11-27: opened ENEA IRIS records and a Leeds Beckett paper describing environmental (hot-aisle), cooling-machine (3 ACs) and node sensor datasets; no data deposit/link found; MDPI pages blocked by bot check.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Would give CRAC + hot-aisle points for an HPC room if obtainable.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "cineca-davide",
+  "name": "D.A.V.I.D.E. (CINECA/E4) power monitoring data",
+  "operator_facility": "CINECA / E4, D.A.V.I.D.E. (retired Jan 2020)",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 2,
+  "access_mode": "request",
+  "urls": [
+   "https://www.hpc.cineca.it/hardware/davide"
+  ],
+  "doi": "",
+  "access_friction": "",
+  "license_terms": "not stated",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "2026-11-27: Zenodo search 'DAVIDE'/'D.A.V.I.D.E.' (noise only), web search; no dataset found. opened CINECA hardware page: 'taken out of production on January 2020'; arXiv 1811.05269 notes raw ExaMon data not stored.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "none unless found",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "rise-lulea-wedistrict",
+  "name": "Operational data from the Luleå demosite in WEDISTRICT (fuel-cell powered immersion micro data center)",
+  "operator_facility": "RISE Research Institutes of Sweden, ICE datacenter site, Luleå",
+  "country": "Sweden",
+  "facility_type": "research testbed",
+  "cooling_architecture": "Immersion liquid cooling tank with dry cooler; heat recovery to district heating substation; SOFC on-site power",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/14163174"
+  ],
+  "doi": "10.5281/zenodo.14163174",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "xlsx (multiple sheets)",
+  "total_size": "20.4 MB (6 files)",
+  "time_span": "2023-01-11 .. 2023-06-16 (observed)",
+  "sampling_interval": "1 h (observed)",
+  "processing": "aggregated (hourly), derived kWh columns",
+  "equipment_classes": [
+   {
+    "class": "server",
+    "count": "~10 sheets (c01srv01, c14srv03, ...)"
+   },
+   {
+    "class": "energy meter",
+    "count": "5 (DC FULL, DC IT, FC in, FC out, FC in&out)"
+   },
+   {
+    "class": "dry cooler loop",
+    "count": "1"
+   },
+   {
+    "class": "immersion tank",
+    "count": "1 (Coolant sheet)"
+   }
+  ],
+  "points": [
+   {
+    "class": "server",
+    "native_name": "Power (W), CPU 1 Power (W), CPU 2 Power (W), CPU 1 Temp (degC), CPU 2 Temp (degC)",
+    "unit": "W, °C",
+    "notes": ""
+   },
+   {
+    "class": "immersion tank",
+    "native_name": "Tank temp, Setpoint (degC), C1 - T temp, C2 - T temp",
+    "unit": "°C",
+    "notes": "sheet Coolant"
+   },
+   {
+    "class": "meter",
+    "native_name": "Meter 1 (DC FULL) Value (Wh), Consumption (kWh)",
+    "unit": "Wh, kWh",
+    "notes": ""
+   },
+   {
+    "class": "meter",
+    "native_name": "Meter 2 (DC IT) Value (Wh)",
+    "unit": "Wh",
+    "notes": ""
+   },
+   {
+    "class": "dry cooler",
+    "native_name": "Value (Avg LPM) [Flow meter], Value (m3/h) [Pump], Value Inlet T degC, Value Outlet T degC, Thermal (kWh)",
+    "unit": "L/min, m3/h, °C, kWh",
+    "notes": "sheet DryCooler Flow&Temp"
+   },
+   {
+    "class": "heat recovery",
+    "native_name": "HeatToDHSubstation: Value lpm, Value Return degC, Value Supply degC, Value (kWh) [measured]",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "facility",
+    "native_name": "PUE (Analysis sheet)",
+    "unit": "_",
+    "notes": "1.16 over period"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "notes (e.g. TIM change)",
+  "linked_workload_weather": "WeatherData_v2.xlsx (not opened); Workload column in Coolant sheet",
+  "quality_problems": "hourly only; spreadsheet with free-form columns, notes and blank columns",
+  "status": "Confirmed",
+  "verification": "2026-11-27: downloaded ServerData_v2, MeterData_v2, ThermalData_v2 xlsx and read all sheets.",
+  "sample": "/home/user/samples/rise-lulea-wedistrict/*.xlsx (3 files, 7.2 MB)",
+  "smallest_useful_subset": "MeterData_v2.xlsx (1.5 MB) + ThermalData_v2.xlsx (1.7 MB): 5 months hourly",
+  "synthetic_model_value": "Liquid-cooled micro-DC energy/thermal balance with heat reuse; hourly.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "aau-psnc-kpi-field-validation",
+  "name": "Field Validation of KPI-Informed Energy Efficiency Improvements in Two Small Data Centers",
+  "operator_facility": "Aalborg University (AAU) server room; Poznan Supercomputing and Networking Center (PSNC)",
+  "country": "Denmark; Poland",
+  "facility_type": "research testbed",
+  "cooling_architecture": "air-cooled small DCs; retrofits with filler plates / separating wall",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/22797095"
+  ],
+  "doi": "10.5281/zenodo.22797095",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "CSV (tar.xz)",
+  "total_size": "AAU.tar.xz 497,812 B; PSNC.tar.xz 17,664 B",
+  "time_span": "AAU: 16 tests x 720 rows (time 0..1438, 2-unit steps => 24 h each if minutes); PSNC: 288 rows (0..2870, step 10)",
+  "sampling_interval": "AAU 2 min (relative time, unit assumed minutes); PSNC 10 (min assumed)",
+  "processing": "aggregated (room averages) + derived KPIs",
+  "equipment_classes": [
+   {
+    "class": "room-average sensors",
+    "count": "n/a"
+   }
+  ],
+  "points": [
+   {
+    "class": "room",
+    "native_name": "Inlet Temp Avg, Outlet Avg Temp",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "cooling",
+    "native_name": "Cooling Supply Average, Cooling Return Average",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "power",
+    "native_name": "P_IT, P_DC",
+    "unit": "not stated (kW?)",
+    "notes": "AAU only"
+   },
+   {
+    "class": "KPI",
+    "native_name": "RCI_HI, RCI_LO, RTI, RHI, RI, PUE, CoP (AAU); LI (PSNC)",
+    "unit": "%, _",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "room",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "relative timestamps only; units of P_IT/P_DC not stated",
+  "status": "Confirmed",
+  "verification": "2026-11-27: downloaded both archives, read CSVs.",
+  "sample": "/home/user/samples/aau-psnc-kpi/x/AAU/*.csv, x/PSNC/PSNC_Dataset.csv",
+  "smallest_useful_subset": "whole (0.5 MB); no >=2-week span",
+  "synthetic_model_value": "Controlled load-step tests with air-management KPIs; small validation set.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "ecoqube-radius-istanbul-retrofit",
+  "name": "Numerical and experimental dataset for an air-cooled data center (ECO-Qube, Radius DC retrofit)",
+  "operator_facility": "Radius Solution Center data room, Istanbul (Design and Simulation Tech. / ECO-Qube H2020 956059)",
+  "country": "Turkey",
+  "facility_type": "enterprise",
+  "cooling_architecture": "APC InRow RD in-row cooler + NetBotz rack temperature probes; retrofit with containment",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/19735846",
+   "https://cordis.europa.eu/project/id/956059/results"
+  ],
+  "doi": "10.5281/zenodo.19735846 (data paper 10.1016/j.dib.2022.108587)",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "text files with one Python-dict literal per line; OpenFOAM cases; STL geometry",
+  "total_size": "data.tar.xz 2,829,648 B (+ OpenFOAM tarballs ~310 MB)",
+  "time_span": "2022-06-03 15:00-17:00 (baseline, door opened) and a retrofitted run (2 h each)",
+  "sampling_interval": "10 s (observed)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "in-row cooler (APC InRow RD, SNMP)",
+    "count": "1"
+   },
+   {
+    "class": "NetBotz rack temperature probes",
+    "count": "~12 positions in Cabin 3 back (20U-42U)"
+   }
+  ],
+  "points": [
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusSupplyAirTempMetric[C]",
+    "unit": "°C",
+    "notes": "APC PowerNet MIB names"
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusReturnAirTempMetric[C]",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusSuctionTempMetric[C]",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusEvaporatorFanSpeed[%]",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2RDT2StatusCoolDemand[KWh]",
+    "unit": "kW (labelled KWh)",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2GroupStatusCoolOutput[KWh]",
+    "unit": "kW (labelled KWh)",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2GroupStatusAirFlowMetric[L/s] / AirFlowUS[Cubicfeet/m]",
+    "unit": "L/s, CFM",
+    "notes": ""
+   },
+   {
+    "class": "in-row cooler",
+    "native_name": "airIRG2GroupStatusMinRackInletTempMetric[C]",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "rack exhaust probe",
+    "native_name": "Temperature (Cabin 3 - Back - 34U) ...",
+    "unit": "°C",
+    "notes": "NetBotz; 'Temperature (1)' = 0.0 placeholders"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "probe U-positions; STL geometry of room (baseline/retrofit)",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "only 2-h windows; dummy 0.0 probes",
+  "status": "Confirmed",
+  "verification": "2026-11-27: downloaded data.tar.xz, extracted txt/csv, read records.",
+  "sample": "/home/user/samples/radius-istanbul-retrofit/data/{previousDesign,retrofittedDesign}/*.txt",
+  "smallest_useful_subset": "data.tar.xz 2.8 MB (no 2-week span exists)",
+  "synthetic_model_value": "Real APC InRow SNMP point names/values + per-U rack exhaust temps; template for in-row cooler point naming.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "rise-heatwise-ocp-hybrid",
+  "name": "HEATWISE: two-phase direct-to-chip + air cooling of OCP servers (RISE wind tunnel)",
+  "operator_facility": "RISE ICE datacenter server wind tunnel, Luleå",
+  "country": "Sweden",
+  "facility_type": "lab",
+  "cooling_architecture": "air (wind tunnel) and hybrid ZutaCore HyperCool two-phase D2C with heat-rejection unit",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/23237930"
+  ],
+  "doi": "10.5281/zenodo.23237930",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "CSV + DATA_DICTIONARY.csv",
+  "total_size": "1,392,579 B zip",
+  "time_span": "2024-09-20..09-23 (hybrid), 2024-10-31..11-05 (air)",
+  "sampling_interval": "5 min",
+  "processing": "aggregated, cleaned (case_id derived)",
+  "equipment_classes": [
+   {
+    "class": "OCP server",
+    "count": "9"
+   },
+   {
+    "class": "two-phase HRU",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "server",
+    "native_name": "total_server_power_W, cpu_power_W__srvN_cpuM, cpu_temp_C__...",
+    "unit": "W, °C",
+    "notes": ""
+   },
+   {
+    "class": "tunnel",
+    "native_name": "server_inlet_air_temp_tunnel_C, inlet_temp_setpoint_C, onewire_temp_after_servers__probeN",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "hybrid",
+    "native_name": "refrigerant/HRU/facility-loop columns",
+    "unit": "°C, bar, m3/h",
+    "notes": "see data dictionary"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Confirmed",
+  "verification": "2026-11-27: downloaded zip, read README, data dictionary, CSV header.",
+  "sample": "/home/user/samples/rise-heatwise-ocp/ (README via zip, DATA_DICTIONARY.csv, CASES.csv, ocp_hybrid_cooling_5min.head.csv)",
+  "smallest_useful_subset": "whole zip 1.4 MB",
+  "synthetic_model_value": "Controlled server power vs inlet temp / D2C response; lab, not operations.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "boden-type-dc",
+  "name": "BodenTypeDC operational dataset (H2020 768875)",
+  "operator_facility": "Boden Type Data Center prototype (RISE/EcoDataCenter/Vertiv/...), Boden",
+  "country": "Sweden",
+  "facility_type": "research testbed",
+  "cooling_architecture": "direct fresh-air cooling, no centralized UPS",
+  "tier": 2,
+  "access_mode": "request",
+  "urls": [
+   "https://cordis.europa.eu/project/id/768875/reporting"
+  ],
+  "doi": "",
+  "access_friction": "location of dataset unknown; contact RISE (Luleå)",
+  "license_terms": "not stated",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "2026-11-27: CORDIS final report states the project 'collected a rich and openly available dataset of the full operational envelope'; Zenodo searches 'Boden Type data center', 'BodenTypeDC' found nothing.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Would be valuable (fresh-air DC full envelope) if located.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "offgrid-cloud-dc-oslo-eqcam",
+  "name": "Off-Grid Cloud Data Center Renewable Forecasting Dataset (EQCAM)",
+  "operator_facility": "'National University Hospital Energy Innovation Center (NUHEIC), Oslo' (as stated)",
+  "country": "Norway",
+  "facility_type": "other",
+  "cooling_architecture": "",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/17711914"
+  ],
+  "doi": "10.5281/zenodo.17711914",
+  "access_friction": "",
+  "license_terms": "not stated",
+  "format": "zip",
+  "total_size": "60,406,196 B",
+  "time_span": "2022-02-03..2025-07-03 (per description)",
+  "sampling_interval": "10 min (per description)",
+  "processing": "raw",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "DC",
+    "native_name": "IT load, total system load, cooling power consumption, PUE, inlet/outlet temperature, fan speed",
+    "unit": "not stated",
+    "notes": "per description; plus derived forecasting labels"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "Provenance unclear (creator is an organisation name not otherwise verified; many derived/forecast labels) - possibly synthetic; no license",
+  "status": "Probable",
+  "verification": "2026-11-27: opened Zenodo API record only.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Treat with caution until provenance confirmed.",
+  "channel": "europe-hpc"
+ },
+ {
+  "id": "epcc-archer2-usage-summary",
+  "name": "HPC System Usage Data (ARCHER2 Slurm summary)",
+  "operator_facility": "EPCC, ARCHER2",
+  "country": "United Kingdom",
+  "facility_type": "HPC",
+  "cooling_architecture": "",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/14284189",
+   "https://zenodo.org/api/records/14284189/files/Archer2SummaryData.csv/content"
+  ],
+  "doi": "10.5281/zenodo.14284189",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "CSV",
+  "total_size": "127,119,627 B",
+  "time_span": "from 2020-09 (first rows, unix 1600935888) over multiple years (per description)",
+  "sampling_interval": "per job",
+  "processing": "anonymized subset",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "job",
+    "native_name": "Archer2SlurmRecordID, AllocCPUS, AllocNodes, Elapsed, Start, End",
+    "unit": "count, s, unix s",
+    "notes": "observed header; no energy column"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "workload only",
+  "quality_problems": "",
+  "status": "Confirmed",
+  "verification": "2026-11-27: opened record; range-read first 1.5 KB of CSV.",
+  "sample": "",
+  "smallest_useful_subset": "whole CSV 127 MB",
+  "synthetic_model_value": "Job arrival/size/duration distributions only (no power).",
+  "channel": "europe-hpc"
+ }
+]

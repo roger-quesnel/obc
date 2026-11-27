@@ -1,0 +1,123 @@
+[
+  {
+    "timestamp": "2026-03-20T11:41:06+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 92.12499999999999,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:07+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 98.45227272727274,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:08+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 108.29032258064515,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:09+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 132.31749999999997,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:10+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 141.3547619047619,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:11+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 136.1826086956522,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:12+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 144.39318181818183,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:13+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 134.53846153846155,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:14+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 129.5153846153846,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:15+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 85.48717948717949,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  },
+  {
+    "timestamp": "2026-03-20T11:41:16+01:00",
+    "device_id": "taurus-7",
+    "metric_id": "wattmetre_power_watt",
+    "value": 86.16086956521738,
+    "labels": {
+      "_device_orig": [
+        "wattmetre1-port6"
+      ]
+    }
+  }
+]

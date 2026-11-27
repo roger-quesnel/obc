@@ -1,0 +1,184 @@
+[
+ {
+  "id": "csiro-ahu-fault-dataset",
+  "name": "CSIRO AHU fault-detection dataset (Newcastle office building, AHU9 and AHU10)",
+  "operator_facility": "CSIRO Energy, 4-storey operational office building, Newcastle",
+  "country": "Australia",
+  "facility_type": "other",
+  "cooling_architecture": "chilled-water and hot-water AHUs (office HVAC, not a data center)",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://github.com/csiro-energy-systems/ahu-fault-detection-dataset",
+   "https://media.githubusercontent.com/media/csiro-energy-systems/ahu-fault-detection-dataset/master/data/AHU9.parquet",
+   "https://media.githubusercontent.com/media/csiro-energy-systems/ahu-fault-detection-dataset/master/data/fault-experiments.parquet"
+  ],
+  "doi": "",
+  "access_friction": "none; files are Git LFS objects, fetch via media.githubusercontent.com or `git lfs pull`",
+  "license_terms": "Data CC BY-SA 4.0 (share-alike applies to derivatives); code under the CSIRO Open Source Software Licence",
+  "format": "Parquet",
+  "total_size": "AHU9.parquet 9.8 MB; AHU10 similar; fault-experiments.parquet small",
+  "time_span": "AHU9 index 2013-05-01 09:00 to 2015-05-22 17:00; fault experiments April-November 2013",
+  "sampling_interval": "30 s",
+  "processing": "raw BMS trends",
+  "equipment_classes": [
+   {
+    "class": "air handling unit",
+    "count": "2"
+   }
+  ],
+  "points": [
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuZoneTemp",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuAvgZoneTemp",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuCcValve",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuHcValve",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuMaTemp",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuOaDamper",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuOaTemp",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuRaDamper",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuRaRH",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuRaTemp",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuSaTemp",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuSaTempSP",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuSaRH",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuSaFanSpeed",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU9ahuSaPressure",
+    "unit": "not stated (values suggest °C, %, %RH)",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "room",
+  "topology": "AHU schematics in docs/",
+  "events_alarms_faults": "391 labelled fault experiments (AHU, Duration, Magnitude, Fault Type, Fault Name, Start/End Datetime): supply-duct leak, fan-belt slip, stuck/leaking HW and CHW valves, stuck OA/RA dampers, zone sensor offset and failure",
+  "linked_workload_weather": "outside-air temperature point",
+  "quality_problems": "units not stated; duplicate column names (.1, .2); faults injected by BMS proxy points, so masked control values",
+  "status": "Confirmed",
+  "verification": "Blobless git clone (README, LICENSE, file list), downloaded fault-experiments.parquet and AHU9.parquet via media.githubusercontent.com and read the schema, 2026-11-27",
+  "sample": "/home/user/samples/csiro-ahu-faults/: AHU9.parquet (457,653 rows x 17 cols, 30 s, 2013-05-01..2015-05-22), fault-experiments.parquet (391 rows)",
+  "smallest_useful_subset": "curl -LO https://media.githubusercontent.com/media/csiro-energy-systems/ahu-fault-detection-dataset/master/data/AHU9.parquet and .../fault-experiments.parquet (about 10 MB, 2 years incl. the 2013 fault campaign)",
+  "synthetic_model_value": "Real stuck chilled-water valve and damper faults with exact start/end times and magnitudes on a production BMS at 30 s. A template for planting valve and sensor faults on CRAH points, including how the faults look in supply temperature and fan speed.",
+  "channel": "github"
+ },
+ {
+  "id": "clumeq-power-analysis",
+  "name": "CLUMEQ_power: R analyses of IBM rack PDU, server and MGE UPS power",
+  "operator_facility": "CLUMEQ (Calcul Québec) HPC centre; racks ST-1R01..1R05, GSS racks",
+  "country": "Canada",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated",
+  "tier": 1,
+  "access_mode": "request",
+  "urls": [
+   "https://github.com/2uanta/CLUMEQ_power"
+  ],
+  "doi": "",
+  "access_friction": "Data files not in the repo (README: 'Some data files are not present on here'); only R Markdown code and rendered HTML reports. Contact the repo owner.",
+  "license_terms": "not stated",
+  "format": "Rmd + HTML reports; source data CSVs absent (e.g. data/ibm-pdu-t1-total)",
+  "total_size": "n/a",
+  "time_span": "repo last commit 2016-04-12",
+  "sampling_interval": "hourly (per report titles)",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "rack PDU",
+    "count": "at least 4 racks (ST-1R01, 1R02, 1R04, 1R05) + PDU tier 2"
+   },
+   {
+    "class": "UPS",
+    "count": "MGE UPS"
+   }
+  ],
+  "points": [
+   {
+    "class": "rack PDU",
+    "native_name": "Rack PDU Power Consumption (per report title)",
+    "unit": "not stated",
+    "notes": "from 07-ibm-pdu-t1-power-consumption-per-hour.Rmd"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "rack names in plots",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "none",
+  "quality_problems": "data not published",
+  "status": "Unconfirmed",
+  "verification": "Blobless git clone, listed files, read README and the PDU Rmd (reads data/ibm-pdu-t1-total, not in repo), 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "n/a until the data is obtained from the author",
+  "synthetic_model_value": "If the author shares the CSVs: hourly rack PDU and UPS power from a production HPC centre circa 2015.",
+  "channel": "github"
+ }
+]

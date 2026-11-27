@@ -1,0 +1,169 @@
+{
+  "dataset_name": "HPC infrastructure measures dataset",
+  "format": "parquet",
+  "observation_period": {
+    "start": "2026-03-02",
+    "end": "2026-03-29",
+    "days": 28
+  },
+  "tables": {
+    "cpu": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "cpu_part1",
+          "doi": "10.5281/zenodo.19450477"
+        },
+        {
+          "label": "cpu_part2",
+          "doi": "10.5281/zenodo.19450778"
+        }
+      ]
+    },
+    "diskio": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "diskio_part1",
+          "doi": "10.5281/zenodo.19452891"
+        },
+        {
+          "label": "diskio_part2",
+          "doi": "10.5281/zenodo.19453299"
+        }
+      ]
+    },
+    "energy_meter": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "energy_meter",
+          "doi": "10.5281/zenodo.19453592"
+        }
+      ]
+    },
+    "infiniband": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "infiniband",
+          "doi": "10.5281/zenodo.19453732"
+        }
+      ]
+    },
+    "ipmi_power": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "ipmi_power",
+          "doi": "10.5281/zenodo.19453924"
+        }
+      ]
+    },
+    "ipmi_sensor": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "ipmi_sensor",
+          "doi": "10.5281/zenodo.19454147"
+        }
+      ]
+    },
+    "mem": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "mem",
+          "doi": "10.5281/zenodo.19454457"
+        }
+      ]
+    },
+    "net": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "net",
+          "doi": "10.5281/zenodo.19455362"
+        }
+      ]
+    },
+    "nvidia_smi": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "nvidia_smi",
+          "doi": "10.5281/zenodo.19455902"
+        }
+      ]
+    },
+    "pdu_power": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "pdu_power",
+          "doi": "10.5281/zenodo.19456383"
+        }
+      ]
+    },
+    "turbostat": {
+      "partitioning": "daily",
+      "files_per_table": 28,
+      "zenodo_records": [
+        {
+          "label": "turbostat_part1",
+          "doi": "10.5281/zenodo.19458325"
+        },
+        {
+          "label": "turbostat_part2",
+          "doi": "10.5281/zenodo.19459624"
+        },
+        {
+          "label": "turbostat_part3",
+          "doi": "10.5281/zenodo.19461152"
+        },
+        {
+          "label": "turbostat_part4",
+          "doi": "10.5281/zenodo.19461727"
+        },
+        {
+          "label": "turbostat_part5",
+          "doi": "10.5281/zenodo.19461892"
+        },
+        {
+          "label": "turbostat_part6",
+          "doi": "10.5281/zenodo.19462035"
+        }
+      ]
+    },
+    "llm_api_usage": {
+      "partitioning": "none",
+      "files_per_table": 1,
+      "zenodo_records": [
+        {
+          "label": "llm_api_usage",
+          "doi": "10.5281/zenodo.19462222"
+        }
+      ]
+    },
+    "slurm_job_table": {
+      "partitioning": "none",
+      "files_per_table": 1,
+      "zenodo_records": [
+        {
+          "label": "slurm_job_table",
+          "doi": "10.5281/zenodo.19462268"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,730 @@
+[
+ {
+  "id": "google-powerdata-2019",
+  "name": "Google PowerData2019 power traces (57 power domains)",
+  "operator_facility": "Google (10 Borg cells; 8 from ClusterData2019 + 2 medium-voltage power plane (MVPP) domains)",
+  "country": "US/global (anonymized locations)",
+  "facility_type": "hyperscale",
+  "cooling_architecture": "not stated (measured power includes data center floor cooling equipment)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://raw.githubusercontent.com/google/cluster-data/master/README.md",
+   "https://raw.githubusercontent.com/google/cluster-data/master/PowerData2019.md",
+   "https://raw.githubusercontent.com/google/cluster-data/master/power_trace_documentation.pdf",
+   "https://storage.googleapis.com/storage/v1/b/powerdata_2019/o?fields=items(name,size)",
+   "https://storage.googleapis.com/powerdata_2019/cella_pdu6.csv.gz",
+   "https://storage.googleapis.com/powerdata_2019/machine_to_pdu_mapping.csv.gz"
+  ],
+  "doi": "",
+  "access_friction": "none: public GCS bucket over HTTPS (also BigQuery google.com:google-cluster-data:powerdata_2019, which bills the querying project)",
+  "license_terms": "CC-BY 4.0 (data and documentation); cite Sakalkar et al. ASPLOS'20",
+  "format": "gzip CSV, one file per power domain + machine_to_pdu_mapping.csv.gz",
+  "total_size": "58 objects, 3.25 MB compressed total (~45-55 KB per domain; mapping 532 KB)",
+  "time_span": "2019-05-01 00:00 PT to 2019-05-31 (one month)",
+  "sampling_interval": "5 min averages (8,928 rows per domain = 31 days)",
+  "processing": "normalized|anonymized|aggregated",
+  "equipment_classes": [
+   {
+    "class": "power domain ('PDU' = Google power domain, ~300-2,800 machines each, not a rack PDU)",
+    "count": "57"
+   }
+  ],
+  "points": [
+   {
+    "class": "power domain",
+    "native_name": "measured_power_util",
+    "unit": "fraction of capacity [0,1]",
+    "notes": "total power / capacity, 5-min average; includes non-IT floor cooling equipment power"
+   },
+   {
+    "class": "power domain",
+    "native_name": "production_power_util",
+    "unit": "fraction [0,1]",
+    "notes": "estimated (interpolated from CPU utilization and idle/busy machine power), not measured"
+   },
+   {
+    "class": "power domain",
+    "native_name": "bad_measurement_data",
+    "unit": "boolean",
+    "notes": "meter/pipeline quality flag (doc wording on true/false is ambiguous)"
+   },
+   {
+    "class": "power domain",
+    "native_name": "bad_production_power_data",
+    "unit": "boolean",
+    "notes": "quality flag"
+   },
+   {
+    "class": "mapping",
+    "native_name": "machine_id,pdu,cell",
+    "unit": "",
+    "notes": "96,616 machines mapped to 55 radial-design domains in cells a-h"
+   }
+  ],
+  "finest_granularity": "PDU",
+  "topology": "cell -> power domain -> machine (machine_to_pdu_mapping.csv.gz); joins to ClusterData2019 Borg machine/task usage",
+  "events_alarms_faults": "quality flags only",
+  "linked_workload_weather": "workload: Google ClusterData2019 (Borg) same cells/month; no weather",
+  "quality_problems": "rows not time-sorted; time is microseconds since 600 s before trace start (time 600000000 = 2019-05-01 00:00 PT); utilization only (no kW, capacity hidden); production power is modeled",
+  "status": "Confirmed",
+  "verification": "Read README, PowerData2019.md and power_trace_documentation.pdf (v. 2024-02-15); listed GCS bucket via JSON API; downloaded cella_pdu6 and mapping and parsed with pandas, 2026-11-27",
+  "sample": "/home/user/samples/google-powerdata-2019/cella_pdu6.csv.gz (columns time,cell,pdu,measured_power_util,production_power_util,bad_measurement_data,bad_production_power_data; 8,928 rows, 5-min, time 6.0e8..2.6787e12 us = full May 2019; measured_power_util 0.612-0.771 mean 0.715; 0 bad flags) + machine_to_pdu_mapping.csv.gz (96,616 rows: machine_id,pdu,cell)",
+  "smallest_useful_subset": "Any one domain file covers 31 days incl. 4 weekends: curl -O https://storage.googleapis.com/powerdata_2019/cella_pdu6.csv.gz (45 KB); all 57 domains = 3.25 MB",
+  "synthetic_model_value": "Real hyperscale power-domain load shapes (diurnal/weekly, 5-min) usable as the aggregate envelope that per-outlet synthetic PDU series must sum to; joinable to per-machine Borg CPU usage to disaggregate to racks.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "kaggle-datacenter-cold-source-control",
+  "name": "Data Center Cold Source Control Dataset (Kaggle, programmer3)",
+  "operator_facility": "unstated (Kaggle user 'programmer3')",
+  "country": "unknown",
+  "facility_type": "other",
+  "cooling_architecture": "chillers + AHUs (as described)",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://www.kaggle.com/api/v1/kernels/pull?userName=shauryaadityasingh&kernelSlug=data-for-creating-digital-twin-of-a-data-center",
+   "https://www.kaggle.com/api/v1/datasets/view/programmer3/datacenter-cold-source-control-dataset",
+   "https://www.kaggle.com/datasets/programmer3/datacenter-cold-source-control-dataset",
+   "https://www.informatica.si/index.php/informatica/article/view/9609/6373"
+  ],
+  "doi": "10.31449/inf.v49i37.9609 (paper that uses it)",
+  "access_friction": "dataset page now 404 and API 'Permission datasets.get was denied' (removed or private)",
+  "license_terms": "not stated (page unavailable)",
+  "format": "CSV cold_source_control_dataset.csv (per notebook)",
+  "total_size": "3,498 rows x 12 columns",
+  "time_span": "2025-01-01 to 2025-05-26 (per notebook EDA)",
+  "sampling_interval": "1 h",
+  "processing": "unknown; appears generated",
+  "equipment_classes": [
+   {
+    "class": "chiller/AHU (aggregate % usage)",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "IT",
+    "native_name": "Server_Workload(%)",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "room",
+    "native_name": "Inlet_Temperature(°C)",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "room",
+    "native_name": "Outlet_Temperature(°C)",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "weather",
+    "native_name": "Ambient_Temperature(°C)",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "cooling",
+    "native_name": "Cooling_Unit_Power_Consumption(kW)",
+    "unit": "kW",
+    "notes": ""
+   },
+   {
+    "class": "chiller",
+    "native_name": "Chiller_Usage(%)",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU_Usage(%)",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "cost",
+    "native_name": "Total_Energy_Cost($)",
+    "unit": "$",
+    "notes": ""
+   },
+   {
+    "class": "derived",
+    "native_name": "Temperature_Deviation(°C)",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "label",
+    "native_name": "Cooling_Strategy_Action",
+    "unit": "category",
+    "notes": "control action label"
+   },
+   {
+    "class": "time",
+    "native_name": "Timestamp",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "none",
+  "events_alarms_faults": "Cooling_Strategy_Action label",
+  "linked_workload_weather": "ambient temperature column",
+  "quality_problems": "Strong signs of synthetic generation: zero missing values, 2025 dates, workload-chiller r=0.96, cost a near-linear function of workload, a designed action label, no facility/provenance; uploader 'programmer3' gives no origin. No Chinese competition origin found.",
+  "status": "Closed",
+  "verification": "Kaggle dataset page 404 + API 403 on 2026-11-27; columns/time range taken from public notebook source (kernels/pull API, input path /kaggle/input/data-center-cold-source-control-dataset/cold_source_control_dataset.csv); Informatica 49 (2025) paper section 3.1 gives the URL and 3,498 hourly records; Chinese searches (数据中心 冷源群控 数据集 竞赛) found no competition source",
+  "sample": "",
+  "smallest_useful_subset": "n/a (no longer available)",
+  "synthetic_model_value": "Little: likely synthetic and only facility-level percentages; at most a schema example for chiller/AHU control-action labels.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "riken-fugaku-fdata",
+  "name": "F-DATA: Fugaku workload dataset (job-level energy and node power)",
+  "operator_facility": "RIKEN Center for Computational Science, Supercomputer Fugaku (Kobe)",
+  "country": "Japan",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated in dataset (Fugaku A64FX racks are direct liquid cooled per public system descriptions; not verified here)",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/11467483",
+   "https://zenodo.org/api/records/11467483/files/feature_list.csv/content",
+   "https://zenodo.org/api/records/11467483/files/21_04.parquet/content",
+   "https://raw.githubusercontent.com/francescoantici/F-DATA/main/README.md"
+  ],
+  "doi": "10.5281/zenodo.11467483 (paper 10.1038/s41597-025-05633-1)",
+  "access_friction": "none (Zenodo open); files are large (150 MB-1.33 GB per month)",
+  "license_terms": "CC-BY 4.0 (Zenodo record)",
+  "format": "Parquet, one file per submission month (YY_MM.parquet), 38 files + feature_list.csv",
+  "total_size": "~25 GB total (38 parquet files, 150 MB to 1.33 GB each)",
+  "time_span": "2021-03 to 2024-04 (~24 million jobs)",
+  "sampling_interval": "per job (no time series): start/end timestamps, JST (+09)",
+  "processing": "aggregated|anonymized",
+  "equipment_classes": [
+   {
+    "class": "compute node (job-aggregated)",
+    "count": "~158,976 nodes system-wide (not in dataset); nnuma up to 69,120 in 2021-04"
+   }
+  ],
+  "points": [
+   {
+    "class": "job",
+    "native_name": "econ",
+    "unit": "not stated (Energy consumption)",
+    "notes": "per job"
+   },
+   {
+    "class": "job",
+    "native_name": "avgpcon",
+    "unit": "not stated; values consistent with W summed over allocated nodes (~106 W/node for 384-node job)",
+    "notes": "Average node power consumption"
+   },
+   {
+    "class": "job",
+    "native_name": "minpcon / maxpcon",
+    "unit": "not stated (W)",
+    "notes": "min/max power"
+   },
+   {
+    "class": "job",
+    "native_name": "freq_req / freq_alloc",
+    "unit": "MHz (2000/2200 seen)",
+    "notes": "node frequency"
+   },
+   {
+    "class": "job",
+    "native_name": "nnuma, duration, sdt, edt, ec, exit state, perf1-perf6, flops, mbwidth, opint, pclass",
+    "unit": "various",
+    "notes": "45 columns total incl. Sentence-BERT embedding of sensitive fields"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "none (no node IDs/rack mapping)",
+  "events_alarms_faults": "exit code / exit state (completed/failed)",
+  "linked_workload_weather": "is the workload trace; no weather",
+  "quality_problems": "Power/energy units undocumented in feature_list.csv; job-level only (no per-node time series, no rack/facility power); many duplicate jid rows in a month file (70,375 unique of 116,977 rows in 21_04)",
+  "status": "Confirmed",
+  "verification": "Opened Zenodo record API (files, license, description), feature_list.csv, F-DATA GitHub README; read 21_04.parquet footer + 11 power/time columns via HTTP range requests (~7 MB) with pyarrow, 2026-11-27",
+  "sample": "/home/user/samples/riken-fugaku-fdata/feature_list.csv; /home/user/samples/riken-fugaku-fdata/21_04_power_cols_head2000.csv (cols jid,sdt,edt,nnuma,duration,econ,avgpcon,minpcon,maxpcon,freq_alloc,exit state; 21_04 file = 116,977 rows, sdt 2021-04-01..2021-04-30 +09; avgpcon median 454, max 7.18e6)",
+  "smallest_useful_subset": "21_04.parquet (150.5 MB, one month of submissions); for <10 MB read only power/time columns with range requests (column chunks ~0.6-1.2 MB each), e.g. pyarrow ParquetFile over HTTP range reader, columns sdt,edt,nnuma,econ,avgpcon,minpcon,maxpcon",
+  "synthetic_model_value": "Job-level power envelopes for a large APAC HPC system to derive realistic IT load step changes (job start/stop, node counts, avg/min/max power) that drive rack-level PDU load; no facility/cooling points.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "alibaba-clusterdata",
+  "name": "Alibaba Cluster Trace Program (v2017, v2018, GPU v2020/2023/2025/2026, microservices, AMTrace v2022, GenAI/MaaS 2026)",
+  "operator_facility": "Alibaba Group / Alibaba Cloud production clusters",
+  "country": "China",
+  "facility_type": "hyperscale",
+  "cooling_architecture": "not stated",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://raw.githubusercontent.com/alibaba/clusterdata/master/README.md",
+   "https://github.com/alibaba/clusterdata.git",
+   "https://tianchi.aliyun.com/dataset/?keyword=%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83"
+  ],
+  "doi": "",
+  "access_friction": "v2017/v2018: short survey before download link; GPU v2026 public OSS (tre-clusterdata.oss-cn-hangzhou.aliyuncs.com), pod table 352 GB",
+  "license_terms": "README: 'You may use trace however you want as long as it is for research or study purpose'; cluster-trace-gpu-v2020 has its own LICENSE file (not read)",
+  "format": "CSV/tar.gz/Parquet depending on release",
+  "total_size": "varies; GPU v2026: 352 GB pod_hourly + 3.1 GB server_hourly + 204 MB network + 1.2 GB job summary",
+  "time_span": "v2018 8 days; GPU v2020 2 months; GPU v2026 six months (relative days)",
+  "sampling_interval": "v2018 machine usage ~10 s-1 min per docs (not verified); GPU v2026 hourly",
+  "processing": "anonymized|aggregated",
+  "equipment_classes": [
+   {
+    "class": "server (workload only)",
+    "count": "v2018 ~4,000; GPU v2026 up to 37,707 GPU servers"
+   }
+  ],
+  "points": [
+   {
+    "class": "server",
+    "native_name": "machine_cpu_usr, machine_cpu_kernel, machine_gpu, machine_load_1, machine_net_receive (pai_machine_metric)",
+    "unit": "",
+    "notes": "GPU v2020 header file"
+   },
+   {
+    "class": "pod",
+    "native_name": "avg_gpu_sm_util, used_gpu_hours, avg_cpu_request_util, avg_memory_util",
+    "unit": "",
+    "notes": "GPU v2026 asi_opensource_pod_hourly"
+   },
+   {
+    "class": "topology",
+    "native_name": "asw_id",
+    "unit": "",
+    "notes": "anonymized access-switch/rack-domain id per server (GPU v2026 server_hourly)"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "GPU v2026: server -> asw_id (access switch / rack domain) -> cluster_id",
+  "events_alarms_faults": "pod/job states (Failed etc.)",
+  "linked_workload_weather": "workload only",
+  "quality_problems": "No power, energy, temperature or cooling fields in any release schema checked (grep of v2018 schema, v2020 headers, v2022 README, v2026 GPU/MaaS/GenAI schemas); timestamps relative",
+  "status": "Confirmed",
+  "verification": "Read top-level README, listed full repo tree via blobless git clone, read pai_sensor_table/pai_machine_metric headers, GPU v2026 schema.md and data_download.md, grepped all schemas for power/temp/energy, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "cluster-trace-gpu-v2026 asi_opensource_server_hourly.zip (3.1 GB) gives server->ASW(rack-domain) topology; for utilization a single day partition of pod_hourly after unzip (zip itself is 352 GB, not range-friendly)",
+  "synthetic_model_value": "Workload-only: realistic GPU/CPU utilization dynamics and rack-domain (ASW) grouping to modulate per-outlet PDU load; no measured power.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "khnp-hq-datacenter-electricity-2020",
+  "name": "KHNP (Korea Hydro & Nuclear Power) Gyeongju HQ data center electricity use 2020, by UPS / CRAH / chiller",
+  "operator_facility": "Korea Hydro & Nuclear Power Co., Ltd., Gyeongju headquarters data center (ICT융합처 ICT계획부)",
+  "country": "South Korea",
+  "facility_type": "enterprise",
+  "cooling_architecture": "water-cooled precision air conditioners (수냉식 항온항습기, units 1-8) + turbo chiller (터보냉동기); separate CRAC for UPS/battery room",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://www.data.go.kr/data/15090349/fileData.do",
+   "https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15090349&publicDataDetailPk=uddi:54b064d2-13a5-43f7-a0f9-cdae434268b3&publicDataTyCode=PR0051",
+   "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003197369&fileDetailSn=1"
+  ],
+  "doi": "",
+  "access_friction": "none (file download without login; data.go.kr may show a captcha after many downloads)",
+  "license_terms": "data.go.kr: free, 이용허락범위 제한 없음 (no usage restriction)",
+  "format": "CSV (cp949), 12 rows x 13 columns",
+  "total_size": "~1 KB",
+  "time_span": "2020-01 to 2020-12",
+  "sampling_interval": "monthly totals (plus derived daily and hourly averages)",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "UPS",
+    "count": "4"
+   },
+   {
+    "class": "CRAH/precision AC (water-cooled), metered in 3 groups",
+    "count": "8"
+   },
+   {
+    "class": "UPS/battery room CRAC",
+    "count": "1 group"
+   },
+   {
+    "class": "chiller (turbo)",
+    "count": "1 meter"
+   }
+  ],
+  "points": [
+   {
+    "class": "UPS",
+    "native_name": "UPS1 데이터센터용 전원 .. UPS4 데이터센터용 전원",
+    "unit": "kWh/month (unit not stated; values 20,740-47,471)",
+    "notes": "IT load via UPS output/input meter"
+   },
+   {
+    "class": "CRAH",
+    "native_name": "수냉식 항온항습기(1-2호기), (3-5호기), (6-8호기)",
+    "unit": "kWh/month",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "UPS실 및 배터리실 항온항습기",
+    "unit": "kWh/month",
+    "notes": ""
+   },
+   {
+    "class": "chiller",
+    "native_name": "터보냉동기",
+    "unit": "kWh/month",
+    "notes": "29,976-48,712"
+   },
+   {
+    "class": "facility",
+    "native_name": "월별 합계, 일 사용량, 시간당 사용량",
+    "unit": "kWh",
+    "notes": "monthly sum, daily avg, hourly avg"
+   }
+  ],
+  "finest_granularity": "room",
+  "topology": "implicit: 4 UPS feeds, 8 CRAH in 3 meter groups, 1 chiller",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "none (Gyeongju climate could be joined from KMA)",
+  "quality_problems": "Monthly only, one year; units not in header; column-definition says all VARCHAR",
+  "status": "Confirmed",
+  "verification": "Opened data.go.kr dataset page (description + column definitions), resolved file id via read-only selectFileDataDownload.do, downloaded CSV and read all 12 rows, 2026-11-27",
+  "sample": "/home/user/samples/khnp-datacenter-electricity/khnp_hq_dc_2020_utf8.csv (columns 연월, UPS1-4, 3 CRAH groups, UPS-room CRAC, 터보냉동기, 월별 합계, 일 사용량, 시간당 사용량; 2020-01..2020-12; monthly total 193,261-260,327 kWh; UPS sum ~141-156 MWh/mo -> monthly total/UPS-sum ratio 1.60-1.79 (PUE proxy, if UPS meters = IT load))",
+  "smallest_useful_subset": "Entire file (12 rows); no sub-monthly data",
+  "synthetic_model_value": "Real equipment-class energy split (UPS vs CRAH vs chiller) for a Korean enterprise DC with seasonal variation, useful to calibrate monthly totals and cooling/IT ratio of a synthetic hall.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "incheon-city-idc-electricity",
+  "name": "Incheon Metropolitan City Hall data center (IDC building) monthly electricity 2020-2021",
+  "operator_facility": "Incheon Metropolitan City (총무과), city data center building",
+  "country": "South Korea",
+  "facility_type": "enterprise",
+  "cooling_architecture": "not stated",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://www.data.go.kr/data/15086512/fileData.do",
+   "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000002459484&fileDetailSn=1"
+  ],
+  "doi": "",
+  "access_friction": "none",
+  "license_terms": "data.go.kr: free, 이용허락범위 제한 없음",
+  "format": "CSV (cp949), 19 rows",
+  "total_size": "~1 KB",
+  "time_span": "2020-01 to 2021-07",
+  "sampling_interval": "monthly",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "building meter",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "facility",
+    "native_name": "사용량 (에너지_단위 = 전기(kWh))",
+    "unit": "kWh",
+    "notes": "columns 연번,건물명,에너지_단위,연도,월,사용량"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "none",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "none",
+  "quality_problems": "single monthly building total; no IT/cooling split",
+  "status": "Confirmed",
+  "verification": "Opened data.go.kr page and downloaded/read the CSV, 2026-11-27",
+  "sample": "/home/user/samples/khnp-datacenter-electricity/incheon_city_idc_utf8.csv (19 rows, 2020-01..2021-07, 315,730-439,360 kWh/month)",
+  "smallest_useful_subset": "Entire file",
+  "synthetic_model_value": "Only a monthly facility-energy sanity check for a ~500-600 kW municipal DC.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "kepco-datacenter-supply-2023",
+  "name": "KEPCO data center electricity supply status by region (2023-12-31)",
+  "operator_facility": "Korea Electric Power Corporation (AI혁신단)",
+  "country": "South Korea",
+  "facility_type": "other",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://www.data.go.kr/data/15127315/fileData.do"
+  ],
+  "doi": "",
+  "access_friction": "none",
+  "license_terms": "data.go.kr: free, no usage restriction",
+  "format": "CSV, 11 rows (지역명, 고객호수, 계약전력(MW))",
+  "total_size": "<1 KB",
+  "time_span": "snapshot 2023-12-31",
+  "sampling_interval": "n/a",
+  "processing": "aggregated",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "region",
+    "native_name": "계약전력(MW)",
+    "unit": "MW",
+    "notes": "contracted capacity of DC customers per region"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "none",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "none",
+  "quality_problems": "not telemetry; one-off snapshot",
+  "status": "Probable",
+  "verification": "Opened data.go.kr page and read description/columns; file not downloaded, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "n/a",
+  "synthetic_model_value": "Context only (contracted MW per region); no time series.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "kaggle-synthetic-dc-telemetry-deeplumiere",
+  "name": "Kaggle 'Hyperscale Data Center Dataset' and 'Green AI Data Center Telemetry Dataset' (deeplumiere)",
+  "operator_facility": "none (synthetic)",
+  "country": "n/a",
+  "facility_type": "other",
+  "cooling_architecture": "simulated (multiple cooling types)",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://www.kaggle.com/api/v1/datasets/view/deeplumiere/hyperscale-data-center-dataset",
+   "https://www.kaggle.com/api/v1/datasets/view/deeplumiere/green-ai-data-center-telemetry-dataset"
+  ],
+  "doi": "",
+  "access_friction": "Kaggle login needed to download files",
+  "license_terms": "MIT (Kaggle metadata)",
+  "format": "CSV (per Kaggle)",
+  "total_size": "21.3 MB and 0.95 MB",
+  "time_span": "n/a",
+  "sampling_interval": "n/a",
+  "processing": "synthetic",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "various",
+    "native_name": "inlet/exhaust temperature, fan speed, airflow, rack position, PUE, power kW (per description)",
+    "unit": "",
+    "notes": "not inspected"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "rack position field (per description)",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "Self-described synthetic with 'engineered causal relationships'",
+  "status": "Probable",
+  "verification": "Read Kaggle API metadata/description (unauthenticated datasets/view), files not downloaded, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "n/a",
+  "synthetic_model_value": "None as training truth; at most a baseline to compare a synthetic generator against.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "kaggle-chiller-energy-singapore",
+  "name": "Kaggle 'Chiller Energy Data' (commercial building chiller plant, Singapore)",
+  "operator_facility": "unnamed commercial building, Singapore (uploader 'Chiller_Energy')",
+  "country": "Singapore",
+  "facility_type": "other",
+  "cooling_architecture": "chilled-water plant (non-DC)",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://www.kaggle.com/api/v1/datasets/view/chillerenergy/chiller-energy-data",
+   "https://www.kaggle.com/datasets/chillerenergy/chiller-energy-data"
+  ],
+  "doi": "",
+  "access_friction": "Kaggle login needed to download files",
+  "license_terms": "Unknown (Kaggle metadata)",
+  "format": "CSV (per Kaggle)",
+  "total_size": "747 KB",
+  "time_span": "2019-08-18 to 2020-06-01",
+  "sampling_interval": "not stated (13,561 samples over ~9.5 months suggests ~30 min)",
+  "processing": "cleaned (outliers and missing removed)",
+  "equipment_classes": [
+   {
+    "class": "chiller plant",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "chiller plant",
+    "native_name": "Chilled Water Rate (L/sec)",
+    "unit": "L/s",
+    "notes": ""
+   },
+   {
+    "class": "chiller plant",
+    "native_name": "Cooling Water Temperature (C)",
+    "unit": "°C",
+    "notes": ""
+   },
+   {
+    "class": "chiller plant",
+    "native_name": "Building Load (RT)",
+    "unit": "RT",
+    "notes": ""
+   },
+   {
+    "class": "chiller plant",
+    "native_name": "Total Energy (kWh)",
+    "unit": "kWh",
+    "notes": ""
+   },
+   {
+    "class": "weather",
+    "native_name": "Temperature (F), Dew Point (F), Humidity (%), Wind Speed (mph), Pressure (in)",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "none",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "weather columns included",
+  "quality_problems": "Non-DC building; provenance/licence unclear; files not inspected",
+  "status": "Probable",
+  "verification": "Read Kaggle API metadata and opened dataset page (HTTP 200), 2026-11-27; files not downloaded (login)",
+  "sample": "",
+  "smallest_useful_subset": "whole dataset (0.75 MB) via Kaggle CLI with an account",
+  "synthetic_model_value": "Real tropical chiller-plant load/energy vs weather relationships to shape chiller-level points; not DC-specific.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "azure-public-dataset",
+  "name": "Azure Public Dataset (VM traces 2017/2019, Functions, LLM inference 2023/2024, Pod traces, GreenSKU carbon model)",
+  "operator_facility": "Microsoft Azure",
+  "country": "US/global",
+  "facility_type": "hyperscale",
+  "cooling_architecture": "not stated",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://raw.githubusercontent.com/Azure/AzurePublicDataset/master/README.md",
+   "https://raw.githubusercontent.com/Azure/AzurePublicDataset/master/AzureLLMInferenceDataset2024.md",
+   "https://raw.githubusercontent.com/Azure/AzurePublicDataset/master/AzureGreenSKUFramework2023.md"
+  ],
+  "doi": "",
+  "access_friction": "none (GitHub releases / Azure blob)",
+  "license_terms": "CC-BY (per AzureLLMInferenceDataset2024.md)",
+  "format": "CSV",
+  "total_size": "varies",
+  "time_span": "LLM 2024: 2024-05-10..19",
+  "sampling_interval": "per invocation (LLM); 5 min CPU readings (VM traces, per README not verified)",
+  "processing": "anonymized",
+  "equipment_classes": [
+   {
+    "class": "VM/invocation (workload only)",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "LLM request",
+    "native_name": "TIMESTAMP, ContextTokens, GeneratedTokens",
+    "unit": "",
+    "notes": "AzureLLMInferenceTrace_*"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "none",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "workload only",
+  "quality_problems": "No power/thermal series anywhere in the repo README (grep for power/energy/thermal found only paper titles); GreenSKU is a carbon model with estimated component power, not telemetry",
+  "status": "Probable",
+  "verification": "Read README and two dataset docs on raw.githubusercontent.com, 2026-11-27; no files downloaded",
+  "sample": "",
+  "smallest_useful_subset": "AzureLLMInferenceTrace_conv_1week.csv (GitHub release dataset-llm-2024) for 1 week of inference arrival pattern",
+  "synthetic_model_value": "Arrival/token traces to drive GPU-load transients (prefill/decode) that a synthetic rack-power model can convert to PDU load; no measured power.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "meta-powersight-osdi26",
+  "name": "Meta hyperscale power planning artifacts (PowerSight, OSDI'26 'Hardware Lifecycle-Aware Power Planning')",
+  "operator_facility": "Meta production data centers (millions of servers, compute/storage/AI racks)",
+  "country": "US/global",
+  "facility_type": "hyperscale",
+  "cooling_architecture": "not stated",
+  "tier": 2,
+  "access_mode": "request",
+  "urls": [
+   "https://www.usenix.org/system/files/osdi26-li-ruihao.pdf"
+  ],
+  "doi": "",
+  "access_friction": "not released; paper says 'We also plan to publicly release artifacts ... in the future'",
+  "license_terms": "not stated",
+  "format": "unknown",
+  "total_size": "unknown",
+  "time_span": "unknown",
+  "sampling_interval": "unknown",
+  "processing": "unknown",
+  "equipment_classes": [
+   {
+    "class": "rack (compute/storage/AI)",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "rack",
+  "topology": "unknown",
+  "events_alarms_faults": "unknown",
+  "linked_workload_weather": "unknown",
+  "quality_problems": "no data available",
+  "status": "Unconfirmed",
+  "verification": "Opened the OSDI'26 PDF and found the future-release statement; no artifact link found by web search, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "n/a",
+  "synthetic_model_value": "Would give rack-level power distributions across hardware generations if released; watch the paper's artifact page.",
+  "channel": "apac-cloud"
+ },
+ {
+  "id": "kisti-nurion-neuron-job-power",
+  "name": "KISTI Nurion/Neuron per-job power usage generation (per-node power files)",
+  "operator_facility": "KISTI National Supercomputing Center (Nurion 8,432 nodes; Neuron 76 servers / 152 GPUs), Daejeon",
+  "country": "South Korea",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated",
+  "tier": 2,
+  "access_mode": "request",
+  "urls": [
+   "https://koreascience.kr/article/CFKO202025036159300.pdf"
+  ],
+  "doi": "",
+  "access_friction": "no public dataset; contact author mwkwon81@kisti.re.kr (listed in paper)",
+  "license_terms": "not stated",
+  "format": "unknown (paper describes per-server power files joined with job start/end)",
+  "total_size": "unknown",
+  "time_span": "unknown (2020 paper)",
+  "sampling_interval": "unknown",
+  "processing": "unknown",
+  "equipment_classes": [
+   {
+    "class": "compute node / GPU server",
+    "count": "Neuron 76 servers"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "unknown",
+  "events_alarms_faults": "unknown",
+  "linked_workload_weather": "job scheduler records (per paper)",
+  "quality_problems": "not released",
+  "status": "Unconfirmed",
+  "verification": "Opened KISTI 2020 KIPS conference paper (Korean) describing collection of per-node power and per-job power generation; searched Zenodo/web (Nurion, KISTI, 누리온) for a data release, none found, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "n/a",
+  "synthetic_model_value": "Potential node-level GPU-server power series from a Korean HPC center if obtainable on request.",
+  "channel": "apac-cloud"
+ }
+]

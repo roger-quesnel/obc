@@ -1,0 +1,1825 @@
+[
+ {
+  "id": "ornl-frontier-hpc-facility-figshare",
+  "name": "Frontier HPC & Facility Data (waste heat)",
+  "operator_facility": "ORNL OLCF, Frontier supercomputer data center (Building 5600)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Direct warm-water liquid cooling, three cooling subloops (coolant supply/return temps ~20/31 degC)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://api.figshare.com/v2/articles/24391240",
+   "https://ndownloader.figshare.com/files/47812750"
+  ],
+  "doi": "10.6084/m9.figshare.24391240.v4",
+  "access_friction": "none; direct HTTPS download",
+  "license_terms": "CC BY 4.0",
+  "format": "XLSX (sheets Readme, Frontier2023)",
+  "total_size": "20.2 MB (one xlsx)",
+  "time_span": "2023-01-01 00:00 to 2023-12-31 23:50",
+  "sampling_interval": "10 min",
+  "processing": "aggregated (derived waste heat, PUE)",
+  "equipment_classes": [
+   {
+    "class": "cooling subloop (secondary liquid loop)",
+    "count": "3"
+   },
+   {
+    "class": "facility power meter (compute + accessory)",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "coolant return temp",
+    "native_name": "SubLoop1-Coolant Return Temp (also SubLoop2, SubLoop3)",
+    "unit": "deg C",
+    "notes": ""
+   },
+   {
+    "class": "coolant flow",
+    "native_name": "SubLoop1-Coolant FLow (x3)",
+    "unit": "gpm",
+    "notes": ""
+   },
+   {
+    "class": "coolant return temp",
+    "native_name": "Overall-average Coolant Return Temp",
+    "unit": "deg C",
+    "notes": ""
+   },
+   {
+    "class": "coolant supply temp",
+    "native_name": "Overall Coolant Supply Temp",
+    "unit": "deg C",
+    "notes": ""
+   },
+   {
+    "class": "coolant flow",
+    "native_name": "Overall Coolant FLow",
+    "unit": "gpm",
+    "notes": ""
+   },
+   {
+    "class": "waste heat",
+    "native_name": "SubLoop1_WasteHeat (x3), Overall_WasteHeat",
+    "unit": "MW",
+    "notes": "derived"
+   },
+   {
+    "class": "IT power",
+    "native_name": "Frontier Compute Power",
+    "unit": "MW",
+    "notes": ""
+   },
+   {
+    "class": "facility accessory power",
+    "native_name": "Frontier Facility accessory Power",
+    "unit": "MW",
+    "notes": ""
+   },
+   {
+    "class": "total power",
+    "native_name": "Frontier Total Power",
+    "unit": "MW",
+    "notes": ""
+   },
+   {
+    "class": "PUE",
+    "native_name": "Power Usage Effectiveness",
+    "unit": "-",
+    "notes": "mean 1.055, range 1.023-1.535"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "3 cooling subloops serving Frontier; no rack mapping",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "none",
+  "quality_problems": "timestamps jitter by ms; 11 gaps of 20 min; 122 NaN cells; some zero flows and 7 degC temps (likely outages/maintenance); units row inside data (row 2)",
+  "status": "Confirmed",
+  "verification": "Figshare API metadata + downloaded full xlsx, read Readme sheet dictionary and profiled all 49,869 rows, 2026-11-27",
+  "sample": "/home/user/samples/ornl-frontier-figshare/frontier2023_jul01-14.csv : 18 columns as listed, 10-min, 2023-07-01..07-14",
+  "smallest_useful_subset": "Whole file is the subset (20 MB, full year incl. all seasons): curl -L https://ndownloader.figshare.com/files/47812750",
+  "synthetic_model_value": "Full year of 10-min liquid-cooling loop temps/flows paired with IT power and PUE for an exascale HPC hall; good for coupling IT load to secondary cooling loop behavior and seasonal PUE.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "ornl-summit-power-thermal",
+  "name": "Long Term Per-Component Power and Thermal Measurements of the OLCF Summit System",
+  "operator_facility": "ORNL OLCF, Summit (IBM AC922, 4,626 nodes, 256 racks)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Medium-temperature direct liquid cooling (cold plates) + rear-door heat exchangers on a secondary loop",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://www.osti.gov/api/v1/records?doi=10.13139/OLCF/1861393",
+   "https://doi.ccs.ornl.gov/dataset/086578e9-8a9f-56b1-a657-0ed8b7393deb",
+   "https://raw.githubusercontent.com/at-aaims/summit_power_and_thermal_data/main/README.md",
+   "https://doi.ccs.ornl.gov/ui/doi/380"
+  ],
+  "doi": "10.13139/OLCF/1861393",
+  "access_friction": "Globus only (button 'Download Dataset on Globus' -> app.globus.org origin_id 57618e0a-2c99-45ff-9694-24141b92fa17 path /gen101/world-shared/doi-data/OLCF/202204/10.13139_OLCF_1861393/). Requires Globus login (institutional/Google/ORCID identity) and a Globus endpoint to receive; no direct HTTPS file links found on Constellation page or GitHub README ('TBD: describe how to download'). Globus transfer API returns AuthenticationFailed without credentials.",
+  "license_terms": "CC BY 4.0 (README)",
+  "format": "Parquet (snappy), per-day files; tarred samples",
+  "total_size": "~643.3 GB, 294 files (Constellation); powtemp_10sec_mean 492 GB, powtemp_1min_mean 120 GB; samples 1.1-4.6 GB each",
+  "time_span": "5 month-long segments: 2020-01, 2020-08, 2021-02, 2021-08, 2022-01",
+  "sampling_interval": "10 s and 1 min means (derived from 1 Hz BMC telemetry)",
+  "processing": "aggregated (10 s/1 min means); rows from non-'Powered On' hosts removed",
+  "equipment_classes": [
+   {
+    "class": "compute node BMC (power supplies)",
+    "count": "4626"
+   },
+   {
+    "class": "CPU",
+    "count": "9252"
+   },
+   {
+    "class": "GPU",
+    "count": "27756"
+   }
+  ],
+  "points": [
+   {
+    "class": "node AC input power",
+    "native_name": "ps0_input_power, ps1_input_power",
+    "unit": "W",
+    "notes": "per power supply, AC input"
+   },
+   {
+    "class": "CPU power",
+    "native_name": "p0_power, p1_power",
+    "unit": "W",
+    "notes": "DC"
+   },
+   {
+    "class": "GPU power",
+    "native_name": "p0_gpu0_power..p1_gpu2_power",
+    "unit": "W",
+    "notes": "6 GPUs/node"
+   },
+   {
+    "class": "GPU temp",
+    "native_name": "gpu0_core_temp..gpu5_core_temp, gpu0_mem_temp..gpu5_mem_temp",
+    "unit": "Celsius",
+    "notes": ""
+   },
+   {
+    "class": "CPU core temp",
+    "native_name": "p0_core[0-23 excl 13]_temp, p1_core..._temp; p0_temp_[mean,min,max]",
+    "unit": "Celsius",
+    "notes": ""
+   },
+   {
+    "class": "state",
+    "native_name": "node_state / state",
+    "unit": "",
+    "notes": "always 'Powered on'"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "hostname encodes cabinet position: <column a-h><row 0-24>n<node_in_rack 1-18 bottom to top>, so node power rolls up to rack/row. No facility/cooling (MTW, cooling tower, RDHX) points in this dataset per README variable list.",
+  "events_alarms_faults": "none in this dataset (see separate Summit GPU DBE dataset)",
+  "linked_workload_weather": "none in this dataset",
+  "quality_problems": "selected low-loss periods only; NaN for missing; no facility points",
+  "status": "Probable",
+  "verification": "Opened OSTI API record, Constellation landing page (size, file count, Globus link) and GitHub README with full variable dictionary, 2026-11-27. Files not downloaded (Globus login required).",
+  "sample": "",
+  "smallest_useful_subset": "a_fullperiod_10sec_100hosts.tar (4.2 GB; 100 hosts across all 5 months, each month ~30 days incl. weekends) via Globus; or one month directory of powtemp_1min_mean (~24 GB) for full-system rack roll-up",
+  "synthetic_model_value": "Per-node AC input power for all 4,626 nodes with cabinet/row coordinates lets you synthesize realistic per-rack (and per-PDU, by summing supplies) load at 10 s; good for outlet-level load shapes and spatial correlation.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "ornl-summit-gpu-dbe-snapshots",
+  "name": "OLCF Summit Supercomputer GPU Snapshots During Double-Bit Errors and Normal Operations",
+  "operator_facility": "ORNL OLCF, Summit",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Medium-temperature direct liquid cooling + RDHX",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://www.osti.gov/api/v1/records/1970187",
+   "https://doi.ccs.ornl.gov/dataset/56c244d2-d273-5222-8f4b-f2324282fab8"
+  ],
+  "doi": "10.13139/OLCF/1970187",
+  "access_friction": "Globus only (origin path /gen101/world-shared/doi-data/OLCF/202304/10.13139_OLCF_1970187/); Globus login required",
+  "license_terms": "not stated on landing page (not checked further)",
+  "format": "not stated on landing page",
+  "total_size": "~60.5 GB, 5 files",
+  "time_span": "not stated",
+  "sampling_interval": "1 Hz BMC source (per OSTI abstract)",
+  "processing": "raw snapshots (per abstract)",
+  "equipment_classes": [
+   {
+    "class": "GPU",
+    "count": "27648 (abstract)"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "not inspected",
+  "events_alarms_faults": "Nvidia XID double-bit error records, reboot logs (per abstract)",
+  "linked_workload_weather": "node-level scheduler records (per abstract)",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened OSTI record and Constellation page (size, file count, Globus link) 2026-11-27; no schema seen",
+  "sample": "",
+  "smallest_useful_subset": "unknown without schema",
+  "synthetic_model_value": "Labeled GPU fault events aligned to 1 Hz power/thermal telemetry; useful for fault-injection labels in synthetic IT-side telemetry.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "ornl-frontier-job-centric-telemetry",
+  "name": "Frontier Job-Centric Telemetry Dataset",
+  "operator_facility": "ORNL OLCF, Frontier (HPE Cray EX)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Direct warm-water liquid cooling",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://www.osti.gov/api/v1/records/3013979",
+   "https://doi.ccs.ornl.gov/dataset/2cfa2292-3f9d-549c-b2d2-c9aff1557218"
+  ],
+  "doi": "10.13139/OLCF/3013979",
+  "access_friction": "Globus only (path /gen101/world-shared/doi-data/OLCF/202609/10.13139_OLCF_3013979/); Globus login required; 1.18 M files",
+  "license_terms": "not stated on landing page",
+  "format": "Parquet",
+  "total_size": "~470.41 GB, 1,182,147 files",
+  "time_span": "selected days in 2024-2025 (152,400 jobs)",
+  "sampling_interval": "not stated",
+  "processing": "sanitized/anonymized job metadata; per-job telemetry",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "unknown (Frontier ~9,408)"
+   }
+  ],
+  "points": [
+   {
+    "class": "node/processor power and temperature",
+    "native_name": "not published on landing page",
+    "unit": "",
+    "notes": "abstract: 'power utilization and temperature behavior of its allocated nodes and their processors'; some network performance series"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "not inspected",
+  "events_alarms_faults": "job states (per abstract)",
+  "linked_workload_weather": "jobs linked to node telemetry",
+  "quality_problems": "selected days only; job-windowed (not continuous)",
+  "status": "Probable",
+  "verification": "Opened OSTI record and Constellation landing page (size, count, format, Globus link) 2026-11-27; no schema seen",
+  "sample": "",
+  "smallest_useful_subset": "unknown; job-windowed selected days, unlikely to give 2 continuous weeks",
+  "synthetic_model_value": "Job-to-node power/thermal linkage for an exascale liquid-cooled system; useful to model workload-driven rack load transients.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nlr-esif-pue",
+  "name": "NLR HPC Facility Power Usage Effectiveness (PUE) Data (ESIF data center)",
+  "operator_facility": "NLR (formerly NREL), Energy Systems Integration Facility (ESIF) HPC data center, Golden CO",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooling with energy recovery water (ERW) loop, cooling towers (tower water loop), fan walls; heat reuse to ESIF building",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8616",
+   "https://www.osti.gov/api/v1/records/3015212",
+   "https://doi.org/10.7799/3015212"
+  ],
+  "doi": "10.7799/3015212",
+  "access_friction": "File host data.nrel.gov unreachable (502/conn fail) and renamed host data.nlr.gov returns 503 maintenance page (DOI resolves to https://data.nlr.gov/submissions/300). OpenEI submission 8616 only links to data.nrel.gov/system/files/300/ (no copy under data.openei.org/files/8616/, 404). No OEDI S3 copy found (oedi-data-lake top-level listing has no HPC prefix). Wayback (web.archive.org) connections fail through proxy.",
+  "license_terms": "CC BY 4.0",
+  "format": "Parquet and zipped CSV (README.md)",
+  "total_size": "not stated",
+  "time_span": "not stated on OpenEI page",
+  "sampling_interval": "not stated",
+  "processing": "aggregated (component sums, PUE/ERE derived)",
+  "equipment_classes": [
+   {
+    "class": "facility power meters (cooling, HVAC, pumps, IT, plug/lights)",
+    "count": "unknown"
+   },
+   {
+    "class": "outdoor weather station",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "timestamp",
+    "native_name": "ts",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "cooling power",
+    "native_name": "cooling_kw",
+    "unit": "kW",
+    "notes": "fans and pipe trace heaters of outdoor cooling equipment + tower filter pump"
+   },
+   {
+    "class": "ERE",
+    "native_name": "energy_reuse",
+    "unit": "-",
+    "notes": "Energy Reuse Effectiveness"
+   },
+   {
+    "class": "HVAC power",
+    "native_name": "hvac_kw",
+    "unit": "kW",
+    "notes": "fan walls, fan coils for electrical rooms, make-up air unit"
+   },
+   {
+    "class": "IT power",
+    "native_name": "it_power_kw",
+    "unit": "kW",
+    "notes": "IT equipment on data center floor"
+   },
+   {
+    "class": "lighting/plug",
+    "native_name": "plug_and_light_kw",
+    "unit": "kW",
+    "notes": "incl. generator crank-case heater"
+   },
+   {
+    "class": "PUE",
+    "native_name": "pue",
+    "unit": "-",
+    "notes": ""
+   },
+   {
+    "class": "pump power",
+    "native_name": "pump_kw",
+    "unit": "kW",
+    "notes": "ERW loop and tower water loop pumps, fan wall boost pumps; excludes constant 2.67 kW tower filter pump"
+   },
+   {
+    "class": "outside air RH",
+    "native_name": "outside_air_humidity",
+    "unit": "%RH",
+    "notes": ""
+   },
+   {
+    "class": "outside air temp",
+    "native_name": "outside_air_temp",
+    "unit": "degF",
+    "notes": ""
+   },
+   {
+    "class": "partition",
+    "native_name": "day",
+    "unit": "",
+    "notes": "day of month"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "component-level facility breakdown (cooling/HVAC/pumps/IT/lights)",
+  "events_alarms_faults": "none stated",
+  "linked_workload_weather": "outside weather station series included",
+  "quality_problems": "files currently unretrievable",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8616 (JSON-LD distribution list, field dictionary in description), OSTI record 3015212, DOI resolution to data.nlr.gov (503), 2026-11-27. File contents not inspected.",
+  "sample": "",
+  "smallest_useful_subset": "esif.influx.buildingData.PUE.combined.parquet + esif.influx.buildingData.outside.combined_2.parquet (whole files; sizes unknown) once data.nlr.gov/system/files/300/ is back",
+  "synthetic_model_value": "Real breakdown of cooling, pump, HVAC and IT power with outdoor weather for a warm-water HPC data center; good for PUE/cooling-energy vs weather relationships.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nlr-eagle-node-power",
+  "name": "NLR HPC Eagle Node Power Data (iLO, 1 min, all nodes)",
+  "operator_facility": "NLR (formerly NREL) ESIF, Eagle (HPE, ~2,000 nodes, 2019-2024)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water direct liquid cooling (HPE SGI 8600) in ESIF",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8615"
+  ],
+  "doi": "",
+  "access_friction": "Files only on data.nrel.gov/system/files/288/ (unreachable); data.nlr.gov 503 maintenance; no OpenEI/OEDI copy found",
+  "license_terms": "CC BY 4.0",
+  "format": "Zipped Hive-partitioned Parquet, one zip per year 2019-2024 (MD5 sums published)",
+  "total_size": "not stated",
+  "time_span": "2019-04 to 2024-08",
+  "sampling_interval": "1 min instantaneous snapshots",
+  "processing": "raw (instantaneous)",
+  "equipment_classes": [
+   {
+    "class": "compute node iLO",
+    "count": "~2000"
+   }
+  ],
+  "points": [
+   {
+    "class": "timestamp",
+    "native_name": "ts",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "device",
+    "native_name": "dv",
+    "unit": "",
+    "notes": "rack+unit, e.g. r103u17 == rack 103 unit 17"
+   },
+   {
+    "class": "node power",
+    "native_name": "vl",
+    "unit": "W",
+    "notes": "instantaneous at sampling time"
+   },
+   {
+    "class": "partition",
+    "native_name": "day, month, year",
+    "unit": "",
+    "notes": "hive partitions"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "rack and U position in device name -> direct rack roll-up",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "join to Eagle jobs datasets (8642 uses this iLO data for node_energy_total_watt_hours)",
+  "quality_problems": "files currently unretrievable",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8615 JSON-LD with field list and 6 yearly file URLs, 2026-11-27; data.nlr.gov 503",
+  "sample": "",
+  "smallest_useful_subset": "one year zip, then 14-28 day partitions from Hive (e.g. year=2022/month=7); size unknown",
+  "synthetic_model_value": "Five years of 1-min per-node power with rack/U names: the closest public proxy to per-outlet rack PDU load profiles (one node ~ one outlet pair).",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nlr-eagle-gpu-node-metrics",
+  "name": "NLR HPC Eagle GPU Node Metrics (6 nodes, Ganglia + iLO)",
+  "operator_facility": "NLR ESIF, Eagle GPU nodes r103u17, r103u21, r104u29, r104u33, r105u09, r105u15",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooled ESIF; nodes report inlet ambient temp",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8617"
+  ],
+  "doi": "",
+  "access_friction": "Files only on data.nrel.gov/system/files/301/ (unreachable); data.nlr.gov 503",
+  "license_terms": "CC BY 4.0",
+  "format": "zipped CSV (per node and combined) + README + sample JPG",
+  "total_size": "not stated",
+  "time_span": "not stated",
+  "sampling_interval": "not stated",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "GPU compute node",
+    "count": "6"
+   }
+  ],
+  "points": [
+   {
+    "class": "device",
+    "native_name": "dv",
+    "unit": "",
+    "notes": "rack/unit"
+   },
+   {
+    "class": "metric name",
+    "native_name": "mt",
+    "unit": "",
+    "notes": "Ganglia only"
+   },
+   {
+    "class": "value",
+    "native_name": "vl",
+    "unit": "W for iLO",
+    "notes": ""
+   },
+   {
+    "class": "inlet temp",
+    "native_name": "ipmi_inlet_ambient_temp",
+    "unit": "Celsius",
+    "notes": "rack-inlet proxy"
+   },
+   {
+    "class": "CPU temp",
+    "native_name": "ipmi_cpu1_temp, ipmi_cpu2_temp",
+    "unit": "Celsius",
+    "notes": ""
+   },
+   {
+    "class": "VR temp",
+    "native_name": "ipmi_vr_p1_temp, ipmi_vr_p2_temp",
+    "unit": "Celsius",
+    "notes": ""
+   },
+   {
+    "class": "GPU",
+    "native_name": "gpu0_power_usage_report, gpu0_temp, gpu0_fan (RPM), gpu0_mem_util, ...",
+    "unit": "Watts/Celsius/RPM/%",
+    "notes": "also cpu_*, mem_* metrics"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "rack/unit names",
+  "events_alarms_faults": "gpu ECC double-bit error counts",
+  "linked_workload_weather": "",
+  "quality_problems": "description notes time regions with missing data; files unretrievable now",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8617 JSON-LD (metric dictionary, file list) 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "one per-node zip, e.g. esif.hpc.eagle.ganglia.gpu.sixnodes_r103u17.csv.zip + matching ilo-power zip",
+  "synthetic_model_value": "Includes per-node inlet ambient temperature alongside power, giving a real rack-inlet-temp vs load relationship.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nlr-eagle-jobs-energy",
+  "name": "NLR HPC Eagle Jobs Data and Additional Energy Metrics",
+  "operator_facility": "NLR ESIF, Eagle",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooling",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8642"
+  ],
+  "doi": "",
+  "access_friction": "Files on data.nlr.gov/system/files/295/ (503 maintenance)",
+  "license_terms": "CC BY 4.0",
+  "format": "zipped Hive Parquet + datacard.md",
+  "total_size": "~13.8 M rows, 62 variables",
+  "time_span": "2018-11 to 2024-06",
+  "sampling_interval": "per job",
+  "processing": "anonymized (hashed user/account/name), derived columns",
+  "equipment_classes": [
+   {
+    "class": "job records",
+    "count": "13.8M"
+   }
+  ],
+  "points": [
+   {
+    "class": "node energy",
+    "native_name": "node_energy_total_watt_hours",
+    "unit": "Wh",
+    "notes": "from iLO"
+   },
+   {
+    "class": "GPU energy",
+    "native_name": "gpu0_energy_total_watt_hours, gpu1_energy_total_watt_hours",
+    "unit": "Wh",
+    "notes": "from Ganglia"
+   },
+   {
+    "class": "CPU energy est",
+    "native_name": "cpu_energy_tdp_estimated_max/used_watt_hours",
+    "unit": "Wh",
+    "notes": "TDP-based estimate"
+   },
+   {
+    "class": "scheduling",
+    "native_name": "job_id, partition, state_simple, submit_time_tz, start_time_tz, end_time_tz, queue_wait, nodes_req/used ...",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "node lists per job",
+  "events_alarms_faults": "job states incl. NODE_FAIL",
+  "linked_workload_weather": "workload",
+  "quality_problems": "non-_tz timestamps off by 1 h across DST",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8642 JSON-LD 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "esif.hpc.eagle.job-anon.zip partitions for one month",
+  "synthetic_model_value": "Job trace aligned with node power dataset for workload-driven load synthesis.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nlr-kestrel-jobs",
+  "name": "NLR HPC Kestrel Jobs Data",
+  "operator_facility": "NLR ESIF, Kestrel (HPE Cray EX)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooling",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8643"
+  ],
+  "doi": "",
+  "access_friction": "Files on data.nlr.gov/system/files/302/ (503 maintenance)",
+  "license_terms": "CC BY 4.0",
+  "format": "zipped Hive Parquet + datacard.md",
+  "total_size": "~11 M rows, 50 variables",
+  "time_span": "2023-08 to 2025-12",
+  "sampling_interval": "per job",
+  "processing": "anonymized",
+  "equipment_classes": [
+   {
+    "class": "job records",
+    "count": "11M"
+   }
+  ],
+  "points": [
+   {
+    "class": "energy",
+    "native_name": "consumed_energy_raw_joules, consumed_energy_raw_watt_hours, cpu_energy_tdp_estimated_max/used_watt_hours",
+    "unit": "J / Wh",
+    "notes": "Slurm ConsumedEnergyRaw"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "job states",
+  "linked_workload_weather": "workload",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8643 JSON-LD 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "one month partition",
+  "synthetic_model_value": "Recent job trace with per-job energy for workload modelling.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nlr-eagle-jobs-2020",
+  "name": "NREL HPC Eagle Jobs Data (3 months with derived power)",
+  "operator_facility": "NREL ESIF, Eagle",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooling",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8213"
+  ],
+  "doi": "",
+  "access_friction": "Files on data.nlr.gov/system/files/152/ (503)",
+  "license_terms": "CC BY 4.0",
+  "format": "JSON bz2, one month per file",
+  "total_size": "not stated",
+  "time_span": "2019-12, 2020-04, 2020-08",
+  "sampling_interval": "per job",
+  "processing": "anonymized, derived power",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "workload",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8213 JSON-LD 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "anon_jobs_2020-08.json.bz2",
+  "synthetic_model_value": "Small job trace with per-job power characterization.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nrel-eagle-jobs-11m",
+  "name": "NREL Eagle supercomputer jobs (11M jobs)",
+  "operator_facility": "NREL ESIF, Eagle",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooling",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/5860",
+   "https://data.openei.org/files/5860/READ_ME.txt",
+   "https://data.openei.org/files/5860/eagle_data.parquet"
+  ],
+  "doi": "",
+  "access_friction": "none; direct HTTPS on data.openei.org",
+  "license_terms": "CC BY 4.0",
+  "format": "Parquet (and csv.bz2)",
+  "total_size": "eagle_data.parquet 253,083,944 bytes (HEAD)",
+  "time_span": "2018-11 to 2023-02",
+  "sampling_interval": "per job",
+  "processing": "anonymized",
+  "equipment_classes": [
+   {
+    "class": "job records",
+    "count": "11M+"
+   }
+  ],
+  "points": [
+   {
+    "class": "job fields",
+    "native_name": "job_id, user, account, partition, qos, wallclock_req, nodes_req, processors_req, gpus_req, mem_req, submit_time, start_time, end_time, run_time, state, name, work_dir, submit_line",
+    "unit": "seconds / MB",
+    "notes": "no power fields"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "no node lists",
+  "events_alarms_faults": "job state",
+  "linked_workload_weather": "workload only",
+  "quality_problems": "",
+  "status": "Confirmed",
+  "verification": "Downloaded READ_ME.txt dictionary and HEAD of parquet file 2026-11-27",
+  "sample": "/home/user/samples/nrel-eagle-jobs/READ_ME.txt (dictionary only)",
+  "smallest_useful_subset": "whole parquet (253 MB) - read row groups by date",
+  "synthetic_model_value": "Long workload arrival trace to drive synthetic IT load.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nlr-genai-workload-power-profiles",
+  "name": "Dataset of Generative AI Workload Power Profiles (Kestrel)",
+  "operator_facility": "NLR ESIF, Kestrel GPU nodes",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooling",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8651"
+  ],
+  "doi": "",
+  "access_friction": "File on data.nlr.gov/system/files/312/1775845072-dataset.zip (503)",
+  "license_terms": "CC BY 4.0",
+  "format": "zip",
+  "total_size": "not stated",
+  "time_span": "not stated",
+  "sampling_interval": "5/10 Hz (0.2/0.1 s)",
+  "processing": "raw/instantaneous plus aggregated; also modelled whole-facility profiles (synthetic)",
+  "equipment_classes": [
+   {
+    "class": "GPU node",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "workload metadata (training/inference, LLM/image)",
+  "quality_problems": "facility-level profiles are model-generated (tier 4 part)",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8651 JSON-LD 2026-11-27; cites arXiv:2604.07345",
+  "sample": "",
+  "smallest_useful_subset": "whole zip",
+  "synthetic_model_value": "Sub-second AI training/inference power transients for synthesizing rack-level GPU load swings.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nrel-peregrine-energy",
+  "name": "Peregrine HPC Energy Research",
+  "operator_facility": "NREL ESIF, Peregrine",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Warm-water liquid cooling",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/8284"
+  ],
+  "doi": "",
+  "access_friction": "Files on data.nlr.gov/system/files/235/ (503); original data.nrel.gov/submissions/235 unreachable",
+  "license_terms": "CC BY 4.0",
+  "format": "JSON bz2",
+  "total_size": "not stated",
+  "time_span": "jobs before 2015-10; April 2015 full month",
+  "sampling_interval": "not stated",
+  "processing": "anonymized",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "job-linked power and performance metrics",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened OpenEI submission 8284 JSON-LD 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "1712695887-april2015.anon.json.bz2 (one full month)",
+  "synthetic_model_value": "Job-level power traces from an older warm-water HPC system.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nrel-rsf-measured-2011",
+  "name": "NREL RSF Measured Data 2011 (incl. Total Data Center kW)",
+  "operator_facility": "NREL Research Support Facility (office building with on-site data center), Golden CO",
+  "country": "USA",
+  "facility_type": "enterprise",
+  "cooling_architecture": "RSF data center (hot-aisle containment, outside-air economizer per NREL docs; not verified here)",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/358",
+   "https://data.openei.org/files/358/rsfmeasureddata2011.csv",
+   "https://data.openei.org/submissions/8146"
+  ],
+  "doi": "",
+  "access_friction": "none",
+  "license_terms": "CC BY 4.0",
+  "format": "CSV",
+  "total_size": "470,556 bytes",
+  "time_span": "2011-01-01 00:00 to 2011-12-31 23:00",
+  "sampling_interval": "1 h",
+  "processing": "aggregated (hourly)",
+  "equipment_classes": [
+   {
+    "class": "building sub-meter",
+    "count": "9 series"
+   }
+  ],
+  "points": [
+   {
+    "class": "data center power",
+    "native_name": "Total Data Center (kW)",
+    "unit": "kW",
+    "notes": "~92-102 kW"
+   },
+   {
+    "class": "cooling",
+    "native_name": "Total Cooling (kW)",
+    "unit": "kW",
+    "notes": "building-wide"
+   },
+   {
+    "class": "heating",
+    "native_name": "Total Heating (kW)",
+    "unit": "kW",
+    "notes": ""
+   },
+   {
+    "class": "mechanical",
+    "native_name": "Total Mechanical (kW)",
+    "unit": "kW",
+    "notes": ""
+   },
+   {
+    "class": "other",
+    "native_name": "Total Lighting (kW), Total Plug Loads (kW), Total Building (kW), PV (kW), Building Net (kW)",
+    "unit": "kW",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "room",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "companion RSF Weather Data 2011 (submission 359)",
+  "quality_problems": "first row blanks",
+  "status": "Confirmed",
+  "verification": "Downloaded full CSV, read header and rows 2026-11-27",
+  "sample": "/home/user/samples/nrel-rsf-2011/rsfmeasureddata2011.csv: Day of Week, Date and Time, Total Cooling (kW) ... Total Data Center (kW) ...; hourly 2011",
+  "smallest_useful_subset": "whole file (0.47 MB)",
+  "synthetic_model_value": "A year of hourly enterprise data center sub-meter load; coarse baseline shape only.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "alcf-polaris-gpu-node",
+  "name": "ALCF Public Data: POLARIS_GPU_NODE",
+  "operator_facility": "Argonne ALCF, Polaris (HPE Apollo 6500, 560 nodes x 4 A100)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated (air-cooled Apollo nodes per general knowledge; unverified)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://reports.alcf.anl.gov/data/",
+   "https://reports.alcf.anl.gov/data/polaris.html",
+   "https://reports.alcf.anl.gov/data/datadictionary/datadictionary_gpu_node.html",
+   "https://reports.alcf.anl.gov/data/ANL-ALCF-GPU-NODE-POLARIS_20230920_20231231.html",
+   "https://reports.alcf.anl.gov/data/data/login.html"
+  ],
+  "doi": "",
+  "access_friction": "Download button goes to reports.alcf.anl.gov/data/data/<file>.csv.gz which 302-redirects to login.html: a form asking First Name, Last Name, Email (required) and Comments before download. Not filled.",
+  "license_terms": "Must cite: 'This data was generated from resources of the Argonne Leadership Computing Facility, which is a DOE Office of Science User Facility supported under Contract DE-AC02-06CH11357.' No other terms stated.",
+  "format": "CSV (gzip)",
+  "total_size": "2023 file 24.4 GB uncompressed / 4.6 GB compressed; 2024 93.4 GB; 2025 78.7 GB; 2026 58.8 GB (uncompressed)",
+  "time_span": "2023-09-20 to 2026-11-16",
+  "sampling_interval": "not stated (sample timestamps sub-second precision)",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "GPU node",
+    "count": "unknown (~560)"
+   }
+  ],
+  "points": [
+   {
+    "class": "host",
+    "native_name": "HOST",
+    "unit": "",
+    "notes": "e.g. x3207c0s31b0n0 (HPE xname: cabinet x3207, chassis, slot, board, node)"
+   },
+   {
+    "class": "timestamp",
+    "native_name": "TIMESTAMP",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "GPU power",
+    "native_name": "GPU_POWER_USAGE_0..3, GPU_POWER_USAGE_AVG",
+    "unit": "Watts",
+    "notes": ""
+   },
+   {
+    "class": "GPU temp",
+    "native_name": "GPU_TEMPERATURE_0..3, GPU_TEMPERATURE_AVG",
+    "unit": "degrees Celsius",
+    "notes": ""
+   },
+   {
+    "class": "GPU util",
+    "native_name": "GPU_UTILIZATION_0..3/_AVG, GPU_MEM_UTILIZATION_0..3/_AVG",
+    "unit": "%",
+    "notes": ""
+   },
+   {
+    "class": "GPU memory",
+    "native_name": "GPU_MEMORY_ALLOCATION_KB_0..3/_AVG",
+    "unit": "KB",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "xname host encodes cabinet/chassis/slot -> rack roll-up",
+  "events_alarms_faults": "DIM_MACHINE_STATUS outages dataset (separate)",
+  "linked_workload_weather": "DIM_JOB_COMPOSITE job dataset for Polaris (separate)",
+  "quality_problems": "GPU power only (no node AC power)",
+  "status": "Probable",
+  "verification": "Opened catalog, Polaris page, data dictionary and file page 2026-11-27; download gated by contact-info form so no sample",
+  "sample": "",
+  "smallest_useful_subset": "ANL-ALCF-GPU-NODE-POLARIS_20230920_20231231.csv.gz (4.6 GB compressed) after form; contains >2 weeks for all nodes",
+  "synthetic_model_value": "Multi-year per-GPU power/temperature for a whole system with cabinet-coded hostnames; good for GPU-rack load profiles.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "alcf-mira-ras-events",
+  "name": "ALCF Public Data: Mira RAS_EVENT (incl. Coolant_Monitor, Fan, Temp_Sensor, power supply categories)",
+  "operator_facility": "Argonne ALCF, Mira (IBM Blue Gene/Q, 48 racks)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "BG/Q water-cooled racks (coolant monitors)",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://reports.alcf.anl.gov/data/mira.html",
+   "https://reports.alcf.anl.gov/data/datadictionary/datadictionary_ras_event.html"
+  ],
+  "doi": "",
+  "access_friction": "same contact-info form (name, email) before download",
+  "license_terms": "ALCF citation statement required",
+  "format": "CSV (gzip)",
+  "total_size": "not inspected",
+  "time_span": "2013-04-09 to 2020-12-31",
+  "sampling_interval": "event-based",
+  "processing": "raw event log",
+  "equipment_classes": [
+   {
+    "class": "rack/midplane components",
+    "count": "48 racks"
+   }
+  ],
+  "points": [
+   {
+    "class": "event",
+    "native_name": "RECID, MSG_ID, CATEGORY, COMPONENT, SEVERITY, EVENT_TIME, JOBID, BLOCK, LOCATION, SERIALNUMBER, CPU, COUNT, ...",
+    "unit": "",
+    "notes": "CATEGORY values include Coolant_Monitor, AC_TO_DC_PWR (bulk power supply), DC_TO_DC_PWR, Fan, Fan_Assembly, Temp_Sensor; LOCATION like R28-M1-S"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "LOCATION gives rack-midplane-board",
+  "events_alarms_faults": "RAS events FATAL/WARN/INFO with rack location",
+  "linked_workload_weather": "JOBID; Mira DIM_JOB_COMPOSITE and TASK_HISTORY job data",
+  "quality_problems": "events only, no continuous series",
+  "status": "Probable",
+  "verification": "Read RAS_EVENT data dictionary and Mira file list 2026-11-27; not downloaded (form)",
+  "sample": "",
+  "smallest_useful_subset": "one year file of RAS_EVENT filtered to CATEGORY in (Coolant_Monitor, AC_TO_DC_PWR, Fan, Temp_Sensor)",
+  "synthetic_model_value": "Real multi-year rack-located alarm/event log incl. coolant and power-supply faults for alarm-sequence synthesis.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "alcf-job-and-status-datasets",
+  "name": "ALCF Public Data: DIM_JOB_COMPOSITE / DIM_MACHINE_STATUS / TASK_HISTORY / THETA_HARDWARE_ERROR (Mira, Theta, ThetaGPU, Polaris, Aurora, Cooley, Intrepid)",
+  "operator_facility": "Argonne ALCF",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "various",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://reports.alcf.anl.gov/data/",
+   "https://reports.alcf.anl.gov/data/datadictionary/datadictionary_task_history.html",
+   "https://reports.alcf.anl.gov/data/datadictionary/datadictionary_dim_machine_status.html",
+   "https://reports.alcf.anl.gov/data/datadictionary/datadictionary_theta_hardware_error.html",
+   "https://reports.alcf.anl.gov/data/theta.html"
+  ],
+  "doi": "",
+  "access_friction": "contact-info form before download",
+  "license_terms": "ALCF citation statement required",
+  "format": "CSV (gzip)",
+  "total_size": "Mira TASK_HISTORY files 2.6-213 MB per year",
+  "time_span": "2008-2026 depending on machine",
+  "sampling_interval": "per job/task/outage/error",
+  "processing": "anonymized (GENID hashes)",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "task",
+    "native_name": "TASK_HISTORY: ID, CONTROLSYSTEM_TASKID, TASK_USER_GENID, LOCATION, EXECUTABLE_GENID, TIME_START, TIME_END, COBALT_JOBID, EXITSTATUS, MACHINE_NAME, ERRTEXT, SHAPEA-E, CORNER, ...",
+    "unit": "",
+    "notes": "Mira 'TH' files = TASK_HISTORY (job task records), NOT thermal/coolant monitoring"
+   },
+   {
+    "class": "outage",
+    "native_name": "DIM_MACHINE_STATUS: IS_ALL_MACHINE_DOWN(_UNSCHEDULED/_SCHEDULED), NUMBER_NODES_DOWN, START_TIMESTAMP, END_TIMESTAMP",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "hw error",
+    "native_name": "THETA_HARDWARE_ERROR: ERROR_CODE, ERROR_CATEGORY_STRING, ERROR_MESSAGE, COMPONENT_NAME, COMPONENT_TYPE_STRING, EVENT_TIMESTAMP, COBALT_JOBID ...",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "LOCATION / COMPONENT_NAME",
+  "events_alarms_faults": "outages, hardware errors",
+  "linked_workload_weather": "workload",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Read data dictionaries and file listings 2026-11-27; downloads gated by form",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Workload + outage + hardware-error context; no facility telemetry.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "alcf-theta-geopm",
+  "name": "ALCF Public Data: Theta GEOPM power-cap experiment traces",
+  "operator_facility": "Argonne ALCF, Theta (Cray XC40)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Cray XC40 (liquid/air hybrid; not stated)",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://reports.alcf.anl.gov/data/GEOPM.html",
+   "https://reports.alcf.anl.gov/data/datadictionary/datadictionary_geopm.html"
+  ],
+  "doi": "",
+  "access_friction": "contact-info form",
+  "license_terms": "ALCF citation statement required",
+  "format": "GEOPM trace/report files",
+  "total_size": "20 files 2.1-5.3 GB each",
+  "time_span": "2019-02-05 (single day experiments)",
+  "sampling_interval": "GEOPM trace interval (not stated)",
+  "processing": "raw experiment traces",
+  "equipment_classes": [
+   {
+    "class": "node package/DRAM",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "energy",
+    "native_name": "package-energy, dram-energy",
+    "unit": "joules",
+    "notes": "plus runtime, frequency"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "dgemm benchmark under power caps 125-215 W",
+  "quality_problems": "controlled benchmark, not operational",
+  "status": "Probable",
+  "verification": "Read GEOPM data dictionary page 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "one file",
+  "synthetic_model_value": "Power-capping response curves; marginal.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "mit-supercloud-dcc-v1",
+  "name": "MIT Supercloud Dataset (Datacenter Challenge v1, 202201)",
+  "operator_facility": "MIT Lincoln Laboratory Supercomputing Center, TX-GAIA / Supercloud (Holyoke MGHPCC)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated in dataset",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://dcc.mit.edu/",
+   "https://dcc.mit.edu/data/",
+   "https://mit-supercloud-dataset.s3.amazonaws.com/datacenter-challenge/202201/README.md",
+   "https://mit-supercloud-dataset.s3.amazonaws.com/datacenter-challenge/202201/LICENSE",
+   "https://mit-supercloud-dataset.s3.amazonaws.com/datacenter-challenge/202201/gpu/0000/10047800340911-r4858666-n830961.csv"
+  ],
+  "doi": "10.1109/HPEC49654.2021.9622850 (paper)",
+  "access_friction": "none; public S3 (--no-sign-request / HTTPS)",
+  "license_terms": "CC BY-NC-ND 4.0 (non-commercial, no derivatives)",
+  "format": "CSV",
+  "total_size": "~2 TB (node-data.csv 2.27 GB, slurm-log.csv 103 MB, per-job cpu/gpu CSVs)",
+  "time_span": "~2021 (sample GPU file epoch 1632719875 = 2021-09-27; node-data from 1614556501 = 2021-02-28)",
+  "sampling_interval": "GPU 100 ms (nvidia-smi); CPU 10 s (Slurm profiler); node 5 min",
+  "processing": "anonymized (job ids, hostnames, users)",
+  "equipment_classes": [
+   {
+    "class": "GPU (V100)",
+    "count": "unknown"
+   },
+   {
+    "class": "compute node",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "GPU power",
+    "native_name": "power_draw_W",
+    "unit": "W",
+    "notes": "also power_limit_W"
+   },
+   {
+    "class": "GPU temp",
+    "native_name": "temperature_gpu, temperature_memory",
+    "unit": "C",
+    "notes": ""
+   },
+   {
+    "class": "GPU util",
+    "native_name": "utilization_gpu_pct, utilization_memory_pct, memory_used_MiB, clocks_current_sm_MHz ...",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "node",
+    "native_name": "Node, Time, UserPIDCount, FSlatency, LoadAvg, MemoryFreeInactiveKB, LustreRPCTotals",
+    "unit": "",
+    "notes": "node-data.csv, 5 min"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "hostnames anonymized (r<id>-n<id>); no rack mapping",
+  "events_alarms_faults": "labelled DNN workloads; job exit codes",
+  "linked_workload_weather": "Slurm logs",
+  "quality_problems": "job-windowed per-job files, not continuous per node; no facility/rack data",
+  "status": "Confirmed",
+  "verification": "Read dcc.mit.edu pages, S3 README/LICENSE, listed gpu/ prefix, downloaded one 0.57 MB GPU CSV and head of node-data.csv 2026-11-27",
+  "sample": "/home/user/samples/mit-supercloud/gpu_sample.csv (nvidia-smi columns, 100 ms); node-data_head.csv",
+  "smallest_useful_subset": "node-data.csv (2.27 GB) gives continuous 5-min node load for months; GPU per-job files are job-windowed",
+  "synthetic_model_value": "High-rate GPU power transients for AI jobs; license NC-ND limits derivative use.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "mit-supercloud-dcc-v2-environmental",
+  "name": "MIT AI Systems Dataset: Environmental, Compute, and Workload Traces (DCC Version 2)",
+  "operator_facility": "MIT Lincoln Laboratory Supercomputing Center (TX-GAIA)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "unknown",
+  "tier": 2,
+  "access_mode": "request",
+  "urls": [
+   "https://dcc.mit.edu/",
+   "https://dcc.mit.edu/data/"
+  ],
+  "doi": "",
+  "access_friction": "Not released as of 2026-11-27: page says 'Coming soon (October 2026)'; will require a DocuSign data use agreement ('Signing is not yet available'). Contact mit-dcc@mit.edu",
+  "license_terms": "DUA (not yet published)",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "Opened dcc.mit.edu and /data/ 2026-11-27: v2 section says coming soon, DUA not available; HPEC 2026 paper listed",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "If released, would add environmental (rack temp/power) traces for a real AI cluster; recheck dcc.mit.edu.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "mit-supercloud-hpca22",
+  "name": "MIT Supercloud HPCA'22 GPU trace sample (dcgm, nvidia_smi)",
+  "operator_facility": "MIT LLSC TX-GAIA",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/README.md"
+  ],
+  "doi": "",
+  "access_friction": "none (public S3)",
+  "license_terms": "README terms: use only for the analysis outlined in the HPCA'22 paper; no extrapolation beyond it (restrictive)",
+  "format": "CSV",
+  "total_size": "nvidia_smi.csv 44.2 GB; dcgm.csv 14.5 MB; scheduler_data.csv 73 MB",
+  "time_span": "not stated",
+  "sampling_interval": "nvidia_smi 100 ms",
+  "processing": "anonymized",
+  "equipment_classes": [
+   {
+    "class": "GPU",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "GPU power/usage",
+    "native_name": "dcgm.csv per-GPU power consumption and resource usage (column names not inspected)",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "scheduler_data",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Read README and S3 key sizes 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "dcgm.csv (14.5 MB)",
+  "synthetic_model_value": "Use terms restrict synthetic model training; low value.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "llnl-last-power-provisioning",
+  "name": "LLNL LAST Power-Provisioning-Dataset (system-level power: Perlmutter, Cori, Summit/Sierra summaries; plus Marconi100, Lumi, Hawk)",
+  "operator_facility": "NERSC (Perlmutter, Cori), ORNL (Summit), LLNL (Sierra); also CINECA, CSC, HLRS",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated (Perlmutter/Cori: HPE Cray liquid cooled)",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://raw.githubusercontent.com/LLNL/LAST/main/README.md",
+   "https://github.com/LLNL/LAST.git",
+   "https://media.githubusercontent.com/media/LLNL/LAST/main/Power-Provisioning-Dataset/Perlmutter_power_60_sec.csv",
+   "https://media.githubusercontent.com/media/LLNL/LAST/main/Power-Provisioning-Dataset/Cori_power_30_sec.csv",
+   "https://media.githubusercontent.com/media/LLNL/LAST/main/Power-Provisioning-Dataset/Summit_power_summary.csv"
+  ],
+  "doi": "",
+  "access_friction": "none; Git LFS files via media.githubusercontent.com (github.com HTML returned 403 here but git clone and LFS media worked)",
+  "license_terms": "CC BY 4.0 (README); cite ICS 2025 paper 'A Global Perspective on Supercomputer Power Provisioning'",
+  "format": "CSV, 2 columns",
+  "total_size": "Perlmutter 10.9 MB; Cori 16.6 MB; Summit/Sierra summaries <1 KB",
+  "time_span": "Perlmutter 2023-01-01 08:00 to 2023-12-31 07:58 UTC; Cori starts 2022-06-01 (end not checked)",
+  "sampling_interval": "Perlmutter 60 s; Cori 30 s; Marconi100 60 s; Lumi 10 min; Hawk 15 min",
+  "processing": "raw system-level; Summit/Sierra quartiles only",
+  "equipment_classes": [
+   {
+    "class": "system power meter",
+    "count": "7 systems"
+   }
+  ],
+  "points": [
+   {
+    "class": "system power",
+    "native_name": "measured_kW",
+    "unit": "kW",
+    "notes": "Perlmutter 2.9-5952 kW mean 2721"
+   },
+   {
+    "class": "timestamp",
+    "native_name": "timestamp_secs",
+    "unit": "s (epoch)",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "none",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "none",
+  "quality_problems": "Perlmutter 499,205 rows (~95% of a year), 117 gaps >2 min; Hawk has ~1500 leading zeros",
+  "status": "Confirmed",
+  "verification": "Cloned repo tree, read README, downloaded Perlmutter full CSV and Cori head, Summit summary 2026-11-27",
+  "sample": "/home/user/samples/llnl-last-power-provisioning/perlmutter_2023-07-01_28.csv (timestamp_secs, measured_kW, 60 s, 4 weeks); cori_head3000.csv (30 s, 2022-06-01..02)",
+  "smallest_useful_subset": "Perlmutter_power_60_sec.csv (10.9 MB, full 2023)",
+  "synthetic_model_value": "Full year of 1-min whole-system power for a modern GPU supercomputer; good for total-hall load shape, ramps and maintenance dips.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "llnl-last-lassen-jobs",
+  "name": "LLNL LAST Lassen Supercomputer Job Dataset (IBM CSM)",
+  "operator_facility": "LLNL, Lassen (IBM AC922, ~795 nodes)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated (AC922 water-cooled per general knowledge)",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://raw.githubusercontent.com/LLNL/LAST/main/README.md",
+   "https://media.githubusercontent.com/media/LLNL/LAST/main/Lassen-Supercomputer-Job-Dataset/final_csm_allocation_node_history.csv",
+   "https://www.osti.gov/api/v1/records/2446528"
+  ],
+  "doi": "10.11579/2446528",
+  "access_friction": "none (Git LFS)",
+  "license_terms": "CC BY 4.0, LLNL-MI-861648",
+  "format": "CSV",
+  "total_size": "final_csm_allocation_node_history.csv 715 MB (+ allocation and step history)",
+  "time_span": "2018-08-22 to 2020-11-18 (OSTI title)",
+  "sampling_interval": "per job allocation per node",
+  "processing": "anonymized (hashed users)",
+  "equipment_classes": [
+   {
+    "class": "compute node",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "node energy",
+    "native_name": "energy",
+    "unit": "not stated (IBM CSM: joules)",
+    "notes": ""
+   },
+   {
+    "class": "GPU energy",
+    "native_name": "gpu_energy",
+    "unit": "not stated",
+    "notes": ""
+   },
+   {
+    "class": "power cap",
+    "native_name": "power_cap, power_shifting_ratio, power_cap_hit",
+    "unit": "W / %",
+    "notes": "sample values 3050, 100"
+   },
+   {
+    "class": "other",
+    "native_name": "allocation_id, node_name, shared, gpfs_read, gpfs_write, ib_tx, ib_rx, gpu_usage, cpu_usage, memory_usage_max",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "node_name lassenN (no rack map in dataset)",
+  "events_alarms_faults": "exit_status",
+  "linked_workload_weather": "job trace",
+  "quality_problems": "early rows show energy 0",
+  "status": "Confirmed",
+  "verification": "Read README headers and range-fetched first 200 rows of node history 2026-11-27",
+  "sample": "/home/user/samples/llnl-lassen-jobs/node_history_head200.csv",
+  "smallest_useful_subset": "node_history (715 MB) + allocation_history for job times",
+  "synthetic_model_value": "Per-job per-node energy for workload-to-energy mapping; no time series.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "ncsa-bluewaters-sedc-cabinet",
+  "name": "Blue Waters System Monitoring Data Set: System Environment Data Collections (SEDC cabinet/chassis)",
+  "operator_facility": "NCSA, Blue Waters (Cray XE6/XK7, 288 cabinets), National Petascale Computing Facility, Urbana IL",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Cray XE/XK cabinets with vertical blower (7.5 HP fan) and Liebert XDP refrigerant/coolant units circulating coolant through cabinets (per page)",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://bluewaters.ncsa.illinois.edu/data-sets"
+  ],
+  "doi": "",
+  "access_friction": "Globus only: collection 'Blue Waters System Monitoring Data Set' (app.globus.org origin_id 854c1a5c-fa9f-4df4-a71c-407a33e44da0). Requires Globus login (institutional or new Globus account). No HTTPS file links on page.",
+  "license_terms": "not stated (data 'publicly available for viewing and downloading', anonymized)",
+  "format": "CSV (4 file types: L1_ENV_DATA, L1_XT5_STATUS, L1_XT5_TEMPS, L1_XT5_VOLTS)",
+  "total_size": "not stated",
+  "time_span": "not stated on page (Blue Waters operated 2012-2021)",
+  "sampling_interval": "not stated",
+  "processing": "raw (anonymized)",
+  "equipment_classes": [
+   {
+    "class": "cabinet (rack) L1 controller",
+    "count": "~288"
+   },
+   {
+    "class": "cabinet rectifier/power supply (VALERE)",
+    "count": "7 per cabinet"
+   },
+   {
+    "class": "cabinet blower fan",
+    "count": "1 per cabinet"
+   },
+   {
+    "class": "XDP cooling unit",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "cabinet power",
+    "native_name": "CAB_KILOWATTS / L1_P_XT5_CABKILOWATTS",
+    "unit": "kW",
+    "notes": "total DC power of cabinet excl. cooling fan"
+   },
+   {
+    "class": "rack inlet temp",
+    "native_name": "INLET_TEMP / L1_T_XT5_INLETTEMP",
+    "unit": "C",
+    "notes": "incoming air at bottom of cabinet; cabinet shuts down at 32 C"
+   },
+   {
+    "class": "cooling unit air temp",
+    "native_name": "XDP_AIRTEMP / L1_T_XT5_XDPAIRTEMP, L1_T_XT5_XDPSTARTTEMP",
+    "unit": "C",
+    "notes": "measured above each cabinet"
+   },
+   {
+    "class": "fan speed",
+    "native_name": "FANSPEED / L1_S_XT5_FANSPEED, L1_S_XT5_FANMODE, L1_S_XT5_VFD_REG",
+    "unit": "(max 75)",
+    "notes": "7.5 HP blower"
+   },
+   {
+    "class": "controller temp",
+    "native_name": "PCB_TEMP / L1_T_XT5_PCBTEMP",
+    "unit": "C",
+    "notes": ""
+   },
+   {
+    "class": "rectifier voltage/current",
+    "native_name": "L1_V_XT5_VALERE_SH{0-2}_SL{0-2}, L1_I_XT5_VALERE_SH{0-2}_SL{0-2}",
+    "unit": "not stated (V, A)",
+    "notes": "per power supply slot"
+   },
+   {
+    "class": "rectifier FET temps",
+    "native_name": "L1_T_XT5_VALERE_FET_SH*_SL*",
+    "unit": "C",
+    "notes": ""
+   },
+   {
+    "class": "rail voltages",
+    "native_name": "L1_V_XT5_PCB5VA, PCB5VB, PCB3V, PCB2V",
+    "unit": "V",
+    "notes": ""
+   },
+   {
+    "class": "status/alarms",
+    "native_name": "L1_H_XT5_PWRSTATUS, L1_H_XT5_CABHEALTH, L1_S_XT5_DOORSTAT, L1_H_XT5_CAGE{0-2}VRMSTAT, L1_H_XT5_VALERE_SH*_SL*, L1_S_XT5_VALERE_SHAREFAULTS, L1_H_XT5_XDPALARM",
+    "unit": "",
+    "notes": "health, door, VRM, XDP alarm"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "service_id = cabinet/chassis id (Cray cname); 288 cabinets in grid",
+  "events_alarms_faults": "XDP alarm, cabinet health, power status, door status; syslogs in separate data type",
+  "linked_workload_weather": "Torque resource manager logs, LDMS node metrics, Darshan in same collection",
+  "quality_problems": "page notes full parameter definitions not available",
+  "status": "Probable",
+  "verification": "Opened bluewaters.ncsa.illinois.edu/data-sets and read SEDC field lists and parameter definitions 2026-11-27; files not inspected (Globus login)",
+  "sample": "",
+  "smallest_useful_subset": "L1_ENV_DATA files for one month in summer (via Globus); size unknown",
+  "synthetic_model_value": "Rare public cabinet-level power + inlet temperature + cooling-unit air temp + fan speed + rectifier V/I + alarms for 288 racks: directly maps to rack PDU and in-row cooling points.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "ncsa-bluewaters-ldms-node",
+  "name": "Blue Waters System Monitoring Data Set: Cray system sampler (LDMS) node metrics, MSR, syslogs, Torque",
+  "operator_facility": "NCSA Blue Waters",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "as above",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://bluewaters.ncsa.illinois.edu/data-sets"
+  ],
+  "doi": "",
+  "access_friction": "Globus only (same collection)",
+  "license_terms": "not stated",
+  "format": "CSV with HEADER.<date range> files",
+  "total_size": "not stated",
+  "time_span": "not stated",
+  "sampling_interval": "not stated",
+  "processing": "raw counters, anonymized",
+  "equipment_classes": [
+   {
+    "class": "compute/service node",
+    "count": "~27,000"
+   }
+  ],
+  "points": [
+   {
+    "class": "GPU power",
+    "native_name": "Tesla_K20X.gpu_power_usage",
+    "unit": "milliwatts",
+    "notes": "XK nodes"
+   },
+   {
+    "class": "GPU power limit",
+    "native_name": "Tesla_K20X.gpu_power_limit",
+    "unit": "milliwatts",
+    "notes": ""
+   },
+   {
+    "class": "GPU temp",
+    "native_name": "Tesla_K20X.gpu_temp",
+    "unit": "Celsius",
+    "notes": ""
+   },
+   {
+    "class": "GPU state",
+    "native_name": "Tesla_K20X.gpu_pstate",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "node load/mem/net",
+    "native_name": "loadavg_*, current_freemem, RDMA_*, SMSG_*, ipogif0_*",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "ids",
+    "native_name": "#Time, Time_usec, CompId",
+    "unit": "epoch GMT",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "CompId node id (maps to cabinet via Cray naming)",
+  "events_alarms_faults": "syslogs, GPU DBE counters",
+  "linked_workload_weather": "Torque logs",
+  "quality_problems": "header changes over time",
+  "status": "Probable",
+  "verification": "Read field definitions on data-sets page 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "one day of sampler CSVs via Globus",
+  "synthetic_model_value": "Node-level counters and GPU power to pair with cabinet SEDC power.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "lanl-trinity-open-science-sedc",
+  "name": "LANL Trinity Open Science Environmental Sensors Data (SEDC)",
+  "operator_facility": "LANL, Trinity (Cray XC40)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Cray XC40 liquid/air (water flow sensors per description)",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://www.lanl.gov/engage/organizations/aldsct/hpc/usrc/data"
+  ],
+  "doi": "",
+  "access_friction": "FTP only: ftp://hpc-ftp.lanl.gov/data/operational/trinity_open_science_SEDC.tar.gz. FTP (port 21) not reachable through this session's 443-only proxy; https://hpc-ftp.lanl.gov resets TLS. Old usrc.lanl.gov pages 404.",
+  "license_terms": "Cite 'Los Alamos National Laboratory, Ultrascale Systems Research Center (USRC) Data Sources'; LA-UR-17-24849",
+  "format": "tar.gz (README inside)",
+  "total_size": "not stated",
+  "time_span": "2016-02-09 to 2016-02-18",
+  "sampling_interval": "not stated",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "cabinet/blade SEDC sensors",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "SEDC sensors",
+    "native_name": "not seen",
+    "unit": "",
+    "notes": "description: voltage, temperature, fan speeds, water flow information"
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "only 9 days (< 2 weeks)",
+  "status": "Probable",
+  "verification": "Read LANL USRC data page entry 2026-11-27; file not reachable (FTP)",
+  "sample": "",
+  "smallest_useful_subset": "whole tarball (9 days)",
+  "synthetic_model_value": "Cabinet environmental sensors incl. water flow and fan speed; short span limits seasonal use.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "lanl-atlas-traces",
+  "name": "ATLAS: Analysis of Traces from Los Alamos Supercomputers (CMU PDL)",
+  "operator_facility": "LANL clusters (Mustang, Trinity) + others, hosted by CMU PDL",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "n/a",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://www.lanl.gov/engage/organizations/aldsct/hpc/usrc/data",
+   "https://www.pdl.cmu.edu/ATLAS/"
+  ],
+  "doi": "",
+  "access_friction": "not checked beyond overview",
+  "license_terms": "not stated on overview",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "per job",
+  "processing": "anonymized",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "workload traces",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened LANL USRC page and CMU PDL ATLAS overview 2026-11-27 (describes job scheduler workload traces)",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Workload arrival traces only.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "fresco-purdue-tacc",
+  "name": "FRESCO multi-institutional HPC job dataset (Purdue Anvil/Conte, TACC Stampede, UIUC)",
+  "operator_facility": "Purdue RCAC, TACC, UIUC",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "n/a",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://www.frescodata.xyz/"
+  ],
+  "doi": "",
+  "access_friction": "Bulk download page; some partitions withheld until 2026-12-12 for IEEE Global Student Challenge",
+  "license_terms": "not stated on home page",
+  "format": "",
+  "total_size": "",
+  "time_span": "75 months (per search summary, not verified)",
+  "sampling_interval": "job-level time series (XDMoD)",
+  "processing": "anonymized",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "job failures",
+  "linked_workload_weather": "workload",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened frescodata.xyz home 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Job resource-use and failure data; no power/cooling.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "ornl-exadigit-raps-lcopt",
+  "name": "ExaDigiT (RAPS power simulator + Modelica cooling models) and LC-Opt liquid-cooling RL benchmark (Frontier digital twin)",
+  "operator_facility": "ORNL (models of Frontier, Summit, Lassen, Marconi100 etc.)",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "Modelica models from cooling towers to CDUs/cabinets/blade groups (Frontier)",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://www.osti.gov/api/v1/records/code-127899",
+   "https://code.ornl.gov/exadigit/raps",
+   "https://raw.githubusercontent.com/ExaDigiT/RAPS/main/README.md",
+   "https://www.osti.gov/api/v1/records/3363908"
+  ],
+  "doi": "10.11578/dc.20240627.4",
+  "access_friction": "none (open source, GitHub mirror ExaDigiT/RAPS); cooling FMUs from code.ornl.gov/exadigit/POWER9CSM",
+  "license_terms": "Apache License 2.0; MIT License (OSTI)",
+  "format": "Python, Modelica/FMU",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "simulated",
+  "equipment_classes": [
+   {
+    "class": "cooling tower, CDU, cabinet loop models",
+    "count": "model"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "rack",
+  "topology": "Frontier cooling plant topology in models",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "replays public job traces (Marconi100, Adastra, Lassen, MIT Supercloud, Frontier SWF)",
+  "quality_problems": "simulated; README states Frontier telemetry itself is not public",
+  "status": "Probable",
+  "verification": "Read OSTI software record, RAPS README, LC-Opt OSTI abstract 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Physics-based cooling-loop and power-conversion models to generate consistent CDU/cooling-tower points from IT load.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "lbnl-fdd-datasets",
+  "name": "LBNL Fault Detection and Diagnostics Datasets (RTU, AHU, VAV, FCU, chiller plant, boiler plant)",
+  "operator_facility": "LBNL with PNNL, NREL, ORNL, Drexel (non-DC commercial buildings)",
+  "country": "USA",
+  "facility_type": "other",
+  "cooling_architecture": "commercial HVAC (chiller plant etc.)",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://data.openei.org/submissions/5763",
+   "https://www.sandia.gov/raiice/2026/09/29/lbnl-fdd-data-sets-chiller-plant/"
+  ],
+  "doi": "",
+  "access_friction": "none (fdddata.lbl.gov zips, data.openei.org files)",
+  "license_terms": "CC BY 4.0",
+  "format": "CSV + PDF inventory + Brick TTL",
+  "total_size": "not checked",
+  "time_span": "varies",
+  "sampling_interval": "varies",
+  "processing": "simulated + lab + field measurements, labeled faults",
+  "equipment_classes": [
+   {
+    "class": "chiller plant, AHU, FCU, RTU, VAV, boiler",
+    "count": "7 system types"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "other",
+  "topology": "Brick schema TTL",
+  "events_alarms_faults": "ground-truth fault labels by period and severity",
+  "linked_workload_weather": "",
+  "quality_problems": "not data center",
+  "status": "Probable",
+  "verification": "Read OpenEI 5763 JSON-LD and RAIICE listing 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "chiller plant dataset zip",
+  "synthetic_model_value": "Labeled fault behavior for chiller/AHU/FCU analogs of CRAH/chilled-water points with Brick models.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "nersc-omni",
+  "name": "NERSC OMNI facility + systems telemetry (Cori/Perlmutter, Wang Hall cooling towers)",
+  "operator_facility": "NERSC / LBNL Shyh Wang Hall",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "chiller-less; wet cooling towers + liquid-cooled systems",
+  "tier": 1,
+  "access_mode": "request",
+  "urls": [],
+  "doi": "",
+  "access_friction": "No public release found. Only derived public data: system-level Perlmutter/Cori kW in LLNL LAST (see llnl-last-power-provisioning).",
+  "license_terms": "",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "facility",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "Web search for OMNI public dataset (results only NERSC/LBNL papers and slides); OSTI queries 'NERSC power dataset', 'Perlmutter telemetry dataset', 'Cori power data' returned no datasets, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Would be tier 1 if released; contact NERSC energy-efficiency team.",
+  "channel": "us-labs"
+ },
+ {
+  "id": "ncar-nwsc-facility",
+  "name": "NCAR-Wyoming Supercomputing Center facility energy/cooling monitoring",
+  "operator_facility": "NCAR NWSC, Cheyenne WY",
+  "country": "USA",
+  "facility_type": "HPC",
+  "cooling_architecture": "evaporative / cooling towers with economization (design docs)",
+  "tier": 3,
+  "access_mode": "request",
+  "urls": [],
+  "doi": "",
+  "access_friction": "No public dataset found; opensky.ucar.edu record behind Cloudflare challenge",
+  "license_terms": "",
+  "format": "",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "15 min (per OpenSky SIParCS record summary in search results; not opened)",
+  "processing": "",
+  "equipment_classes": [],
+  "points": [],
+  "finest_granularity": "facility",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "Web search + attempted opensky.ucar.edu/islandora/object/siparcs:140 (Cloudflare turnstile) 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Unknown.",
+  "channel": "us-labs"
+ }
+]

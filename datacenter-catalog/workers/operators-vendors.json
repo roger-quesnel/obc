@@ -1,0 +1,935 @@
+[
+ {
+  "id": "wikimedia-thanos-pdus",
+  "name": "Wikimedia Foundation rack PDU metrics (Server Technology Sentry4 + PRO4X via snmp_exporter) in public Grafana/Thanos",
+  "operator_facility": "Wikimedia Foundation; colo cages eqiad (Equinix Ashburn), codfw (CyrusOne Carrollton), esams (Amsterdam), ulsfo (San Francisco), eqsin (Singapore), drmrs (Marseille), magru (Sao Paulo)",
+  "country": "US, NL, SG, FR, BR",
+  "facility_type": "colo",
+  "cooling_architecture": "not stated (colocation provider rooms)",
+  "tier": 1,
+  "access_mode": "API",
+  "urls": [
+   "https://grafana.wikimedia.org/d/cq0ZowkZz/pdus",
+   "https://grafana.wikimedia.org/api/dashboards/uid/cq0ZowkZz",
+   "https://grafana.wikimedia.org/api/datasources/uid/000000026",
+   "https://grafana.wikimedia.org/api/datasources/proxy/uid/000000026/api/v1/label/__name__/values",
+   "https://grafana.wikimedia.org/api/datasources/proxy/uid/000000026/api/v1/query",
+   "https://grafana.wikimedia.org/api/datasources/proxy/uid/000000026/api/v1/query_range",
+   "https://github.com/wikimedia/operations-puppet",
+   "https://phabricator.wikimedia.org/T214183",
+   "https://grafana.wikimedia.org/api/dashboards/uid/f64mmDzMz",
+   "https://raw.githubusercontent.com/wikimedia/operations-puppet/production/modules/prometheus/templates/snmp_exporter/generator.yml"
+  ],
+  "doi": "",
+  "access_friction": "Technically none: anonymous Grafana viewer; datasource proxy to Thanos (uid 000000026) answers read-only Prometheus API queries without auth. BUT the PDU dashboards are no longer public: cq0ZowkZz 'pdus' and 000000397 'site-power-usage' return 404, and the successor 'power-usage' dashboard f64mmDzMz (named in Phabricator T214183, 2020) returns 403 'Permissions needed: dashboards:read'. So the operator appears to have restricted the power dashboards while the shared datasource remains reachable; intent to publish PDU data is now unclear. Recommend contacting Wikimedia SRE/Observability (Phabricator) before any bulk extraction; only one small query was run here.",
+  "license_terms": "not stated for metrics (Grafana instance public by design; puppet config Apache-2.0 per SPDX header)",
+  "format": "Prometheus HTTP API JSON (instant/range vectors)",
+  "total_size": "~104 PDU instances (ps1/ps2-<rack>-<site>), ~1,450 series per Sentry4 instance (incl. config/metadata); outlet-state series 9,216",
+  "time_span": "rolling ~13 months (data present 2025-10-20, absent 2025-08-24; checked 2026-11-27); live",
+  "sampling_interval": "scrape interval not stated in dashboard (Grafana timeInterval 30s); range queries at any step; 5-min step used for sample",
+  "processing": "raw (native SNMP integer scaling preserved)",
+  "equipment_classes": [
+   {
+    "class": "rack PDU (Server Technology Sentry4, 3-phase, 2 towers/units per rack instance)",
+    "count": "~96 instances / 208 input cords (eqiad 108 cords, codfw 84, edge sites 4 each)"
+   },
+   {
+    "class": "rack PDU (Server Technology PRO4X, Raritan-style PDU2 MIB, magru)",
+    "count": "4"
+   }
+  ],
+  "points": [
+   {
+    "class": "input cord active power",
+    "native_name": "pdu_st4InputCordActivePower",
+    "unit": "W",
+    "notes": "labels st4UnitIndex, st4InputCordIndex; e.g. 3884"
+   },
+   {
+    "class": "input cord apparent power",
+    "native_name": "pdu_st4InputCordApparentPower",
+    "unit": "VA",
+    "notes": ""
+   },
+   {
+    "class": "input cord power factor",
+    "native_name": "pdu_st4InputCordPowerFactor",
+    "unit": "hundredths (98 = 0.98)",
+    "notes": ""
+   },
+   {
+    "class": "input cord energy",
+    "native_name": "pdu_st4InputCordEnergy",
+    "unit": "tenth kWh per Sentry4 MIB (e.g. 1535603)",
+    "notes": "cumulative counter"
+   },
+   {
+    "class": "phase current",
+    "native_name": "pdu_st4PhaseCurrent",
+    "unit": "hundredths A (673 = 6.73 A)",
+    "notes": "st4PhaseIndex 1-3"
+   },
+   {
+    "class": "phase voltage",
+    "native_name": "pdu_st4PhaseVoltage",
+    "unit": "tenths V (2049 = 204.9 V)",
+    "notes": "208 V 3-phase in US sites, ~236 V eqsin"
+   },
+   {
+    "class": "phase active power / PF / energy / crest factor",
+    "native_name": "pdu_st4PhaseActivePower, pdu_st4PhasePowerFactor, pdu_st4PhaseEnergy, pdu_st4PhaseApparentPower, pdu_st4PhaseCurrentCrestFactor, pdu_st4PhaseReactance, pdu_st4PhaseVoltageDeviation",
+    "unit": "W / hundredths / tenth kWh / VA / tenths",
+    "notes": ""
+   },
+   {
+    "class": "line current",
+    "native_name": "pdu_st4LineCurrent",
+    "unit": "hundredths A",
+    "notes": "st4LineIndex 1-3"
+   },
+   {
+    "class": "branch (breaker) current",
+    "native_name": "pdu_st4BranchCurrent",
+    "unit": "hundredths A",
+    "notes": "st4BranchIndex; also pdu_st4BranchCurrentUtilized, pdu_st4BranchCurrentCapacity, pdu_st4BranchState/Status"
+   },
+   {
+    "class": "outlet state",
+    "native_name": "pdu_st4OutletState",
+    "unit": "enum (Sentry4 st4OutletState)",
+    "notes": "per outlet (st4OutletIndex); no per-outlet current/power on these Sentry4 units (st4OutletMonitorTable walked but no outlet current metric present)"
+   },
+   {
+    "class": "PDU temp probe",
+    "native_name": "pdu_st4TempSensorValue",
+    "unit": "tenths deg C (399 = 39.9); -410 = no probe",
+    "notes": "st4TempSensorIndex 1-2 per unit; many racks report -410"
+   },
+   {
+    "class": "PDU humidity probe",
+    "native_name": "pdu_st4HumidSensorValue",
+    "unit": "%RH; -1 = no probe",
+    "notes": ""
+   },
+   {
+    "class": "status/thresholds",
+    "native_name": "pdu_st4InputCordStatus, pdu_st4PhaseVoltageStatus, pdu_st4OcpStatus, pdu_st4InputCordOutOfBalance, pdu_st4InputCordPowerUtilized, ...",
+    "unit": "enum / tenths %",
+    "notes": "alarm-state proxies"
+   },
+   {
+    "class": "PRO4X inlet sensors",
+    "native_name": "pdu_measurementsInletSensorValue{sensorType=rmsCurrent|rmsVoltage|activePower|apparentPower|reactivePower|powerFactor|displacementPowerFactor|activeEnergy|apparentEnergy|frequency|crestFactor|currentThd|voltageThd|peakCurrent|phaseAngle}",
+    "unit": "raw integer, scale via pdu_inletSensorDecimalDigits / pdu_inletSensorUnits",
+    "notes": "magru only"
+   },
+   {
+    "class": "PRO4X OCP (breaker) sensors",
+    "native_name": "pdu_measurementsOverCurrentProtectorSensorValue{sensorType=rmsCurrent|peakCurrent|trip}",
+    "unit": "raw",
+    "notes": "12 per type"
+   },
+   {
+    "class": "PRO4X outlet sensors",
+    "native_name": "pdu_measurementsOutletSensorValue{sensorType=onOff}",
+    "unit": "state",
+    "notes": "only onOff exposed (192 outlets); no per-outlet current"
+   }
+  ],
+  "finest_granularity": "branch",
+  "topology": "instance name encodes rack and site: ps1-<rack>-<site>.mgmt.<site>.wmnet (e.g. ps1-c6-eqiad = rack C6); labels site, row; st4UnitIndex = tower (A/B), st4InputCordIndex, st4PhaseIndex, st4BranchIndex, st4OutletIndex. Netbox (rack->host mapping) is not public. Target generation from netbox-hiera in modules/prometheus/manifests/pdu_config_netbox.pp. Recording rule instance_row:pdu_st4InputCordActivePower:sum gives per-rack-PDU total W with row label (e.g. ulsfo row '103.02.22').",
+  "events_alarms_faults": "status/state enums per cord/phase/branch/OCP/outlet; PRO4X 'trip' sensor; no maintenance log",
+  "linked_workload_weather": "Same Thanos holds per-host IPMI power/inlet/exhaust temps and node_exporter workload metrics for the same sites (see wikimedia-thanos-ipmi), but host-to-rack mapping not public",
+  "quality_problems": "Native integer scaling (hundredths A, tenths V, tenths C); absent probes report -410/-1; dashboards themselves removed; ~13-month retention only; no per-outlet metering on Sentry4 units; Thanos may serve downsampled data for older ranges.",
+  "status": "Confirmed",
+  "verification": "2026-11-27: /api/search (1174 dashboards, no PDU dashboard; cq0ZowkZz and 000000397 return 404 'Dashboard not found'); listed metric names via datasource proxy; counted series by site; inspected labels; ran one query_range for one rack PDU; read puppet generator.yml + pdu_config_netbox.pp (blobless git clone of github.com/wikimedia/operations-puppet, HEAD 195398a0). Phabricator T214183 (opened) documents history: LibreNMS->Graphite (2019) then Prometheus snmp_exporter (T148541) and dashboard f64mmDzMz 'global overview, top power-hungry racks, drilldown per site' (now 403).",
+  "sample": "/home/user/samples/wikimedia-pdus/ps1-c6-eqiad_2wk_5min.csv.gz (857 KB): columns timestamp_utc,metric,labels,value; 52 series x 4032 steps (5 min) 2026-11-11T00:00Z..2026-11-25T00:00Z; metrics InputCordActive/ApparentPower (W ~3800-3900 per tower), InputCordPowerFactor (98), InputCordEnergy, Phase Current/Voltage/ActivePower/PowerFactor, LineCurrent, BranchCurrent (~6-7 A), Temp (-410, no probe at this rack), Humid (-1).",
+  "smallest_useful_subset": "curl -G https://grafana.wikimedia.org/api/datasources/proxy/uid/000000026/api/v1/query_range --data-urlencode 'query={instance=\"ps1-c6-eqiad.mgmt.eqiad.wmnet\",__name__=~\"pdu_st4(InputCordActivePower|InputCordApparentPower|InputCordPowerFactor|InputCordEnergy|PhaseCurrent|PhaseVoltage|PhaseActivePower|PhasePowerFactor|BranchCurrent|LineCurrent|TempSensorValue|HumidSensorValue)\"}' --data-urlencode start=<t0> --data-urlencode end=<t0+14d> --data-urlencode step=300  (~4 MB JSON per rack per 2 weeks). For temp probes pick a codfw rack (e.g. ps1-b5-codfw shows 39.9 C). Season: up to ~13 months back.",
+  "synthetic_model_value": "Best public real rack-PDU source found: ~100 3-phase PDUs with cord/phase/line/branch current, voltage, kW, kVA, PF, kWh and some temp/RH probes across 7 sites, live plus ~1 year history, directly mappable to a Haystack PDU->phase->branch hierarchy (outlet level only as on/off state).",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "wikimedia-thanos-ipmi",
+  "name": "Wikimedia Foundation per-server IPMI power, inlet/exhaust temperature and fan metrics (public Grafana/Thanos)",
+  "operator_facility": "Wikimedia Foundation; eqiad, codfw, esams, ulsfo, eqsin, drmrs, magru",
+  "country": "US, NL, SG, FR, BR",
+  "facility_type": "colo",
+  "cooling_architecture": "not stated",
+  "tier": 2,
+  "access_mode": "API",
+  "urls": [
+   "https://grafana.wikimedia.org/d/ZA1I-IB4z/ipmi-sensor-state",
+   "https://grafana.wikimedia.org/api/dashboards/uid/ZA1I-IB4z",
+   "https://grafana.wikimedia.org/api/dashboards/uid/rb853X_4z",
+   "https://grafana.wikimedia.org/api/dashboards/uid/000000597",
+   "https://grafana.wikimedia.org/api/datasources/proxy/uid/000000026/api/v1/query"
+  ],
+  "doi": "",
+  "access_friction": "None (anonymous Grafana datasource proxy to Thanos, read-only).",
+  "license_terms": "not stated",
+  "format": "Prometheus HTTP API JSON",
+  "total_size": "2,116 hosts with ipmi_dcmi_power_consumption_watts; 12,639 ipmi_temperature_celsius series (1,744 'Inlet Temp', 1,697 'Exhaust Temp')",
+  "time_span": "rolling ~13 months (2,115 hosts present at 2025-10-20)",
+  "sampling_interval": "not stated; arbitrary query step",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "servers (Dell/Supermicro BMC via ipmi_exporter)",
+    "count": "2116"
+   }
+  ],
+  "points": [
+   {
+    "class": "server power",
+    "native_name": "ipmi_dcmi_power_consumption_watts",
+    "unit": "W",
+    "notes": "labels cluster, instance (host:9290), site"
+   },
+   {
+    "class": "server inlet/exhaust/CPU temps",
+    "native_name": "ipmi_temperature_celsius{name='Inlet Temp'|'Exhaust Temp'|'Temp'|...}",
+    "unit": "deg C",
+    "notes": "Inlet Temp ~ rack inlet air proxy"
+   },
+   {
+    "class": "fan speed",
+    "native_name": "ipmi_fan_speed_rpm",
+    "unit": "rpm",
+    "notes": ""
+   },
+   {
+    "class": "sensor state",
+    "native_name": "ipmi_sensor_state",
+    "unit": "0/1/2",
+    "notes": "alarm-like"
+   },
+   {
+    "class": "CPU package temp",
+    "native_name": "node_hwmon_temp_celsius",
+    "unit": "deg C",
+    "notes": "node_exporter"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "site and cluster labels only; no rack label on host series; rack mapping lives in private Netbox",
+  "events_alarms_faults": "ipmi_sensor_state",
+  "linked_workload_weather": "node_exporter CPU/network workload in same Thanos",
+  "quality_problems": "No host->rack/PDU mapping publicly available, so roll-up to the PDU series requires inference",
+  "status": "Confirmed",
+  "verification": "2026-11-27: read dashboard JSON (IPMI Sensor State, Power Consumption in Cache Text/Upload, cdanis thermal health); ran count/topk instant queries for metric labels and sensor names; checked retention at 2025-10-20.",
+  "sample": "",
+  "smallest_useful_subset": "query_range ipmi_dcmi_power_consumption_watts{site=\"eqiad\",cluster=\"cache_text\"} and ipmi_temperature_celsius{site=\"eqiad\",cluster=\"cache_text\",name=~\"Inlet Temp|Exhaust Temp\"} over 14 d, step 300 (a few MB)",
+  "synthetic_model_value": "Real server-level power and inlet/exhaust air temps at the same sites as the PDU series; useful for IT-load-to-PDU and thermal coupling, though rack attribution must be inferred.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "osm-grafana-apc-pdus",
+  "name": "OpenStreetMap Foundation operations: APC rack PDU metrics (rPDU2 MIB via snmp_exporter) in public Grafana",
+  "operator_facility": "OpenStreetMap Foundation; Amsterdam and Dublin hosting sites",
+  "country": "NL, IE",
+  "facility_type": "colo",
+  "cooling_architecture": "not stated",
+  "tier": 1,
+  "access_mode": "API",
+  "urls": [
+   "https://prometheus.openstreetmap.org/",
+   "https://prometheus.openstreetmap.org/api/search?limit=5000",
+   "https://prometheus.openstreetmap.org/api/datasources",
+   "https://prometheus.openstreetmap.org/api/dashboards/uid/BF2AdDUGz",
+   "https://prometheus.openstreetmap.org/api/dashboards/uid/lkrWmXtGz",
+   "https://prometheus.openstreetmap.org/api/datasources/proxy/uid/oCW3xcdMz/api/v1/query_range",
+   "https://github.com/openstreetmap/chef",
+   "https://raw.githubusercontent.com/openstreetmap/chef/master/roles/tabaluga.rb"
+  ],
+  "doi": "",
+  "access_friction": "None: Grafana anonymous Viewer role deliberately enabled ([auth.anonymous] enabled=true, org_role=Viewer in cookbooks/prometheus/templates/default/grafana.ini.erb); datasource proxy answers read-only Prometheus API queries. Raw Prometheus API path /api/v1 at host root is 404 (only via Grafana proxy).",
+  "license_terms": "not stated",
+  "format": "Prometheus HTTP API JSON",
+  "total_size": "4 SNMP targets (pdu1, pdu2 per site), each with 2 device indexes (daisy-chained/paired units); 104 value series in sample",
+  "time_span": "rolling ~1 year (present 2025-11-24; absent 2025-02-19); live",
+  "sampling_interval": "scrape interval not stated; 5-min step used",
+  "processing": "raw (APC native scaling)",
+  "equipment_classes": [
+   {
+    "class": "rack PDU (APC metered/switched, rPDU2 MIB)",
+    "count": "4 targets (8 device indexes)"
+   }
+  ],
+  "points": [
+   {
+    "class": "phase current",
+    "native_name": "rPDU2PhaseStatusCurrent",
+    "unit": "tenths A (dashboard divides by 10)",
+    "notes": "rPDU2PhaseStatusIndex"
+   },
+   {
+    "class": "phase voltage",
+    "native_name": "rPDU2PhaseStatusVoltage",
+    "unit": "V (e.g. 234)",
+    "notes": ""
+   },
+   {
+    "class": "phase power / apparent power / PF",
+    "native_name": "rPDU2PhaseStatusPower, rPDU2PhaseStatusApparentPower, rPDU2PhaseStatusPowerFactor",
+    "unit": "hundredths kW / hundredths kVA (dashboard x10 -> VA) / hundredths",
+    "notes": ""
+   },
+   {
+    "class": "bank (breaker) current",
+    "native_name": "rPDU2BankStatusCurrent",
+    "unit": "tenths A",
+    "notes": "rPDU2BankStatusIndex 1-4"
+   },
+   {
+    "class": "device power / energy",
+    "native_name": "rPDU2DeviceStatusPower, rPDU2DeviceStatusApparentPower, rPDU2DeviceStatusPowerFactor, rPDU2DeviceStatusEnergy",
+    "unit": "hundredths kW / hundredths kVA / hundredths / tenths kWh",
+    "notes": "Energy cumulative"
+   },
+   {
+    "class": "PDU temp/RH probe",
+    "native_name": "rPDU2SensorTempHumidityStatusTempC, rPDU2SensorTempHumidityStatusRelativeHumidity",
+    "unit": "tenths deg C (362 = 36.2) / %RH",
+    "notes": "2 probes per target"
+   },
+   {
+    "class": "load state / alarms",
+    "native_name": "rPDU2PhaseStatusLoadState, rPDU2BankStatusLoadState, rPDU2DeviceStatusLoadState, rPDU2DeviceStatusPowerSupplyAlarm",
+    "unit": "enum",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "branch",
+  "topology": "label site (amsterdam/dublin), instance pdu1/pdu2; host_location metric maps 29 servers to site; per-host IPMI power (ipmi_dcmi_power_consumption_watts) and node_hwmon power also present",
+  "events_alarms_faults": "LoadState enums; Alertmanager rules in chef cookbooks/prometheus/templates/default/alert_rules.yml.erb (not read)",
+  "linked_workload_weather": "node_exporter and service metrics (tile rendering, API DB) for the same hosts",
+  "quality_problems": "Very small fleet (2 racks per site); no per-outlet metering metrics; paired device indexes appear mirrored between pdu1/pdu2 (same Energy values swapped) - check duplication.",
+  "status": "Confirmed",
+  "verification": "2026-11-27: opened Grafana home (200), listed 52 dashboards, read Site Monitoring and Sensors dashboard JSON, listed metric names via proxy, inspected labels, checked retention, read chef roles/tabaluga.rb snmp targets and grafana.ini.erb anonymous settings, pulled 2-week range sample.",
+  "sample": "/home/user/samples/osm-pdus/osm_ams_dub_pdus_2wk_5min.csv.gz (1.5 MB): columns timestamp_utc,site,instance,metric,index,value; 104 series x 4033 steps, 5-min, 2026-11-11T00:00Z..2026-11-25T00:00Z; metrics rPDU2 Phase Current/Voltage/Power/ApparentPower/PowerFactor, BankStatusCurrent, DeviceStatus Power/ApparentPower/PowerFactor/Energy, TempC, RelativeHumidity.",
+  "smallest_useful_subset": "curl -G https://prometheus.openstreetmap.org/api/datasources/proxy/uid/oCW3xcdMz/api/v1/query_range --data-urlencode 'query={job=\"snmp\",module=\"apcups\",__name__=~\"rPDU2(PhaseStatus(Current|Voltage|Power|ApparentPower|PowerFactor)|BankStatusCurrent|DeviceStatus(Power|ApparentPower|PowerFactor|Energy)|SensorTempHumidityStatus(TempC|RelativeHumidity))\"}' start/end 14 d, step=300 (~7.8 MB JSON, 1.5 MB gz CSV)",
+  "synthetic_model_value": "Second independent real rack-PDU source (APC rPDU2 naming, single-phase banks) with in-rack temperature/RH probes; good for cross-vendor point naming and small-fleet validation.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "google-quarterly-pue",
+  "name": "Google data centers quarterly and TTM PUE by campus (2008-2026)",
+  "operator_facility": "Google, fleet and ~30 named campuses (e.g. Berkeley County SC, Bristow VA, Central Ohio, The Dalles OR)",
+  "country": "US, EU, Asia (multi)",
+  "facility_type": "hyperscale",
+  "cooling_architecture": "not stated per campus",
+  "tier": 3,
+  "access_mode": "dashboard",
+  "urls": [
+   "https://datacenters.google/efficiency/"
+  ],
+  "doi": "",
+  "access_friction": "None; HTML page with year/quarter tabs (no CSV link found)",
+  "license_terms": "not stated (Google site terms)",
+  "format": "HTML tables",
+  "total_size": "small (one page, ~650 KB HTML)",
+  "time_span": "2008 to 2026 Q2 (year tabs 2008..2026)",
+  "sampling_interval": "quarterly + trailing-twelve-month",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "facility (campus)",
+    "count": "~30 campuses + fleet"
+   }
+  ],
+  "points": [
+   {
+    "class": "PUE",
+    "native_name": "Quarterly PUE",
+    "unit": "ratio",
+    "notes": "e.g. 2026 Q1 fleet 1.08"
+   },
+   {
+    "class": "PUE",
+    "native_name": "Trailing twelve-month (TTM) PUE",
+    "unit": "ratio",
+    "notes": "fleet 1.09; campus TTM only with >=12 months data"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "campus list only",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "none",
+  "quality_problems": "Quarterly only; methodology note: continuous measurement, includes all overhead",
+  "status": "Confirmed",
+  "verification": "2026-11-27: fetched page, read 2026 Q1/Q2 fleet and campus quarterly/TTM PUE values in text.",
+  "sample": "",
+  "smallest_useful_subset": "Scrape the 2008-2026 tables from https://datacenters.google/efficiency/ (one page)",
+  "synthetic_model_value": "Long seasonal PUE envelope per climate/campus for sanity-checking facility-level synthetic overhead; no sub-hourly dynamics.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "opcore-scaleway-live-pue",
+  "name": "Opcore (ex-Scaleway Datacenter) live PUE/WUE dashboards for PAR2 (DC2), PAR3 (DC3), PAR5 (DC5)",
+  "operator_facility": "Opcore SAS (formerly Scaleway Datacenter / online.net); Paris-area DC2, DC3, DC5",
+  "country": "FR",
+  "facility_type": "colo",
+  "cooling_architecture": "DC2 chilled water; DC3 per Scaleway page (truncated); DC5 adiabatic/free cooling per Scaleway history (not re-verified)",
+  "tier": 3,
+  "access_mode": "dashboard",
+  "urls": [
+   "https://www.scaleway.com/en/environmental-leadership/",
+   "https://pue.dc5.opcore.eu/en/",
+   "https://pue.par5.opcore.com/en/",
+   "https://pue.par3.opcore.com/en/",
+   "https://pue.par2.opcore.com/en/"
+  ],
+  "doi": "",
+  "access_friction": "Old hosts pue.dc5.scaleway.com, pue.dc2.scaleway.com, pue.online.net are unreachable (proxy 502 connect_unreachable). Scaleway page links pue.dcN.opcore.eu which redirect to pue.parN.opcore.com. Page HTML loads data from ./config.json; all asset/config paths returned the HTML shell, then after ~12 requests the site returned 403 'You got banned permanently from this server.' to this session's egress IP. Data endpoint not inspected.",
+  "license_terms": "not stated",
+  "format": "HTML + Chart.js; JSON config (not retrieved)",
+  "total_size": "unknown",
+  "time_span": "page shows 'Historical Telemetry' with period buttons and 'Annualized TTM' banner; span unknown",
+  "sampling_interval": "page claims real-time readings ('Last reading' badge); interval unknown",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "facility",
+    "count": "3 sites"
+   }
+  ],
+  "points": [
+   {
+    "class": "PUE",
+    "native_name": "real-time metrics grid (names in config.json, not seen)",
+    "unit": "ratio",
+    "notes": "Scaleway 2024 annual: DC2 1.45, DC3 1.39, DC5 1.25 (PUE); historically page also showed outdoor temp/RH"
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "none",
+  "events_alarms_faults": "none",
+  "linked_workload_weather": "historically outdoor temperature/humidity alongside PUE (per search snippet of pue.online.net; not verified)",
+  "quality_problems": "Endpoint not inspected; anti-bot ban",
+  "status": "Probable",
+  "verification": "2026-11-27: Scaleway environmental page read (links + 2024 indicators); PAR2/3/5 dashboard HTML shells opened (200), config.json not retrievable; then banned (403).",
+  "sample": "",
+  "smallest_useful_subset": "From a normal browser, capture the config.json and history request made by https://pue.par5.opcore.com/en/ (one-year view) — do not script repeated requests (site bans).",
+  "synthetic_model_value": "Possibly the only public live facility-PUE time series from a colo with history; useful for facility overhead vs weather if the history endpoint is retrievable.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "meta-pue-wue-dashboards",
+  "name": "Meta (Facebook) Prineville / Forest City near-real-time PUE & WUE dashboards (2013-)",
+  "operator_facility": "Meta Platforms; Prineville OR, Forest City NC",
+  "country": "US",
+  "facility_type": "hyperscale",
+  "cooling_architecture": "direct evaporative / outside-air (per Meta historic OCP designs; not re-verified)",
+  "tier": 3,
+  "access_mode": "dashboard",
+  "urls": [
+   "https://datacenters.atmeta.com/",
+   "https://sustainability.atmeta.com/data-centers/",
+   "https://www.opencompute.org/blog/a-new-way-to-report-pue-and-wue",
+   "https://github.com/facebookarchive/pue-wue-dashboards"
+  ],
+  "doi": "",
+  "access_friction": "No dashboard link or PUE figures found on datacenters.atmeta.com or sustainability.atmeta.com (text search for PUE/WUE returned nothing); OCP blog returned 403 (site-side); github.com path returned 403 (account/session policy, not a network block; repo contents not checked via raw.githubusercontent.com because no file path is known).",
+  "license_terms": "not stated",
+  "format": "unknown",
+  "total_size": "unknown",
+  "time_span": "2013 launch per press (search snippets only)",
+  "sampling_interval": "near-real-time per 2013 press (not verified)",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "facility",
+    "count": "2"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "facility",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "historic dashboards reportedly showed outdoor temp/RH (press, not verified)",
+  "quality_problems": "Likely retired",
+  "status": "Unconfirmed",
+  "verification": "2026-11-27: opened Meta data center and sustainability pages (no PUE dashboard), OCP blog 403, GitHub repo 403 (session policy).",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Low unless an archived copy of the dashboard back-end data exists.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "netio-online-demo-devices",
+  "name": "NETIO public online-demo smart PDUs/sockets (PowerPDU 8QS/4C/4PS, PowerBOX, PowerCable, PowerDIN, NETIO 4/4All)",
+  "operator_facility": "NETIO Products a.s. (vendor demo devices on public IPs)",
+  "country": "CZ",
+  "facility_type": "lab",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "live endpoint",
+  "urls": [
+   "https://www.netio-products.com/en/glossary/online-demo"
+  ],
+  "doi": "",
+  "access_friction": "Vendor-published public demo devices; NOT connected to (brief forbids logging in to live devices). Vendor warns devices can be slow/unavailable due to robot load; configuration cannot be changed.",
+  "license_terms": "not stated",
+  "format": "per device: JSON or XML HTTP M2M API, SNMP v1/v3, Modbus/TCP, MQTT; NETIO Cloud via MQTTS/HTTPS",
+  "total_size": "n/a (live)",
+  "time_span": "live only",
+  "sampling_interval": "on request",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "small switched/metered PDU / smart socket",
+    "count": "12 demo devices listed"
+   }
+  ],
+  "points": [
+   {
+    "class": "outlet state/metering",
+    "native_name": "not inspected (vendor M2M JSON/XML API)",
+    "unit": "",
+    "notes": "Per-output metering exists on metered models per vendor (not verified here)"
+   }
+  ],
+  "finest_granularity": "outlet",
+  "topology": "none (desk demo devices)",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "Demo loads, not data-center equipment; Status Probable because not connected",
+  "status": "Probable",
+  "verification": "2026-11-27: read vendor demo page. Endpoints and vendor-published credentials: NETIO Cloud https://cloud.netio-products.com login demo@netio.eu / demodemo (MQTTS device link); PowerPDU 8QS http://powerpdu-8qs.netio-products.com web demo/demo, protocol JSON; PowerPDU 4C http://netio-4c.netio-products.com web 80, M2M 8080, HTTPS, web demo/demo, M2M read no password, write password demo, SNMP v3 write password demo; PowerDIN 4Pz http://powerdin-4pz.netio-products.com:22888/ JSON, demo/demo; PowerCable 2KZ http://powercable-2kz.netio-products.com JSON demo/demo; PowerCable 2PZ http://powercable-2pz.netio-products.com/ JSON demo/demo; PowerCable REST 101x http://pc-rest.netio-products.com:22888 JSON demo/demo; PowerPDU 4PS http://powerpdu-4ps.netio-products.com:22888 SNMP v1, web demo/demo; PowerBOX 3Px http://powerbox-3px.netio-products.com:22888 JSON demo/demo; PowerBOX 4Kx http://powerbox-4kx.netio-products.com/ XML, read no password, write netio/demo; PowerCable MQTT 101x (obsolete) http://pc-mqtt.netio-products.com:22888 MQTT via HiveMQ (AN40); PowerCable Modbus 101x (obsolete) http://pc-modbus.netio-products.com:22888 Modbus/TCP; NETIO 4All (obsolete) http://netio-4all.netio-products.com web 80/M2M 8080 no M2M password, SNMP v1 read-only; NETIO 4 (obsolete) http://netio-4.netio-products.com M2M write password demo, SNMP v1 read-only. No polling limit published. Note: these hosts are HTTP on non-443 ports, unreachable through this session's 443-only proxy anyway.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Reference for NETIO API payload shapes and point naming only; not facility telemetry.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "servertech-online-demo-pdus",
+  "name": "Server Technology (Legrand) online demo rack PDUs: PRO2 Switched, Switched POPS/PIPS, -48VDC, PRO4X Smart/Switched/POPS",
+  "operator_facility": "Server Technology Inc., Reno NV (vendor demo units)",
+  "country": "US",
+  "facility_type": "lab",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "live endpoint",
+  "urls": [
+   "https://www.servertech.com/products/product-demos",
+   "https://www.servertech.com/products/product-demos/48vdc_online_demo/",
+   "https://www.servertech.com/products/product-demos/pro2_switched_pdu_online_demo/",
+   "https://www.servertech.com/products/product-demos/switched_pops_pips_demo/",
+   "https://www.servertech.com/products/product-demos/pro4x_smart_pdu_online_demo/",
+   "https://www.servertech.com/products/product-demos/pro4x_switched_pdu_online_demo/",
+   "https://www.servertech.com/products/product-demos/pro4x_switched_pops_rack_pdu_online_demo/"
+  ],
+  "doi": "",
+  "access_friction": "Not connected (brief). Vendor-published credentials: -48VDC demo web IP 66.214.208.186 user admn / password admn (also Telnet); PRO2 Switched 1-phase 208V 60-outlet (STV-4501C) IP 66.214.208.191 admn/admn (web+telnet); PRO2 Switched POPS 3-phase delta 208V 120 outlets (primary + 3 expansion via STI Star-Linking) IP 66.214.208.190 admn/admn; Switched POPS/PIPS 3-phase 208V 48 outlets (CWG-24V5Z458A9 + CXG-24V5Z458A9) IP 66.214.208.180 admn/admn. PRO4X Smart / Switched (C4W36RA-2CBE2FE2) / Switched POPS demos are form-gated ('Complete this short form to receive instant access ... save the URL and login credentials'); form fields not visible in static HTML. PRO2 and POPS/PIPS pages are no longer linked from the current demo index. No polling limits published.",
+  "license_terms": "not stated",
+  "format": "web UI, Telnet/SSH CLI, SNMP (Sentry3/Sentry4 MIBs), JSON API on PRO2/PRO4X (vendor docs, not verified)",
+  "total_size": "n/a",
+  "time_span": "live only",
+  "sampling_interval": "on request",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack PDU",
+    "count": "4 open demos + 3 form-gated"
+   }
+  ],
+  "points": [
+   {
+    "class": "per-outlet power (POPS)",
+    "native_name": "not inspected",
+    "unit": "",
+    "notes": "vendor: 'POPS technology - highly accurate, outlet-level power monitoring'; -48VDC: '16 individual outlet current meters'; optional temp/humidity probes"
+   }
+  ],
+  "finest_granularity": "outlet",
+  "topology": "linked primary/expansion units under one IP",
+  "events_alarms_faults": "SNMP traps, syslog, email (vendor)",
+  "linked_workload_weather": "",
+  "quality_problems": "Demo loads only",
+  "status": "Probable",
+  "verification": "2026-11-27: read the 6 vendor demo pages (credentials and IPs as quoted above).",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Same vendor family (Sentry4 / PRO4X) as the Wikimedia real fleet; useful to see full per-outlet POPS point set that Wikimedia's units lack.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "raritan-legrand-px4-test-drive",
+  "name": "Raritan (Legrand) PX4 iPDU Test Drive (live installation, form-gated)",
+  "operator_facility": "Raritan / Legrand (vendor demo unit)",
+  "country": "US",
+  "facility_type": "lab",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "request",
+  "urls": [
+   "https://www.raritan.com/resources/test-drives",
+   "https://www.raritan.com/landing/px-ipdu-test-drive",
+   "https://app-aba.marketo.com/index.php/form/getForm?munchkinId=004-BTR-463&form=3661&callback=x",
+   "https://legrand.com/datacenter/en/px-ipdu-test-drive"
+  ],
+  "doi": "",
+  "access_friction": "Form-gated: 'Complete this short form to receive instant and unaided IP access to a working iPDU'. Marketo form 3661 ('Access It Now!', captcha enabled) asks: Full Name*, Business Email*, Country*, State, Postal Code*, Initial Product Interest*, consent checkbox (+ hidden UTM fields). Not submitted. Legrand mirror page returned Akamai 403 Access Denied (site-side).",
+  "license_terms": "Raritan Terms of Use (not read)",
+  "format": "web UI; JSON-RPC/SNMP/Modbus per Raritan docs (not verified)",
+  "total_size": "n/a",
+  "time_span": "live only",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack PDU (PX4)",
+    "count": "1+"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "outlet",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "2026-11-27: read Raritan test-drive landing page and Marketo form definition (read-only GET).",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Reference for Raritan PDU2-MIB style point naming (inlet/outlet/OCP sensor types), which also matches Wikimedia's PRO4X metrics.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "chatsworth-econnect-poweriq-demos",
+  "name": "Chatsworth Products eConnect PDU live demo (Georgetown TX RD&T facility) and Power IQ for eConnect DCIM demo",
+  "operator_facility": "Chatsworth Products (CPI), Research, Development and Training Facility, Georgetown, Texas",
+  "country": "US",
+  "facility_type": "lab",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "live endpoint",
+  "urls": [
+   "https://www.chatsworth.com/en-us/resources/configurators-and-estimators/econnect-pdu-software-demo/",
+   "https://www.chatsworth.com/en-us/resources/configurators-and-estimators/power-iq-demonstration/"
+  ],
+  "doi": "",
+  "access_friction": "Not connected (brief). Vendor-published logins: eConnect PDU demo https://demo-econnect.cpiglobal.net/login.lp user SalesDemo / password salescpi123 ('protected subset' of settings; branch and outlet power measurement, alarm states, outlet grouping, Secure Array linked PDUs). Power IQ demo https://demo-piq8.cpiglobal.net/users/sign_in user demo / password CPIpiq1! (outlet-level monitoring, PUE tracking, cabinet capacity, environment). No polling limits published.",
+  "license_terms": "not stated",
+  "format": "web UI; Power IQ has REST API (vendor docs, not verified)",
+  "total_size": "n/a",
+  "time_span": "live; Power IQ retains history (not inspected)",
+  "sampling_interval": "unknown",
+  "processing": "raw (PDU); aggregated (Power IQ)",
+  "equipment_classes": [
+   {
+    "class": "rack PDU (eConnect)",
+    "count": "several (Secure Array)"
+   },
+   {
+    "class": "DCIM (Power IQ)",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "branch/outlet power",
+    "native_name": "not inspected",
+    "unit": "",
+    "notes": "vendor claim"
+   }
+  ],
+  "finest_granularity": "outlet",
+  "topology": "Secure Array PDU chain; Power IQ may hold rack/row hierarchy (not inspected)",
+  "events_alarms_faults": "alarm states (vendor)",
+  "linked_workload_weather": "",
+  "quality_problems": "Lab loads, not production",
+  "status": "Probable",
+  "verification": "2026-11-27: read both CPI demo pages (credentials quoted).",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Power IQ demo could expose a realistic DCIM data model (rack/PDU/outlet hierarchy, PUE) to mirror in Haystack; only with explicit permission.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "sunbird-dctrack-poweriq-test-drives",
+  "name": "Sunbird DCIM dcTrack and Power IQ full-featured test drives (form-gated)",
+  "operator_facility": "Sunbird Software (vendor sandbox)",
+  "country": "US",
+  "facility_type": "other",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "request",
+  "urls": [
+   "https://info2.sunbirddcim.com/power-iq-test-drive-1/",
+   "https://info2.sunbirddcim.com/dctrack-test-drive-1/"
+  ],
+  "doi": "",
+  "access_friction": "'TRY IT FREE' form (fields injected by script, not visible in static HTML); credentials sent by email per vendor. Not submitted.",
+  "license_terms": "not stated",
+  "format": "web UI; REST API (vendor, not verified)",
+  "total_size": "n/a",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "DCIM demo dataset (rack PDUs, UPSs, RPPs, floor PDUs, branch circuits, busways, meters, sensors per vendor)",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "outlet",
+  "topology": "3D site visualization, floor map, asset connections (vendor)",
+  "events_alarms_faults": "alerts (vendor)",
+  "linked_workload_weather": "",
+  "quality_problems": "Demo data likely synthetic/replayed",
+  "status": "Probable",
+  "verification": "2026-11-27: opened both landing pages (feature text read; form not visible). sunbirddcim.com/dcim-demo returned 404.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "DCIM hierarchy template (site/room/row/rack/PDU/outlet + power chain) to mirror in Haystack.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "vertiv-geist-web-demos",
+  "name": "Vertiv Geist rack PDU / Watchdog web demos",
+  "operator_facility": "Vertiv (Geist) vendor demo units",
+  "country": "US",
+  "facility_type": "lab",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "live endpoint",
+  "urls": [
+   "https://www.vertiv.com/en-us/products/brands/geist/web-demos/",
+   "https://www.vertiv.com/en-us/support/tools-applications/geist-web-demo/"
+  ],
+  "doi": "",
+  "access_friction": "Both pages returned a Cloudflare 'Just a moment...' challenge (HTTP 403) to this session; content not read. A search-engine snippet claims a shared login is published on the page; not verified, so not recorded as vendor-published.",
+  "license_terms": "not stated",
+  "format": "web UI; SNMP/JSON per Geist docs (not verified)",
+  "total_size": "n/a",
+  "time_span": "live",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack PDU (monitored/switched/outlet-level)",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "outlet",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Unconfirmed",
+  "verification": "2026-11-27: two vertiv.com demo URLs -> Cloudflare challenge 403.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Low (reference only).",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "dmtf-redfish-pdu-cdu-mockups",
+  "name": "DMTF Redfish published mockups: Power Distribution Unit (PDU, 1897), Cooling Distribution Unit (CDU, 1908), Power Shelf (1904)",
+  "operator_facility": "DMTF (standards body)",
+  "country": "",
+  "facility_type": "other",
+  "cooling_architecture": "CDU mockup: liquid (primary/secondary loops)",
+  "tier": 4,
+  "access_mode": "download",
+  "urls": [
+   "https://redfish.dmtf.org/redfish/mockups/v1",
+   "https://redfish.dmtf.org/redfish/mockups/v1/1897",
+   "https://redfish.dmtf.org/redfish/mockups/v1/1908",
+   "https://redfish.dmtf.org/redfish/mockups/v1/1904"
+  ],
+  "doi": "",
+  "access_friction": "None (HTML explorer of mockup JSON). Older mockup IDs 1840/1829 now 404.",
+  "license_terms": "DMTF mockups; terms not read",
+  "format": "Redfish JSON (rendered in HTML explorer)",
+  "total_size": "PDU page 3.1 MB HTML, CDU 0.7 MB, Power Shelf 1.4 MB",
+  "time_span": "static snapshot",
+  "sampling_interval": "n/a",
+  "processing": "raw (synthetic example values, not measured)",
+  "equipment_classes": [
+   {
+    "class": "rack PDU + floor PDU + transfer switch (mockup)",
+    "count": "1 rack PDU, FloorPDUs Row1, TransferSwitch1"
+   },
+   {
+    "class": "CDU (mockup)",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "PDU mains/branch/outlet sensors",
+    "native_name": "Chassis/PDU/Sensors: ACMainPower, PDUPower, CurrentA, CurrentA1..C3, CurrentMainsNeutral, VoltageA1..C3, VoltageAL1L2, VoltageAL1N, PowerA, PowerA1..C3, EnergyA1..C3, FrequencyA1..A3, FreqMains, CabTemp, Humidity, GroupPowerRack5Storage, GroupEnergyRack5Storage",
+    "unit": "Redfish ReadingUnits (A, V, W, kW.h, Hz, Cel, %)",
+    "notes": ""
+   },
+   {
+    "class": "PDU structure",
+    "native_name": "PowerEquipment/RackPDUs/1/{Mains/AC1, Branches/A|B|C, Outlets/A1..C3, OutletGroups/Rack5Storage, Metrics}",
+    "unit": "",
+    "notes": "PowerDistribution schema"
+   },
+   {
+    "class": "CDU sensors",
+    "native_name": "Chassis/CDU/Sensors: PrimarySupplyTemp, PrimaryReturnTemp, PrimaryDeltaTemp, PrimaryFlow, PrimaryHeatLoad, PrimarySupplyPressure, PrimaryReturnPressure, PrimaryDeltaPressure, Secondary* (same set), SystemTemperature, SystemRelativeHumidity",
+    "unit": "Redfish ReadingUnits",
+    "notes": "ThermalEquipment/CDUs/1/{Pumps/1,2, Filters/1, Reservoirs/1, PrimaryCoolantConnectors/1, SecondaryCoolantConnectors/1}; CoolingUnit schema"
+   }
+  ],
+  "finest_granularity": "outlet",
+  "topology": "Redfish containment: PowerEquipment -> RackPDUs/FloorPDUs/TransferSwitches -> Mains/Branches/Outlets; ThermalEquipment -> CDUs -> Pumps/Filters/Reservoirs/connectors",
+  "events_alarms_faults": "Status/Health fields only",
+  "linked_workload_weather": "",
+  "quality_problems": "Synthetic example values only",
+  "status": "Confirmed",
+  "verification": "2026-11-27: opened mockup index, PDU (1897), CDU (1908), Power Shelf (1904) explorer pages; listed resource paths from the HTML.",
+  "sample": "",
+  "smallest_useful_subset": "Fetch https://redfish.dmtf.org/redfish/mockups/v1/1897 and /1908 (~3.8 MB HTML) or the DSP2043 mockup bundle from DMTF.",
+  "synthetic_model_value": "Clean, standard point taxonomy for PDU mains/branch/outlet and CDU primary/secondary loops to map onto Haystack tags.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "lbnl-example-dc-ee-assessment",
+  "name": "LBNL 'Agency X' Data Center Energy Efficiency Assessment (Final Report, 2015) - anonymized federal data center",
+  "operator_facility": "Anonymized US federal agency data center (assessed by LBNL)",
+  "country": "US",
+  "facility_type": "enterprise",
+  "cooling_architecture": "raised floor, chilled-water CRAH (34x20-ton, 2x5-ton, 1x12-ton in DC spaces; 4x30-ton, 4x5-ton, 1x15-ton up-flow CRAHs in UPS rooms) fed from central CHW plant",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://datacenters.lbl.gov/sites/default/files/Example_DC_EE_Assessment.pdf",
+   "https://datacenters.lbl.gov/sites/default/files/self_benchmarking_guide-2.pdf",
+   "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf"
+  ],
+  "doi": "",
+  "access_friction": "None (PDF)",
+  "license_terms": "US Government-sponsored report disclaimer; reuse terms not stated",
+  "format": "PDF report with tables",
+  "total_size": "1.2 MB",
+  "time_span": "site visits June 2015, October 2015 (and February 2015 observation)",
+  "sampling_interval": "spot / one-time portable metering and built-in UPS meters; environmental monitoring mentioned",
+  "processing": "aggregated, anonymized",
+  "equipment_classes": [
+   {
+    "class": "CRAH",
+    "count": "45"
+   },
+   {
+    "class": "UPS (MGE EPS 7000 500 kVA/450 kW)",
+    "count": "8"
+   },
+   {
+    "class": "floor PDU with transformer",
+    "count": "24"
+   }
+  ],
+  "points": [
+   {
+    "class": "UPS output/input/losses/efficiency/load factor",
+    "native_name": "Table 5 'UPS Input, UPS Output, Losses, Efficiency, Load Factor'",
+    "unit": "kW, %",
+    "notes": "spot values"
+   },
+   {
+    "class": "CRAH supply/return observations",
+    "native_name": "text/figures",
+    "unit": "",
+    "notes": "CRAHs 'fighting' on humidity; reheat disabled between visits"
+   }
+  ],
+  "finest_granularity": "room",
+  "topology": "13 kV utility -> transformers -> 480 V switchgear -> double-conversion UPS (A/B) -> 24 PDUs -> 208 V IT; double-fed",
+  "events_alarms_faults": "operational findings (CRAH humidity fighting, meter A-3 reads high)",
+  "linked_workload_weather": "",
+  "quality_problems": "Snapshot values only; no time series",
+  "status": "Confirmed",
+  "verification": "2026-11-27: downloaded and read PDF text (pdftotext); other two LBNL guides HTTP 206 range-checked only (guides, not data).",
+  "sample": "",
+  "smallest_useful_subset": "Whole PDF (1.2 MB)",
+  "synthetic_model_value": "Realistic equipment counts, capacities and electrical topology for a mid-size chilled-water raised-floor hall to parameterize the synthetic model.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "hwg-cloud-demo-account",
+  "name": "HW group HWg-cloud.com / SensDesk portal demo account (Poseidon/Damocles/STE environmental sensors)",
+  "operator_facility": "HW group s.r.o., Prague (vendor portal demo)",
+  "country": "CZ",
+  "facility_type": "lab",
+  "cooling_architecture": "n/a",
+  "tier": 4,
+  "access_mode": "live endpoint",
+  "urls": [
+   "https://hw-group.com/software/hwg-cloudcom",
+   "https://hw-group.com/devices"
+  ],
+  "doi": "",
+  "access_friction": "Vendor page: 'Clicking on the TRY DEMO button, the demo user is filled in. Using the LOG IN button, the portal is entered.' Credentials are auto-filled (not printed on page). Not logged in (brief). Older HWg manuals mention 'public online demo' devices but no current device URLs/IPs found on hw-group.com.",
+  "license_terms": "not stated",
+  "format": "web portal; devices speak SNMP/XML/HTTP/Modbus per vendor docs (not verified)",
+  "total_size": "n/a",
+  "time_span": "live + portal history (unknown)",
+  "sampling_interval": "unknown",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "environmental monitoring units (temp/RH/dry contacts)",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "alarm ranges (vendor)",
+  "linked_workload_weather": "",
+  "quality_problems": "Office/demo sensors, not DC",
+  "status": "Probable",
+  "verification": "2026-11-27: read HWg-cloudcom page; demo device list not found.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Low; reference for rack environmental sensor point naming.",
+  "channel": "operators-vendors"
+ },
+ {
+  "id": "stulz-cyberhub-ecodc-demo",
+  "name": "STULZ CyberHub ECO.DC monitoring software demo (cooling units)",
+  "operator_facility": "STULZ GmbH (vendor)",
+  "country": "DE",
+  "facility_type": "other",
+  "cooling_architecture": "CRAC/CRAH/chillers (STULZ products)",
+  "tier": 4,
+  "access_mode": "request",
+  "urls": [
+   "https://www.stulz.com/products/detail/cyberhub-ecodc/"
+  ],
+  "doi": "",
+  "access_friction": "Vendor: a demo webpage ('By clicking on the button below, you will be redirected' - link not present in static HTML) and a free demo version on request via contact form (installation instructions supplied). Not requested.",
+  "license_terms": "not stated",
+  "format": "software",
+  "total_size": "",
+  "time_span": "",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "CRAC/CRAH (demo)",
+    "count": "unknown"
+   }
+  ],
+  "points": [],
+  "finest_granularity": "row",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "Likely simulated demo data",
+  "status": "Unconfirmed",
+  "verification": "2026-11-27: read product page; contact = page contact form.",
+  "sample": "",
+  "smallest_useful_subset": "",
+  "synthetic_model_value": "Potential STULZ point list for CRAC/CRAH units if demo obtained.",
+  "channel": "operators-vendors"
+ }
+]

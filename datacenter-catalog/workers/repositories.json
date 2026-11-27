@@ -1,0 +1,750 @@
+[
+ {
+  "id": "orfeo-hpc-infra-measures",
+  "name": "HPC infrastructure measures dataset (ORFEO datacenter)",
+  "operator_facility": "ORFEO research datacenter, AREA Science Park / University of Trieste",
+  "country": "Italy",
+  "facility_type": "HPC",
+  "cooling_architecture": "not stated in records",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/19468082",
+   "https://zenodo.org/api/records/19456383",
+   "https://zenodo.org/api/records/19453592",
+   "https://zenodo.org/api/records/19454147",
+   "https://zenodo.org/api/records/19453924",
+   "https://zenodo.org/api/records/19462268"
+  ],
+  "doi": "10.5281/zenodo.19468082 (index); pdu_power 10.5281/zenodo.19456383; energy_meter 10.5281/zenodo.19453592",
+  "access_friction": "none; open Zenodo, split across 21 records (13 tables), daily Parquet partitions",
+  "license_terms": "CC-BY-4.0 (Zenodo metadata)",
+  "format": "Parquet, one file per day per table",
+  "total_size": "pdu_power ~1.2 MB/day (~34 MB for 28 days); energy_meter ~37 KB/day; ipmi_sensor ~340 MB/day; cpu/turbostat split over multiple records (large)",
+  "time_span": "2026-03-02 to 2026-03-29 (28 days)",
+  "sampling_interval": "pdu_power 30 s per outlet (measured in sample; README says 1 Hz for compute metrics); energy_meter 30 s",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "rack PDU",
+    "count": "15"
+   },
+   {
+    "class": "PDU outlet",
+    "count": "195"
+   },
+   {
+    "class": "facility/line energy meter",
+    "count": "1"
+   },
+   {
+    "class": "compute/storage/GPU nodes",
+    "count": "unknown (genoa*, epyc*, DGX*, ceph*, inband*/outband*)"
+   }
+  ],
+  "points": [
+   {
+    "class": "rack PDU outlet",
+    "native_name": "value_W",
+    "unit": "W",
+    "notes": "per outlet; keys pdu, port, outlet_num, connected_device"
+   },
+   {
+    "class": "energy meter",
+    "native_name": "P. attiva  Basovizza Linea Orfeo 2",
+    "unit": "W",
+    "notes": "active power, Italian descriptions"
+   },
+   {
+    "class": "energy meter",
+    "native_name": "P. reattiva  Basovizza Linea Orfeo 2",
+    "unit": "VAr",
+    "notes": ""
+   },
+   {
+    "class": "energy meter",
+    "native_name": "Corrente L1/L2/L3 Basovizza Linea Orfeo 2",
+    "unit": "A",
+    "notes": "per-phase current"
+   },
+   {
+    "class": "energy meter",
+    "native_name": "Tensione L1-N / L1-L2 ... Basovizza Linea Orfeo 2",
+    "unit": "V",
+    "notes": "phase and line voltages"
+   },
+   {
+    "class": "energy meter",
+    "native_name": "Totalizzatore Attiva Basovizza Linea Orfeo 2",
+    "unit": "Wh",
+    "notes": "cumulative"
+   },
+   {
+    "class": "node PSU",
+    "native_name": "ipmi_power: host, psu_id, type, unit, value",
+    "unit": "W / A",
+    "notes": "psu_id 0 = whole node (doc)"
+   },
+   {
+    "class": "node sensors",
+    "native_name": "ipmi_sensor: host, name, unit, value",
+    "unit": "various",
+    "notes": "not sampled (340 MB/day)"
+   }
+  ],
+  "finest_granularity": "outlet",
+  "topology": "PDU names encode A/B feed and rack: e.g. '1-PDU-DX-Array1-Rack01', '2-PDU-SX-Array1-Rack01' (DX/SX = right/left feeds), 2 arrays x 4 racks; outlet->connected_device mapping given per row",
+  "events_alarms_faults": "none found",
+  "linked_workload_weather": "Slurm job table and LLM API usage table (same period); no weather",
+  "quality_problems": "PDU timestamps jitter (18-41 s gaps around 30 s); many outlets read 3-4 W (idle/empty); integer W resolution",
+  "status": "Confirmed",
+  "verification": "Opened Zenodo API records and README/index; downloaded one pdu_power day and one energy_meter day and read with pandas, 2026-11-27",
+  "sample": "/home/user/samples/orfeo-hpc-infra-measures/: pdu_power_2026-03-07_2026-03-08.parquet (561,600 rows; cols timestamp[UTC], pdu, port, outlet_num, connected_device, value_W int W; 15 PDUs, 195 outlets; 30 s; 2026-03-07 00:00:03 to 23:59:33); energy_meter_2026-03-07_2026-03-08.parquet (46,080 rows; timestamp, unit, value, description; 16 quantities at 30 s); README.md; dataset_index.json",
+  "smallest_useful_subset": "All 27-28 pdu_power daily files from record 19456383 (~34 MB) cover 4 full weeks incl. 4 weekends; add energy_meter (~1 MB) and slurm_job_table. e.g. for f in $(curl -s https://zenodo.org/api/records/19456383 | jq -r '.files[].key'); do curl -LO https://zenodo.org/api/records/19456383/files/$f/content; done",
+  "synthetic_model_value": "Rare public per-outlet rack-PDU power series with device mapping and dual-feed (A/B) PDUs per rack, plus building-line 3-phase meter and job log; maps directly to Haystack outlet points.",
+  "channel": "repositories"
+ },
+ {
+  "id": "aau-server-room-danish",
+  "name": "A Danish high-resolution dataset for a server room: airflow, air temperature and power measurements",
+  "operator_facility": "Aalborg University server room",
+  "country": "Denmark",
+  "facility_type": "research testbed",
+  "cooling_architecture": "mechanically ventilated room (AHU supply/extract with room damper)",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/21262042"
+  ],
+  "doi": "10.5281/zenodo.21262042 (several earlier versions e.g. 10.5281/zenodo.17395952)",
+  "access_friction": "none",
+  "license_terms": "CC-BY-4.0",
+  "format": "CSV + XLSX layout",
+  "total_size": "~1.5 GB total (AAU_temperature_and_power_use.csv 706 MB)",
+  "time_span": "2024-09-16 to 2024-10-02 (supplementary files)",
+  "sampling_interval": "power/temperature 1-10 s (rows repeat at same second); air speed 10 s; supplementary 2-15 min",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "power measurement channel",
+    "count": "3"
+   },
+   {
+    "class": "temperature sensor",
+    "count": "~52"
+   },
+   {
+    "class": "air velocity sensor",
+    "count": "16"
+   },
+   {
+    "class": "AHU",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "power channel",
+    "native_name": "Power Ch 1 (W)..Power Ch 3 (W)",
+    "unit": "W",
+    "notes": "measurement ports mapped to servers in layout file"
+   },
+   {
+    "class": "rack/air temperature",
+    "native_name": "Temperature mod 1 ch 1 ... mod 8 ch 4",
+    "unit": "C (unit not in header)",
+    "notes": ""
+   },
+   {
+    "class": "air velocity",
+    "native_name": "velocity 1..16",
+    "unit": "m/s assumed (not stated in header)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU_fan_speed_supply / AHU_fan_speed_extraction",
+    "unit": "% (not stated)",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU_temperature_supply",
+    "unit": "C",
+    "notes": ""
+   },
+   {
+    "class": "AHU",
+    "native_name": "AHU_pressure_supply_duct / AHU_pressure_extraction_duct",
+    "unit": "Pa (not stated)",
+    "notes": ""
+   },
+   {
+    "class": "room",
+    "native_name": "Room_damper_opening",
+    "unit": "% (not stated)",
+    "notes": ""
+   },
+   {
+    "class": "weather/adjacent",
+    "native_name": "Outdoor_temperature, Room_adjacent_*_temperature",
+    "unit": "C",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "AAU-layout-file.xlsx: rack, U position, equipment type, model, PSU rating, CPU/GPU, power measurement port",
+  "events_alarms_faults": "load-step scenarios (idle/25/50/75/100%)",
+  "linked_workload_weather": "outdoor temperature; load scenario files",
+  "quality_problems": "duplicate timestamps; sensor units not in headers; short (~16 days); same AAU group as the AAU/PSNC KPI dataset covered by literature-testbeds, but a separate Zenodo deposit (server-room airflow/temperature/power)",
+  "status": "Confirmed",
+  "verification": "Opened Zenodo record; downloaded layout xlsx, two supplementary CSVs, range-read first 200 kB of temperature/power and 50 kB of air speed, 2026-11-27",
+  "sample": "/home/user/samples/aau-server-room-danish/: layout xlsx (75 rows), AAU_supplementary_ventilation.csv (4,576 rows 2024-09-16 16:45 to 2024-10-02 14:05), surroundings CSV, *.head.csv byte-range heads",
+  "smallest_useful_subset": "AAU_supplementary_*.csv (0.4 MB) + AAU_temperature_and_power_use.csv (706 MB; or per-load files 40-133 MB) for full ~16 days incl. 2 weekends",
+  "synthetic_model_value": "Server-room thermal response to known load steps with AHU fan/supply-temp and rack-level temperatures; useful for cooling-unit/rack-inlet coupling.",
+  "channel": "repositories"
+ },
+ {
+  "id": "rise-wedistrict-lulea",
+  "name": "Operational data from the Luleå demosite in WEDISTRICT (fuel-cell powered immersion micro data center)",
+  "operator_facility": "RISE, Luleå",
+  "country": "Sweden",
+  "facility_type": "edge",
+  "cooling_architecture": "immersion liquid cooling, dry cooler, heat recovery to district heating substation",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/14163174"
+  ],
+  "doi": "10.5281/zenodo.14163174",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "XLSX (6 workbooks)",
+  "total_size": "~20 MB",
+  "time_span": "2023-01-11 to 2023-06-16",
+  "sampling_interval": "1 h",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "energy meter (DC full, DC IT, fuel cell in/out)",
+    "count": "5"
+   },
+   {
+    "class": "server",
+    "count": "~11 sheets"
+   },
+   {
+    "class": "dry cooler loop",
+    "count": "1"
+   },
+   {
+    "class": "DH substation",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "meter",
+    "native_name": "Meter 1 (DC FULL): Value (Wh), Consumption (kWh)",
+    "unit": "Wh/kWh",
+    "notes": ""
+   },
+   {
+    "class": "meter",
+    "native_name": "Meter 2 (DC IT)",
+    "unit": "Wh/kWh",
+    "notes": ""
+   },
+   {
+    "class": "dry cooler",
+    "native_name": "Value (Avg LPM) [Flow meter], Value Inlet T degC, Value Outlet T degC, Thermal (kWh)",
+    "unit": "LPM, degC, kWh",
+    "notes": ""
+   },
+   {
+    "class": "DH substation",
+    "native_name": "Value Supply degC / Value Return degC / Value lpm",
+    "unit": "degC, lpm",
+    "notes": ""
+   },
+   {
+    "class": "server",
+    "native_name": "Power (W), CPU 1 Power (W), CPU 1 Temp (degC)",
+    "unit": "W, degC",
+    "notes": ""
+   },
+   {
+    "class": "immersion tank",
+    "native_name": "Tank temp, Setpoint (degC)",
+    "unit": "degC",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "WeatherData_v2.xlsx",
+  "quality_problems": "spreadsheet with analysis columns mixed in; hourly only",
+  "status": "Confirmed",
+  "verification": "Downloaded MeterData, ThermalData, ServerData xlsx and read sheets, 2026-11-27",
+  "sample": "/home/user/samples/rise-wedistrict-lulea/ (Meter 3,758 hourly rows)",
+  "smallest_useful_subset": "MeterData_v2.xlsx + ThermalData_v2.xlsx (3.2 MB) - 5 months hourly, winter to summer",
+  "synthetic_model_value": "Facility-vs-IT meters with liquid loop temperatures/flows across a Nordic winter-spring; good for PUE and heat-rejection chain.",
+  "channel": "repositories"
+ },
+ {
+  "id": "ieee-dc-hvac-dt23",
+  "name": "DC-HVAC-DT23: Data Center Cooling Telemetry and Probabilistic Surrogate Rollout Dataset",
+  "operator_facility": "DATARK LLC / DATCHECK LLC experimental HVAC set-up of an industrial data center, Yekaterinburg",
+  "country": "Russia",
+  "facility_type": "research testbed",
+  "cooling_architecture": "in-row DX precision air conditioner (R410A) with hot/cold-aisle containment, ~5 kW heat-gun load",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://doi.org/10.21227/nrzp-ew63",
+   "https://ieee-dataport.org/documents/dc-hvac-dt23-data-center-cooling-telemetry-and-probabilistic-surrogate-rollout-dataset",
+   "https://api.datacite.org/dois/10.21227/nrzp-ew63"
+  ],
+  "doi": "10.21227/nrzp-ew63",
+  "access_friction": "IEEE DataPort 'Subscription Required' (Standard Dataset): files need paid DataPort subscription / IEEE Society membership; documentation link on cached page had expired signed URL (403)",
+  "license_terms": "CC-BY-4.0 (as stated on page)",
+  "format": "CSV in zip (trainig_dataset.zip 1.22 MB; generated_2024.zip 56.83 MB = surrogate output)",
+  "total_size": "58 MB",
+  "time_span": "six sessions Apr 2025 - Jan 2026 (doc claim); 9,570 samples",
+  "sampling_interval": "1 min acquired, released as 15-min averages (doc claim)",
+  "processing": "aggregated",
+  "equipment_classes": [
+   {
+    "class": "in-row DX air conditioner",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "CRAC",
+    "native_name": "AC_Unit_Outlet_Air_Temp",
+    "unit": "not stated",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "C_Unit_Inlet_Air_Temp",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Evaporator_Fan_Speed_Avg",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Compressor_Active_Power",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Outdoor_Unit_Active_Power",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "HGBP_Valve_Position",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Suction_Pressure / Discharge_Pressure",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "Evaporator_Superheat_Temp",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "rack",
+    "native_name": "Rack_Inlet_Air_Temp / Hot_Aisle_Temp",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "derived",
+    "native_name": "AC_Cooling_Capacity, Cooling_Power, PUE, EER",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "outdoor ambient temperature, IT load",
+  "quality_problems": "only fault-free steady-state retained; Part 2 is model-generated (tier 4)",
+  "status": "Probable",
+  "verification": "Opened DOI landing page and DataCite metadata (variable list from description); files not accessible without subscription, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "trainig_dataset.zip (1.22 MB) after subscription",
+  "synthetic_model_value": "Rare DX CRAC refrigeration-side and air-side points with winter extremes; good for compressor/fan behaviour if access is obtained.",
+  "channel": "repositories"
+ },
+ {
+  "id": "ieee-dc-hvac-s12",
+  "name": "DC-HVAC-S12: Data Center HVAC Anomaly Detection Dataset",
+  "operator_facility": "DATARK LLC experimental HVAC test stand of an industrial data center",
+  "country": "Russia (per related DT23 record)",
+  "facility_type": "research testbed",
+  "cooling_architecture": "closed DX refrigeration cycle R410A",
+  "tier": 1,
+  "access_mode": "download",
+  "urls": [
+   "https://ieee-dataport.org/documents/dc-hvac-s12-data-center-hvac-anomaly-detection-dataset",
+   "https://api.datacite.org/dois/10.21227/wn93-2472"
+  ],
+  "doi": "10.21227/wn93-2472",
+  "access_friction": "Subscription Required (IEEE DataPort Standard Dataset); README downloadable without login",
+  "license_terms": "CC-BY-4.0 (page)",
+  "format": "CSV in data_v2.zip",
+  "total_size": "17.68 MB",
+  "time_span": "May 2025 - Jan 2026 (README)",
+  "sampling_interval": "1 min",
+  "processing": "raw",
+  "equipment_classes": [
+   {
+    "class": "DX air conditioner",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "CRAC",
+    "native_name": "S1_air_temp_inlet",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "S2_evap_fan_speed",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "S3_air_temp_outlet",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "S4_suction_pressure",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "S6_compressor_temp",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "S7_discharge_pressure",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CRAC",
+    "native_name": "S12_hgbp_valve_position",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "derived",
+    "native_name": "PUE, IT_load_kW",
+    "unit": "kW",
+    "notes": ""
+   },
+   {
+    "class": "label",
+    "native_name": "is_anomaly",
+    "unit": "0/1",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "rack",
+  "topology": "",
+  "events_alarms_faults": "induced refrigerant leakage (2 files) and heat-exchanger fouling (2 files) with is_anomaly labels",
+  "linked_workload_weather": "",
+  "quality_problems": "units not given in README",
+  "status": "Probable",
+  "verification": "Opened DataPort page and downloaded the public readme.md (column table), 2026-11-27",
+  "sample": "/home/user/samples/ieee-dc-hvac-s12/readme.md",
+  "smallest_useful_subset": "data_v2.zip (17.7 MB) after subscription",
+  "synthetic_model_value": "Labeled real CRAC faults (leak, fouling) with refrigeration points; valuable for fault-injection realism.",
+  "channel": "repositories"
+ },
+ {
+  "id": "ieee-ch3-interval-control",
+  "name": "Interval Control Dataset (CH3_interval_control_dataset)",
+  "operator_facility": "data-center water-side mechanical cooling plant (site not named)",
+  "country": "not stated",
+  "facility_type": "enterprise",
+  "cooling_architecture": "chiller plant with CHW/CW pumps and cooling towers",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://ieee-dataport.org/documents/ch3intervalcontroldataset-0",
+   "https://api.datacite.org/dois/10.21227/3dtf-rt63"
+  ],
+  "doi": "10.21227/3dtf-rt63",
+  "access_friction": "Subscription Required (IEEE DataPort)",
+  "license_terms": "CC-BY-4.0 (page)",
+  "format": "CSV",
+  "total_size": "11.35 MB",
+  "time_span": "2025",
+  "sampling_interval": "~20 min (doc)",
+  "processing": "aggregated (cleaned; plant power partly reconstructed)",
+  "equipment_classes": [
+   {
+    "class": "chiller",
+    "count": "1+ (CH3)"
+   },
+   {
+    "class": "pumps/cooling towers",
+    "count": "unknown"
+   }
+  ],
+  "points": [
+   {
+    "class": "chiller",
+    "native_name": "part-load ratio, measured chiller power, COP",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "CHW/CW",
+    "native_name": "chilled- and condenser-water temperatures and flows",
+    "unit": "",
+    "notes": ""
+   },
+   {
+    "class": "VFD",
+    "native_name": "pump and cooling-tower VFD frequencies",
+    "unit": "Hz",
+    "notes": ""
+   },
+   {
+    "class": "weather",
+    "native_name": "wet-bulb temperature",
+    "unit": "",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "facility",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "pump/tower power not metered (affinity-law reconstruction)",
+  "status": "Probable",
+  "verification": "Opened DataPort page and DataCite description; files paywalled, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "whole CSV (11 MB) after subscription",
+  "synthetic_model_value": "Year of real chiller-plant operation; good for CHW chain upstream of CRAHs.",
+  "channel": "repositories"
+ },
+ {
+  "id": "ieee-data-server-energy-espol",
+  "name": "Data Server Energy Consumption Dataset (ESPOL CTI)",
+  "operator_facility": "ESPOL Information Technology Center (one HP Z440 workstation)",
+  "country": "Ecuador",
+  "facility_type": "enterprise",
+  "cooling_architecture": "",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://doi.org/10.21227/x6jw-m015",
+   "https://ieee-dataport.org/open-access/data-server-energy-consumption-dataset"
+  ],
+  "doi": "10.21227/x6jw-m015",
+  "access_friction": "Open Access but files require a free IEEE account login",
+  "license_terms": "CC-BY-4.0",
+  "format": "CSV, MAT",
+  "total_size": "1.11 GB + 532 MB + allDataMean.csv 27 MB",
+  "time_span": "245 days May-Dec (year per paper 2022 era)",
+  "sampling_interval": "1 s (1-min means in allDataMean)",
+  "processing": "raw + aggregated",
+  "equipment_classes": [
+   {
+    "class": "server",
+    "count": "1"
+   }
+  ],
+  "points": [
+   {
+    "class": "server outlet meter",
+    "native_name": "Voltage / Current / Power / Frecuency / Active Energy / Power factor",
+    "unit": "V, A, W, Hz, kWh, -",
+    "notes": "ESP32 meter"
+   },
+   {
+    "class": "server",
+    "native_name": "CPU/GPU/RAM consumption & temperature",
+    "unit": "%, C",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened DataPort page (column list in instructions); not logged in, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "allDataMean.csv (27 MB) after free login",
+  "synthetic_model_value": "Long single-server plug-level V/A/W/PF series, similar to one PDU outlet; limited scale.",
+  "channel": "repositories"
+ },
+ {
+  "id": "rise-green-data-github",
+  "name": "RISE Green Data (Xarepo/RISE-green-data)",
+  "operator_facility": "RISE Luleå data center (Kubernetes cluster)",
+  "country": "Sweden",
+  "facility_type": "research testbed",
+  "cooling_architecture": "",
+  "tier": 2,
+  "access_mode": "download",
+  "urls": [
+   "https://raw.githubusercontent.com/Xarepo/RISE-green-data/HEAD/README.md"
+  ],
+  "doi": "",
+  "access_friction": "GitHub API and github.com HTML blocked in this session (no file listing); only README fetched",
+  "license_terms": "not stated in README",
+  "format": "per README: node, container, weather folders",
+  "total_size": "",
+  "time_span": "2020-03-18 to 2020-06-02",
+  "sampling_interval": "weather 30 min; node interval not stated",
+  "processing": "anonymized",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "node",
+    "native_name": "node_power",
+    "unit": "Wh",
+    "notes": ""
+   },
+   {
+    "class": "node",
+    "native_name": "node_total_cpu_seconds",
+    "unit": "s",
+    "notes": ""
+   },
+   {
+    "class": "weather",
+    "native_name": "temperature/humidity/pressure/wind_speed",
+    "unit": "C/%/hPa/km/h",
+    "notes": ""
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Fetched README via raw.githubusercontent.com; RISE ICE partnering page returned 403; web search says partners get a 'static open research database' via ftp/Kafka (members only), 2026-11-27",
+  "sample": "/home/user/samples/rise-green-data/README.md",
+  "smallest_useful_subset": "entire repo (size unknown) via git clone outside this session",
+  "synthetic_model_value": "Node energy + workload + weather for ~11 weeks; IT-side only. Larger RISE ICE measurement DB (since 2016) appears partner-only.",
+  "channel": "repositories"
+ },
+ {
+  "id": "ieee-dc-health-ufrn",
+  "name": "DC Health - Node performance data from a real datacenter of the Instituto Metropole Digital/UFRN",
+  "operator_facility": "Instituto Metropole Digital, UFRN",
+  "country": "Brazil",
+  "facility_type": "enterprise",
+  "cooling_architecture": "",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://ieee-dataport.org/documents/dc-health-node-performance-data-real-datacenter-instituto-metropole-digitalufrn",
+   "https://api.datacite.org/dois/10.21227/e870-4e87"
+  ],
+  "doi": "10.21227/e870-4e87",
+  "access_friction": "IEEE DataPort Subscription Required",
+  "license_terms": "CC-BY-4.0 (page)",
+  "format": "zip ('Groups 1 and 2.zip')",
+  "total_size": "50.61 MB",
+  "time_span": "2021-2022 (about a year, doc)",
+  "sampling_interval": "",
+  "processing": "raw",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "node/VM",
+    "native_name": "CPU and memory utilization (doc)",
+    "unit": "",
+    "notes": "no power/thermal stated"
+   }
+  ],
+  "finest_granularity": "node",
+  "topology": "",
+  "events_alarms_faults": "unlabeled",
+  "linked_workload_weather": "",
+  "quality_problems": "",
+  "status": "Probable",
+  "verification": "Opened DataPort page and DataCite description, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "zip after subscription",
+  "synthetic_model_value": "Workload-only node utilization for compute clusters; usable as load driver for synthetic IT power.",
+  "channel": "repositories"
+ },
+ {
+  "id": "porto-smart-building-server-room-hvac",
+  "name": "A full-year data regarding a smart building (GECAD, Polytechnic of Porto)",
+  "operator_facility": "Polytechnic of Porto research building (Zone#2 includes a server room)",
+  "country": "Portugal",
+  "facility_type": "other",
+  "cooling_architecture": "server room HVAC unit metered as HVAC#2 (removed from monitoring near year end)",
+  "tier": 3,
+  "access_mode": "download",
+  "urls": [
+   "https://zenodo.org/api/records/6778782"
+  ],
+  "doi": "10.5281/zenodo.6778782",
+  "access_friction": "",
+  "license_terms": "CC-BY-4.0",
+  "format": "XLSX",
+  "total_size": "40.6 MB",
+  "time_span": "one year (dates not inspected)",
+  "sampling_interval": "5 min",
+  "processing": "raw",
+  "equipment_classes": [],
+  "points": [
+   {
+    "class": "server-room HVAC",
+    "native_name": "HVAC#2 consumption (doc)",
+    "unit": "not stated",
+    "notes": "contents not inspected"
+   }
+  ],
+  "finest_granularity": "room",
+  "topology": "",
+  "events_alarms_faults": "",
+  "linked_workload_weather": "",
+  "quality_problems": "doc: zero values indicate failures; HVAC#2 removed near end of year",
+  "status": "Probable",
+  "verification": "Opened Zenodo record metadata only, 2026-11-27",
+  "sample": "",
+  "smallest_useful_subset": "dataset.xlsx (40.6 MB), single file",
+  "synthetic_model_value": "Year of 5-min HVAC power for a small server room with PV/weather context; coarse.",
+  "channel": "repositories"
+ }
+]
