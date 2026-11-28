@@ -1,5 +1,7 @@
 # Xeto handoff package (step 5)
 
+**Status, 2026-11-28:** the handoff is complete. Woolly reviewed the decisions, compiled the lib and validated it in SkySpark. `../xeto-draft/com.example.dchall/` now holds that validated source (`com.example.dchall` 0.1.0), replaced verbatim, with a `CHANGELOG.md` listing every difference from the draft. `examples.xeto` there is a data file, not part of the built lib. The rest of this page describes the original handoff and is kept as a record.
+
 This package gives Woolly, or anyone authoring the Xeto specs inside SkySpark, everything measured outside SkySpark about the data center hall model. It has five parts:
 
 | File | What it is |

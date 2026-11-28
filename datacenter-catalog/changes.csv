@@ -78,3 +78,132 @@ Kasetsart DC energy,Maximum_demand_kVA_III,haystack_unit,,kVA,2
 Kasetsart DC energy,Maximum_demand_I_L1 / I_L2 / I_L3,haystack_unit,,A,2
 Kasetsart DC energy,Maximum_demand_I_AVG,haystack_unit,,A,2
 ORNL Frontier HPC & facility data,Power Usage Effectiveness,haystack_unit,,unitless,2
+ORFEO,value_W,xeto_slot,,com.example.dchall::RackPduOutlet.points.power,3
+ORFEO,P. attiva <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalPower,3
+ORFEO,P. reattiva <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalReactivePower,3
+ORFEO,Cosphi <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalPf,3
+ORFEO,Tensione L1-N / L2-N / L3-N <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Voltage | com.example.dchall::ThreePhaseMeter.points.l2Voltage | com.example.dchall::ThreePhaseMeter.points.l3Voltage,3
+ORFEO,Tensione L1-L2 / L2-L3 / L3-L1 <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1l2Voltage | com.example.dchall::ThreePhaseMeter.points.l2l3Voltage | com.example.dchall::ThreePhaseMeter.points.l3l1Voltage,3
+ORFEO,Corrente L1 / L2 / L3 <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Current | com.example.dchall::ThreePhaseMeter.points.l2Current | com.example.dchall::ThreePhaseMeter.points.l3Current,3
+ORFEO,Totalizzatore Attiva <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalEnergy,3
+NTU TDC2.0,"PMnn-YYYY-MM-DD.csv col ""Power""",xeto_slot,,com.example.dchall::RackPduOutlet.points.power,3
+NTU TDC2.0,"PM-Rxxxx-Px-YYYY-MM-DD.csv col ""Power""",xeto_slot,,com.example.dchall::RackPdu.points.totalPower,3
+NTU TDC2.0,"PMnn-YYYY-MM-DD.csv col ""Voltage""",xeto_slot,,com.example.dchall::RackPduOutlet.points.voltage,3
+NTU TDC2.0,"PM-Rxxxx-Px-YYYY-MM-DD.csv col ""Voltage""",xeto_slot,,com.example.dchall::RackPdu.points.l1Voltage,3
+NTU TDC2.0,"PMnn-YYYY-MM-DD.csv col ""Current""",xeto_slot,,com.example.dchall::RackPduOutlet.points.current,3
+NTU TDC2.0,"PMnn-YYYY-MM-DD.csv col ""Power Factor""",xeto_slot,,com.example.dchall::RackPduOutlet.points.pf,3
+NTU TDC2.0,"PM-Rxxxx-Px-YYYY-MM-DD.csv col ""Power Factor""",xeto_slot,,com.example.dchall::RackPdu.points.totalPf,3
+NTU TDC2.0,"PMnn-YYYY-MM-DD.csv col ""Energy""",xeto_slot,,com.example.dchall::RackPduOutlet.points.energy,3
+NTU TDC2.0,"PM-Rxxxx-Px-YYYY-MM-DD.csv col ""Energy""",xeto_slot,,com.example.dchall::RackPdu.points.totalEnergy,3
+NTU TDC2.0,THFT col Temp,xeto_slot,,com.example.dchall::DcRack.points.frontTopTemp,3
+NTU TDC2.0,THFT col Humidity,xeto_slot,,com.example.dchall::DcRack.points.frontTopHumidity,3
+NTU TDC2.0,THFM col Temp,xeto_slot,,com.example.dchall::DcRack.points.frontMiddleTemp,3
+NTU TDC2.0,THFM col Humidity,xeto_slot,,com.example.dchall::DcRack.points.frontMiddleHumidity,3
+NTU TDC2.0,THFB col Temp,xeto_slot,,com.example.dchall::DcRack.points.frontBottomTemp,3
+NTU TDC2.0,THFB col Humidity,xeto_slot,,com.example.dchall::DcRack.points.frontBottomHumidity,3
+NTU TDC2.0,THBT col Temp,xeto_slot,,com.example.dchall::DcRack.points.backTopTemp,3
+NTU TDC2.0,THBT col Humidity,xeto_slot,,com.example.dchall::DcRack.points.backTopHumidity,3
+NTU TDC2.0,THBM col Temp,xeto_slot,,com.example.dchall::DcRack.points.backMiddleTemp,3
+NTU TDC2.0,THBM col Humidity,xeto_slot,,com.example.dchall::DcRack.points.backMiddleHumidity,3
+NTU TDC2.0,THBB col Temp,xeto_slot,,com.example.dchall::DcRack.points.backBottomTemp,3
+NTU TDC2.0,THBB col Humidity,xeto_slot,,com.example.dchall::DcRack.points.backBottomHumidity,3
+NTU TDC2.0,SATHx Temp,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirTemp,3
+NTU TDC2.0,SATHx Humidity,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirHumidity,3
+NTU TDC2.0,RATHx Temp,xeto_slot,,com.example.dchall::DxCrac.points.returnAirTemp,3
+NTU TDC2.0,RATHx Humidity,xeto_slot,,com.example.dchall::DxCrac.points.returnAirHumidity,3
+NTU TDC2.0,SAAVx Velocity,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirVelocity,3
+NTU TDC2.0,SAT1 Temperature,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirTemp,3
+NTU TDC2.0,T-SL-x,xeto_slot,,com.example.dchall::DxCrac.points.suctionTemp,3
+NTU TDC2.0,T-DL-x,xeto_slot,,com.example.dchall::DxCrac.points.dischargeTemp,3
+NTU TDC2.0,T-LL-x,xeto_slot,,com.example.dchall::DxCrac.points.liquidTemp,3
+NTU TDC2.0,T-EL-x,xeto_slot,,com.example.dchall::DxCrac.points.expansionTemp,3
+NTU TDC2.0,PS-SL-x,xeto_slot,,com.example.dchall::DxCrac.points.suctionPressure,3
+NTU TDC2.0,PS-DL-x,xeto_slot,,com.example.dchall::DxCrac.points.dischargePressure,3
+NTU TDC2.0,PS-LL-x,xeto_slot,,com.example.dchall::DxCrac.points.liquidPressure,3
+NTU TDC2.0,PS-EL-x,xeto_slot,,com.example.dchall::DxCrac.points.expansionPressure,3
+NTU TDC2.0,PCU-x-P-CM col Power,xeto_slot,,com.example.dchall::DxCrac.points.unitPower,3
+NTU TDC2.0,PCU-x-P-CP1 / CP2 col Power,xeto_slot,,com.example.dchall::DxCrac.points.compressor1Power | com.example.dchall::DxCrac.points.compressor2Power,3
+NTU TDC2.0,PCU-x-P-EF col Power,xeto_slot,,com.example.dchall::DxCrac.points.evaporatorFanPower,3
+NTU TDC2.0,PCU-x-P-CF col Power,xeto_slot,,com.example.dchall::DxCrac.points.condenserFanPower,3
+NTU TDC2.0,test-plan.xlsx setpoint schedule,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirTempSp,3
+CINECA M100 ExaData,Return_Air_Temperature,xeto_slot,,com.example.dchall::DxCrac.points.returnAirTemp,3
+CINECA M100 ExaData,Actual_Return_Air_Temperature_Set_Point,xeto_slot,,com.example.dchall::DxCrac.points.returnAirTempSp,3
+CINECA M100 ExaData,Supply_Air_Temperature,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirTemp,3
+CINECA M100 ExaData,Supply_Air_Temperature_Set_Point,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirTempSp,3
+CINECA M100 ExaData,Return_Humidity,xeto_slot,,com.example.dchall::DxCrac.points.returnAirHumidity,3
+CINECA M100 ExaData,Actual_Return_Humidity_Set_Point,xeto_slot,,com.example.dchall::DxCrac.points.returnAirHumiditySp,3
+CINECA M100 ExaData,Fan_Speed,xeto_slot,,com.example.dchall::DxCrac.points.fanSpeed,3
+CINECA M100 ExaData,Compressor_Utilization,xeto_slot,,com.example.dchall::DxCrac.points.compressorOutput,3
+CINECA M100 ExaData,Reheat_Utilization,xeto_slot,,com.example.dchall::DxCrac.points.reheatOutput,3
+CINECA M100 ExaData,Free_Cooling_Valve_Open_Position,xeto_slot,,com.example.dchall::DxCrac.points.freeCoolingValve,3
+CINECA M100 ExaData,Free_Cooling_Fluid_Temperature,xeto_slot,,com.example.dchall::DxCrac.points.freeCoolingFluidTemp,3
+CINECA M100 ExaData,Filter_Pressure_Drop,xeto_slot,,com.example.dchall::DxCrac.points.filterPressureDrop,3
+CINECA M100 ExaData,Ext_Air_Sensor_A/B/C_Temperature,xeto_slot,,com.example.dchall::DxCrac.points.remoteAirTemp,3
+CINECA M100 ExaData,Ext_Air_Sensor_A/B/C_Humidity,xeto_slot,,com.example.dchall::DxCrac.points.remoteAirHumidity,3
+CINECA M100 ExaData,PLC_PLC_Q101.Temp_mandata,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.enteringWaterTemp,3
+CINECA M100 ExaData,PLC_PLC_Q101.T_mandata_hmi,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.enteringWaterTemp,3
+CINECA M100 ExaData,PLC_PLC_Q101.Temp_ritorno,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.leavingWaterTemp,3
+CINECA M100 ExaData,PLC_PLC_Q101.T_ritorno_hmi,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.leavingWaterTemp,3
+CINECA M100 ExaData,PLC_PLC_Q101.Delta_temp,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.deltaWaterTemp,3
+CINECA M100 ExaData,PLC_PLC_Q101.Set_temperatura,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.enteringWaterTempSp,3
+CINECA M100 ExaData,PLC_PLC_Q101.Portata_attiva,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.waterFlow,3
+CINECA M100 ExaData,PLC_PLC_Q101.Portata_1 / Portata_2,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.waterFlow,3
+CINECA M100 ExaData,PLC_PLC_Q101.Portata_1_hmi / Portata_2_hmi,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.waterFlow,3
+CINECA M100 ExaData,PLC_PLC_Q101.Pos_valvola1 / Pos_valvola_2,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.valve1 | com.example.dchall::RearDoorHxLoop.points.valve2,3
+CINECA M100 ExaData,PLC_PLC_Q101.Posizione_ty141 / ty142,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.valve1 | com.example.dchall::RearDoorHxLoop.points.valve2,3
+CINECA M100 ExaData,PLC_PLC_Q101.Rif_inverter,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.pumpSpeedCmd,3
+CINECA M100 ExaData,PLC_PLC_Q101.In_marcia_p101..p104 / P10x_in_marcia,xeto_slot,,com.example.dchall::RdhxLoopPump.points.run,3
+CINECA M100 ExaData,PLC_PLC_Q101.P10x_fault,xeto_slot,,com.example.dchall::RdhxLoopPump.points.fault,3
+CINECA M100 ExaData,"PLC_PLC_Q101.Alm_* (e.g. Alm_max_t_mandata, Alm_min_portata, Alm_TY141)",xeto_slot,,com.example.dchall::RearDoorHxLoop.points.alarm,3
+CINECA M100 ExaData,PLC_PLC_Q101.Allarme_on,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.alarm,3
+CINECA M100 ExaData,PLC_PLC_Q101.Ore_lavoro_p10x,xeto_slot,,com.example.dchall::RdhxLoopPump.points.runtime,3
+CINECA M100 ExaData,PLC_PLC_Q101.V_ore_tot_p10x,xeto_slot,,com.example.dchall::RdhxLoopPump.points.runtime,3
+CINECA M100 ExaData,Potenza_attiva / Potenza,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalPower,3
+CINECA M100 ExaData,Corrente_L1 / L2 / L3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Current | com.example.dchall::ThreePhaseMeter.points.l2Current | com.example.dchall::ThreePhaseMeter.points.l3Current,3
+CINECA M100 ExaData,Tensione,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Voltage,3
+CINECA M100 ExaData,Volt1 / Volt2 / Volt3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Voltage | com.example.dchall::ThreePhaseMeter.points.l2Voltage | com.example.dchall::ThreePhaseMeter.points.l3Voltage,3
+CINECA M100 ExaData,Fattore_di_potenza,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalPf,3
+CINECA M100 ExaData,Frequenza,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.freq,3
+CINECA M100 ExaData,Energia,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalEnergy,3
+CINECA M100 ExaData,Mw,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalPower,3
+CINECA M100 ExaData,Mwh,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalEnergy,3
+CINECA M100 ExaData,Mvar,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalReactivePower,3
+CINECA M100 ExaData,Mvarh,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalReactiveEnergy,3
+CINECA M100 ExaData,Tot,xeto_slot,,com.example.dchall::HallPowerRollup.points.totalPower,3
+CINECA M100 ExaData,Tot_ict,xeto_slot,,com.example.dchall::HallPowerRollup.points.itPower,3
+CINECA M100 ExaData,Tot_cdz,xeto_slot,,com.example.dchall::HallPowerRollup.points.cracPower,3
+CINECA M100 ExaData,Tot_chiller,xeto_slot,,com.example.dchall::HallPowerRollup.points.chillerPower,3
+CINECA M100 ExaData,Tot_qpompe,xeto_slot,,com.example.dchall::HallPowerRollup.points.pumpPower,3
+CINECA M100 ExaData,Tot_servizi,xeto_slot,,com.example.dchall::HallPowerRollup.points.auxiliaryPower,3
+CINECA M100 ExaData,Pue / pue,xeto_slot,,com.example.dchall::HallPowerRollup.points.pue,3
+CINECA M100 ExaData,Dcie,xeto_slot,,com.example.dchall::HallPowerRollup.points.dcie,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-priInletTemp,xeto_slot,,com.example.dchall::RackCoolingUnit.points.primaryEnteringTemp,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-priReturnTemp,xeto_slot,,com.example.dchall::RackCoolingUnit.points.primaryLeavingTemp,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-secInletTemp,xeto_slot,,com.example.dchall::RackCoolingUnit.points.secondaryEnteringTemp,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-secReturnTemp,xeto_slot,,com.example.dchall::RackCoolingUnit.points.secondaryLeavingTemp,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-setTemp,xeto_slot,,com.example.dchall::RackCoolingUnit.points.secondaryEnteringTempSp,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-secInletPres,xeto_slot,,com.example.dchall::RackCoolingUnit.points.secondaryEnteringPressure,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-secReturnPres,xeto_slot,,com.example.dchall::RackCoolingUnit.points.secondaryLeavingPressure,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-valve,xeto_slot,,com.example.dchall::RackCoolingUnit.points.valve,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.rcu-power,xeto_slot,,com.example.dchall::RackCoolingUnit.points.unitPower,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.powerA01..A05 / B01..B05 / C01..C05,xeto_slot,,com.example.dchall::RackPdu.points.totalPower,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.pb-powerA / pb-powerB / pb-powerC,xeto_slot,,com.example.dchall::RackPdu.points.totalPower,3
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cs1-power / cs2-power,xeto_slot,,com.example.dchall::RackPdu.points.totalPower,3
+Kasetsart DC energy,Active_Threephase_Power,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalPower,3
+Kasetsart DC energy,Apparent_threephase_power,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalApparentPower,3
+Kasetsart DC energy,Inductive_Threephase_power,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalReactivePower,3
+Kasetsart DC energy,L1_Current / L2_Current / L3_Current,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Current | com.example.dchall::ThreePhaseMeter.points.l2Current | com.example.dchall::ThreePhaseMeter.points.l3Current,3
+Kasetsart DC energy,Neutral_Current_N,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.neutralCurrent,3
+Kasetsart DC energy,L1_Phase_voltage / L2 / L3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Voltage | com.example.dchall::ThreePhaseMeter.points.l2Voltage | com.example.dchall::ThreePhaseMeter.points.l3Voltage,3
+Kasetsart DC energy,L1L2_Voltage / L2L3_Voltage / L3L1_Voltage,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1l2Voltage | com.example.dchall::ThreePhaseMeter.points.l2l3Voltage | com.example.dchall::ThreePhaseMeter.points.l3l1Voltage,3
+Kasetsart DC energy,Threephase_Power_Factor / Threephase_Cos,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalPf,3
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,native_unit,% (p50 92-97; multiply 0.01),% (inferred: p50 92-97; multiply 0.01),3
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,confidence,documented,inferred,3
+Kasetsart DC energy,L1_Frequency,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.freq,3
+Kasetsart DC energy,"L1/L2/L3_voltage__THD, L1/L2/L3_current__THD",native_unit,%,% (inferred: not documented; values 0.08-2.4),3
+Kasetsart DC energy,"L1/L2/L3_voltage__THD, L1/L2/L3_current__THD",confidence,documented,inferred,3
+Kasetsart DC energy,Consumed_active_energy_kW (+ _W),xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalEnergy,3
+ORNL Frontier HPC & facility data,Frontier Compute Power,xeto_slot,,com.example.dchall::HallPowerRollup.points.itPower,3
+ORNL Frontier HPC & facility data,Frontier Facility accessory Power,xeto_slot,,com.example.dchall::HallPowerRollup.points.auxiliaryPower,3
+ORNL Frontier HPC & facility data,Frontier Total Power,xeto_slot,,com.example.dchall::HallPowerRollup.points.totalPower,3
+ORNL Frontier HPC & facility data,Power Usage Effectiveness,xeto_slot,,com.example.dchall::HallPowerRollup.points.pue,3

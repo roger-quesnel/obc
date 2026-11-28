@@ -1,39 +1,75 @@
 //
-// Equipment specs for a data center hall.  UNVALIDATED DRAFT (see lib.xeto).
+// Equipment specs for a data center hall.  Compiled and validated in
+// SkySpark (see lib.xeto).
 //
 // Point slot names are stable identifiers: once recs are deployed from
 // these specs, renaming a slot orphans them (see ph.doc::EquipTemplates).
 // All points are maybe types (?): real sources expose different subsets.
 // Units are the units AFTER the scale factors in haystack-crosswalk.csv.
+// minVal / maxVal are physical limits only, never typical ranges.
 //
-
-//////////////////////////////////////////////////////////////////////////
-// Rack
-//////////////////////////////////////////////////////////////////////////
 
 // Rack with front (cold aisle) and back (hot aisle) air sensors at three
 // heights, as instrumented in the NTU TDC2.0 testbed (THFT/THFM/THFB and
 // THBT/THBM/THBB).
 DcRack: Rack {
-  points: {
-    frontTopTemp:      RackAirTempSensor? { rackFront, rackTop, unit: "°C" }
-    frontMiddleTemp:   RackAirTempSensor? { rackFront, rackMiddle, unit: "°C" }
-    frontBottomTemp:   RackAirTempSensor? { rackFront, rackBottom, unit: "°C" }
-    backTopTemp:       RackAirTempSensor? { rackBack, rackTop, unit: "°C" }
-    backMiddleTemp:    RackAirTempSensor? { rackBack, rackMiddle, unit: "°C" }
-    backBottomTemp:    RackAirTempSensor? { rackBack, rackBottom, unit: "°C" }
-    frontTopHumidity:    RackAirHumiditySensor? { rackFront, rackTop }
-    frontMiddleHumidity: RackAirHumiditySensor? { rackFront, rackMiddle }
-    frontBottomHumidity: RackAirHumiditySensor? { rackFront, rackBottom }
-    backTopHumidity:     RackAirHumiditySensor? { rackBack, rackTop }
-    backMiddleHumidity:  RackAirHumiditySensor? { rackBack, rackMiddle }
-    backBottomHumidity:  RackAirHumiditySensor? { rackBack, rackBottom }
+  points: Query {
+    frontTopTemp: RackAirTempSensor? {
+      rackFront
+      rackTop
+      unit: "°C"
+    }
+    frontMiddleTemp: RackAirTempSensor? {
+      rackFront
+      rackMiddle
+      unit: "°C"
+    }
+    frontBottomTemp: RackAirTempSensor? {
+      rackFront
+      rackBottom
+      unit: "°C"
+    }
+    backTopTemp: RackAirTempSensor? {
+      rackBack
+      rackTop
+      unit: "°C"
+    }
+    backMiddleTemp: RackAirTempSensor? {
+      rackBack
+      rackMiddle
+      unit: "°C"
+    }
+    backBottomTemp: RackAirTempSensor? {
+      rackBack
+      rackBottom
+      unit: "°C"
+    }
+    frontTopHumidity: RackAirHumiditySensor? {
+      rackFront
+      rackTop
+    }
+    frontMiddleHumidity: RackAirHumiditySensor? {
+      rackFront
+      rackMiddle
+    }
+    frontBottomHumidity: RackAirHumiditySensor? {
+      rackFront
+      rackBottom
+    }
+    backTopHumidity: RackAirHumiditySensor? {
+      rackBack
+      rackTop
+    }
+    backMiddleHumidity: RackAirHumiditySensor? {
+      rackBack
+      rackMiddle
+    }
+    backBottomHumidity: RackAirHumiditySensor? {
+      rackBack
+      rackBottom
+    }
   }
 }
-
-//////////////////////////////////////////////////////////////////////////
-// Rack PDU and outlets
-//////////////////////////////////////////////////////////////////////////
 
 // Rack power distribution unit.  Sits in a Rack (equipRef), is fed from an
 // upstream panel or circuit (elecRef), and feeds RackPduOutlet circuits.
@@ -44,111 +80,300 @@ DcRack: Rack {
 RackPdu: ElecPanel {
   rackPdu
   pduFeed: PduFeed?
-  points: {
-    totalPower:     ElecAcTotalImportActivePowerSensor? { unit: "kW" }
-    totalApparentPower: ElecAcTotalApparentPowerSensor? { unit: "kVA" }
-    totalEnergy:    ElecAcTotalImportActiveEnergySensor? { unit: "kWh" }
-    totalPf:        ElecAcTotalPfSensor?
-    l1Current:      ElecAcRmsCurrentSensor? { elecL1, unit: "A" }
-    l2Current:      ElecAcRmsCurrentSensor? { elecL2, unit: "A" }
-    l3Current:      ElecAcRmsCurrentSensor? { elecL3, unit: "A" }
-    l1Voltage:      ElecAcRmsVoltageSensor? { elecL1, unit: "V" }
-    l2Voltage:      ElecAcRmsVoltageSensor? { elecL2, unit: "V" }
-    l3Voltage:      ElecAcRmsVoltageSensor? { elecL3, unit: "V" }
-    l1Power:        ElecAcActivePowerSensor? { import, elecL1, unit: "kW" }
-    l2Power:        ElecAcActivePowerSensor? { import, elecL2, unit: "kW" }
-    l3Power:        ElecAcActivePowerSensor? { import, elecL3, unit: "kW" }
-    probeTemp:      EnclosureAirTempSensor? { unit: "°C" }
-    probeHumidity:  EnclosureAirHumiditySensor?
+  points: Query {
+    totalPower: ElecAcTotalImportActivePowerSensor? {
+      unit: "kW"
+    }
+    totalApparentPower: ElecAcTotalApparentPowerSensor? {
+      unit: "kVA"
+    }
+    totalEnergy: ElecAcTotalImportActiveEnergySensor? {
+      unit: "kWh"
+      minVal: 0
+    }
+    totalPf: ElecAcTotalPfSensor? {
+      minVal: 0
+      maxVal: 1
+    }
+    l1Current: ElecAcRmsCurrentSensor? {
+      elecL1
+      unit: "A"
+    }
+    l2Current: ElecAcRmsCurrentSensor? {
+      elecL2
+      unit: "A"
+    }
+    l3Current: ElecAcRmsCurrentSensor? {
+      elecL3
+      unit: "A"
+    }
+    l1Voltage: ElecAcRmsVoltageSensor? {
+      elecL1
+      unit: "V"
+    }
+    l2Voltage: ElecAcRmsVoltageSensor? {
+      elecL2
+      unit: "V"
+    }
+    l3Voltage: ElecAcRmsVoltageSensor? {
+      elecL3
+      unit: "V"
+    }
+    l1Power: ElecAcActivePowerSensor? {
+      import
+      elecL1
+      unit: "kW"
+    }
+    l2Power: ElecAcActivePowerSensor? {
+      import
+      elecL2
+      unit: "kW"
+    }
+    l3Power: ElecAcActivePowerSensor? {
+      import
+      elecL3
+      unit: "kW"
+    }
+    probeTemp: EnclosureAirTempSensor? {
+      unit: "°C"
+    }
+    probeHumidity: EnclosureAirHumiditySensor?
   }
 }
 
 // One branch (breaker / overcurrent protector) of a rack PDU.  Wikimedia
 // Sentry4 exposes branch current; NTU and ORFEO do not.
 RackPduBranch: Circuit {
-  points: {
-    current:    ElecAcRmsCurrentSensor? { total, unit: "A" }
-    tripped:    BoolPoint? <notHaystack> { sensor, enum: "closed,tripped" }
+  points: Query {
+    current: ElecAcRmsCurrentSensor? {
+      total
+      unit: "A"
+    }
+    tripped: BoolPoint? <notHaystack> {
+      sensor
+      enum: "closed,tripped"
+    }
   }
 }
 
 // One outlet of a rack PDU.  elecRef points at its RackPdu (or branch).
 // The IT device it powers points back with its own elecRef (a MultiRef,
-// so a dual-PSU server lists both its A-feed and B-feed outlets).  Sources: NTU PM01..PM24 (kW, V,
-// A, PF, kWh at 30 s), ORFEO pdu_power (W at 30 s, with connected_device).
+// so a dual-PSU server lists both its A-feed and B-feed outlets).
+// Sources: NTU PM01..PM24 (kW, V, A, PF, kWh at 30 s), ORFEO pdu_power
+// (W at 30 s, with connected_device).
 RackPduOutlet: Circuit {
   outlet
   outletNum: Number?
   outletPort: Str?
-  points: {
-    power:      ElecAcTotalImportActivePowerSensor? { unit: "kW" }
-    current:    ElecAcRmsCurrentSensor? { total, unit: "A" }
-    voltage:    ElecAcRmsVoltageSensor? { elecL1, unit: "V" }
-    pf:         ElecAcTotalPfSensor?
-    energy:     ElecAcTotalImportActiveEnergySensor? { unit: "kWh" }
-    state:      BoolPoint? <notHaystack> { sensor, enum: "off,on" }
+  points: Query {
+    power: ElecAcTotalImportActivePowerSensor? {
+      unit: "kW"
+    }
+    current: ElecAcRmsCurrentSensor? {
+      total
+      unit: "A"
+    }
+    voltage: ElecAcRmsVoltageSensor? {
+      elecL1
+      unit: "V"
+    }
+    pf: ElecAcTotalPfSensor? {
+      minVal: 0
+      maxVal: 1
+    }
+    energy: ElecAcTotalImportActiveEnergySensor? {
+      unit: "kWh"
+      minVal: 0
+    }
+    state: BoolPoint? <notHaystack> {
+      sensor
+      enum: "off,on"
+    }
   }
 }
 
-//////////////////////////////////////////////////////////////////////////
-// Cooling units
-//////////////////////////////////////////////////////////////////////////
-
 // Computer room air conditioner with its own refrigeration circuit
-// (direct expansion).  Sources: NTU TDC2.0 PCU-4/PCU-5 (SensorGW-1..5),
-// CINECA Vertiv cdz1..cdz6, Kasetsart CRAC meters.
+// (direct expansion).  Units with an additional free-cooling water or
+// glycol coil add the waterCooling marker (coolingProcess is multiChoice).
+// Sources: NTU TDC2.0 PCU-4/PCU-5 (SensorGW-1..5), CINECA Vertiv
+// cdz1..cdz6, Kasetsart CRAC meters.
 DxCrac: Crac {
   dxCooling
-  points: {
-    returnAirTemp:        ReturnAirTempSensor? { unit: "°C" }
-    returnAirTempSp:      ReturnAirTempSp? { unit: "°C" }
-    dischargeAirTemp:     DischargeAirTempSensor? { unit: "°C" }
-    dischargeAirTempSp:   DischargeAirTempSp? { unit: "°C" }
-    returnAirHumidity:    DuctAirHumiditySensor? { return }
-    returnAirHumiditySp:  DuctAirHumiditySp? { return }
+  points: Query {
+    returnAirTemp: ReturnAirTempSensor? {
+      unit: "°C"
+    }
+    returnAirTempSp: ReturnAirTempSp? {
+      unit: "°C"
+    }
+    dischargeAirTemp: DischargeAirTempSensor? {
+      unit: "°C"
+    }
+    dischargeAirTempSp: DischargeAirTempSp? {
+      unit: "°C"
+    }
+    returnAirHumidity: DuctAirHumiditySensor? {
+      return
+    }
+    returnAirHumiditySp: DuctAirHumiditySp? {
+      return
+    }
     dischargeAirHumidity: DischargeAirHumiditySensor?
-    dischargeAirVelocity: NumberPoint? <notHaystack> { sensor, air, velocity, discharge, unit: "m/s" }
-    filterPressureDrop:   AirPressureSensor? { filter, unit: "Pa" }
-    fanSpeed:             DischargeFanSpeedModulatingCmd?
-    compressorOutput:     CoolModulatingSensor? { compressor }
-    dehumidifierOutput:   NumberPoint? <notHaystack> { sensor, dehumidifier, unit: "%" }
-    humidifierOutput:     NumberPoint? <notHaystack> { sensor, humidifier, unit: "%" }
-    reheatOutput:         NumberPoint? <notHaystack> { sensor, reheat, unit: "%" }
-    freeCoolingValve:     WaterValveModulatingSensor? { economizer }
-    freeCoolingFluidTemp: WaterTempSensor? { economizer, unit: "°C" }
-    suctionTemp:          RefrigTempSensor? { suction, unit: "°C" }
-    dischargeTemp:        RefrigTempSensor? { discharge, unit: "°C" }
-    liquidTemp:           RefrigTempSensor? { liquid, unit: "°C" }
-    expansionTemp:        RefrigTempSensor? { expansion, unit: "°C" }
-    suctionPressure:      RefrigPressureSensor? { suction }
-    dischargePressure:    RefrigPressureSensor? { discharge }
-    liquidPressure:       RefrigPressureSensor? { liquid }
-    expansionPressure:    RefrigPressureSensor? { expansion }
-    unitPower:            ElecAcTotalImportActivePowerSensor? { unit: "kW" }
-    compressor1Power:     ElecAcTotalImportActivePowerSensor? { compressor, unit: "kW" }
-    compressor2Power:     ElecAcTotalImportActivePowerSensor? { compressor, unit: "kW" }
-    evaporatorFanPower:   ElecAcTotalImportActivePowerSensor? { evaporator, fan, unit: "kW" }
-    condenserFanPower:    ElecAcTotalImportActivePowerSensor? { condenser, fan, unit: "kW" }
-    unitEnergy:           ElecAcTotalImportActiveEnergySensor? { unit: "kWh" }
-    remoteAirTemp:        RemoteAirTempSensor? { unit: "°C" }
-    remoteAirHumidity:    RemoteAirHumiditySensor?
+    dischargeAirVelocity: NumberPoint? <notHaystack> {
+      sensor
+      air
+      velocity
+      discharge
+      unit: "m/s"
+      minVal: 0
+    }
+    filterPressureDrop: AirPressureSensor? {
+      filter
+      delta
+      unit: "Pa"
+      minVal: 0
+    }
+    fanSpeed: DischargeFanSpeedModulatingCmd?
+    compressorOutput: CoolModulatingSensor? {
+      compressor
+    }
+    dehumidifierOutput: NumberPoint? <notHaystack> {
+      sensor
+      dehumidifier
+      unit: "%"
+      minVal: 0
+      maxVal: 100
+    }
+    humidifierOutput: NumberPoint? <notHaystack> {
+      sensor
+      humidifier
+      unit: "%"
+      minVal: 0
+      maxVal: 100
+    }
+    reheatOutput: HeatModulatingSensor? {
+      reheat
+    }
+    freeCoolingValve: WaterValveModulatingSensor? {
+      cool
+    }
+    freeCoolingFluidTemp: WaterTempSensor? {
+      cool
+      unit: "°C"
+    }
+    suctionTemp: RefrigTempSensor? {
+      suction
+      unit: "°C"
+    }
+    dischargeTemp: RefrigTempSensor? {
+      discharge
+      unit: "°C"
+    }
+    liquidTemp: RefrigTempSensor? {
+      liquid
+      unit: "°C"
+    }
+    expansionTemp: RefrigTempSensor? {
+      expansion
+      unit: "°C"
+    }
+    suctionPressure: RefrigPressureSensor? {
+      suction
+    }
+    dischargePressure: RefrigPressureSensor? {
+      discharge
+    }
+    liquidPressure: RefrigPressureSensor? {
+      liquid
+    }
+    expansionPressure: RefrigPressureSensor? {
+      expansion
+    }
+    unitPower: ElecAcTotalImportActivePowerSensor? {
+      unit: "kW"
+    }
+    compressor1Power: ElecAcTotalImportActivePowerSensor? {
+      compressor
+      unit: "kW"
+    }
+    compressor2Power: ElecAcTotalImportActivePowerSensor? {
+      compressor
+      unit: "kW"
+    }
+    evaporatorFanPower: ElecAcTotalImportActivePowerSensor? {
+      evaporator
+      fan
+      unit: "kW"
+    }
+    condenserFanPower: ElecAcTotalImportActivePowerSensor? {
+      condenser
+      fan
+      unit: "kW"
+    }
+    unitEnergy: ElecAcTotalImportActiveEnergySensor? {
+      unit: "kWh"
+      minVal: 0
+    }
+    remoteAirTemp: RemoteAirTempSensor? {
+      unit: "°C"
+    }
+    remoteAirHumidity: RemoteAirHumiditySensor?
   }
 }
 
 // Rear-door heat exchanger water loop with pumps and valves, as run by the
 // CINECA Marconi100 Schneider PLC (panels Q101/Q102).  "Supply" water
-// (mandata) enters the doors, "return" (ritorno) leaves them.
+// (mandata) enters the doors, "return" (ritorno) leaves them.  The loop
+// pumps p101..p104 are RdhxLoopPump child equips (equipRef to this loop).
 RearDoorHxLoop: HeatExchanger {
   rdhx
-  points: {
-    enteringWaterTemp:   ChilledWaterEnteringTempSensor? { unit: "°C" }
-    leavingWaterTemp:    ChilledWaterLeavingTempSensor? { unit: "°C" }
-    enteringWaterTempSp: PipeWaterTempSp? { chilled, entering, unit: "°C" }
-    waterFlow:           ChilledWaterFlowSensor? { unit: "m³/h" }
-    valve1:              ChilledWaterValveModulatingSensor?
-    valve2:              ChilledWaterValveModulatingSensor?
-    pumpSpeedCmd:        MotorSpeedModulatingCmd? { pump }
-    alarm:               CoolingAlarmSensor?
+  points: Query {
+    enteringWaterTemp: PipeWaterTempSensor? {
+      entering
+      unit: "°C"
+    }
+    leavingWaterTemp: PipeWaterTempSensor? {
+      leaving
+      unit: "°C"
+    }
+    deltaWaterTemp: NumberPoint? <notHaystack> {
+      sensor
+      water
+      temp
+      delta
+      unit: "Δ°C"
+    }
+    enteringWaterTempSp: PipeWaterTempSp? {
+      entering
+      unit: "°C"
+    }
+    waterFlow: PipeWaterFlowSensor? {
+      entering
+      unit: "m³/h"
+      minVal: 0
+    }
+    valve1: WaterValveModulatingSensor?
+    valve2: WaterValveModulatingSensor?
+    pumpSpeedCmd: MotorSpeedModulatingCmd? {
+      pump
+    }
+    alarm: CoolingAlarmSensor?
+  }
+}
+
+// One circulation pump (p101..p104) of a RearDoorHxLoop.  equipRef points
+// at the loop.  Sources: CINECA PLC In_marcia_p10x, P10x_fault,
+// Ore_lavoro_p10x / V_ore_tot_p10x.
+RdhxLoopPump: Pump {
+  points: Query {
+    run: MotorRunSensor?
+    fault: AlarmSensor? {
+      motor
+    }
+    runtime: RuntimeSensor? {
+      unit: "hr"
+      minVal: 0
+    }
   }
 }
 
@@ -157,38 +382,105 @@ RearDoorHxLoop: HeatExchanger {
 // primaryLoop / secondaryLoop choice instead of custom tags.
 RackCoolingUnit: HeatExchanger {
   rackCoolingUnit
-  points: {
-    primaryEnteringTemp:   PipeWaterTempSensor? { primaryLoop, entering, unit: "°C" }
-    primaryLeavingTemp:    PipeWaterTempSensor? { primaryLoop, leaving, unit: "°C" }
-    secondaryEnteringTemp: PipeWaterTempSensor? { secondaryLoop, entering, unit: "°C" }
-    secondaryLeavingTemp:  PipeWaterTempSensor? { secondaryLoop, leaving, unit: "°C" }
-    secondaryEnteringTempSp: PipeWaterTempSp? { secondaryLoop, entering, unit: "°C" }
-    secondaryEnteringPressure: PipeWaterPressureSensor? { secondaryLoop, entering, unit: "bar" }
-    secondaryLeavingPressure:  PipeWaterPressureSensor? { secondaryLoop, leaving, unit: "bar" }
-    waterFlow:             PipeWaterFlowSensor? { secondaryLoop, entering }
-    valve:                 WaterValveModulatingSensor?
-    removedHeat:           NumberPoint? <notHaystack> { sensor, water, cool, power, unit: "kW" }
-    unitPower:             ElecAcTotalImportActivePowerSensor? { unit: "kW" }
+  points: Query {
+    primaryEnteringTemp: PipeWaterTempSensor? {
+      primaryLoop
+      entering
+      unit: "°C"
+    }
+    primaryLeavingTemp: PipeWaterTempSensor? {
+      primaryLoop
+      leaving
+      unit: "°C"
+    }
+    secondaryEnteringTemp: PipeWaterTempSensor? {
+      secondaryLoop
+      entering
+      unit: "°C"
+    }
+    secondaryLeavingTemp: PipeWaterTempSensor? {
+      secondaryLoop
+      leaving
+      unit: "°C"
+    }
+    secondaryEnteringTempSp: PipeWaterTempSp? {
+      secondaryLoop
+      entering
+      unit: "°C"
+    }
+    secondaryEnteringPressure: PipeWaterPressureSensor? {
+      secondaryLoop
+      entering
+      unit: "bar"
+    }
+    secondaryLeavingPressure: PipeWaterPressureSensor? {
+      secondaryLoop
+      leaving
+      unit: "bar"
+    }
+    waterFlow: PipeWaterFlowSensor? {
+      secondaryLoop
+      entering
+      unit: "m³/h"
+      minVal: 0
+    }
+    valve: WaterValveModulatingSensor?
+    removedHeat: NumberPoint? <notHaystack> {
+      sensor
+      water
+      cool
+      thermal
+      power
+      unit: "kW"
+      minVal: 0
+    }
+    unitPower: ElecAcTotalImportActivePowerSensor? {
+      unit: "kW"
+    }
   }
 }
-
-//////////////////////////////////////////////////////////////////////////
-// Facility meters
-//////////////////////////////////////////////////////////////////////////
 
 // Facility-level electrical rollup for the hall: totals by load class and
 // PUE, as in CINECA logics (Tot, Tot_ict, Tot_cdz, Tot_chiller, Tot_qpompe,
 // Tot_servizi, Pue) and Frontier (compute / accessory / total power, PUE).
 HallPowerRollup: AcElecMeter {
-  points: {
-    totalPower:      ElecAcTotalImportActivePowerSensor? { unit: "kW" }
-    itPower:         ElecAcTotalImportActivePowerSensor? { itLoad, unit: "kW" }
-    cracPower:       ElecAcTotalImportActivePowerSensor? { crac, unit: "kW" }
-    chillerPower:    ElecAcTotalImportActivePowerSensor? { chiller, unit: "kW" }
-    pumpPower:       ElecAcTotalImportActivePowerSensor? { pump, unit: "kW" }
-    auxiliaryPower:  ElecAcTotalImportActivePowerSensor? { auxiliary, unit: "kW" }
-    pue:             NumberPoint? <notHaystack> { sensor, pue, unit: "unitless" }
-    dcie:            NumberPoint? <notHaystack> { sensor, dcie, unit: "unitless" }
+  points: Query {
+    totalPower: ElecAcTotalImportActivePowerSensor? {
+      unit: "kW"
+    }
+    itPower: ElecAcTotalImportActivePowerSensor? {
+      itLoad
+      unit: "kW"
+    }
+    cracPower: ElecAcTotalImportActivePowerSensor? {
+      crac
+      unit: "kW"
+    }
+    chillerPower: ElecAcTotalImportActivePowerSensor? {
+      chiller
+      unit: "kW"
+    }
+    pumpPower: ElecAcTotalImportActivePowerSensor? {
+      pump
+      unit: "kW"
+    }
+    auxiliaryPower: ElecAcTotalImportActivePowerSensor? {
+      auxiliary
+      unit: "kW"
+    }
+    pue: NumberPoint? <notHaystack> {
+      sensor
+      pue
+      unit: "unitless"
+      minVal: 1
+    }
+    dcie: NumberPoint? <notHaystack> {
+      sensor
+      dcie
+      unit: "unitless"
+      minVal: 0
+      maxVal: 1
+    }
   }
 }
 
@@ -196,23 +488,72 @@ HallPowerRollup: AcElecMeter {
 // rack load centre).  Sources: ORFEO energy_meter, CINECA logics devices,
 // Kasetsart Circutor meters.
 ThreePhaseMeter: AcElecMeter {
-  points: {
-    totalPower:      ElecAcTotalImportActivePowerSensor? { unit: "kW" }
-    totalReactivePower: ElecAcTotalImportReactivePowerSensor? { unit: "kVAR" }
-    totalApparentPower: ElecAcTotalApparentPowerSensor? { unit: "kVA" }
-    totalPf:         ElecAcTotalPfSensor?
-    totalEnergy:     ElecAcTotalImportActiveEnergySensor? { unit: "kWh" }
-    l1Current:       ElecAcRmsCurrentSensor? { elecL1, unit: "A" }
-    l2Current:       ElecAcRmsCurrentSensor? { elecL2, unit: "A" }
-    l3Current:       ElecAcRmsCurrentSensor? { elecL3, unit: "A" }
-    neutralCurrent:  ElecAcNeutralRmsCurrentSensor? { unit: "A" }
-    l1Voltage:       ElecAcRmsVoltageSensor? { elecL1, unit: "V" }
-    l2Voltage:       ElecAcRmsVoltageSensor? { elecL2, unit: "V" }
-    l3Voltage:       ElecAcRmsVoltageSensor? { elecL3, unit: "V" }
-    l1l2Voltage:     ElecAcRmsVoltageSensor? { elecL1L2, unit: "V" }
-    l2l3Voltage:     ElecAcRmsVoltageSensor? { elecL2L3, unit: "V" }
-    l3l1Voltage:     ElecAcRmsVoltageSensor? { elecL3L1, unit: "V" }
-    freq:            ElecAcFreqSensor? { total, unit: "Hz" }
+  threePhase
+  points: Query {
+    totalPower: ElecAcTotalImportActivePowerSensor? {
+      unit: "kW"
+    }
+    totalReactivePower: ElecAcTotalImportReactivePowerSensor? {
+      unit: "kVAR"
+    }
+    totalApparentPower: ElecAcTotalApparentPowerSensor? {
+      unit: "kVA"
+    }
+    totalPf: ElecAcTotalPfSensor? {
+      minVal: "-1"
+      maxVal: 1
+    }
+    totalEnergy: ElecAcTotalImportActiveEnergySensor? {
+      unit: "kWh"
+      minVal: 0
+    }
+    totalReactiveEnergy: ElecAcTotalImportReactiveEnergySensor? {
+      unit: "kVARh"
+      minVal: 0
+    }
+    l1Current: ElecAcRmsCurrentSensor? {
+      elecL1
+      unit: "A"
+    }
+    l2Current: ElecAcRmsCurrentSensor? {
+      elecL2
+      unit: "A"
+    }
+    l3Current: ElecAcRmsCurrentSensor? {
+      elecL3
+      unit: "A"
+    }
+    neutralCurrent: ElecAcNeutralRmsCurrentSensor? {
+      unit: "A"
+    }
+    l1Voltage: ElecAcRmsVoltageSensor? {
+      elecL1
+      unit: "V"
+    }
+    l2Voltage: ElecAcRmsVoltageSensor? {
+      elecL2
+      unit: "V"
+    }
+    l3Voltage: ElecAcRmsVoltageSensor? {
+      elecL3
+      unit: "V"
+    }
+    l1l2Voltage: ElecAcRmsVoltageSensor? {
+      elecL1L2
+      unit: "V"
+    }
+    l2l3Voltage: ElecAcRmsVoltageSensor? {
+      elecL2L3
+      unit: "V"
+    }
+    l3l1Voltage: ElecAcRmsVoltageSensor? {
+      elecL3L1
+      unit: "V"
+    }
+    freq: ElecAcFreqSensor? {
+      unit: "Hz"
+      minVal: 0
+    }
   }
 }
 
@@ -222,10 +563,6 @@ DataQualityFlag: BoolPoint <notHaystack> {
   sensor
   dataQuality
 }
-
-//////////////////////////////////////////////////////////////////////////
-// Concrete point types (the ph humidity and alarm sensors are abstract)
-//////////////////////////////////////////////////////////////////////////
 
 // Air temperature at a rack face and height.
 RackAirTempSensor: AirTempSensor {
@@ -237,17 +574,31 @@ RackAirTempSensor: AirTempSensor {
 RackAirHumiditySensor: AirHumiditySensor {
   rackFace: RackFace
   rackHeight: RackHeight?
+  minVal: Number 0
+  maxVal: Number 100
 }
 
 // Relative humidity inside or at an enclosure (rack PDU probe).
 // Companion of ph.points::EnclosureAirTempSensor.
-EnclosureAirHumiditySensor: AirHumiditySensor { enclosure }
+EnclosureAirHumiditySensor: AirHumiditySensor {
+  enclosure
+  minVal: Number 0
+  maxVal: Number 100
+}
 
 // Air temperature from a remote probe wired to a cooling unit.
-RemoteAirTempSensor: AirTempSensor { remote }
+RemoteAirTempSensor: AirTempSensor {
+  remote
+}
 
 // Relative humidity from a remote probe wired to a cooling unit.
-RemoteAirHumiditySensor: AirHumiditySensor { remote }
+RemoteAirHumiditySensor: AirHumiditySensor {
+  remote
+  minVal: Number 0
+  maxVal: Number 100
+}
 
 // Summary alarm of a cooling unit or loop controller.
-CoolingAlarmSensor: AlarmSensor { cool }
+CoolingAlarmSensor: AlarmSensor {
+  cool
+}

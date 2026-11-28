@@ -1,0 +1,77 @@
+# com.example.dchall - change log vs. the 2026-11-28 handoff draft
+
+Compiled and validated in SkySpark against ph / ph.points / ph.points.x /
+ph.elec / ph.elec.x 5.0.0.  Validation: examples.xeto (18 recs) and a test
+rack (DcRack + 2 RackPdu x 24 RackPduOutlet + dual-PSU ServerComputer +
+DxCrac with all 33 points; 415 recs) = 0 errors from this lib.
+
+## Syntax / compile fixes
+- C0  examples.xeto: MultiRef list syntax is `elecRef: { @a, @b }`; the draft's
+      `[@a, @b]` is a parse error.
+- All `points: { ... }` queries are written `points: Query { ... }`.  The
+      SkySpark companion-lib importer needs the explicit type; the Xeto
+      compiler accepts both and they are equivalent.
+- Pump equips declare only standard ph slots; no new names needed.
+
+## Review changes (all approved)
+- C1  DxCrac.freeCoolingValve / freeCoolingFluidTemp: `economizer` -> `cool`.
+      `economizer` is a DuctSection marker (fresh-air duct), wrong on a water
+      coil; `cool` + water = ph::CoolWater ("relatively cool water without
+      active chilling").
+- C2  DxCrac.reheatOutput: NumberPoint <notHaystack> -> HeatModulatingSensor { reheat }.
+- C3  DxCrac.filterPressureDrop: added `delta` (AirPressureSensor is static
+      pressure; a filter drop is a differential).
+- C4  DxCrac doc: units with a free-cooling coil add `waterCooling` on the
+      instance (coolingProcess is multiChoice).  Spec unchanged.
+- C5  CINECA run-hour counters -> RuntimeSensor (unit hr), not MotorRunSensor.
+- C6  New RdhxLoopPump : Pump { run: MotorRunSensor?, fault: AlarmSensor? {motor},
+      runtime: RuntimeSensor? }.  Pumps p101..p104 are child equips of the loop.
+- C7  RearDoorHxLoop temps: Chilled* specs -> PipeWaterTempSensor/Sp { entering |
+      leaving } to match the crosswalk (16-18 C supply water is not chilled water).
+      Also added deltaWaterTemp (NumberPoint <notHaystack>, unit Delta-C) for
+      PLC Delta_temp, and unit m3/h on waterFlow.
+- C8  RackCoolingUnit.removedHeat: added `thermal` marker.
+- C9  ThreePhaseMeter: added `threePhase` (ph::ThreePhaseCount).  Also added
+      totalReactiveEnergy (ElecAcTotalImportReactiveEnergySensor, kVARh) for
+      CINECA Mvarh; dropped `total` from freq (ElecAcFreqSensor has no location slot).
+- C10 Units: `h` -> `hr`; `var`/`kvar` -> `kVAR` (only these exist in unitdb).
+- C11 CINECA Free_Cooling_Status: BoolPoint, not NumberPoint (crosswalk only).
+- C12 Delta_temp: see C7 (kept <notHaystack>; a WaterTempSensor with a
+      differential unit fails the temperature quantity check).
+
+## Physical limits added (minVal / maxVal)
+- Humidity %RH 0..100: RackAirHumiditySensor, EnclosureAirHumiditySensor,
+      RemoteAirHumiditySensor.
+- Power factor: outlets and rack PDUs 0..1 (unsigned sources); ThreePhaseMeter
+      -1..1 (ORFEO/Kasetsart report signed cos-phi).
+- Cumulative energy >= 0: all *Energy points.
+- >= 0: frequency, air velocity, filter pressure drop, water flow, removed heat,
+      pump runtime.
+- 0..100 %: dehumidifier / humidifier output.
+- PUE >= 1; DCiE 0..1.
+- Not added (unit unresolved, per README): NTU refrigerant pressures, DPSx.
+- Already provided by ph.elec: current >= 0, voltage >= 0, import power >= 0.
+
+## Upstream issue (not fixable in this lib)
+- ph.elec.x::ElecAcTotalApparentPowerSensor, ElecAcTotalImportReactivePowerSensor
+  and ElecAcTotalImportReactiveEnergySensor fail validation on their own:
+  "Conflicting choice ph::Quantity: ApparentPower, ElecPower" (and the
+  reactive equivalents).  The ph.elec base spec stamps ElecPower while the
+  apparent/reactive subtypes stamp their own Quantity.  Every apparent /
+  reactive point in this lib will report that one error until ph 5.0.0 is
+  fixed; active power, energy, PF, current and voltage are clean.
+
+## Crosswalk rows to correct (haystack-crosswalk.csv, not applied to the CSV)
+- Kasetsart L1/L2/L3_Inductive_Power -> ElecAcReactivePowerSensor { import, elecLn }
+- Kasetsart Capacitive_* -> ElecAcTotalExportReactivePowerSensor
+- Kasetsart L1/L2/L3 PF and Cos_L1..L3 -> elecL1|elecL2|elecL3 (not all elecL1)
+- Kasetsart Maximum_demand kVA -> ElecAcTotalImportApparentDemandSensor;
+  I_L1..I_AVG -> ElecAcCurrentDemandSensor
+- CINECA Mw/Mwh/Mvar/Mvarh -> split into 4 rows (active power, active energy,
+  reactive power, reactive energy)
+- CINECA Ore_lavoro / V_ore_tot -> RuntimeSensor, unit hr, on RdhxLoopPump
+- CINECA In_marcia / P10x_fault -> RdhxLoopPump.run / .fault
+- CINECA Free_Cooling_Status -> BoolPoint
+- CINECA free-cooling valve / fluid temp -> marker `cool`, not `economizer`
+- CINECA Reheat_Utilization -> HeatModulatingSensor { reheat }
+- NTU PS-* refrigerant pressures: keep psi, mark confidence unresolved

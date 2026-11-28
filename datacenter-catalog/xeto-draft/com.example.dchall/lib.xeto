@@ -1,11 +1,13 @@
 //
-// UNVALIDATED DRAFT - written outside SkySpark against the Project Haystack
-// Xeto sources at github.com/Project-Haystack/xeto (commit 2bbe854,
-// 2026-11-20, ph libs version 5.0.0, maturity alpha). Compile and validate
-// in your SkySpark (e.g. with Woolly) before use.
+// Data center hall model: rack PDUs, outlets, rack sensors, CRACs, liquid
+// cooling loops and facility meters.
 //
-// Rename the lib: "com.example.dchall" is a placeholder. Xeto lib names
-// should use a reverse-DNS prefix you own (see doc.xeto::Libs).
+// Compiled and validated in SkySpark against ph 5.0.0 / ph.points 5.0.0 /
+// ph.points.x 5.0.0 / ph.elec 5.0.0 / ph.elec.x 5.0.0 (2026-11-28).
+// See CHANGELOG.md for every difference from the original draft.
+//
+// "com.example.dchall" is a placeholder: replace with a reverse-DNS prefix
+// you own before publishing (see doc.xeto::Libs).
 //
 
 pragma: Lib <

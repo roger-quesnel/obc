@@ -6,7 +6,7 @@ against the Project Haystack defs (lib:ph/phIoT/phIct 4.0.0) downloaded to
 tools/haystack/defs.json; any tag not defined there is reported in the
 `nonstandard_tags` column so it can be reviewed before use in SkySpark.
 """
-import csv, json, re, sys
+import csv, itertools, json, re, sys
 
 DEFS = json.load(open('/home/user/tools/haystack/defs.json'))
 KNOWN = set()
@@ -274,9 +274,9 @@ for native, unit, sc, hu, tags in [
     ('L1L2_Voltage / L2L3_Voltage / L3L1_Voltage', 'V', 1, 'V', 'sensor elec ac volt lineVolt:"L1-L2"|"L2-L3"|"L3-L1"'),
     ('Threephase_Power_Factor / Threephase_Cos', '(ratio; negative on ULC meters)', 1, 'pf', 'sensor elec ac pf'),
     ('L1_Power_Factor / L2_Power_Factor / L3Power_Factor', '(ratio; signed)', 1, 'pf', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
-    ('Cos_L1 / Cos_L2 / Cos_L3', '% (p50 92-97; multiply 0.01)', 0.01, 'pf', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
+    ('Cos_L1 / Cos_L2 / Cos_L3', '% (inferred: p50 92-97; multiply 0.01)', 0.01, 'pf', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
     ('L1_Frequency', 'Hz', 1, 'Hz', 'sensor elec ac freq'),
-    ('L1/L2/L3_voltage__THD, L1/L2/L3_current__THD', '%', 1, '%', 'sensor elec ac volt|current thd'),
+    ('L1/L2/L3_voltage__THD, L1/L2/L3_current__THD', '% (inferred: not documented; values 0.08-2.4)', 1, '%', 'sensor elec ac volt|current thd'),
     ('Consumed_active_energy_kW (+ _W)', 'kWh (+ Wh remainder)', 1, 'kWh', 'sensor elec ac active energy hisTotalized'),
     ('Maximum_demand_kW_III', 'kW', 1, 'kW', 'sensor elec ac active demand'),
     ('Maximum_demand_kVA_III', 'kVA', 1, 'kVA', 'sensor elec ac apparent demand'),
@@ -328,6 +328,91 @@ for row in csv.DictReader(_vf):
     VOCAB[row['kind']].add(row['name'])
 _vf.close()
 _DEFINED = VOCAB['global']
+
+# Equip templates and their point slots, read from the validated lib source.
+# xeto_slot is the slot a row deploys through; its qname is the `spec` tag of
+# the deployed point (instantiate through the template with {graph, useSlotSpec}).
+LIB = 'com.example.dchall'
+_LIB_SRC = f'{OUT}/xeto-draft/{LIB}/equips.xeto'
+
+def read_templates(path):
+    """{template: {slot: {'type', 'notHaystack', 'markers', 'unit'}}} for specs with a points query."""
+    try:
+        lines = open(path, encoding='utf-8').read().split('\n')
+    except OSError:
+        sys.exit(f'{path} not found: the validated lib source is needed for xeto_slot')
+    out, tpl, in_points, slot = {}, None, False, None
+    for ln in lines:
+        m = re.match(r'^([A-Z][A-Za-z0-9]*): [A-Za-z0-9]+(?: <[^>]*>)? \{$', ln)
+        if m:
+            tpl, in_points, slot = m.group(1), False, None
+            continue
+        if tpl is None:
+            continue
+        if ln == '}':
+            tpl = None
+        elif ln == '  points: Query {':
+            in_points = True; out[tpl] = {}
+        elif in_points and ln == '  }':
+            in_points = False
+        elif in_points:
+            m = re.match(r'^    ([a-z][A-Za-z0-9]*): ([A-Z][A-Za-z0-9]*)\?( <notHaystack>)?( \{)?$', ln)
+            if m:
+                out[tpl][m.group(1)] = {'type': m.group(2), 'notHaystack': bool(m.group(3)), 'markers': set(), 'unit': ''}
+                slot = m.group(1) if m.group(4) else None
+            elif slot and ln == '    }':
+                slot = None
+            elif slot:
+                m = re.match(r'^      ([a-z][A-Za-z0-9]*)(?:: (.+))?$', ln)
+                if not m:
+                    sys.exit(f'{path}: cannot parse slot line {ln!r}')
+                if m.group(2) is None:
+                    out[tpl][slot]['markers'].add(m.group(1))
+                elif m.group(1) == 'unit':
+                    out[tpl][slot]['unit'] = m.group(2).strip('"')
+            elif ln.strip():
+                sys.exit(f'{path}: cannot parse points line {ln!r}')
+    if not out:
+        sys.exit(f'{path}: no equip templates found')
+    return out
+
+TEMPLATES = read_templates(_LIB_SRC)
+
+def slot_for(equip, spec, markers):
+    """Slots of template `equip` whose type and marker set equal the row's.
+
+    Returns (slot names, reason, closest slot of the same type).  A row that stands for several points
+    (L1|L2|L3, or two specs) must find a slot for every one of them.  No fuzzy
+    matching: a difference in markers leaves the slot blank and is reported.
+    """
+    slots = TEMPLATES.get(equip)
+    if slots is None:
+        return [], '', ''                       # bare ph:: type: no template
+    nh = spec.endswith(' <notHaystack>')
+    types = [s.strip() for s in spec.replace(' <notHaystack>', '').split(' | ')]
+    toks = markers.replace(',', ' ').split()
+    fixed = {x for x in toks if '|' not in x}
+    alts = [x.split('|') for x in toks if '|' in x]
+    combos = [fixed | set(c) for c in itertools.product(*alts)]
+    found, missing = [], 0
+    for ty in types:
+        for ms in combos:
+            hits = [n for n, s in slots.items() if s['type'] == ty and s['notHaystack'] == nh and s['markers'] == ms]
+            found += [h for h in hits if h not in found]
+            missing += not hits
+    if found and not missing:
+        return found, '', ''
+    same_type = [n for n, s in slots.items() if s['type'] in types and s['notHaystack'] == nh]
+    if found:
+        return [], 'only some of the points this row stands for have a slot', ' | '.join(found)
+    if not same_type:
+        return [], f'no slot of this type in {equip}', ''
+    want = fixed | {a for alt in alts for a in alt}
+    near = max(same_type, key=lambda n: (len(slots[n]['markers'] & want), -len(slots[n]['markers'] ^ want)))
+    plus, minus = sorted(slots[near]['markers'] - want), sorted(want - slots[near]['markers'])
+    diff = '; '.join(x for x in ['slot adds ' + ' '.join(plus) if plus else '', 'row adds ' + ' '.join(minus) if minus else ''] if x)
+    # the closest slot is a hint only, and only when it is at most two markers away
+    return [], f'no slot with these markers in {equip}', f'{near} ({diff})' if len(plus) + len(minus) <= 2 else ''
 
 EQUIP_X = [('CRAC power meters', 'ThreePhaseMeter'), ('CRAC / load-centre meters', 'ThreePhaseMeter'), ('subloop', 'ph::HeatExchanger'), ('outlet', 'RackPduOutlet'), ('rPDU', 'RackPdu'), ('rack PDU', 'RackPdu'), ('power channels', 'RackPdu'),
            ('CRAC', 'DxCrac'), ('RDHx', 'RearDoorHxLoop'), ('rack cooling unit', 'RackCoolingUnit'),
@@ -498,6 +583,7 @@ def norm_unit(u, T):
 # rather than silently dropping it.
 EXPECTED_DROPS = {'adjusted', 'pid', 'limit', 'utilization', 'production'}
 _dropped_all = set()
+_slot_gaps = []
 
 for r in points:
     s, m = xeto_spec(r['point_tags'])
@@ -514,6 +600,11 @@ for r in points:
         r['xeto_equip'] = 'RdhxLoopPump'
     r['xeto_spec'] = s
     r['xeto_markers'] = m
+    names, why, near = slot_for(r['xeto_equip'], s, m)
+    r['xeto_slot'] = ' | '.join(f"{LIB}::{r['xeto_equip']}.points.{n}" for n in names)
+    if r['xeto_equip'] in TEMPLATES and not names:
+        _slot_gaps.append(dict(source=r['source'].split(' (')[0], native_name=r['native_name'], xeto_equip=r['xeto_equip'],
+                               xeto_spec=s, xeto_markers=m, reason=why, closest_slot_of_same_type=near))
     # D. units and confidence
     r['haystack_unit'] = norm_unit(str(r['haystack_unit']), T)
     # 'unresolved' only where the documented unit is contradicted by the observed
@@ -538,6 +629,13 @@ for r in points:
     # 'unresolved'): it cannot be instantiated until the unit is settled.
     if r['xeto_spec'].startswith('NumberPoint') and r['haystack_unit'] == '' and r['confidence'] != 'unresolved':
         _errors.append(f"NumberPoint with a blank unit: {r['native_name']}")
+for r in points:
+    for q in filter(None, r['xeto_slot'].split(' | ')):
+        pre = f"{LIB}::{r['xeto_equip']}.points."
+        if not q.startswith(pre):
+            _errors.append(f"xeto_slot {q!r} does not belong to xeto_equip {r['xeto_equip']!r}: {r['native_name']}")
+        elif q[len(pre):] not in TEMPLATES.get(r['xeto_equip'], {}):
+            _errors.append(f"xeto_slot {q!r} is not a slot in the lib source: {r['native_name']}")
 for tok in sorted(_dropped_all - EXPECTED_DROPS):
     _errors.append(f'marker {tok!r} is emitted by the rules but is not a global in xeto-vocab.csv (incomplete export?)')
 if not 172 <= len(points) <= 176:
@@ -549,7 +647,7 @@ if _errors:
 # ---------------------------------------------------------------- write
 # Target is Xeto 5 (decided 2026-11-28); Haystack 4 tags are kept for reference.
 PCOLS = ['source', 'equip', 'native_name', 'native_unit', 'multiply_by', 'haystack_unit',
-         'xeto_equip', 'xeto_spec', 'xeto_markers', 'confidence', 'notes',
+         'xeto_equip', 'xeto_spec', 'xeto_markers', 'xeto_slot', 'confidence', 'notes',
          'haystack4_point_tags', 'haystack4_nonstandard_tags']
 for r in points:
     r['haystack4_point_tags'] = r.pop('point_tags')
@@ -565,6 +663,18 @@ with open(f'{OUT}/haystack-crosswalk.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=PCOLS); w.writeheader(); w.writerows(points)
 with open(f'{OUT}/haystack-equip-model.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=ECOLS); w.writeheader(); w.writerows(equips)
+# Rows whose equip has a template but which have no slot in it, and why
+with open(f'{OUT}/xeto-slot-gaps.csv', 'w', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=['source', 'native_name', 'xeto_equip', 'xeto_spec', 'xeto_markers', 'reason', 'closest_slot_of_same_type'])
+    w.writeheader(); w.writerows(_slot_gaps)
+_filled = sum(1 for r in points if r['xeto_slot'])
+_bare = sum(1 for r in points if r['xeto_equip'] not in TEMPLATES)
+print(f'xeto_slot: {_filled} rows filled; {_bare} blank (bare ph:: equip, no template); {len(_slot_gaps)} blank (template has no matching slot, see xeto-slot-gaps.csv)')
+_unit_diff = [(r['native_name'], r['haystack_unit'], TEMPLATES[r['xeto_equip']][q.rsplit('.', 1)[1]]['unit'], q.rsplit('.', 1)[1])
+              for r in points for q in filter(None, r['xeto_slot'].split(' | '))
+              if TEMPLATES[r['xeto_equip']][q.rsplit('.', 1)[1]]['unit'] not in ('', r['haystack_unit'])]
+for n, u, su, sl in _unit_diff:
+    print(f'  unit differs from slot: {n}: crosswalk {u!r}, slot {sl} {su!r}')
 allns = sorted({t for r in points + equips for t in r['haystack4_nonstandard_tags'].split() if t})
 print(len(points), 'point rows;', len(equips), 'equip rows')
 print('markers dropped (not in vocabulary):', ' '.join(sorted(_dropped_all)) or 'none')

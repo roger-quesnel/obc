@@ -1,0 +1,34 @@
+source,native_name,xeto_equip,xeto_spec,xeto_markers,reason,closest_slot_of_same_type
+ORFEO,T. stellata <line name>,ThreePhaseMeter,ElecAcLineAvgRmsVoltageSensor,,no slot of this type in ThreePhaseMeter,
+ORFEO,T. concatenata <line name>,ThreePhaseMeter,ElecAcLineToLineAvgRmsVoltageSensor,,no slot of this type in ThreePhaseMeter,
+ORFEO,C. trifase <line name>,ThreePhaseMeter,ElecAcLineAvgRmsCurrentSensor,,no slot of this type in ThreePhaseMeter,
+NTU TDC2.0,"PM-Rxxxx-Px-YYYY-MM-DD.csv col ""Current""",RackPdu,ElecAcRmsCurrentSensor,total,no slot with these markers in RackPdu,l1Current (slot adds elecL1; row adds total)
+NTU TDC2.0,OATHx Temp,DxCrac,OutsideAirTempSensor,,no slot of this type in DxCrac,
+NTU TDC2.0,OATHx Humidity,DxCrac,OutsideAirHumiditySensor,,no slot of this type in DxCrac,
+NTU TDC2.0,DEHUM01 col Power,DxCrac,ElecAcTotalImportActivePowerSensor,dehumidifier,no slot with these markers in DxCrac,unitPower (row adds dehumidifier)
+CINECA M100 ExaData,Humidity_Set_Point,DxCrac,NumberPoint <notHaystack>,air humidity sp,no slot with these markers in DxCrac,
+CINECA M100 ExaData,Adjusted_Humidity,DxCrac,NumberPoint <notHaystack>,air humidity sensor,no slot with these markers in DxCrac,
+CINECA M100 ExaData,Dehumidifier_Utilization,DxCrac,NumberPoint <notHaystack>,dehumidifier load sensor,no slot with these markers in DxCrac,dehumidifierOutput (row adds load)
+CINECA M100 ExaData,Humidifier_Utilization,DxCrac,NumberPoint <notHaystack>,humidifier load sensor,no slot with these markers in DxCrac,humidifierOutput (row adds load)
+CINECA M100 ExaData,Free_Cooling_Status,DxCrac,BoolPoint <notHaystack>,sensor cool enable,no slot of this type in DxCrac,
+CINECA M100 ExaData,Hot_Water___Hot_Gas_Valve_Open_Position,DxCrac,WaterValveModulatingSensor,reheat,no slot with these markers in DxCrac,freeCoolingValve (slot adds cool; row adds reheat)
+CINECA M100 ExaData,Underflow_Static_Pressure,DxCrac,DuctAirPressureSensor,discharge,no slot of this type in DxCrac,
+CINECA M100 ExaData,PLC_PLC_Q101.Out_pid_val,RearDoorHxLoop,NumberPoint <notHaystack>,cmd valve water,no slot with these markers in RearDoorHxLoop,
+CINECA M100 ExaData,PLC_PLC_Q101.Out_pid_pompe,RearDoorHxLoop,NumberPoint <notHaystack>,cmd pump,no slot with these markers in RearDoorHxLoop,
+CINECA M100 ExaData,PLC_PLC_Q101.Max_t_mandata / Min_t_mandata / Max_t_ritorno,RearDoorHxLoop,NumberPoint <notHaystack>,alarm sp temp water,no slot with these markers in RearDoorHxLoop,
+CINECA M100 ExaData,Corrente,ThreePhaseMeter,ElecAcRmsCurrentSensor,total,no slot with these markers in ThreePhaseMeter,l1Current (slot adds elecL1; row adds total)
+CINECA M100 ExaData,Bad_values / Comlost / Status,ThreePhaseMeter,BoolPoint <notHaystack>,alarm dataQuality sensor,no slot of this type in ThreePhaseMeter,
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-flow,RackCoolingUnit,PipeWaterFlowSensor,entering,no slot with these markers in RackCoolingUnit,waterFlow (slot adds secondaryLoop)
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-power,RackCoolingUnit,NumberPoint <notHaystack>,cool power sensor water,no slot with these markers in RackCoolingUnit,removedHeat (slot adds thermal)
+Kasetsart DC energy,L1_Active_Power / L2_ / L3_,ThreePhaseMeter,ElecAcActivePowerSensor,import elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,L1_Apparent_Power / L2 / L3,ThreePhaseMeter,ElecAcApparentPowerSensor,elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,L1_Inductive_Power / L2 / L3,ThreePhaseMeter,ElecAcReactivePowerSensor,import elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,L1_Capacitive_Power / L2 / L3,ThreePhaseMeter,ElecAcReactivePowerSensor,export elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,Capacitive_Threephase_Powe,ThreePhaseMeter,ElecAcTotalExportReactivePowerSensor,,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,L1_Power_Factor / L2_Power_Factor / L3Power_Factor,ThreePhaseMeter,ElecAcPfSensor,elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,ThreePhaseMeter,ElecAcPfSensor,elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,"L1/L2/L3_voltage__THD, L1/L2/L3_current__THD",ThreePhaseMeter,ElecAcQualityVoltageSensor | ElecAcQualityCurrentSensor,elecThd elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,Maximum_demand_kW_III,ThreePhaseMeter,ElecAcTotalImportActiveDemandSensor,,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,Maximum_demand_kVA_III,ThreePhaseMeter,ElecAcTotalImportApparentDemandSensor,,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,Maximum_demand_I_L1 / I_L2 / I_L3,ThreePhaseMeter,ElecAcCurrentDemandSensor,elecL1|elecL2|elecL3,no slot of this type in ThreePhaseMeter,
+Kasetsart DC energy,Maximum_demand_I_AVG,ThreePhaseMeter,ElecAcCurrentDemandSensor,elecLineAvg,no slot of this type in ThreePhaseMeter,

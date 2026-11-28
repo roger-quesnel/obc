@@ -1,6 +1,7 @@
 //
 // Example instances, modeled on NTU TDC2.0 rack R0501 and cooling unit
-// PCU-4.  UNVALIDATED DRAFT (see lib.xeto).  Ids are lib-local names.
+// PCU-4.  Validated in SkySpark 2026-11-28 (0 errors).  Ids are lib-local names.
+// NOTE: a MultiRef list uses braces: elecRef: { @a, @b } (not square brackets).
 //
 
 @ex-site: Site {
@@ -39,7 +40,7 @@
 // Dual-PSU server fed by outlet 1 of both rack PDUs.
 @ex-server-01: ServerComputer {
   dis: "R0501 server U01"
-  elecRef: [@ex-r0501-pa-pm01, @ex-r0501-pb-pm01]
+  elecRef: { @ex-r0501-pa-pm01, @ex-r0501-pb-pm01 }
   equipRef: @ex-r0501
   siteRef: @ex-site
   spaceRef: @ex-hall
