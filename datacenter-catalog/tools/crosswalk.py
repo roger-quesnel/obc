@@ -392,8 +392,38 @@ def xeto_spec(tags):
     if 'load' in T or 'economizer' in T: return 'NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))
     return 'NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))
 
+# Keep only markers defined in ph (Xeto 5) or in the draft lib's approved globals
+# (approved 2026-11-28). Undefined markers are dropped; the point's dis name
+# carries that meaning instead.
+import glob as _glob
+_PHX = '/home/user/gh/Project-Haystack_xeto/src/xeto'
+_DRAFT = '/home/user/obc/datacenter-catalog/xeto-draft/com.example.dchall/globals.xeto'
+_DEFINED = set()
+for _f in _glob.glob(f'{_PHX}/ph*/*.xeto') + [_DRAFT]:
+    try:
+        _DEFINED |= set(re.findall(r'^\s*\*([a-zA-Z0-9]+):', open(_f).read(), re.M))
+    except OSError:
+        pass
+
+def keep_defined(markers):
+    if not _DEFINED:
+        return markers, ''
+    out, dropped = [], []
+    for part in re.split(r'(\s*,\s*|\s+)', markers):
+        tok = part.strip(', ')
+        alts = tok.split('|') if tok else []
+        if alts and all(re.fullmatch(r'[a-z][A-Za-z0-9]*', a) for a in alts) and not all(a in _DEFINED for a in alts):
+            dropped.append(tok); continue
+        out.append(part)
+    s = re.sub(r'\s+', ' ', ''.join(out)).strip(' ,')
+    s = re.sub(r'\s*,\s*,', ',', s)
+    return s, ' '.join(dropped)
+
 for r in points:
     s, m = xeto_spec(r['point_tags'])
+    m, dropped = keep_defined(m)
+    if dropped:
+        r['notes'] = (r['notes'] + ' ' if r['notes'] else '') + f'Xeto: undefined marker(s) {dropped} dropped; use dis to carry the meaning.'
     r['xeto_equip'] = xeto_equip(r['equip'])
     T = set(tagset(r['point_tags']))
     if (T & {'itLoad', 'pue', 'dcie', 'auxiliary', 'siteMeter'} or (r['source'].startswith('CINECA') and r['native_name'].startswith(('Tot', 'Pue', 'Dcie')))

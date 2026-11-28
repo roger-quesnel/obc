@@ -21,10 +21,11 @@ Measured behaviour (load shapes, electrical relationships, control dynamics, fau
 
 ## Decisions for you (before compiling)
 1. **Lib name.** `com.example.dchall` is a placeholder. Use a reverse-DNS prefix you own (`doc.xeto::Libs`).
-2. **Custom tags.** Approve or rename these; renaming after deployment orphans records:
+2. **Custom tags. APPROVED AS PROPOSED 2026-11-28.** These are the only non-`ph` tags the lib and crosswalk use; renaming them after deployment orphans records:
    - **Equipment and loads:** `rackPdu`, `outlet`, `outletNum`, `outletPort`, `rdhx`, `rackCoolingUnit`, `itLoad`, `auxiliary`, `pue`, `dcie`, `hmi`, `dataQuality`, `remote`, `dehumidifier`.
    - **Rack and refrigerant positions:** the choices `rackFace` (`rackFront`/`rackBack`), `rackHeight` (`rackTop`/`rackMiddle`/`rackBottom`) and `refrigLine` (`suction`/`discharge`/`liquid`/`expansion`).
    - **Feeds:** the choice `pduFeed` (`pduFeedA`/`pduFeedB`).
+   - Markers outside this list that the crosswalk's earlier tag rules produced (`adjusted`, `pid`, `limit`, `utilization`, `production`) were dropped from `xeto_markers`. They sat only on generic `NumberPoint <notHaystack>` points, whose `dis` name carries that meaning; each affected row's `notes` say so.
 3. **Rack air sensors. DECIDED 2026-11-28:** the custom `rackFace` (`rackFront`/`rackBack`) and `rackHeight` (`rackTop`/`rackMiddle`/`rackBottom`) choices, in both the draft and the crosswalk. The duct-section tags `inlet`/`exhaust` are not reused.
 4. **Outlet → server link.** Both use the standard `elecRef`: the server lists the outlet(s) feeding it. `elecRef` is a `FedByRef` (MultiRef), so a dual-PSU server lists both. The earlier custom `servesRef` was dropped.
 5. **Server → rack.** `equipRef` to the rack, as `ph.doc::DataCenters` describes. Its example shows a `rackRef` tag that is not defined anywhere in the libs.
@@ -43,7 +44,7 @@ Measured behaviour (load shapes, electrical relationships, control dynamics, fau
 
 ## Prompt to paste into Woolly
 > I'm attaching a draft Xeto library (`com.example.dchall`) for a data center hall in which every rack-PDU outlet is a point, plus a crosswalk of 166 real source points and a table of their typical value ranges. The draft was written against the Project Haystack `ph` libs 5.0.0 (alpha) outside SkySpark and has never been compiled.
-> 1. Rename the lib to `<our prefix>.dchall` and the custom tags per the attached decisions. We model in Xeto 5 specs; rack air sensors use the lib's `rackFace` / `rackHeight` choices.
+> 1. Rename the lib to `<our prefix>.dchall`. Keep the custom tags and choices as named in `globals.xeto`; they are approved. We model in Xeto 5 specs; rack air sensors use the lib's `rackFace` / `rackHeight` choices.
 > 2. Compile it against the libs installed here and fix every error. Keep the spec names and point slot names unless a name is invalid. Report each change you make and why.
 > 3. Where a standard spec in our installed libs fits better than the draft's choice or a `<notHaystack>` point, propose the swap; don't apply it silently.
 > 4. Instantiate `examples.xeto` and validate the instances. Then create one `DcRack` with two `RackPdu` (feeds A and B), 24 `RackPduOutlet` each, one dual-PSU `ServerComputer` on outlet 1 of both, and one `DxCrac` with all its points, and validate those.
