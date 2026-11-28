@@ -1,0 +1,1250 @@
+[
+ {
+  "name": "ntu_compressor_cycling",
+  "value": {
+   "PCU-4/CP1": {
+    "on_cycles": 40,
+    "unit_duty_hours": 2284.86,
+    "cycles_per_duty_hour": 0.0175066,
+    "on_min_pcts": {
+     "p5": 2.475,
+     "p25": 5.5125,
+     "p50": 40.5083,
+     "p75": 9602.88,
+     "p95": 10079.0
+    },
+    "off_in_duty_min_pcts": {
+     "p5": 2.925,
+     "p25": 6.4875,
+     "p50": 6.51667,
+     "p75": 11.7542,
+     "p95": 1365.76
+    },
+    "min_on_min": 1.5,
+    "min_off_in_duty_min": 2.5,
+    "power_when_on_W_pcts": {
+     "p5": 2337.0,
+     "p25": 3067.0,
+     "p50": 3826.0,
+     "p75": 5304.0,
+     "p95": 6312.0
+    },
+    "idle_power_W_median": 298.0
+   },
+   "PCU-4/CP2": {
+    "on_cycles": 2496,
+    "unit_duty_hours": 2284.86,
+    "cycles_per_duty_hour": 1.09241,
+    "on_min_pcts": {
+     "p5": 2.5,
+     "p25": 2.98333,
+     "p50": 3.0,
+     "p75": 3.0,
+     "p95": 3.01667
+    },
+    "off_in_duty_min_pcts": {
+     "p5": 2.0,
+     "p25": 3.01667,
+     "p50": 4.51667,
+     "p75": 7.5,
+     "p95": 18.0167
+    },
+    "min_on_min": 0.483333,
+    "min_off_in_duty_min": 1.51667,
+    "power_when_on_W_pcts": {
+     "p5": 4471.0,
+     "p25": 4550.0,
+     "p50": 4599.0,
+     "p75": 4651.0,
+     "p95": 4731.0
+    },
+    "idle_power_W_median": 103.0
+   },
+   "PCU-5/CP1": {
+    "on_cycles": 48,
+    "unit_duty_hours": 2055.97,
+    "cycles_per_duty_hour": 0.0233466,
+    "on_min_pcts": {
+     "p5": 2.68333,
+     "p25": 8.23333,
+     "p50": 23.4833,
+     "p75": 5014.27,
+     "p95": 10079.0
+    },
+    "off_in_duty_min_pcts": {
+     "p5": 3.0,
+     "p25": 6.0,
+     "p50": 6.01667,
+     "p75": 6.49583,
+     "p95": 33.8083
+    },
+    "min_on_min": 0.983333,
+    "min_off_in_duty_min": 2.0,
+    "power_when_on_W_pcts": {
+     "p5": 2787.0,
+     "p25": 3428.0,
+     "p50": 4368.0,
+     "p75": 5783.0,
+     "p95": 6482.0
+    },
+    "idle_power_W_median": 282.0
+   },
+   "PCU-5/CP2": {
+    "on_cycles": 2261,
+    "unit_duty_hours": 2055.97,
+    "cycles_per_duty_hour": 1.09972,
+    "on_min_pcts": {
+     "p5": 2.98333,
+     "p25": 3.0,
+     "p50": 3.0,
+     "p75": 3.5,
+     "p95": 8.56333
+    },
+    "off_in_duty_min_pcts": {
+     "p5": 2.0,
+     "p25": 3.0,
+     "p50": 3.98333,
+     "p75": 8.01667,
+     "p95": 25.0075
+    },
+    "min_on_min": 2.48333,
+    "min_off_in_duty_min": 1.98333,
+    "power_when_on_W_pcts": {
+     "p5": 4335.0,
+     "p25": 4419.0,
+     "p50": 4484.0,
+     "p75": 4563.0,
+     "p95": 4671.0
+    },
+    "idle_power_W_median": 67.0
+   }
+  },
+  "unit": "cycles/h, min, W",
+  "source": "NTU TDC2.0 (SensorGW-1..5, rack THF*, PDU totals) + docs/test-plan.xlsx",
+  "points": [
+   "PCU-4-P-CP1",
+   "PCU-4-P-CP2",
+   "PCU-5-P-CP1",
+   "PCU-5-P-CP2",
+   "PCU-x-P-EF"
+  ],
+  "period": "2022-09-01..2023-02-28",
+  "n": 9609,
+  "method": "on = Power > 1000 W at 30 s; runs split at gaps > 120 s; censored runs excluded from durations. Duty = the unit evaporator fan > 1 kW.",
+  "notes": "CP1 runs continuously and modulates (variable speed); CP2 is an on/off stage that cycles."
+ },
+ {
+  "name": "ntu_compressor_staging",
+  "value": {
+   "PCU-4": {
+    "duty_fraction_of_time": 0.526028,
+    "compressors_on_distribution_in_duty": {
+     "0": 0.00126911,
+     "1": 0.900513,
+     "2": 0.0982174
+    },
+    "P(CP2 on | CP1 off, in duty)": 0.0,
+    "P(CP1 on | CP2 on)": 1.0
+   },
+   "PCU-5": {
+    "duty_fraction_of_time": 0.473354,
+    "compressors_on_distribution_in_duty": {
+     "0": 0.00240729,
+     "1": 0.901674,
+     "2": 0.0959189
+    },
+    "P(CP2 on | CP1 off, in duty)": 0.0,
+    "P(CP1 on | CP2 on)": 1.0
+   }
+  },
+  "unit": "fraction",
+  "source": "NTU TDC2.0 (SensorGW-1..5, rack THF*, PDU totals) + docs/test-plan.xlsx",
+  "points": [
+   "PCU-x-P-CP1",
+   "PCU-x-P-CP2",
+   "PCU-x-P-EF"
+  ],
+  "period": "2022-09-01..2023-02-28",
+  "n": null,
+  "method": "1-min means; on = > 1 kW.",
+  "notes": "Only one PCU is in duty at a time (see ntu_duty_unit_periods)."
+ },
+ {
+  "name": "ntu_duty_unit_periods",
+  "value": [
+   [
+    "2022-09-01",
+    "PCU-4"
+   ],
+   [
+    "2022-09-05",
+    "PCU-5"
+   ],
+   [
+    "2022-09-12",
+    "PCU-4"
+   ],
+   [
+    "2022-09-19",
+    "PCU-5"
+   ],
+   [
+    "2022-09-26",
+    "PCU-4"
+   ],
+   [
+    "2022-10-10",
+    "PCU-5"
+   ],
+   [
+    "2022-10-17",
+    "PCU-4"
+   ],
+   [
+    "2022-10-24",
+    "PCU-5"
+   ],
+   [
+    "2022-10-31",
+    "PCU-4"
+   ],
+   [
+    "2022-11-07",
+    "PCU-5"
+   ],
+   [
+    "2022-11-14",
+    "PCU-4"
+   ],
+   [
+    "2022-11-21",
+    "none"
+   ],
+   [
+    "2022-11-22",
+    "PCU-5"
+   ],
+   [
+    "2022-11-28",
+    "PCU-4"
+   ],
+   [
+    "2022-12-05",
+    "PCU-5"
+   ],
+   [
+    "2022-12-12",
+    "PCU-4"
+   ],
+   [
+    "2022-12-19",
+    "PCU-5"
+   ],
+   [
+    "2022-12-26",
+    "PCU-4"
+   ],
+   [
+    "2023-01-02",
+    "PCU-5"
+   ],
+   [
+    "2023-01-09",
+    "PCU-4"
+   ],
+   [
+    "2023-01-16",
+    "PCU-5"
+   ],
+   [
+    "2023-01-23",
+    "PCU-4"
+   ],
+   [
+    "2023-01-30",
+    "PCU-5"
+   ],
+   [
+    "2023-02-06",
+    "PCU-4"
+   ],
+   [
+    "2023-02-13",
+    "PCU-5"
+   ],
+   [
+    "2023-02-20",
+    "PCU-4"
+   ],
+   [
+    "2023-02-27",
+    "PCU-5"
+   ]
+  ],
+  "unit": "date -> unit",
+  "source": "NTU TDC2.0 (SensorGW-1..5, rack THF*, PDU totals) + docs/test-plan.xlsx",
+  "points": [
+   "PCU-4-P-EF",
+   "PCU-5-P-EF"
+  ],
+  "period": "2022-09-01..2023-02-28",
+  "n": null,
+  "method": "Daily majority of evaporator fan power > 1 kW; listed at each change.",
+  "notes": "none = neither unit ran most of that day."
+ },
+ {
+  "name": "ntu_fans",
+  "value": {
+   "PCU-4/EF_W_pcts_in_duty": {
+    "p5": 1990.5,
+    "p50": 2055.0,
+    "p95": 3600.5
+   },
+   "PCU-4/CF_W_pcts_in_duty": {
+    "p5": 349.0,
+    "p50": 389.0,
+    "p95": 452.0
+   },
+   "PCU-4/CF_W_idle_median": 126.5,
+   "PCU-4/CF_corr_with_OAT_in_duty": 0.805601,
+   "PCU-4/CF_corr_with_CP1_power_in_duty": 0.687063,
+   "PCU-4/CF_W_mean_CP2_on_vs_off": [
+    432.915,
+    388.787
+   ],
+   "PCU-4/CF_high_low_switches_per_duty_hour": 0.0175066,
+   "PCU-5/EF_W_pcts_in_duty": {
+    "p5": 1988.5,
+    "p50": 2040.5,
+    "p95": 3592.5
+   },
+   "PCU-5/CF_W_pcts_in_duty": {
+    "p5": 355.0,
+    "p50": 390.0,
+    "p95": 454.5
+   },
+   "PCU-5/CF_W_idle_median": 146.0,
+   "PCU-5/CF_corr_with_OAT_in_duty": 0.843821,
+   "PCU-5/CF_corr_with_CP1_power_in_duty": 0.756607,
+   "PCU-5/CF_W_mean_CP2_on_vs_off": [
+    439.076,
+    390.15
+   ],
+   "PCU-5/CF_high_low_switches_per_duty_hour": 0.0233466,
+   "EF_W_median_by_fan_setpoint": {
+    "fan_85pct_2022-09-05..2022-11-13/PCU-4": 3536.5,
+    "fan_85pct_2022-09-05..2022-11-13/PCU-5": 3561.0,
+    "fan_70pct_2022-12-03..2023-02-28/PCU-4": 2032.5,
+    "fan_70pct_2022-12-03..2023-02-28/PCU-5": 2018.0
+   },
+   "EF_ratio_70_over_85": 0.570694,
+   "cube_law_prediction_(0.70/0.85)^3": 0.558518
+  },
+  "unit": "W / ratio",
+  "source": "NTU TDC2.0 (SensorGW-1..5, rack THF*, PDU totals) + docs/test-plan.xlsx",
+  "points": [
+   "PCU-x-P-EF",
+   "PCU-x-P-CF",
+   "OATH1",
+   "OATH2",
+   "PCU-x-P-CP1/CP2"
+  ],
+  "period": "2022-09-01..2023-02-28",
+  "n": null,
+  "method": "1-min means; duty = EF > 1 kW. CF high/low switching = crossings of the midpoint between duty and idle CF medians at 30 s.",
+  "notes": "Evaporator fan power follows the fan-speed setpoint with a near-cube law; condenser fans run continuously while in duty and step with compressor stage, only weakly with outdoor temperature."
+ },
+ {
+  "name": "ntu_refrigerant_ranges",
+  "value": {
+   "PCU-4/T-SL-1/unit_off": {
+    "p5": 22.1,
+    "p50": 29.6,
+    "p95": 32.3,
+    "n_min": 123453,
+    "unit": "degC"
+   },
+   "PCU-4/T-SL-1/CP1_only": {
+    "p5": 20.05,
+    "p50": 31.5,
+    "p95": 34.5,
+    "n_min": 123418,
+    "unit": "degC"
+   },
+   "PCU-4/T-SL-1/CP1+CP2": {
+    "p5": 18.8,
+    "p50": 20.3,
+    "p95": 25.1,
+    "n_min": 13462,
+    "unit": "degC"
+   },
+   "PCU-4/T-SL-2/unit_off": {
+    "p5": 24.4,
+    "p50": 32.3,
+    "p95": 35.1,
+    "n_min": 123456,
+    "unit": "degC"
+   },
+   "PCU-4/T-SL-2/CP1_only": {
+    "p5": 22.1,
+    "p50": 32.6,
+    "p95": 36.4,
+    "n_min": 123422,
+    "unit": "degC"
+   },
+   "PCU-4/T-SL-2/CP1+CP2": {
+    "p5": 21.0,
+    "p50": 23.45,
+    "p95": 27.4,
+    "n_min": 13462,
+    "unit": "degC"
+   },
+   "PCU-4/T-DL-1/unit_off": {
+    "p5": 24.4,
+    "p50": 31.9,
+    "p95": 34.9,
+    "n_min": 123463,
+    "unit": "degC"
+   },
+   "PCU-4/T-DL-1/CP1_only": {
+    "p5": 46.3,
+    "p50": 51.4,
+    "p95": 58.1,
+    "n_min": 122967,
+    "unit": "degC"
+   },
+   "PCU-4/T-DL-1/CP1+CP2": {
+    "p5": 51.0,
+    "p50": 54.6,
+    "p95": 59.45,
+    "n_min": 9183,
+    "unit": "degC"
+   },
+   "PCU-4/T-DL-2/unit_off": {
+    "p5": 22.5,
+    "p50": 29.6,
+    "p95": 33.0,
+    "n_min": 123500,
+    "unit": "degC"
+   },
+   "PCU-4/T-DL-2/CP1_only": {
+    "p5": 44.6,
+    "p50": 49.5,
+    "p95": 56.1,
+    "n_min": 123460,
+    "unit": "degC"
+   },
+   "PCU-4/T-DL-2/CP1+CP2": {
+    "p5": 48.8,
+    "p50": 52.9,
+    "p95": 60.0,
+    "n_min": 12057,
+    "unit": "degC"
+   },
+   "PCU-4/T-LL-1/unit_off": {
+    "p5": 22.5,
+    "p50": 30.0,
+    "p95": 32.6,
+    "n_min": 123504,
+    "unit": "degC"
+   },
+   "PCU-4/T-LL-1/CP1_only": {
+    "p5": 31.9,
+    "p50": 34.3,
+    "p95": 38.3,
+    "n_min": 123464,
+    "unit": "degC"
+   },
+   "PCU-4/T-LL-1/CP1+CP2": {
+    "p5": 32.3,
+    "p50": 33.8,
+    "p95": 37.1,
+    "n_min": 13466,
+    "unit": "degC"
+   },
+   "PCU-4/T-EL-1/unit_off": {
+    "p5": 21.0,
+    "p50": 29.3,
+    "p95": 31.5,
+    "n_min": 123504,
+    "unit": "degC"
+   },
+   "PCU-4/T-EL-1/CP1_only": {
+    "p5": 18.0,
+    "p50": 24.6,
+    "p95": 25.9,
+    "n_min": 123464,
+    "unit": "degC"
+   },
+   "PCU-4/T-EL-1/CP1+CP2": {
+    "p5": 12.4,
+    "p50": 18.6,
+    "p95": 21.8,
+    "n_min": 13466,
+    "unit": "degC"
+   },
+   "PCU-4/PS-SL-1/unit_off": {
+    "p5": 6.8,
+    "p50": 9.4,
+    "p95": 15.0,
+    "n_min": 123382,
+    "unit": "psi"
+   },
+   "PCU-4/PS-SL-1/CP1_only": {
+    "p5": 11.25,
+    "p50": 13.5,
+    "p95": 13.8,
+    "n_min": 123341,
+    "unit": "psi"
+   },
+   "PCU-4/PS-SL-1/CP1+CP2": {
+    "p5": 8.3,
+    "p50": 10.4,
+    "p95": 11.4,
+    "n_min": 13454,
+    "unit": "psi"
+   },
+   "PCU-4/PS-DL-1/unit_off": {
+    "p5": 14.8,
+    "p50": 17.75,
+    "p95": 19.75,
+    "n_min": 123384,
+    "unit": "psi"
+   },
+   "PCU-4/PS-DL-1/CP1_only": {
+    "p5": 19.45,
+    "p50": 21.3,
+    "p95": 23.95,
+    "n_min": 123345,
+    "unit": "psi"
+   },
+   "PCU-4/PS-DL-1/CP1+CP2": {
+    "p5": 22.1,
+    "p50": 23.65,
+    "p95": 26.0,
+    "n_min": 13454,
+    "unit": "psi"
+   },
+   "PCU-4/PS-DL-2/unit_off": {
+    "p5": 14.95,
+    "p50": 17.9,
+    "p95": 19.9,
+    "n_min": 123358,
+    "unit": "psi"
+   },
+   "PCU-4/PS-DL-2/CP1_only": {
+    "p5": 19.6,
+    "p50": 21.45,
+    "p95": 24.05,
+    "n_min": 123312,
+    "unit": "psi"
+   },
+   "PCU-4/PS-DL-2/CP1+CP2": {
+    "p5": 22.1,
+    "p50": 23.5,
+    "p95": 25.9,
+    "n_min": 13448,
+    "unit": "psi"
+   },
+   "PCU-4/PS-LL-1/unit_off": {
+    "p5": 14.7,
+    "p50": 17.6,
+    "p95": 19.6,
+    "n_min": 123455,
+    "unit": "psi"
+   },
+   "PCU-4/PS-LL-1/CP1_only": {
+    "p5": 19.15,
+    "p50": 20.85,
+    "p95": 23.5,
+    "n_min": 123418,
+    "unit": "psi"
+   },
+   "PCU-4/PS-LL-1/CP1+CP2": {
+    "p5": 21.15,
+    "p50": 22.4,
+    "p95": 24.4,
+    "n_min": 13462,
+    "unit": "psi"
+   },
+   "PCU-4/PS-EL-1/unit_off": {
+    "p5": 6.9,
+    "p50": 9.5,
+    "p95": 15.2,
+    "n_min": 123382,
+    "unit": "psi"
+   },
+   "PCU-4/PS-EL-1/CP1_only": {
+    "p5": 12.3,
+    "p50": 14.2,
+    "p95": 14.6,
+    "n_min": 123345,
+    "unit": "psi"
+   },
+   "PCU-4/PS-EL-1/CP1+CP2": {
+    "p5": 10.0,
+    "p50": 12.8,
+    "p95": 13.8,
+    "n_min": 13454,
+    "unit": "psi"
+   },
+   "PCU-5/T-SL-1/unit_off": {
+    "p5": 21.8,
+    "p50": 29.6,
+    "p95": 33.4,
+    "n_min": 137038,
+    "unit": "degC"
+   },
+   "PCU-5/T-SL-1/CP1_only": {
+    "p5": 24.8,
+    "p50": 31.9,
+    "p95": 34.1,
+    "n_min": 111206,
+    "unit": "degC"
+   },
+   "PCU-5/T-SL-1/CP1+CP2": {
+    "p5": 23.3,
+    "p50": 25.5,
+    "p95": 29.6,
+    "n_min": 11831,
+    "unit": "degC"
+   },
+   "PCU-5/T-SL-2/unit_off": {
+    "p5": 23.3,
+    "p50": 31.3,
+    "p95": 35.3,
+    "n_min": 137041,
+    "unit": "degC"
+   },
+   "PCU-5/T-SL-2/CP1_only": {
+    "p5": 24.4,
+    "p50": 31.9,
+    "p95": 33.8,
+    "n_min": 111214,
+    "unit": "degC"
+   },
+   "PCU-5/T-SL-2/CP1+CP2": {
+    "p5": 23.25,
+    "p50": 25.5,
+    "p95": 29.6,
+    "n_min": 11831,
+    "unit": "degC"
+   },
+   "PCU-5/T-DL-1/unit_off": {
+    "p5": 24.0,
+    "p50": 31.5,
+    "p95": 35.6,
+    "n_min": 137043,
+    "unit": "degC"
+   },
+   "PCU-5/T-DL-1/CP1_only": {
+    "p5": 47.8,
+    "p50": 52.3,
+    "p95": 58.9,
+    "n_min": 109366,
+    "unit": "degC"
+   },
+   "PCU-5/T-DL-1/CP1+CP2": {
+    "p5": 52.35,
+    "p50": 57.75,
+    "p95": 60.0,
+    "n_min": 7185,
+    "unit": "degC"
+   },
+   "PCU-5/T-DL-2/unit_off": {
+    "p5": 21.4,
+    "p50": 29.6,
+    "p95": 33.0,
+    "n_min": 137085,
+    "unit": "degC"
+   },
+   "PCU-5/T-DL-2/CP1_only": {
+    "p5": 47.3,
+    "p50": 51.8,
+    "p95": 58.3,
+    "n_min": 110237,
+    "unit": "degC"
+   },
+   "PCU-5/T-DL-2/CP1+CP2": {
+    "p5": 51.75,
+    "p50": 57.0,
+    "p95": 60.0,
+    "n_min": 8044,
+    "unit": "degC"
+   },
+   "PCU-5/T-LL-1/unit_off": {
+    "p5": 21.8,
+    "p50": 29.6,
+    "p95": 33.4,
+    "n_min": 137098,
+    "unit": "degC"
+   },
+   "PCU-5/T-LL-1/CP1_only": {
+    "p5": 30.4,
+    "p50": 32.8,
+    "p95": 36.8,
+    "n_min": 111244,
+    "unit": "degC"
+   },
+   "PCU-5/T-LL-1/CP1+CP2": {
+    "p5": 30.4,
+    "p50": 33.95,
+    "p95": 37.5,
+    "n_min": 11834,
+    "unit": "degC"
+   },
+   "PCU-5/T-EL-1/unit_off": {
+    "p5": 21.0,
+    "p50": 28.9,
+    "p95": 32.6,
+    "n_min": 137098,
+    "unit": "degC"
+   },
+   "PCU-5/T-EL-1/CP1_only": {
+    "p5": 19.9,
+    "p50": 23.6,
+    "p95": 24.4,
+    "n_min": 111244,
+    "unit": "degC"
+   },
+   "PCU-5/T-EL-1/CP1+CP2": {
+    "p5": 15.4,
+    "p50": 18.0,
+    "p95": 21.75,
+    "n_min": 11834,
+    "unit": "degC"
+   },
+   "PCU-5/PS-SL-1/unit_off": {
+    "p5": 0.0,
+    "p50": 9.8,
+    "p95": 11.8,
+    "n_min": 136967,
+    "unit": "psi"
+   },
+   "PCU-5/PS-SL-1/CP1_only": {
+    "p5": 0.0,
+    "p50": 13.3,
+    "p95": 13.6,
+    "n_min": 111112,
+    "unit": "psi"
+   },
+   "PCU-5/PS-SL-1/CP1+CP2": {
+    "p5": 0.0,
+    "p50": 9.4,
+    "p95": 11.5,
+    "n_min": 11813,
+    "unit": "psi"
+   },
+   "PCU-5/PS-DL-1/unit_off": {
+    "p5": 14.3,
+    "p50": 17.25,
+    "p95": 19.45,
+    "n_min": 136976,
+    "unit": "psi"
+   },
+   "PCU-5/PS-DL-1/CP1_only": {
+    "p5": 19.0,
+    "p50": 20.55,
+    "p95": 23.35,
+    "n_min": 111122,
+    "unit": "psi"
+   },
+   "PCU-5/PS-DL-1/CP1+CP2": {
+    "p5": 21.0,
+    "p50": 23.35,
+    "p95": 25.8,
+    "n_min": 11822,
+    "unit": "psi"
+   },
+   "PCU-5/PS-DL-2/unit_off": {
+    "p5": 14.3,
+    "p50": 17.4,
+    "p95": 19.6,
+    "n_min": 136949,
+    "unit": "psi"
+   },
+   "PCU-5/PS-DL-2/CP1_only": {
+    "p5": 19.0,
+    "p50": 20.55,
+    "p95": 23.2,
+    "n_min": 111106,
+    "unit": "psi"
+   },
+   "PCU-5/PS-DL-2/CP1+CP2": {
+    "p5": 21.0,
+    "p50": 23.2,
+    "p95": 25.5,
+    "n_min": 11820,
+    "unit": "psi"
+   },
+   "PCU-5/PS-LL-1/unit_off": {
+    "p5": 14.3,
+    "p50": 17.4,
+    "p95": 19.3,
+    "n_min": 137041,
+    "unit": "psi"
+   },
+   "PCU-5/PS-LL-1/CP1_only": {
+    "p5": 18.35,
+    "p50": 19.6,
+    "p95": 22.1,
+    "n_min": 111207,
+    "unit": "psi"
+   },
+   "PCU-5/PS-LL-1/CP1+CP2": {
+    "p5": 19.6,
+    "p50": 21.7,
+    "p95": 23.8,
+    "n_min": 11831,
+    "unit": "psi"
+   },
+   "PCU-5/PS-EL-1/unit_off": {
+    "p5": 6.6,
+    "p50": 10.0,
+    "p95": 15.45,
+    "n_min": 136972,
+    "unit": "psi"
+   },
+   "PCU-5/PS-EL-1/CP1_only": {
+    "p5": 12.9,
+    "p50": 13.5,
+    "p95": 18.9,
+    "n_min": 111122,
+    "unit": "psi"
+   },
+   "PCU-5/PS-EL-1/CP1+CP2": {
+    "p5": 10.8,
+    "p50": 11.9,
+    "p95": 16.6,
+    "n_min": 11822,
+    "unit": "psi"
+   }
+  },
+  "unit": "degC / psi",
+  "source": "NTU TDC2.0 (SensorGW-1..5, rack THF*, PDU totals) + docs/test-plan.xlsx",
+  "points": [
+   "T-SL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "T-SL-2 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "T-DL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "T-DL-2 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "T-LL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "T-EL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "PS-SL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "PS-DL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "PS-DL-2 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "PS-LL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)",
+   "PS-EL-1 (SensorGW-3=PCU-4, SensorGW-4=PCU-5)"
+  ],
+  "period": "2022-09-01..2023-02-28",
+  "n": 5706320,
+  "method": "Glitch spikes removed (|x - median9| > max(3, 0.5|median|)), then 1-min medians; percentiles by state (unit off = evaporator fan < 1 kW; CP1 only; CP1 + CP2).",
+  "notes": "T-DL-2 saturates at 60 degC (range cap) so its p95 when on is censored. PCU-5 PS-SL-1 reads 0 psi for long periods (dead channel). Pressures are psi as labelled (gauge assumed)."
+ },
+ {
+  "name": "ntu_step_response_summary",
+  "value": {
+   "temperature+airflow+longterm/RATH1": {
+    "n_steps": 18,
+    "theta_fit_min_median": 0.5,
+    "tau_fit_min_median": 25.0,
+    "tau_fit_min_p25_p75": [
+     16.5,
+     43.5
+    ],
+    "dead_time_threshold_min_median": 7.0,
+    "gain_dy_over_dsp_median": 0.965668,
+    "overshoot_pct_median": 9.45172,
+    "settling_time_min_median": 83.5,
+    "steady_state_error_degC_median": 2.6281,
+    "steady_state_error_degC_p10_p90": [
+     0.928512,
+     3.91636
+    ],
+    "up_steps_tau_median": 24.0,
+    "down_steps_tau_median": 41.0
+   },
+   "temperature+airflow+longterm/RATH2": {
+    "n_steps": 19,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 22.0,
+    "tau_fit_min_p25_p75": [
+     17.0,
+     38.0
+    ],
+    "dead_time_threshold_min_median": 6.0,
+    "gain_dy_over_dsp_median": 0.951329,
+    "overshoot_pct_median": 7.81787,
+    "settling_time_min_median": 50.0,
+    "steady_state_error_degC_median": 1.29463,
+    "steady_state_error_degC_p10_p90": [
+     0.651736,
+     3.60281
+    ],
+    "up_steps_tau_median": 20.0,
+    "down_steps_tau_median": 45.0
+   },
+   "temperature+airflow+longterm/SAT1": {
+    "n_steps": 19,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 3.5,
+    "tau_fit_min_p25_p75": [
+     0.75,
+     4.75
+    ],
+    "dead_time_threshold_min_median": 2.0,
+    "gain_dy_over_dsp_median": 0.991103,
+    "overshoot_pct_median": 17.4768,
+    "settling_time_min_median": 427.0,
+    "steady_state_error_degC_median": -1.76913,
+    "steady_state_error_degC_p10_p90": [
+     -2.09575,
+     -0.173017
+    ],
+    "up_steps_tau_median": 3.5,
+    "down_steps_tau_median": 12.5
+   },
+   "temperature+airflow+longterm/SATH1": {
+    "n_steps": 19,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 5.5,
+    "tau_fit_min_p25_p75": [
+     3.0,
+     17.0
+    ],
+    "dead_time_threshold_min_median": 3.0,
+    "gain_dy_over_dsp_median": 0.978918,
+    "overshoot_pct_median": 14.4851,
+    "settling_time_min_median": 45.0,
+    "steady_state_error_degC_median": 0.527686,
+    "steady_state_error_degC_p10_p90": [
+     0.200992,
+     0.74314
+    ],
+    "up_steps_tau_median": 5.5,
+    "down_steps_tau_median": 12.5
+   },
+   "temperature+airflow+longterm/SATH2": {
+    "n_steps": 19,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 14.0,
+    "tau_fit_min_p25_p75": [
+     4.5,
+     18.0
+    ],
+    "dead_time_threshold_min_median": 3.0,
+    "gain_dy_over_dsp_median": 0.951674,
+    "overshoot_pct_median": 13.5666,
+    "settling_time_min_median": 52.0,
+    "steady_state_error_degC_median": 0.388843,
+    "steady_state_error_degC_p10_p90": [
+     0.168099,
+     0.72686
+    ],
+    "up_steps_tau_median": 9.0,
+    "down_steps_tau_median": 26.0
+   },
+   "temperature+airflow+longterm/THFB_mean": {
+    "n_steps": 17,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 18.0,
+    "tau_fit_min_p25_p75": [
+     10.0,
+     24.0
+    ],
+    "dead_time_threshold_min_median": 2.0,
+    "gain_dy_over_dsp_median": 0.985237,
+    "overshoot_pct_median": 9.31541,
+    "settling_time_min_median": 67.0,
+    "steady_state_error_degC_median": 1.36908,
+    "steady_state_error_degC_p10_p90": [
+     1.05512,
+     1.62249
+    ],
+    "up_steps_tau_median": 18.0,
+    "down_steps_tau_median": 55.0
+   },
+   "temperature+airflow+longterm/THFT_mean": {
+    "n_steps": 19,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 30.0,
+    "tau_fit_min_p25_p75": [
+     23.0,
+     40.0
+    ],
+    "dead_time_threshold_min_median": 5.0,
+    "gain_dy_over_dsp_median": 0.950103,
+    "overshoot_pct_median": 9.76838,
+    "settling_time_min_median": 86.0,
+    "steady_state_error_degC_median": 2.44046,
+    "steady_state_error_degC_p10_p90": [
+     2.09893,
+     3.33126
+    ],
+    "up_steps_tau_median": 30.0,
+    "down_steps_tau_median": 36.0
+   },
+   "temperature+airflow+longterm/THF_mean": {
+    "n_steps": 19,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 22.0,
+    "tau_fit_min_p25_p75": [
+     14.0,
+     32.0
+    ],
+    "dead_time_threshold_min_median": 3.0,
+    "gain_dy_over_dsp_median": 0.959053,
+    "overshoot_pct_median": 8.88601,
+    "settling_time_min_median": 73.0,
+    "steady_state_error_degC_median": 2.02134,
+    "steady_state_error_degC_p10_p90": [
+     1.71464,
+     2.43115
+    ],
+    "up_steps_tau_median": 22.0,
+    "down_steps_tau_median": 30.0
+   },
+   "rh_test/RATH1": {
+    "n_steps": 15,
+    "theta_fit_min_median": 2.0,
+    "tau_fit_min_median": 22.0,
+    "tau_fit_min_p25_p75": [
+     12.0,
+     32.0
+    ],
+    "dead_time_threshold_min_median": 6.0,
+    "gain_dy_over_dsp_median": 1.02235,
+    "overshoot_pct_median": 8.06355,
+    "settling_time_min_median": 79.0,
+    "steady_state_error_degC_median": 1.4095,
+    "steady_state_error_degC_p10_p90": [
+     0.57438,
+     3.86992
+    ],
+    "up_steps_tau_median": 14.0,
+    "down_steps_tau_median": 59.0
+   },
+   "rh_test/RATH2": {
+    "n_steps": 16,
+    "theta_fit_min_median": 0.75,
+    "tau_fit_min_median": 22.0,
+    "tau_fit_min_p25_p75": [
+     16.0,
+     38.5
+    ],
+    "dead_time_threshold_min_median": 5.0,
+    "gain_dy_over_dsp_median": 0.913177,
+    "overshoot_pct_median": 12.2809,
+    "settling_time_min_median": 80.0,
+    "steady_state_error_degC_median": 3.37645,
+    "steady_state_error_degC_p10_p90": [
+     0.99814,
+     4.19504
+    ],
+    "up_steps_tau_median": 18.0,
+    "down_steps_tau_median": 80.0
+   },
+   "rh_test/SAT1": {
+    "n_steps": 16,
+    "theta_fit_min_median": 0.5,
+    "tau_fit_min_median": 4.0,
+    "tau_fit_min_p25_p75": [
+     1.375,
+     14.625
+    ],
+    "dead_time_threshold_min_median": 2.0,
+    "gain_dy_over_dsp_median": 0.99564,
+    "overshoot_pct_median": 36.3487,
+    "settling_time_min_median": 228.0,
+    "steady_state_error_degC_median": -1.17806,
+    "steady_state_error_degC_p10_p90": [
+     -1.94552,
+     -0.348988
+    ],
+    "up_steps_tau_median": 2.5,
+    "down_steps_tau_median": 77.0
+   },
+   "rh_test/SATH1": {
+    "n_steps": 16,
+    "theta_fit_min_median": 1.0,
+    "tau_fit_min_median": 8.75,
+    "tau_fit_min_p25_p75": [
+     5.875,
+     15.0
+    ],
+    "dead_time_threshold_min_median": 4.0,
+    "gain_dy_over_dsp_median": 1.01371,
+    "overshoot_pct_median": 24.4699,
+    "settling_time_min_median": 157.5,
+    "steady_state_error_degC_median": 0.547521,
+    "steady_state_error_degC_p10_p90": [
+     0.0514463,
+     1.02459
+    ],
+    "up_steps_tau_median": 6.5,
+    "down_steps_tau_median": 49.0
+   },
+   "rh_test/SATH2": {
+    "n_steps": 16,
+    "theta_fit_min_median": 1.5,
+    "tau_fit_min_median": 6.5,
+    "tau_fit_min_p25_p75": [
+     4.375,
+     12.5
+    ],
+    "dead_time_threshold_min_median": 3.0,
+    "gain_dy_over_dsp_median": 1.01587,
+    "overshoot_pct_median": 22.9406,
+    "settling_time_min_median": 218.0,
+    "steady_state_error_degC_median": 0.428512,
+    "steady_state_error_degC_p10_p90": [
+     0.165496,
+     0.746694
+    ],
+    "up_steps_tau_median": 5.75,
+    "down_steps_tau_median": 61.0
+   },
+   "rh_test/THFB_mean": {
+    "n_steps": 16,
+    "theta_fit_min_median": 0.25,
+    "tau_fit_min_median": 11.0,
+    "tau_fit_min_p25_p75": [
+     7.875,
+     18.5
+    ],
+    "dead_time_threshold_min_median": 3.5,
+    "gain_dy_over_dsp_median": 1.02752,
+    "overshoot_pct_median": 15.2507,
+    "settling_time_min_median": 64.5,
+    "steady_state_error_degC_median": 1.0682,
+    "steady_state_error_degC_p10_p90": [
+     0.773554,
+     1.88965
+    ],
+    "up_steps_tau_median": 9.25,
+    "down_steps_tau_median": 63.0
+   },
+   "rh_test/THFT_mean": {
+    "n_steps": 15,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 22.0,
+    "tau_fit_min_p25_p75": [
+     17.0,
+     52.0
+    ],
+    "dead_time_threshold_min_median": 4.0,
+    "gain_dy_over_dsp_median": 0.987811,
+    "overshoot_pct_median": 7.28091,
+    "settling_time_min_median": 64.0,
+    "steady_state_error_degC_median": 2.83189,
+    "steady_state_error_degC_p10_p90": [
+     2.7559,
+     3.46049
+    ],
+    "up_steps_tau_median": 18.0,
+    "down_steps_tau_median": 90.0
+   },
+   "rh_test/THF_mean": {
+    "n_steps": 16,
+    "theta_fit_min_median": 0.5,
+    "tau_fit_min_median": 14.0,
+    "tau_fit_min_p25_p75": [
+     12.0,
+     31.5
+    ],
+    "dead_time_threshold_min_median": 4.0,
+    "gain_dy_over_dsp_median": 0.99675,
+    "overshoot_pct_median": 8.56485,
+    "settling_time_min_median": 60.0,
+    "steady_state_error_degC_median": 2.24293,
+    "steady_state_error_degC_p10_p90": [
+     1.85899,
+     2.53408
+    ],
+    "up_steps_tau_median": 14.0,
+    "down_steps_tau_median": 70.0
+   }
+  },
+  "unit": "min / degC / %",
+  "source": "NTU TDC2.0 (SensorGW-1..5, rack THF*, PDU totals) + docs/test-plan.xlsx",
+  "points": [
+   "SATH1",
+   "SATH2",
+   "SAT1",
+   "RATH1",
+   "RATH2",
+   "R05xx/R06xx-PA THFT/THFM/THFB"
+  ],
+  "period": "steps 2022-09-05..2023-01-16",
+  "n": 280,
+  "method": "Per step: 1-min medians; FOPDT y0 + K(1-exp(-(t-theta)/tau)) fitted by grid search (theta 0-60 min, tau 0.5-480 min) on -60..+720 min; dead_time_threshold = first minute the 5-min median deviates from the pre-step mean by > max(3 pre-std, 0.2 degC) in the step direction; final = mean of the last 2 h before the next step (window capped at 48 h); overshoot relative to |final - initial|; settling = last exit (within 0-12 h) from the 10-12 h mean +/- max(0.25 degC, 10 % of |dy|); steady-state error = final - new setpoint. Steps with |dy| <= 0.3 degC excluded from the medians.",
+  "notes": "Setpoint = test-plan \"Cold Temperature Setpoint\" (supply air). RH-test steps are summarised separately (dehumidifier running). THF_mean = mean of 36 front sensors of 12 racks."
+ },
+ {
+  "name": "ntu_crac_power_per_degC_setpoint",
+  "value": {
+   "Temperature-Control-Test": {
+    "slope_kW_per_degC": -0.318219,
+    "intercept_kW": 17.4514,
+    "r": -0.859838,
+    "n_plateaus": 13,
+    "IT_kW_range": [
+     14.0649,
+     14.7568
+    ],
+    "OAT_degC_range": [
+     28.1382,
+     35.7398
+    ]
+   },
+   "Airflow-Control-Test": {
+    "slope_kW_per_degC": -0.151182,
+    "intercept_kW": 10.3277,
+    "r": -0.427032,
+    "n_plateaus": 7,
+    "IT_kW_range": [
+     13.7307,
+     14.2594
+    ],
+    "OAT_degC_range": [
+     28.1023,
+     33.4156
+    ]
+   },
+   "RH-Control-Test": {
+    "slope_kW_per_degC": -0.364196,
+    "intercept_kW": 19.6641,
+    "r": -0.799259,
+    "n_plateaus": 20,
+    "IT_kW_range": [
+     13.764,
+     14.8381
+    ],
+    "OAT_degC_range": [
+     28.6148,
+     33.3594
+    ]
+   },
+   "pooled_regression_all_plateaus": {
+    "intercept_kW": -27.6624,
+    "per_degC_setpoint": -0.598388,
+    "per_kW_IT": 2.96618,
+    "per_degC_outdoor": 0.182008,
+    "per_unit_fan_fraction": 5.63987,
+    "r2": 0.702999,
+    "n": 41
+   }
+  },
+  "unit": "kW per degC",
+  "source": "NTU TDC2.0 (SensorGW-1..5, rack THF*, PDU totals) + docs/test-plan.xlsx",
+  "points": [
+   "PCU-4-P-CM",
+   "PCU-5-P-CM",
+   "PM-Rxxxx-Px (IT)",
+   "OATH1/2"
+  ],
+  "period": "plateaus 2022-09-05..2023-02-28",
+  "n": 41,
+  "method": "Plateau = last 12 h of each setpoint (or of a 48 h window); OLS of PCU-4 CM + PCU-5 CM mean on the setpoint per test; pooled OLS also with IT power, outdoor temperature and fan-speed fraction (RH test rows use 0.85).",
+  "notes": "Negative slope = less CRAC power at warmer supply air. IT load was not constant between plateaus; see IT_kW_range and the pooled regression."
+ }
+]

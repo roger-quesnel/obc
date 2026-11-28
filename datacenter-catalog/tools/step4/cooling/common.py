@@ -328,10 +328,11 @@ def xcorr_lag(a, b, max_lag, step_s):
 
 
 def fopdt_fit(t, y, t_step=0.0):
-    """Fit y(t) = y0 + K*(1-exp(-(t-t_step-theta)/tau)) for t >= t_step+theta.
+    """Fit y(t) = y0 + K*(1-exp(-(t-t_step-theta)/tau)) for t >= t_step+theta (0 before).
 
-    t in minutes relative to the step. Returns dict y0, K, theta, tau, rmse.
-    Grid search on theta, least squares for y0/K given (theta, tau) on a tau grid.
+    t in minutes relative to the step. Grid search over theta (0..60 min, 0.5 min)
+    and tau (0.5..480 min); y0 and K are the closed-form least-squares solution
+    for each (theta, tau). Returns dict y0, K, theta_min, tau_min, rmse, n.
     """
     t = np.asarray(t, float)
     y = np.asarray(y, float)
@@ -339,19 +340,26 @@ def fopdt_fit(t, y, t_step=0.0):
     t, y = t[m], y[m]
     if t.size < 20:
         return None
-    best = None
     thetas = np.arange(0, 60.5, 0.5)
     taus = np.unique(np.concatenate([np.arange(0.5, 10, 0.5), np.arange(10, 60, 2), np.arange(60, 481, 10)]))
+    n = t.size
+    ym = y.mean()
+    yc = y - ym
+    syy = float((yc ** 2).sum())
+    best = None
     for th in thetas:
-        tt = t - t_step - th
-        for ta in taus:
-            g = np.where(tt > 0, 1 - np.exp(-tt / ta), 0.0)
-            A = np.vstack([np.ones_like(g), g]).T
-            coef, *_ = np.linalg.lstsq(A, y, rcond=None)
-            r = y - A @ coef
-            sse = float((r ** 2).sum())
-            if best is None or sse < best[0]:
-                best = (sse, th, ta, coef[0], coef[1])
+        tt = (t - t_step - th)[:, None]
+        g = np.where(tt > 0, 1 - np.exp(-np.clip(tt, 0, None) / taus[None, :]), 0.0)
+        gm = g.mean(axis=0)
+        gc = g - gm
+        sgg = (gc ** 2).sum(axis=0)
+        sgy = (gc * yc[:, None]).sum(axis=0)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            sse = np.where(sgg > 0, syy - sgy ** 2 / sgg, syy)
+        j = int(np.argmin(sse))
+        if best is None or sse[j] < best[0]:
+            K = sgy[j] / sgg[j] if sgg[j] > 0 else 0.0
+            best = (float(sse[j]), th, taus[j], ym - K * gm[j], K)
     sse, th, ta, y0, K = best
     return {'y0': float(y0), 'K': float(K), 'theta_min': float(th), 'tau_min': float(ta),
-            'rmse': float(np.sqrt(sse / t.size)), 'n': int(t.size)}
+            'rmse': float(np.sqrt(max(sse, 0) / n)), 'n': int(n)}

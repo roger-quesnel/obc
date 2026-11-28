@@ -340,7 +340,7 @@
   "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
   "n": 24,
   "method": "pairwise Pearson correlation of PDU voltage series (30 s, 5 min and 1 h means), grouped by pair type",
-  "notes": "Voltage is UPS-regulated (30 s std ~0.3 V at 0.1 V resolution); short-term fluctuations are mostly independent per PDU, slow (hourly) variations are shared within a feed."
+  "notes": "Voltage is tightly regulated (30 s std ~0.3 V at 0.1 V resolution); 30 s / 5 min fluctuations are mostly independent per PDU. Hourly means are shared across feed-A PDUs (median r 0.81) but not across feed-B PDUs (0.03) nor between feeds (-0.10): the two feeds are independent sources."
  },
  {
   "name": "voltage_same_pdu_outlets",

@@ -165,6 +165,39 @@ def main():
     P.add('orfeo.outlet.power_share_by_category', (po.groupby('category').mean_W.sum() / po.mean_W.sum()).to_dict(),
           'fraction of hall power', SRC, pts, period, len(po), 'sum of outlet means per category / total')
 
+    # ---------------- correlation structure (10-min means of active outlets)
+    actv = po[po.mean_W >= 5].oid.tolist()
+    W10 = wide[actv].tz_convert(TZ).resample('10min').mean()
+    cm = W10.corr().to_numpy()
+    iu = np.triu_indices(len(actv), 1)
+    pair = cm[iu]
+    pair = pair[np.isfinite(pair)]
+    cls = meta.loc[actv, 'device_class'].to_numpy()
+    same = (cls[iu[0]] == cls[iu[1]])[np.isfinite(cm[iu])]
+    P.add('orfeo.outlet.pairwise_corr_10min', {
+        'all_pairs': {f'p{q}': float(np.percentile(pair, q)) for q in (10, 25, 50, 75, 90)},
+        'same_class_median': float(np.median(pair[same])), 'different_class_median': float(np.median(pair[~same]))},
+        'Pearson r', SRC, pts, period, int(len(pair)), 'pairwise correlation of 10-min means between active outlets (mean >= 5 W)')
+    # devices fed from more than one outlet (A/B feeds or multiple PSUs): correlation and power split
+    drows = []
+    for dev, g in meta.loc[actv].groupby('connected_device'):
+        if len(g) < 2:
+            continue
+        x = W10[g.index.tolist()]
+        c2 = x.corr().to_numpy()[np.triu_indices(len(g), 1)]
+        share = x.mean() / x.mean().sum()
+        drows.append({'device': dev, 'n_outlets_active': len(g), 'corr_median': float(np.nanmedian(c2)),
+                      'max_share': float(share.max()), 'min_share': float(share.min())})
+    DV = pd.DataFrame(drows)
+    n_multi_all = int((meta.groupby('connected_device').size() >= 2).sum())
+    P.add('orfeo.device_multi_feed', {'devices_with_2plus_outlets_all': n_multi_all,
+                                      'devices_with_2plus_active_outlets': len(DV),
+                                      'corr_median_quantiles': {f'p{q}': float(DV.corr_median.quantile(q / 100)) for q in (10, 50, 90)},
+                                      'max_share_quantiles': {f'p{q}': float(DV.max_share.quantile(q / 100)) for q in (10, 50, 90)}},
+          'count / Pearson r / fraction', SRC, 'value_W grouped by connected_device', period, len(DV),
+          'devices with >=2 active outlets: median pairwise r of 10-min means across their outlets; share of device power on its '
+          'largest outlet (0.5 = even split for 2 feeds)', 'devices whose second PSU reads near zero are not in this set (see near_zero outlets)')
+
     P.save()
     how = pd.concat(how_rows, ignore_index=True)
     C.save_csv(how, 'orfeo_how_profiles.csv')

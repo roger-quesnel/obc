@@ -20,7 +20,7 @@
  },
  "counter_resets": null,
  "outliers": {
-  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
   "count": 0
  },
  "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
@@ -56,7 +56,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -89,7 +89,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -122,7 +122,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -155,7 +155,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -188,7 +188,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -221,7 +221,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -254,7 +254,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -287,7 +287,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -320,7 +320,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -353,7 +353,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -386,7 +386,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -419,7 +419,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -452,7 +452,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -485,7 +485,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -518,7 +518,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -551,7 +551,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -584,7 +584,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -617,7 +617,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -650,7 +650,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -683,7 +683,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -716,7 +716,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -749,7 +749,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -782,7 +782,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -815,7 +815,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -848,7 +848,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -881,7 +881,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -914,7 +914,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -947,7 +947,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -980,7 +980,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1013,7 +1013,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1046,7 +1046,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1079,7 +1079,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1112,7 +1112,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1145,7 +1145,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1178,7 +1178,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1211,7 +1211,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1244,7 +1244,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1277,7 +1277,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1310,7 +1310,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1343,7 +1343,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1376,7 +1376,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1409,7 +1409,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1442,7 +1442,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1475,7 +1475,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1508,7 +1508,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1541,7 +1541,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1574,7 +1574,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1607,7 +1607,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1640,7 +1640,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1673,7 +1673,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1706,7 +1706,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1739,7 +1739,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1772,7 +1772,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1805,7 +1805,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1838,7 +1838,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1871,7 +1871,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1904,7 +1904,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1937,7 +1937,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1970,7 +1970,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -2003,7 +2003,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   }

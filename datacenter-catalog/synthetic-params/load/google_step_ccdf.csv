@@ -1,125 +1,125 @@
-series,lag,abs_dP_over_P_threshold,fraction_exceeding
-google.pooled,native_5min,0.001,0.667301
-google.pooled,native_5min,0.001259,0.587319
-google.pooled,native_5min,0.001585,0.493895
-google.pooled,native_5min,0.001995,0.389605
-google.pooled,native_5min,0.002512,0.281618
-google.pooled,native_5min,0.003162,0.1836
-google.pooled,native_5min,0.003981,0.100146
-google.pooled,native_5min,0.005012,0.0450319
-google.pooled,native_5min,0.00631,0.0143385
-google.pooled,native_5min,0.007943,0.00302453
-google.pooled,native_5min,0.01,0.0011202
-google.pooled,native_5min,0.012589,0.000224039
-google.pooled,native_5min,0.015849,0.00011202
-google.pooled,native_5min,0.019953,0.00011202
-google.pooled,native_5min,0.025119,0
-google.pooled,native_5min,0.031623,0
-google.pooled,native_5min,0.039811,0
-google.pooled,native_5min,0.050119,0
-google.pooled,native_5min,0.063096,0
-google.pooled,native_5min,0.079433,0
-google.pooled,native_5min,0.1,0
-google.pooled,native_5min,0.125893,0
-google.pooled,native_5min,0.158489,0
-google.pooled,native_5min,0.199526,0
-google.pooled,native_5min,0.251189,0
-google.pooled,native_5min,0.316228,0
-google.pooled,native_5min,0.398107,0
-google.pooled,native_5min,0.501187,0
-google.pooled,native_5min,0.630957,0
-google.pooled,native_5min,0.794328,0
-google.pooled,native_5min,1,0
-google.pooled,10min,0.001,0.781313
-google.pooled,10min,0.001259,0.720367
-google.pooled,10min,0.001585,0.65875
-google.pooled,10min,0.001995,0.581896
-google.pooled,10min,0.002512,0.487788
-google.pooled,10min,0.003162,0.380013
-google.pooled,10min,0.003981,0.277616
-google.pooled,10min,0.005012,0.18082
-google.pooled,10min,0.00631,0.103294
-google.pooled,10min,0.007943,0.0412279
-google.pooled,10min,0.01,0.0134439
-google.pooled,10min,0.012589,0.00336097
-google.pooled,10min,0.015849,0.00112032
-google.pooled,10min,0.019953,0.000448129
-google.pooled,10min,0.025119,0.000224065
-google.pooled,10min,0.031623,0
-google.pooled,10min,0.039811,0
-google.pooled,10min,0.050119,0
-google.pooled,10min,0.063096,0
-google.pooled,10min,0.079433,0
-google.pooled,10min,0.1,0
-google.pooled,10min,0.125893,0
-google.pooled,10min,0.158489,0
-google.pooled,10min,0.199526,0
-google.pooled,10min,0.251189,0
-google.pooled,10min,0.316228,0
-google.pooled,10min,0.398107,0
-google.pooled,10min,0.501187,0
-google.pooled,10min,0.630957,0
-google.pooled,10min,0.794328,0
-google.pooled,10min,1,0
-google.pooled,1h,0.001,0.912517
-google.pooled,1h,0.001259,0.892328
-google.pooled,1h,0.001585,0.86541
-google.pooled,1h,0.001995,0.830417
-google.pooled,1h,0.002512,0.783311
-google.pooled,1h,0.003162,0.709287
-google.pooled,1h,0.003981,0.641992
-google.pooled,1h,0.005012,0.567968
-google.pooled,1h,0.00631,0.487214
-google.pooled,1h,0.007943,0.382234
-google.pooled,1h,0.01,0.277254
-google.pooled,1h,0.012589,0.15747
-google.pooled,1h,0.015849,0.0807537
-google.pooled,1h,0.019953,0.0323015
-google.pooled,1h,0.025119,0.0107672
-google.pooled,1h,0.031623,0
-google.pooled,1h,0.039811,0
-google.pooled,1h,0.050119,0
-google.pooled,1h,0.063096,0
-google.pooled,1h,0.079433,0
-google.pooled,1h,0.1,0
-google.pooled,1h,0.125893,0
-google.pooled,1h,0.158489,0
-google.pooled,1h,0.199526,0
-google.pooled,1h,0.251189,0
-google.pooled,1h,0.316228,0
-google.pooled,1h,0.398107,0
-google.pooled,1h,0.501187,0
-google.pooled,1h,0.630957,0
-google.pooled,1h,0.794328,0
-google.pooled,1h,1,0
-google.each_domain_pooled,10min,0.001,0.869779
-google.each_domain_pooled,10min,0.001259,0.863191
-google.each_domain_pooled,10min,0.001585,0.807147
-google.each_domain_pooled,10min,0.001995,0.76965
-google.each_domain_pooled,10min,0.002512,0.71865
-google.each_domain_pooled,10min,0.003162,0.658585
-google.each_domain_pooled,10min,0.003981,0.585756
-google.each_domain_pooled,10min,0.005012,0.507715
-google.each_domain_pooled,10min,0.00631,0.42516
-google.each_domain_pooled,10min,0.007943,0.338554
-google.each_domain_pooled,10min,0.01,0.254757
-google.each_domain_pooled,10min,0.012589,0.178823
-google.each_domain_pooled,10min,0.015849,0.116117
-google.each_domain_pooled,10min,0.019953,0.0695347
-google.each_domain_pooled,10min,0.025119,0.0367112
-google.each_domain_pooled,10min,0.031623,0.0177876
-google.each_domain_pooled,10min,0.039811,0.00803488
-google.each_domain_pooled,10min,0.050119,0.00303863
-google.each_domain_pooled,10min,0.063096,0.000845156
-google.each_domain_pooled,10min,0.079433,0.00024765
-google.each_domain_pooled,10min,0.1,0.00012186
-google.each_domain_pooled,10min,0.125893,5.89644e-05
-google.each_domain_pooled,10min,0.158489,1.96548e-05
-google.each_domain_pooled,10min,0.199526,0
-google.each_domain_pooled,10min,0.251189,0
-google.each_domain_pooled,10min,0.316228,0
-google.each_domain_pooled,10min,0.398107,0
-google.each_domain_pooled,10min,0.501187,0
-google.each_domain_pooled,10min,0.630957,0
-google.each_domain_pooled,10min,0.794328,0
-google.each_domain_pooled,10min,1,0
+series,lag,series_lag,abs_dP_over_P_threshold,fraction_exceeding
+google.pooled,native_5min,google.pooled @native_5min,0.001,0.667301
+google.pooled,native_5min,google.pooled @native_5min,0.001259,0.587319
+google.pooled,native_5min,google.pooled @native_5min,0.001585,0.493895
+google.pooled,native_5min,google.pooled @native_5min,0.001995,0.389605
+google.pooled,native_5min,google.pooled @native_5min,0.002512,0.281618
+google.pooled,native_5min,google.pooled @native_5min,0.003162,0.1836
+google.pooled,native_5min,google.pooled @native_5min,0.003981,0.100146
+google.pooled,native_5min,google.pooled @native_5min,0.005012,0.0450319
+google.pooled,native_5min,google.pooled @native_5min,0.00631,0.0143385
+google.pooled,native_5min,google.pooled @native_5min,0.007943,0.00302453
+google.pooled,native_5min,google.pooled @native_5min,0.01,0.0011202
+google.pooled,native_5min,google.pooled @native_5min,0.012589,0.000224039
+google.pooled,native_5min,google.pooled @native_5min,0.015849,0.00011202
+google.pooled,native_5min,google.pooled @native_5min,0.019953,0.00011202
+google.pooled,native_5min,google.pooled @native_5min,0.025119,0
+google.pooled,native_5min,google.pooled @native_5min,0.031623,0
+google.pooled,native_5min,google.pooled @native_5min,0.039811,0
+google.pooled,native_5min,google.pooled @native_5min,0.050119,0
+google.pooled,native_5min,google.pooled @native_5min,0.063096,0
+google.pooled,native_5min,google.pooled @native_5min,0.079433,0
+google.pooled,native_5min,google.pooled @native_5min,0.1,0
+google.pooled,native_5min,google.pooled @native_5min,0.125893,0
+google.pooled,native_5min,google.pooled @native_5min,0.158489,0
+google.pooled,native_5min,google.pooled @native_5min,0.199526,0
+google.pooled,native_5min,google.pooled @native_5min,0.251189,0
+google.pooled,native_5min,google.pooled @native_5min,0.316228,0
+google.pooled,native_5min,google.pooled @native_5min,0.398107,0
+google.pooled,native_5min,google.pooled @native_5min,0.501187,0
+google.pooled,native_5min,google.pooled @native_5min,0.630957,0
+google.pooled,native_5min,google.pooled @native_5min,0.794328,0
+google.pooled,native_5min,google.pooled @native_5min,1,0
+google.pooled,10min,google.pooled @10min,0.001,0.781313
+google.pooled,10min,google.pooled @10min,0.001259,0.720367
+google.pooled,10min,google.pooled @10min,0.001585,0.65875
+google.pooled,10min,google.pooled @10min,0.001995,0.581896
+google.pooled,10min,google.pooled @10min,0.002512,0.487788
+google.pooled,10min,google.pooled @10min,0.003162,0.380013
+google.pooled,10min,google.pooled @10min,0.003981,0.277616
+google.pooled,10min,google.pooled @10min,0.005012,0.18082
+google.pooled,10min,google.pooled @10min,0.00631,0.103294
+google.pooled,10min,google.pooled @10min,0.007943,0.0412279
+google.pooled,10min,google.pooled @10min,0.01,0.0134439
+google.pooled,10min,google.pooled @10min,0.012589,0.00336097
+google.pooled,10min,google.pooled @10min,0.015849,0.00112032
+google.pooled,10min,google.pooled @10min,0.019953,0.000448129
+google.pooled,10min,google.pooled @10min,0.025119,0.000224065
+google.pooled,10min,google.pooled @10min,0.031623,0
+google.pooled,10min,google.pooled @10min,0.039811,0
+google.pooled,10min,google.pooled @10min,0.050119,0
+google.pooled,10min,google.pooled @10min,0.063096,0
+google.pooled,10min,google.pooled @10min,0.079433,0
+google.pooled,10min,google.pooled @10min,0.1,0
+google.pooled,10min,google.pooled @10min,0.125893,0
+google.pooled,10min,google.pooled @10min,0.158489,0
+google.pooled,10min,google.pooled @10min,0.199526,0
+google.pooled,10min,google.pooled @10min,0.251189,0
+google.pooled,10min,google.pooled @10min,0.316228,0
+google.pooled,10min,google.pooled @10min,0.398107,0
+google.pooled,10min,google.pooled @10min,0.501187,0
+google.pooled,10min,google.pooled @10min,0.630957,0
+google.pooled,10min,google.pooled @10min,0.794328,0
+google.pooled,10min,google.pooled @10min,1,0
+google.pooled,1h,google.pooled @1h,0.001,0.912517
+google.pooled,1h,google.pooled @1h,0.001259,0.892328
+google.pooled,1h,google.pooled @1h,0.001585,0.86541
+google.pooled,1h,google.pooled @1h,0.001995,0.830417
+google.pooled,1h,google.pooled @1h,0.002512,0.783311
+google.pooled,1h,google.pooled @1h,0.003162,0.709287
+google.pooled,1h,google.pooled @1h,0.003981,0.641992
+google.pooled,1h,google.pooled @1h,0.005012,0.567968
+google.pooled,1h,google.pooled @1h,0.00631,0.487214
+google.pooled,1h,google.pooled @1h,0.007943,0.382234
+google.pooled,1h,google.pooled @1h,0.01,0.277254
+google.pooled,1h,google.pooled @1h,0.012589,0.15747
+google.pooled,1h,google.pooled @1h,0.015849,0.0807537
+google.pooled,1h,google.pooled @1h,0.019953,0.0323015
+google.pooled,1h,google.pooled @1h,0.025119,0.0107672
+google.pooled,1h,google.pooled @1h,0.031623,0
+google.pooled,1h,google.pooled @1h,0.039811,0
+google.pooled,1h,google.pooled @1h,0.050119,0
+google.pooled,1h,google.pooled @1h,0.063096,0
+google.pooled,1h,google.pooled @1h,0.079433,0
+google.pooled,1h,google.pooled @1h,0.1,0
+google.pooled,1h,google.pooled @1h,0.125893,0
+google.pooled,1h,google.pooled @1h,0.158489,0
+google.pooled,1h,google.pooled @1h,0.199526,0
+google.pooled,1h,google.pooled @1h,0.251189,0
+google.pooled,1h,google.pooled @1h,0.316228,0
+google.pooled,1h,google.pooled @1h,0.398107,0
+google.pooled,1h,google.pooled @1h,0.501187,0
+google.pooled,1h,google.pooled @1h,0.630957,0
+google.pooled,1h,google.pooled @1h,0.794328,0
+google.pooled,1h,google.pooled @1h,1,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.001,0.869779
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.001259,0.863191
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.001585,0.807147
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.001995,0.76965
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.002512,0.71865
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.003162,0.658585
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.003981,0.585756
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.005012,0.507715
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.00631,0.42516
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.007943,0.338554
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.01,0.254757
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.012589,0.178823
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.015849,0.116117
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.019953,0.0695347
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.025119,0.0367112
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.031623,0.0177876
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.039811,0.00803488
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.050119,0.00303863
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.063096,0.000845156
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.079433,0.00024765
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.1,0.00012186
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.125893,5.89644e-05
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.158489,1.96548e-05
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.199526,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.251189,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.316228,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.398107,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.501187,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.630957,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,0.794328,0
+google.each_domain_pooled,10min,google.each_domain_pooled @10min,1,0

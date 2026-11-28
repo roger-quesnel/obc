@@ -1,0 +1,704 @@
+{
+ "nominal_interval_s": 45.0,
+ "dt_percentiles_s": {
+  "p1": 30.0,
+  "p50": 45.0,
+  "p99": 77.0
+ },
+ "gap_count": 286,
+ "gap_length_s": {
+  "p50": 204.0,
+  "p90": 394.0,
+  "max": 204846.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": {
+  "Threephase_Power_Factor": 0.01,
+  "Consumed_apparent_energy_VAh": 1.0,
+  "L2_Current": 0.04,
+  "L1_Active_Power": 0.04,
+  "Consumed_capacitive_reactive_energy_kvarhC": 1.0,
+  "L2_voltage__THD": 0.01,
+  "L1_voltage__THD": 0.01,
+  "L3_voltage__THD": 0.01,
+  "L1_Apparent_Power": 8.0,
+  "L2L3_Voltage": 0.1,
+  "L3_Capacitive_Power": 4.0,
+  "L2_Apparent_Power": 40.0,
+  "L1_Frequency": 0.01,
+  "Maximum_demand_I_AVG": 0.022,
+  "L1_Phase_voltage": 0.1,
+  "Capacitive_Threephase_Powe": 0.04,
+  "L2_Power_Factor": 0.01,
+  "L3_Current": 0.001,
+  "L2_current__THD": 0.01,
+  "Maximum_demand_kW_III": 0.04,
+  "L2_Inductive_Power": 40.0,
+  "L2_Capacitive_Power": 1.0,
+  "L1_Power_Factor": 0.01,
+  "Consumed_inductive_reactive_energy_varhL": 13.0,
+  "Consumed_inductive_reactive_energy_kvarhL": 1.0,
+  "L3_Apparent_Power": 8.0,
+  "L1_current__THD": 0.01,
+  "L1_Current": 0.001,
+  "L2_Active_Power": 0.04,
+  "Cos_L1": 1.0,
+  "Consumed_active_energy_W": 1.0,
+  "Apparent_threephase_power": 0.001,
+  "Maximum_demand_I_L1": 0.001,
+  "Maximum_demand_I_L2": 0.04,
+  "L2_Phase_voltage": 0.1,
+  "L1_Inductive_Power": 8.0,
+  "L3Power_Factor": 0.01,
+  "Maximum_demand_kVA_III": 0.04,
+  "L3_current__THD": 0.01,
+  "Maximum_demand_I_L3": 0.001,
+  "L3_Phase_voltage": 0.1,
+  "L3_Inductive_Power": 2.0,
+  "L1L2_Voltage": 0.1,
+  "L3L1_Voltage": 0.1,
+  "Neutral_Current_N": 0.005,
+  "Cos_L2": 1.0,
+  "Consumed_capacitive_reactive_energy_varhC": 1.0,
+  "Consumed_active_energy_kW": 1.0,
+  "Cos_L3": 1.0,
+  "Consumed_CO2_emissions": 1.0,
+  "L1_Capacitive_Power": 1.0,
+  "Inductive_Threephase_power": 0.04,
+  "Threephase_Cos": 0.01,
+  "L3_Active_Power": 0.001,
+  "Active_Threephase_Power": 0.001,
+  "Consumed_apparent_energy_kVAh": 1.0
+ },
+ "noise_rel_std": {
+  "Threephase_Power_Factor": {
+   "median_over_series": 0.811021,
+   "p10": 0.811021,
+   "p90": 0.811021,
+   "n_series": 1
+  },
+  "Consumed_apparent_energy_VAh": null,
+  "L2_Current": {
+   "median_over_series": 0.0123887,
+   "p10": 0.0123887,
+   "p90": 0.0123887,
+   "n_series": 1
+  },
+  "L1_Active_Power": {
+   "median_over_series": 0.0146483,
+   "p10": 0.0146483,
+   "p90": 0.0146483,
+   "n_series": 1
+  },
+  "Consumed_capacitive_reactive_energy_kvarhC": null,
+  "L2_voltage__THD": {
+   "median_over_series": 1.48205,
+   "p10": 1.48205,
+   "p90": 1.48205,
+   "n_series": 1
+  },
+  "L1_voltage__THD": {
+   "median_over_series": 5.31128,
+   "p10": 5.31128,
+   "p90": 5.31128,
+   "n_series": 1
+  },
+  "L3_voltage__THD": {
+   "median_over_series": 8.71279,
+   "p10": 8.71279,
+   "p90": 8.71279,
+   "n_series": 1
+  },
+  "L1_Apparent_Power": {
+   "median_over_series": 0.0147403,
+   "p10": 0.0147403,
+   "p90": 0.0147403,
+   "n_series": 1
+  },
+  "L2L3_Voltage": {
+   "median_over_series": 0.0145785,
+   "p10": 0.0145785,
+   "p90": 0.0145785,
+   "n_series": 1
+  },
+  "L3_Capacitive_Power": {
+   "median_over_series": 0.0121157,
+   "p10": 0.0121157,
+   "p90": 0.0121157,
+   "n_series": 1
+  },
+  "L2_Apparent_Power": {
+   "median_over_series": 0.0260584,
+   "p10": 0.0260584,
+   "p90": 0.0260584,
+   "n_series": 1
+  },
+  "L1_Frequency": {
+   "median_over_series": 0.0184022,
+   "p10": 0.0184022,
+   "p90": 0.0184022,
+   "n_series": 1
+  },
+  "Maximum_demand_I_AVG": {
+   "median_over_series": 0.0114622,
+   "p10": 0.0114622,
+   "p90": 0.0114622,
+   "n_series": 1
+  },
+  "L1_Phase_voltage": {
+   "median_over_series": 0.00760918,
+   "p10": 0.00760918,
+   "p90": 0.00760918,
+   "n_series": 1
+  },
+  "Capacitive_Threephase_Powe": {
+   "median_over_series": 0.0144921,
+   "p10": 0.0144921,
+   "p90": 0.0144921,
+   "n_series": 1
+  },
+  "L2_Power_Factor": {
+   "median_over_series": 0.88205,
+   "p10": 0.88205,
+   "p90": 0.88205,
+   "n_series": 1
+  },
+  "L3_Current": {
+   "median_over_series": 0.0167311,
+   "p10": 0.0167311,
+   "p90": 0.0167311,
+   "n_series": 1
+  },
+  "L2_current__THD": {
+   "median_over_series": 0.126832,
+   "p10": 0.126832,
+   "p90": 0.126832,
+   "n_series": 1
+  },
+  "Maximum_demand_kW_III": {
+   "median_over_series": 0.0159447,
+   "p10": 0.0159447,
+   "p90": 0.0159447,
+   "n_series": 1
+  },
+  "L2_Inductive_Power": null,
+  "L2_Capacitive_Power": {
+   "median_over_series": 0.148376,
+   "p10": 0.148376,
+   "p90": 0.148376,
+   "n_series": 1
+  },
+  "L1_Power_Factor": {
+   "median_over_series": 0.0402482,
+   "p10": 0.0402482,
+   "p90": 0.0402482,
+   "n_series": 1
+  },
+  "Consumed_inductive_reactive_energy_varhL": null,
+  "Consumed_inductive_reactive_energy_kvarhL": null,
+  "L3_Apparent_Power": {
+   "median_over_series": 0.0176378,
+   "p10": 0.0176378,
+   "p90": 0.0176378,
+   "n_series": 1
+  },
+  "L1_current__THD": {
+   "median_over_series": 0.132652,
+   "p10": 0.132652,
+   "p90": 0.132652,
+   "n_series": 1
+  },
+  "L1_Current": {
+   "median_over_series": 0.0112561,
+   "p10": 0.0112561,
+   "p90": 0.0112561,
+   "n_series": 1
+  },
+  "L2_Active_Power": {
+   "median_over_series": 0.0257881,
+   "p10": 0.0257881,
+   "p90": 0.0257881,
+   "n_series": 1
+  },
+  "Cos_L1": {
+   "median_over_series": 0.0223609,
+   "p10": 0.0223609,
+   "p90": 0.0223609,
+   "n_series": 1
+  },
+  "Consumed_active_energy_W": null,
+  "Apparent_threephase_power": {
+   "median_over_series": 0.0184969,
+   "p10": 0.0184969,
+   "p90": 0.0184969,
+   "n_series": 1
+  },
+  "Maximum_demand_I_L1": {
+   "median_over_series": 0.017609,
+   "p10": 0.017609,
+   "p90": 0.017609,
+   "n_series": 1
+  },
+  "Maximum_demand_I_L2": {
+   "median_over_series": 0.0170401,
+   "p10": 0.0170401,
+   "p90": 0.0170401,
+   "n_series": 1
+  },
+  "L2_Phase_voltage": {
+   "median_over_series": 0.0222301,
+   "p10": 0.0222301,
+   "p90": 0.0222301,
+   "n_series": 1
+  },
+  "L1_Inductive_Power": null,
+  "L3Power_Factor": {
+   "median_over_series": 0.0152227,
+   "p10": 0.0152227,
+   "p90": 0.0152227,
+   "n_series": 1
+  },
+  "Maximum_demand_kVA_III": {
+   "median_over_series": 0.0128026,
+   "p10": 0.0128026,
+   "p90": 0.0128026,
+   "n_series": 1
+  },
+  "L3_current__THD": {
+   "median_over_series": 0.461651,
+   "p10": 0.461651,
+   "p90": 0.461651,
+   "n_series": 1
+  },
+  "Maximum_demand_I_L3": {
+   "median_over_series": 0.012658,
+   "p10": 0.012658,
+   "p90": 0.012658,
+   "n_series": 1
+  },
+  "L3_Phase_voltage": {
+   "median_over_series": 0.00644375,
+   "p10": 0.00644375,
+   "p90": 0.00644375,
+   "n_series": 1
+  },
+  "L3_Inductive_Power": null,
+  "L1L2_Voltage": {
+   "median_over_series": 0.0198628,
+   "p10": 0.0198628,
+   "p90": 0.0198628,
+   "n_series": 1
+  },
+  "L3L1_Voltage": {
+   "median_over_series": 0.0338697,
+   "p10": 0.0338697,
+   "p90": 0.0338697,
+   "n_series": 1
+  },
+  "Neutral_Current_N": {
+   "median_over_series": 0.0177166,
+   "p10": 0.0177166,
+   "p90": 0.0177166,
+   "n_series": 1
+  },
+  "Cos_L2": {
+   "median_over_series": 0.898222,
+   "p10": 0.898222,
+   "p90": 0.898222,
+   "n_series": 1
+  },
+  "Consumed_capacitive_reactive_energy_varhC": null,
+  "Consumed_active_energy_kW": null,
+  "Cos_L3": {
+   "median_over_series": 0.0181105,
+   "p10": 0.0181105,
+   "p90": 0.0181105,
+   "n_series": 1
+  },
+  "Consumed_CO2_emissions": null,
+  "L1_Capacitive_Power": {
+   "median_over_series": 0.0163261,
+   "p10": 0.0163261,
+   "p90": 0.0163261,
+   "n_series": 1
+  },
+  "Inductive_Threephase_power": null,
+  "Threephase_Cos": {
+   "median_over_series": 0.509195,
+   "p10": 0.509195,
+   "p90": 0.509195,
+   "n_series": 1
+  },
+  "L3_Active_Power": {
+   "median_over_series": 0.0248983,
+   "p10": 0.0248983,
+   "p90": 0.0248983,
+   "n_series": 1
+  },
+  "Active_Threephase_Power": {
+   "median_over_series": 0.013841,
+   "p10": 0.013841,
+   "p90": 0.013841,
+   "n_series": 1
+  },
+  "Consumed_apparent_energy_kVAh": null
+ },
+ "stuck_runs": {
+  "Threephase_Power_Factor": {
+   "max_run_samples": 220,
+   "fraction_in_runs_ge_20": 0.207835
+  },
+  "Consumed_apparent_energy_VAh": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0265553
+  },
+  "L2_Current": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0299116
+  },
+  "L1_Active_Power": {
+   "max_run_samples": 216,
+   "fraction_in_runs_ge_20": 0.0328407
+  },
+  "Consumed_capacitive_reactive_energy_kvarhC": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.987063
+  },
+  "L2_voltage__THD": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0270333
+  },
+  "L1_voltage__THD": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0311626
+  },
+  "L3_voltage__THD": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.027552
+  },
+  "L1_Apparent_Power": {
+   "max_run_samples": 216,
+   "fraction_in_runs_ge_20": 0.0324543
+  },
+  "L2L3_Voltage": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0232499
+  },
+  "L3_Capacitive_Power": {
+   "max_run_samples": 2093,
+   "fraction_in_runs_ge_20": 0.975855
+  },
+  "L2_Apparent_Power": {
+   "max_run_samples": 482,
+   "fraction_in_runs_ge_20": 0.193658
+  },
+  "L1_Frequency": {
+   "max_run_samples": 213,
+   "fraction_in_runs_ge_20": 0.0278267
+  },
+  "Maximum_demand_I_AVG": {
+   "max_run_samples": 399,
+   "fraction_in_runs_ge_20": 0.850981
+  },
+  "L1_Phase_voltage": {
+   "max_run_samples": 260,
+   "fraction_in_runs_ge_20": 0.0313863
+  },
+  "Capacitive_Threephase_Powe": {
+   "max_run_samples": 220,
+   "fraction_in_runs_ge_20": 0.16757
+  },
+  "L2_Power_Factor": {
+   "max_run_samples": 229,
+   "fraction_in_runs_ge_20": 0.0349766
+  },
+  "L3_Current": {
+   "max_run_samples": 214,
+   "fraction_in_runs_ge_20": 0.0264333
+  },
+  "L2_current__THD": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0252026
+  },
+  "Maximum_demand_kW_III": {
+   "max_run_samples": 602,
+   "fraction_in_runs_ge_20": 0.924219
+  },
+  "L2_Inductive_Power": {
+   "max_run_samples": 64588,
+   "fraction_in_runs_ge_20": 0.999634
+  },
+  "L2_Capacitive_Power": {
+   "max_run_samples": 2035,
+   "fraction_in_runs_ge_20": 0.547847
+  },
+  "L1_Power_Factor": {
+   "max_run_samples": 257,
+   "fraction_in_runs_ge_20": 0.0336951
+  },
+  "Consumed_inductive_reactive_energy_varhL": {
+   "max_run_samples": 54218,
+   "fraction_in_runs_ge_20": 0.993196
+  },
+  "Consumed_inductive_reactive_energy_kvarhL": {
+   "max_run_samples": 54218,
+   "fraction_in_runs_ge_20": 0.992647
+  },
+  "L3_Apparent_Power": {
+   "max_run_samples": 262,
+   "fraction_in_runs_ge_20": 0.261322
+  },
+  "L1_current__THD": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0243382
+  },
+  "L1_Current": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0296675
+  },
+  "L2_Active_Power": {
+   "max_run_samples": 778,
+   "fraction_in_runs_ge_20": 0.615777
+  },
+  "Cos_L1": {
+   "max_run_samples": 729,
+   "fraction_in_runs_ge_20": 0.233191
+  },
+  "Consumed_active_energy_W": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0232804
+  },
+  "Apparent_threephase_power": {
+   "max_run_samples": 213,
+   "fraction_in_runs_ge_20": 0.0279385
+  },
+  "Maximum_demand_I_L1": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.520895
+  },
+  "Maximum_demand_I_L2": {
+   "max_run_samples": 657,
+   "fraction_in_runs_ge_20": 0.863043
+  },
+  "L2_Phase_voltage": {
+   "max_run_samples": 236,
+   "fraction_in_runs_ge_20": 0.0311626
+  },
+  "L1_Inductive_Power": {
+   "max_run_samples": 61102,
+   "fraction_in_runs_ge_20": 0.999929
+  },
+  "L3Power_Factor": {
+   "max_run_samples": 214,
+   "fraction_in_runs_ge_20": 0.0307659
+  },
+  "Maximum_demand_kVA_III": {
+   "max_run_samples": 521,
+   "fraction_in_runs_ge_20": 0.916561
+  },
+  "L3_current__THD": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0247348
+  },
+  "Maximum_demand_I_L3": {
+   "max_run_samples": 605,
+   "fraction_in_runs_ge_20": 0.899759
+  },
+  "L3_Phase_voltage": {
+   "max_run_samples": 213,
+   "fraction_in_runs_ge_20": 0.0285488
+  },
+  "L3_Inductive_Power": {
+   "max_run_samples": 62657,
+   "fraction_in_runs_ge_20": 0.999644
+  },
+  "L1L2_Voltage": {
+   "max_run_samples": 213,
+   "fraction_in_runs_ge_20": 0.028386
+  },
+  "L3L1_Voltage": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0238398
+  },
+  "Neutral_Current_N": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0229143
+  },
+  "Cos_L2": {
+   "max_run_samples": 2035,
+   "fraction_in_runs_ge_20": 0.827273
+  },
+  "Consumed_capacitive_reactive_energy_varhC": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0266876
+  },
+  "Consumed_active_energy_kW": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0263926
+  },
+  "Cos_L3": {
+   "max_run_samples": 37800,
+   "fraction_in_runs_ge_20": 0.996511
+  },
+  "Consumed_CO2_emissions": {
+   "max_run_samples": 54218,
+   "fraction_in_runs_ge_20": 0.996939
+  },
+  "L1_Capacitive_Power": {
+   "max_run_samples": 600,
+   "fraction_in_runs_ge_20": 0.418803
+  },
+  "Inductive_Threephase_power": {
+   "max_run_samples": 55533,
+   "fraction_in_runs_ge_20": 0.996532
+  },
+  "Threephase_Cos": {
+   "max_run_samples": 18172,
+   "fraction_in_runs_ge_20": 0.993501
+  },
+  "L3_Active_Power": {
+   "max_run_samples": 326,
+   "fraction_in_runs_ge_20": 0.381182
+  },
+  "Active_Threephase_Power": {
+   "max_run_samples": 213,
+   "fraction_in_runs_ge_20": 0.0288539
+  },
+  "Consumed_apparent_energy_kVAh": {
+   "max_run_samples": 195,
+   "fraction_in_runs_ge_20": 0.0286301
+  }
+ },
+ "counter_resets": {
+  "Consumed_apparent_energy_VAh": {
+   "count": 8479,
+   "drop_size_median": 904.0,
+   "drop_size_max": 7649.0
+  },
+  "Consumed_capacitive_reactive_energy_kvarhC": {
+   "count": 69,
+   "drop_size_median": 2808.0,
+   "drop_size_max": 4142.0
+  },
+  "Consumed_inductive_reactive_energy_varhL": {
+   "count": 81,
+   "drop_size_median": 3600.0,
+   "drop_size_max": 9360.0
+  },
+  "Consumed_inductive_reactive_energy_kvarhL": {
+   "count": 86,
+   "drop_size_median": 5213.5,
+   "drop_size_max": 16760.0
+  },
+  "Consumed_active_energy_W": {
+   "count": 7996,
+   "drop_size_median": 910.0,
+   "drop_size_max": 3995.0
+  },
+  "Consumed_capacitive_reactive_energy_varhC": {
+   "count": 2764,
+   "drop_size_median": 969.0,
+   "drop_size_max": 1040.0
+  },
+  "Consumed_active_energy_kW": {
+   "count": 69,
+   "drop_size_median": 7430.0,
+   "drop_size_max": 4491720.0
+  },
+  "Consumed_CO2_emissions": {
+   "count": 54,
+   "drop_size_median": 94.0,
+   "drop_size_max": 11094.0
+  },
+  "Consumed_apparent_energy_kVAh": {
+   "count": 66,
+   "drop_size_median": 6682.5,
+   "drop_size_max": 12974.0
+  }
+ },
+ "outliers": {
+  "method": "residual r = x - centred rolling median(5); outlier if |r| > 8.0 * max(1.4826*MAD(r), value_resolution), per series; physically impossible: per column plausibility limits (V_LN 180-260, V_LL 320-450, |PF| <= 1, |Cos| <= 100, f 45-55 Hz, I 0-200 A, THD 0-100, Wh sub-register 0-999, powers >= -0.5)",
+  "count": {
+   "Threephase_Power_Factor": 33,
+   "Threephase_Power_Factor_physically_impossible": 941,
+   "L2_Current": 16,
+   "L1_Active_Power": 20,
+   "L2_voltage__THD": 35,
+   "L1_voltage__THD": 23,
+   "L1_voltage__THD_physically_impossible": 1,
+   "L3_voltage__THD": 37,
+   "L3_voltage__THD_physically_impossible": 2,
+   "L1_Apparent_Power": 2473,
+   "L2L3_Voltage": 43,
+   "L2L3_Voltage_physically_impossible": 1735,
+   "L3_Capacitive_Power": 620,
+   "L2_Apparent_Power": 16,
+   "L2_Apparent_Power_physically_impossible": 10,
+   "L1_Frequency": 43,
+   "L1_Frequency_physically_impossible": 1051,
+   "Maximum_demand_I_AVG": 34,
+   "L1_Phase_voltage": 9,
+   "L1_Phase_voltage_physically_impossible": 142,
+   "Capacitive_Threephase_Powe": 33,
+   "L2_Power_Factor": 16,
+   "L2_Power_Factor_physically_impossible": 14,
+   "L3_Current": 37,
+   "L2_current__THD": 28,
+   "L2_current__THD_physically_impossible": 1849,
+   "Maximum_demand_kW_III": 33,
+   "L2_Inductive_Power": 14,
+   "L2_Capacitive_Power": 7677,
+   "L2_Capacitive_Power_physically_impossible": 10,
+   "L1_Power_Factor": 9,
+   "L1_Power_Factor_physically_impossible": 60,
+   "L3_Apparent_Power": 270,
+   "L1_current__THD": 28,
+   "L1_current__THD_physically_impossible": 1805,
+   "L1_Current": 75,
+   "L2_Active_Power": 16,
+   "Cos_L1": 9,
+   "Cos_L1_physically_impossible": 57,
+   "Consumed_active_energy_W_physically_impossible": 1904,
+   "Apparent_threephase_power": 45861,
+   "Maximum_demand_I_L1": 1209,
+   "Maximum_demand_I_L2": 34,
+   "L2_Phase_voltage": 16,
+   "L2_Phase_voltage_physically_impossible": 149,
+   "L1_Inductive_Power": 3,
+   "L3Power_Factor": 5,
+   "L3Power_Factor_physically_impossible": 73,
+   "Maximum_demand_kVA_III": 30,
+   "L3_current__THD": 36,
+   "L3_current__THD_physically_impossible": 44,
+   "Maximum_demand_I_L3": 460,
+   "L3_Phase_voltage": 5,
+   "L3_Phase_voltage_physically_impossible": 173,
+   "L3_Inductive_Power": 1,
+   "L1L2_Voltage": 33,
+   "L1L2_Voltage_physically_impossible": 1051,
+   "L3L1_Voltage": 36,
+   "L3L1_Voltage_physically_impossible": 1728,
+   "Neutral_Current_N": 95,
+   "Cos_L2": 16,
+   "Cos_L2_physically_impossible": 67,
+   "Cos_L3": 5,
+   "Cos_L3_physically_impossible": 73,
+   "L1_Capacitive_Power": 12852,
+   "Inductive_Threephase_power": 30,
+   "Threephase_Cos": 33,
+   "Threephase_Cos_physically_impossible": 880,
+   "L3_Active_Power": 13424,
+   "Active_Threephase_Power": 34497
+  }
+ },
+ "period_examined": "2018-05-16 14:41:02 to 2018-07-10 10:21:03 Asia/Bangkok local",
+ "n": {
+  "series": 1,
+  "samples": 98323
+ },
+ "notes": "One meter (UDB2_ULC_6) inside a long CSV interleaving 4 meters (~15 s overall, ~45 s per meter, dt alternates 30/45 s). Corrupted rows: register-shifted values (e.g. PF = 8.0, L3 voltage 1.96e7, Cos_Lx 11040) and all-zero rows. Clean rows (all voltages, PFs, currents, THD, frequency and the Wh sub-register plausible): 0.9753 of rows; all-zero-voltage rows: 0.0008. Energy is split into an integer kWh register (Consumed_active_energy_kW) and a 0-999 Wh sub-register (Consumed_active_energy_W): the Wh register \"resets\" every kWh by design; combined E = kWh + Wh/1000. Units differ between per-phase and three-phase columns: Lx_Apparent/Inductive/Capacitive_Power in VA/var, three-phase ones in kVA/kvar; Lx_Active_Power in kW; Cos_Lx in % (x100), PF columns as fractions; PF and Cos are negative on the ULC meters (CT orientation or capacitive load).",
+ "clean_row_fraction": 0.975286,
+ "zero_voltage_row_fraction": 0.000833986,
+ "combined_energy_kWh_decreases_gt_1kWh": 0,
+ "combined_energy_decrease_sizes_kWh": []
+}

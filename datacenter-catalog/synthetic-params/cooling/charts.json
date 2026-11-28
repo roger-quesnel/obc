@@ -112,5 +112,100 @@
   "kind": "hist",
   "note": "Samples with Compressor_Utilization > 0 or Free_Cooling_Valve_Open_Position > 0; 0.25 degC bins",
   "group": "series"
+ },
+ {
+  "file": "lrz_load_step_response.csv",
+  "title": "LRZ: median normalised response to rack-power steps (> 1 kW)",
+  "x": "t_from_power_step_min",
+  "y": [
+   "cool-flow_normalised",
+   "cool-priReturnTemp_normalised",
+   "cool-secReturnTemp_normalised",
+   "cool-valve_normalised",
+   "cool_kW_normalised",
+   "rack_kW_normalised"
+  ],
+  "kind": "line",
+  "note": "134 step events (3 racks, up and down); normalised = (x - pre mean)/(20-30 min mean - pre mean)"
+ },
+ {
+  "file": "lrz_power_cooling_xcorr.csv",
+  "title": "LRZ: cross-correlation of rack power with cooling response points",
+  "x": "lag_s",
+  "y": [
+   "r_highpass"
+  ],
+  "kind": "line",
+  "note": "10 s means, 30-min rolling mean removed; positive lag = target lags rack power",
+  "group": "series"
+ },
+ {
+  "file": "lrz_secinlet_error_hist.csv",
+  "title": "LRZ rack cooling units: secondary inlet temperature error (secInletTemp - setTemp)",
+  "x": "secinlet_error_degC",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "10 s samples; 0.05 degC bins (sensor step 0.1 degC)",
+  "group": "rack"
+ },
+ {
+  "file": "lrz_valve_heat_vs_rack_power.csv",
+  "title": "LRZ: removed heat (cool-power) and valve position vs rack power",
+  "x": "rack_power_kW",
+  "y": [
+   "cool_power_kW",
+   "valve_mean_pct"
+  ],
+  "kind": "line",
+  "note": "1-min means binned by 0.25 kW of summed rack power channels (>= 30 min per bin); scales inferred",
+  "group": "rack"
+ },
+ {
+  "file": "ntu_compressor_onoff_duration_hist.csv",
+  "title": "NTU PCU-4/5 compressor on/off run durations",
+  "x": "dur_bin_lo_min",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "on = compressor power > 1 kW (30 s); off runs counted only while the unit is in duty; uncensored runs",
+  "group": "series"
+ },
+ {
+  "file": "ntu_condenser_fan_vs_outdoor.csv",
+  "title": "NTU condenser-fan power vs outdoor temperature (unit in duty)",
+  "x": "outdoor_temp_degC",
+  "y": [
+   "cf_power_mean_W",
+   "cf_power_p10_W",
+   "cf_power_p90_W"
+  ],
+  "kind": "line",
+  "note": "OAT = mean of OATH1/OATH2; 1-min means binned by 1 degC (>= 1 h per bin)",
+  "group": "unit"
+ },
+ {
+  "file": "ntu_crac_power_vs_setpoint.csv",
+  "title": "NTU CRAC electrical power (PCU-4 + PCU-5 main meters) vs supply-air setpoint",
+  "x": "sp_degC",
+  "y": [
+   "CM_total_kW"
+  ],
+  "kind": "scatter",
+  "note": "Means over the last 12 h of each setpoint plateau",
+  "group": "test"
+ },
+ {
+  "file": "ntu_step_response_traces.csv",
+  "title": "NTU setpoint step responses: supply air (SATH1), aligned on the step",
+  "x": "t_min",
+  "y": [
+   "SATH1_normalised"
+  ],
+  "kind": "line",
+  "note": "SATH1_normalised = (SATH1 - pre-step mean) / (final - pre-step mean); 1-min medians; one line per step; other sensors (SAT1, RATH1/2, rack inlet THF_mean) and PCU power in the same file",
+  "group": "step"
  }
 ]

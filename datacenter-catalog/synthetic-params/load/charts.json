@@ -58,7 +58,7 @@
   ],
   "kind": "line",
   "note": "log-x suggested; filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "cineca_step_hist.csv",
@@ -69,7 +69,7 @@
   ],
   "kind": "hist",
   "note": "filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "frontier_daily.csv",
@@ -154,7 +154,7 @@
   ],
   "kind": "line",
   "note": "log-x suggested; filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "frontier_step_hist.csv",
@@ -165,7 +165,7 @@
   ],
   "kind": "hist",
   "note": "filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "google_how_profiles.csv",
@@ -200,7 +200,7 @@
   ],
   "kind": "line",
   "note": "log-x suggested; filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "google_step_hist.csv",
@@ -211,7 +211,7 @@
   ],
   "kind": "hist",
   "note": "filter by lag; each_domain_pooled = all domains individually",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "inl_daily.csv",
@@ -269,7 +269,7 @@
   ],
   "kind": "line",
   "note": "log-x suggested",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "inl_step_hist.csv",
@@ -280,7 +280,7 @@
   ],
   "kind": "hist",
   "note": "full period vs 2025",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "inl_yearly_stats.csv",
@@ -359,7 +359,7 @@
   ],
   "kind": "line",
   "note": "log-x suggested; filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "lrz_step_hist.csv",
@@ -370,7 +370,7 @@
   ],
   "kind": "hist",
   "note": "filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "ntu_daily_it_total.csv",
@@ -426,7 +426,7 @@
   ],
   "kind": "line",
   "note": "log-x suggested; filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "ntu_step_hist.csv",
@@ -437,7 +437,7 @@
   ],
   "kind": "hist",
   "note": "filter by lag",
-  "group": "series"
+  "group": "series_lag"
  },
  {
   "file": "orfeo_daily_hall_total.csv",

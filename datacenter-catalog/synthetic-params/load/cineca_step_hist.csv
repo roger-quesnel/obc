@@ -1,481 +1,481 @@
-series,lag,dP_over_P_bin_center,fraction_of_steps
-cineca.21-06.Tot_ict,native_1min,-0.1975,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1925,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1875,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1825,2.4309e-05
-cineca.21-06.Tot_ict,native_1min,-0.1775,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1725,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1675,4.8618e-05
-cineca.21-06.Tot_ict,native_1min,-0.1625,2.4309e-05
-cineca.21-06.Tot_ict,native_1min,-0.1575,2.4309e-05
-cineca.21-06.Tot_ict,native_1min,-0.1525,0
-cineca.21-06.Tot_ict,native_1min,-0.1475,4.8618e-05
-cineca.21-06.Tot_ict,native_1min,-0.1425,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1375,4.8618e-05
-cineca.21-06.Tot_ict,native_1min,-0.1325,2.4309e-05
-cineca.21-06.Tot_ict,native_1min,-0.1275,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1225,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,-0.1175,2.4309e-05
-cineca.21-06.Tot_ict,native_1min,-0.1125,2.4309e-05
-cineca.21-06.Tot_ict,native_1min,-0.1075,4.8618e-05
-cineca.21-06.Tot_ict,native_1min,-0.1025,9.72361e-05
-cineca.21-06.Tot_ict,native_1min,-0.0975,0.000267399
-cineca.21-06.Tot_ict,native_1min,-0.0925,9.72361e-05
-cineca.21-06.Tot_ict,native_1min,-0.0875,0.000194472
-cineca.21-06.Tot_ict,native_1min,-0.0825,0.000340326
-cineca.21-06.Tot_ict,native_1min,-0.0775,0.000316017
-cineca.21-06.Tot_ict,native_1min,-0.0725,0.000704961
-cineca.21-06.Tot_ict,native_1min,-0.0675,0.000802198
-cineca.21-06.Tot_ict,native_1min,-0.0625,0.00116683
-cineca.21-06.Tot_ict,native_1min,-0.0575,0.00158009
-cineca.21-06.Tot_ict,native_1min,-0.0525,0.00255245
-cineca.21-06.Tot_ict,native_1min,-0.0475,0.00379221
-cineca.21-06.Tot_ict,native_1min,-0.0425,0.00503197
-cineca.21-06.Tot_ict,native_1min,-0.0375,0.00797336
-cineca.21-06.Tot_ict,native_1min,-0.0325,0.0125435
-cineca.21-06.Tot_ict,native_1min,-0.0275,0.0187909
-cineca.21-06.Tot_ict,native_1min,-0.0225,0.0305321
-cineca.21-06.Tot_ict,native_1min,-0.0175,0.0527506
-cineca.21-06.Tot_ict,native_1min,-0.0125,0.0835501
-cineca.21-06.Tot_ict,native_1min,-0.0075,0.128376
-cineca.21-06.Tot_ict,native_1min,-0.0025,0.163746
-cineca.21-06.Tot_ict,native_1min,0.0025,0.15339
-cineca.21-06.Tot_ict,native_1min,0.0075,0.119916
-cineca.21-06.Tot_ict,native_1min,0.0125,0.0767436
-cineca.21-06.Tot_ict,native_1min,0.0175,0.0459683
-cineca.21-06.Tot_ict,native_1min,0.0225,0.0280769
-cineca.21-06.Tot_ict,native_1min,0.0275,0.0181588
-cineca.21-06.Tot_ict,native_1min,0.0325,0.0109391
-cineca.21-06.Tot_ict,native_1min,0.0375,0.0080949
-cineca.21-06.Tot_ict,native_1min,0.0425,0.0045701
-cineca.21-06.Tot_ict,native_1min,0.0475,0.00306294
-cineca.21-06.Tot_ict,native_1min,0.0525,0.00250383
-cineca.21-06.Tot_ict,native_1min,0.0575,0.00182318
-cineca.21-06.Tot_ict,native_1min,0.0625,0.00123976
-cineca.21-06.Tot_ict,native_1min,0.0675,0.00102098
-cineca.21-06.Tot_ict,native_1min,0.0725,0.00072927
-cineca.21-06.Tot_ict,native_1min,0.0775,0.000777889
-cineca.21-06.Tot_ict,native_1min,0.0825,0.000656343
-cineca.21-06.Tot_ict,native_1min,0.0875,0.000534798
-cineca.21-06.Tot_ict,native_1min,0.0925,0.000948052
-cineca.21-06.Tot_ict,native_1min,0.0975,0.000583416
-cineca.21-06.Tot_ict,native_1min,0.1025,0.000559107
-cineca.21-06.Tot_ict,native_1min,0.1075,0.000607725
-cineca.21-06.Tot_ict,native_1min,0.1125,0.000559107
-cineca.21-06.Tot_ict,native_1min,0.1175,0.000316017
-cineca.21-06.Tot_ict,native_1min,0.1225,0.00048618
-cineca.21-06.Tot_ict,native_1min,0.1275,0.000121545
-cineca.21-06.Tot_ict,native_1min,0.1325,9.72361e-05
-cineca.21-06.Tot_ict,native_1min,0.1375,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,0.1425,0.000121545
-cineca.21-06.Tot_ict,native_1min,0.1475,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,0.1525,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,0.1575,4.8618e-05
-cineca.21-06.Tot_ict,native_1min,0.1625,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,0.1675,2.4309e-05
-cineca.21-06.Tot_ict,native_1min,0.1725,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,0.1775,4.8618e-05
-cineca.21-06.Tot_ict,native_1min,0.1825,0
-cineca.21-06.Tot_ict,native_1min,0.1875,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,0.1925,7.2927e-05
-cineca.21-06.Tot_ict,native_1min,0.1975,0.000632034
-cineca.21-06.Tot_ict,10min,-0.1975,0
-cineca.21-06.Tot_ict,10min,-0.1925,0
-cineca.21-06.Tot_ict,10min,-0.1875,0
-cineca.21-06.Tot_ict,10min,-0.1825,0
-cineca.21-06.Tot_ict,10min,-0.1775,0
-cineca.21-06.Tot_ict,10min,-0.1725,0
-cineca.21-06.Tot_ict,10min,-0.1675,0
-cineca.21-06.Tot_ict,10min,-0.1625,0
-cineca.21-06.Tot_ict,10min,-0.1575,0
-cineca.21-06.Tot_ict,10min,-0.1525,0.00023245
-cineca.21-06.Tot_ict,10min,-0.1475,0
-cineca.21-06.Tot_ict,10min,-0.1425,0
-cineca.21-06.Tot_ict,10min,-0.1375,0
-cineca.21-06.Tot_ict,10min,-0.1325,0
-cineca.21-06.Tot_ict,10min,-0.1275,0.00023245
-cineca.21-06.Tot_ict,10min,-0.1225,0.00069735
-cineca.21-06.Tot_ict,10min,-0.1175,0.00023245
-cineca.21-06.Tot_ict,10min,-0.1125,0.00069735
-cineca.21-06.Tot_ict,10min,-0.1075,0.0004649
-cineca.21-06.Tot_ict,10min,-0.1025,0.00069735
-cineca.21-06.Tot_ict,10min,-0.0975,0.00069735
-cineca.21-06.Tot_ict,10min,-0.0925,0.00162715
-cineca.21-06.Tot_ict,10min,-0.0875,0.0013947
-cineca.21-06.Tot_ict,10min,-0.0825,0.00069735
-cineca.21-06.Tot_ict,10min,-0.0775,0.00209205
-cineca.21-06.Tot_ict,10min,-0.0725,0.0009298
-cineca.21-06.Tot_ict,10min,-0.0675,0.0023245
-cineca.21-06.Tot_ict,10min,-0.0625,0.00302185
-cineca.21-06.Tot_ict,10min,-0.0575,0.00348675
-cineca.21-06.Tot_ict,10min,-0.0525,0.0032543
-cineca.21-06.Tot_ict,10min,-0.0475,0.00395165
-cineca.21-06.Tot_ict,10min,-0.0425,0.00488145
-cineca.21-06.Tot_ict,10min,-0.0375,0.00767085
-cineca.21-06.Tot_ict,10min,-0.0325,0.009298
-cineca.21-06.Tot_ict,10min,-0.0275,0.0120874
-cineca.21-06.Tot_ict,10min,-0.0225,0.0183636
-cineca.21-06.Tot_ict,10min,-0.0175,0.0334728
-cineca.21-06.Tot_ict,10min,-0.0125,0.0602046
-cineca.21-06.Tot_ict,10min,-0.0075,0.123896
-cineca.21-06.Tot_ict,10min,-0.0025,0.226639
-cineca.21-06.Tot_ict,10min,0.0025,0.208275
-cineca.21-06.Tot_ict,10min,0.0075,0.100186
-cineca.21-06.Tot_ict,10min,0.0125,0.0523013
-cineca.21-06.Tot_ict,10min,0.0175,0.0327755
-cineca.21-06.Tot_ict,10min,0.0225,0.0155742
-cineca.21-06.Tot_ict,10min,0.0275,0.0127848
-cineca.21-06.Tot_ict,10min,0.0325,0.00999535
-cineca.21-06.Tot_ict,10min,0.0375,0.0069735
-cineca.21-06.Tot_ict,10min,0.0425,0.00534635
-cineca.21-06.Tot_ict,10min,0.0475,0.00581125
-cineca.21-06.Tot_ict,10min,0.0525,0.0051139
-cineca.21-06.Tot_ict,10min,0.0575,0.00255695
-cineca.21-06.Tot_ict,10min,0.0625,0.00255695
-cineca.21-06.Tot_ict,10min,0.0675,0.00116225
-cineca.21-06.Tot_ict,10min,0.0725,0.00255695
-cineca.21-06.Tot_ict,10min,0.0775,0.00162715
-cineca.21-06.Tot_ict,10min,0.0825,0.0013947
-cineca.21-06.Tot_ict,10min,0.0875,0.0018596
-cineca.21-06.Tot_ict,10min,0.0925,0.0009298
-cineca.21-06.Tot_ict,10min,0.0975,0.0004649
-cineca.21-06.Tot_ict,10min,0.1025,0.00116225
-cineca.21-06.Tot_ict,10min,0.1075,0
-cineca.21-06.Tot_ict,10min,0.1125,0.0009298
-cineca.21-06.Tot_ict,10min,0.1175,0.00069735
-cineca.21-06.Tot_ict,10min,0.1225,0
-cineca.21-06.Tot_ict,10min,0.1275,0.0009298
-cineca.21-06.Tot_ict,10min,0.1325,0.00023245
-cineca.21-06.Tot_ict,10min,0.1375,0.0004649
-cineca.21-06.Tot_ict,10min,0.1425,0.00069735
-cineca.21-06.Tot_ict,10min,0.1475,0.00023245
-cineca.21-06.Tot_ict,10min,0.1525,0.00023245
-cineca.21-06.Tot_ict,10min,0.1575,0.00023245
-cineca.21-06.Tot_ict,10min,0.1625,0
-cineca.21-06.Tot_ict,10min,0.1675,0
-cineca.21-06.Tot_ict,10min,0.1725,0.0004649
-cineca.21-06.Tot_ict,10min,0.1775,0
-cineca.21-06.Tot_ict,10min,0.1825,0
-cineca.21-06.Tot_ict,10min,0.1875,0
-cineca.21-06.Tot_ict,10min,0.1925,0
-cineca.21-06.Tot_ict,10min,0.1975,0.00023245
-cineca.21-06.Tot_ict,1h,-0.1975,0
-cineca.21-06.Tot_ict,1h,-0.1925,0
-cineca.21-06.Tot_ict,1h,-0.1875,0
-cineca.21-06.Tot_ict,1h,-0.1825,0
-cineca.21-06.Tot_ict,1h,-0.1775,0
-cineca.21-06.Tot_ict,1h,-0.1725,0
-cineca.21-06.Tot_ict,1h,-0.1675,0
-cineca.21-06.Tot_ict,1h,-0.1625,0
-cineca.21-06.Tot_ict,1h,-0.1575,0
-cineca.21-06.Tot_ict,1h,-0.1525,0
-cineca.21-06.Tot_ict,1h,-0.1475,0
-cineca.21-06.Tot_ict,1h,-0.1425,0
-cineca.21-06.Tot_ict,1h,-0.1375,0.0013986
-cineca.21-06.Tot_ict,1h,-0.1325,0
-cineca.21-06.Tot_ict,1h,-0.1275,0.0013986
-cineca.21-06.Tot_ict,1h,-0.1225,0.0013986
-cineca.21-06.Tot_ict,1h,-0.1175,0.0013986
-cineca.21-06.Tot_ict,1h,-0.1125,0.0013986
-cineca.21-06.Tot_ict,1h,-0.1075,0.0013986
-cineca.21-06.Tot_ict,1h,-0.1025,0.0027972
-cineca.21-06.Tot_ict,1h,-0.0975,0.0013986
-cineca.21-06.Tot_ict,1h,-0.0925,0.0041958
-cineca.21-06.Tot_ict,1h,-0.0875,0.0041958
-cineca.21-06.Tot_ict,1h,-0.0825,0.0041958
-cineca.21-06.Tot_ict,1h,-0.0775,0.0041958
-cineca.21-06.Tot_ict,1h,-0.0725,0.0013986
-cineca.21-06.Tot_ict,1h,-0.0675,0.0013986
-cineca.21-06.Tot_ict,1h,-0.0625,0.0041958
-cineca.21-06.Tot_ict,1h,-0.0575,0.00699301
-cineca.21-06.Tot_ict,1h,-0.0525,0.00839161
-cineca.21-06.Tot_ict,1h,-0.0475,0.0125874
-cineca.21-06.Tot_ict,1h,-0.0425,0.0153846
-cineca.21-06.Tot_ict,1h,-0.0375,0.0237762
-cineca.21-06.Tot_ict,1h,-0.0325,0.020979
-cineca.21-06.Tot_ict,1h,-0.0275,0.0181818
-cineca.21-06.Tot_ict,1h,-0.0225,0.0321678
-cineca.21-06.Tot_ict,1h,-0.0175,0.041958
-cineca.21-06.Tot_ict,1h,-0.0125,0.0769231
-cineca.21-06.Tot_ict,1h,-0.0075,0.106294
-cineca.21-06.Tot_ict,1h,-0.0025,0.132867
-cineca.21-06.Tot_ict,1h,0.0025,0.11049
-cineca.21-06.Tot_ict,1h,0.0075,0.0867133
-cineca.21-06.Tot_ict,1h,0.0125,0.0629371
-cineca.21-06.Tot_ict,1h,0.0175,0.0391608
-cineca.21-06.Tot_ict,1h,0.0225,0.0307692
-cineca.21-06.Tot_ict,1h,0.0275,0.0251748
-cineca.21-06.Tot_ict,1h,0.0325,0.0167832
-cineca.21-06.Tot_ict,1h,0.0375,0.0153846
-cineca.21-06.Tot_ict,1h,0.0425,0.00839161
-cineca.21-06.Tot_ict,1h,0.0475,0.0041958
-cineca.21-06.Tot_ict,1h,0.0525,0.0111888
-cineca.21-06.Tot_ict,1h,0.0575,0.00699301
-cineca.21-06.Tot_ict,1h,0.0625,0.0027972
-cineca.21-06.Tot_ict,1h,0.0675,0.0111888
-cineca.21-06.Tot_ict,1h,0.0725,0.0041958
-cineca.21-06.Tot_ict,1h,0.0775,0.0013986
-cineca.21-06.Tot_ict,1h,0.0825,0.00559441
-cineca.21-06.Tot_ict,1h,0.0875,0.0027972
-cineca.21-06.Tot_ict,1h,0.0925,0.0027972
-cineca.21-06.Tot_ict,1h,0.0975,0.0041958
-cineca.21-06.Tot_ict,1h,0.1025,0.0013986
-cineca.21-06.Tot_ict,1h,0.1075,0.0027972
-cineca.21-06.Tot_ict,1h,0.1125,0
-cineca.21-06.Tot_ict,1h,0.1175,0
-cineca.21-06.Tot_ict,1h,0.1225,0
-cineca.21-06.Tot_ict,1h,0.1275,0.0013986
-cineca.21-06.Tot_ict,1h,0.1325,0
-cineca.21-06.Tot_ict,1h,0.1375,0
-cineca.21-06.Tot_ict,1h,0.1425,0.0013986
-cineca.21-06.Tot_ict,1h,0.1475,0
-cineca.21-06.Tot_ict,1h,0.1525,0
-cineca.21-06.Tot_ict,1h,0.1575,0.0013986
-cineca.21-06.Tot_ict,1h,0.1625,0
-cineca.21-06.Tot_ict,1h,0.1675,0
-cineca.21-06.Tot_ict,1h,0.1725,0
-cineca.21-06.Tot_ict,1h,0.1775,0
-cineca.21-06.Tot_ict,1h,0.1825,0.0013986
-cineca.21-06.Tot_ict,1h,0.1875,0.0013986
-cineca.21-06.Tot_ict,1h,0.1925,0
-cineca.21-06.Tot_ict,1h,0.1975,0.0027972
-cineca.22-01.Tot_ict,native_1min,-0.1975,4.69517e-05
-cineca.22-01.Tot_ict,native_1min,-0.1925,0
-cineca.22-01.Tot_ict,native_1min,-0.1875,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.1825,0
-cineca.22-01.Tot_ict,native_1min,-0.1775,0
-cineca.22-01.Tot_ict,native_1min,-0.1725,0
-cineca.22-01.Tot_ict,native_1min,-0.1675,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.1625,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.1575,0
-cineca.22-01.Tot_ict,native_1min,-0.1525,4.69517e-05
-cineca.22-01.Tot_ict,native_1min,-0.1475,0
-cineca.22-01.Tot_ict,native_1min,-0.1425,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.1375,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.1325,0
-cineca.22-01.Tot_ict,native_1min,-0.1275,0
-cineca.22-01.Tot_ict,native_1min,-0.1225,0
-cineca.22-01.Tot_ict,native_1min,-0.1175,0
-cineca.22-01.Tot_ict,native_1min,-0.1125,0
-cineca.22-01.Tot_ict,native_1min,-0.1075,0
-cineca.22-01.Tot_ict,native_1min,-0.1025,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.0975,0
-cineca.22-01.Tot_ict,native_1min,-0.0925,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.0875,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,-0.0825,9.39033e-05
-cineca.22-01.Tot_ict,native_1min,-0.0775,0.000187807
-cineca.22-01.Tot_ict,native_1min,-0.0725,0.000211282
-cineca.22-01.Tot_ict,native_1min,-0.0675,0.000328662
-cineca.22-01.Tot_ict,native_1min,-0.0625,0.000492992
-cineca.22-01.Tot_ict,native_1min,-0.0575,0.000704275
-cineca.22-01.Tot_ict,native_1min,-0.0525,0.00173721
-cineca.22-01.Tot_ict,native_1min,-0.0475,0.00258234
-cineca.22-01.Tot_ict,native_1min,-0.0425,0.00518816
-cineca.22-01.Tot_ict,native_1min,-0.0375,0.00692537
-cineca.22-01.Tot_ict,native_1min,-0.0325,0.0127474
-cineca.22-01.Tot_ict,native_1min,-0.0275,0.0207761
-cineca.22-01.Tot_ict,native_1min,-0.0225,0.0363875
-cineca.22-01.Tot_ict,native_1min,-0.0175,0.0576801
-cineca.22-01.Tot_ict,native_1min,-0.0125,0.0886917
-cineca.22-01.Tot_ict,native_1min,-0.0075,0.124093
-cineca.22-01.Tot_ict,native_1min,-0.0025,0.145832
-cineca.22-01.Tot_ict,native_1min,0.0025,0.144682
-cineca.22-01.Tot_ict,native_1min,0.0075,0.11752
-cineca.22-01.Tot_ict,native_1min,0.0125,0.0818133
-cineca.22-01.Tot_ict,native_1min,0.0175,0.0564594
-cineca.22-01.Tot_ict,native_1min,0.0225,0.0355424
-cineca.22-01.Tot_ict,native_1min,0.0275,0.0222786
-cineca.22-01.Tot_ict,native_1min,0.0325,0.014555
-cineca.22-01.Tot_ict,native_1min,0.0375,0.00805221
-cineca.22-01.Tot_ict,native_1min,0.0425,0.00539944
-cineca.22-01.Tot_ict,native_1min,0.0475,0.00316924
-cineca.22-01.Tot_ict,native_1min,0.0525,0.00192502
-cineca.22-01.Tot_ict,native_1min,0.0575,0.000868606
-cineca.22-01.Tot_ict,native_1min,0.0625,0.000774702
-cineca.22-01.Tot_ict,native_1min,0.0675,0.000892082
-cineca.22-01.Tot_ict,native_1min,0.0725,0.000375613
-cineca.22-01.Tot_ict,native_1min,0.0775,0.000187807
-cineca.22-01.Tot_ict,native_1min,0.0825,4.69517e-05
-cineca.22-01.Tot_ict,native_1min,0.0875,4.69517e-05
-cineca.22-01.Tot_ict,native_1min,0.0925,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,0.0975,9.39033e-05
-cineca.22-01.Tot_ict,native_1min,0.1025,4.69517e-05
-cineca.22-01.Tot_ict,native_1min,0.1075,7.04275e-05
-cineca.22-01.Tot_ict,native_1min,0.1125,0
-cineca.22-01.Tot_ict,native_1min,0.1175,0
-cineca.22-01.Tot_ict,native_1min,0.1225,0
-cineca.22-01.Tot_ict,native_1min,0.1275,0
-cineca.22-01.Tot_ict,native_1min,0.1325,0
-cineca.22-01.Tot_ict,native_1min,0.1375,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,0.1425,0
-cineca.22-01.Tot_ict,native_1min,0.1475,0
-cineca.22-01.Tot_ict,native_1min,0.1525,0
-cineca.22-01.Tot_ict,native_1min,0.1575,0
-cineca.22-01.Tot_ict,native_1min,0.1625,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,0.1675,2.34758e-05
-cineca.22-01.Tot_ict,native_1min,0.1725,0
-cineca.22-01.Tot_ict,native_1min,0.1775,0
-cineca.22-01.Tot_ict,native_1min,0.1825,4.69517e-05
-cineca.22-01.Tot_ict,native_1min,0.1875,0
-cineca.22-01.Tot_ict,native_1min,0.1925,0
-cineca.22-01.Tot_ict,native_1min,0.1975,0.000117379
-cineca.22-01.Tot_ict,10min,-0.1975,0.000229358
-cineca.22-01.Tot_ict,10min,-0.1925,0
-cineca.22-01.Tot_ict,10min,-0.1875,0
-cineca.22-01.Tot_ict,10min,-0.1825,0
-cineca.22-01.Tot_ict,10min,-0.1775,0
-cineca.22-01.Tot_ict,10min,-0.1725,0
-cineca.22-01.Tot_ict,10min,-0.1675,0
-cineca.22-01.Tot_ict,10min,-0.1625,0
-cineca.22-01.Tot_ict,10min,-0.1575,0
-cineca.22-01.Tot_ict,10min,-0.1525,0
-cineca.22-01.Tot_ict,10min,-0.1475,0
-cineca.22-01.Tot_ict,10min,-0.1425,0
-cineca.22-01.Tot_ict,10min,-0.1375,0
-cineca.22-01.Tot_ict,10min,-0.1325,0
-cineca.22-01.Tot_ict,10min,-0.1275,0
-cineca.22-01.Tot_ict,10min,-0.1225,0.000229358
-cineca.22-01.Tot_ict,10min,-0.1175,0.000229358
-cineca.22-01.Tot_ict,10min,-0.1125,0
-cineca.22-01.Tot_ict,10min,-0.1075,0
-cineca.22-01.Tot_ict,10min,-0.1025,0
-cineca.22-01.Tot_ict,10min,-0.0975,0
-cineca.22-01.Tot_ict,10min,-0.0925,0
-cineca.22-01.Tot_ict,10min,-0.0875,0
-cineca.22-01.Tot_ict,10min,-0.0825,0
-cineca.22-01.Tot_ict,10min,-0.0775,0
-cineca.22-01.Tot_ict,10min,-0.0725,0
-cineca.22-01.Tot_ict,10min,-0.0675,0
-cineca.22-01.Tot_ict,10min,-0.0625,0.000458716
-cineca.22-01.Tot_ict,10min,-0.0575,0
-cineca.22-01.Tot_ict,10min,-0.0525,0.000229358
-cineca.22-01.Tot_ict,10min,-0.0475,0.000229358
-cineca.22-01.Tot_ict,10min,-0.0425,0.000229358
-cineca.22-01.Tot_ict,10min,-0.0375,0.00114679
-cineca.22-01.Tot_ict,10min,-0.0325,0.00504587
-cineca.22-01.Tot_ict,10min,-0.0275,0.00711009
-cineca.22-01.Tot_ict,10min,-0.0225,0.0245413
-cineca.22-01.Tot_ict,10min,-0.0175,0.0419725
-cineca.22-01.Tot_ict,10min,-0.0125,0.0784404
-cineca.22-01.Tot_ict,10min,-0.0075,0.151835
-cineca.22-01.Tot_ict,10min,-0.0025,0.211239
-cineca.22-01.Tot_ict,10min,0.0025,0.202064
-cineca.22-01.Tot_ict,10min,0.0075,0.119037
-cineca.22-01.Tot_ict,10min,0.0125,0.0681193
-cineca.22-01.Tot_ict,10min,0.0175,0.037156
-cineca.22-01.Tot_ict,10min,0.0225,0.0188073
-cineca.22-01.Tot_ict,10min,0.0275,0.0135321
-cineca.22-01.Tot_ict,10min,0.0325,0.00733945
-cineca.22-01.Tot_ict,10min,0.0375,0.00366972
-cineca.22-01.Tot_ict,10min,0.0425,0.00229358
-cineca.22-01.Tot_ict,10min,0.0475,0.00206422
-cineca.22-01.Tot_ict,10min,0.0525,0.000917431
-cineca.22-01.Tot_ict,10min,0.0575,0
-cineca.22-01.Tot_ict,10min,0.0625,0.000688073
-cineca.22-01.Tot_ict,10min,0.0675,0
-cineca.22-01.Tot_ict,10min,0.0725,0.000229358
-cineca.22-01.Tot_ict,10min,0.0775,0
-cineca.22-01.Tot_ict,10min,0.0825,0
-cineca.22-01.Tot_ict,10min,0.0875,0
-cineca.22-01.Tot_ict,10min,0.0925,0.000229358
-cineca.22-01.Tot_ict,10min,0.0975,0
-cineca.22-01.Tot_ict,10min,0.1025,0
-cineca.22-01.Tot_ict,10min,0.1075,0
-cineca.22-01.Tot_ict,10min,0.1125,0
-cineca.22-01.Tot_ict,10min,0.1175,0
-cineca.22-01.Tot_ict,10min,0.1225,0
-cineca.22-01.Tot_ict,10min,0.1275,0
-cineca.22-01.Tot_ict,10min,0.1325,0
-cineca.22-01.Tot_ict,10min,0.1375,0
-cineca.22-01.Tot_ict,10min,0.1425,0.000229358
-cineca.22-01.Tot_ict,10min,0.1475,0
-cineca.22-01.Tot_ict,10min,0.1525,0
-cineca.22-01.Tot_ict,10min,0.1575,0
-cineca.22-01.Tot_ict,10min,0.1625,0
-cineca.22-01.Tot_ict,10min,0.1675,0.000229358
-cineca.22-01.Tot_ict,10min,0.1725,0
-cineca.22-01.Tot_ict,10min,0.1775,0
-cineca.22-01.Tot_ict,10min,0.1825,0
-cineca.22-01.Tot_ict,10min,0.1875,0
-cineca.22-01.Tot_ict,10min,0.1925,0
-cineca.22-01.Tot_ict,10min,0.1975,0.000229358
-cineca.22-01.Tot_ict,1h,-0.1975,0
-cineca.22-01.Tot_ict,1h,-0.1925,0
-cineca.22-01.Tot_ict,1h,-0.1875,0
-cineca.22-01.Tot_ict,1h,-0.1825,0
-cineca.22-01.Tot_ict,1h,-0.1775,0
-cineca.22-01.Tot_ict,1h,-0.1725,0
-cineca.22-01.Tot_ict,1h,-0.1675,0
-cineca.22-01.Tot_ict,1h,-0.1625,0
-cineca.22-01.Tot_ict,1h,-0.1575,0
-cineca.22-01.Tot_ict,1h,-0.1525,0
-cineca.22-01.Tot_ict,1h,-0.1475,0
-cineca.22-01.Tot_ict,1h,-0.1425,0
-cineca.22-01.Tot_ict,1h,-0.1375,0
-cineca.22-01.Tot_ict,1h,-0.1325,0
-cineca.22-01.Tot_ict,1h,-0.1275,0
-cineca.22-01.Tot_ict,1h,-0.1225,0
-cineca.22-01.Tot_ict,1h,-0.1175,0
-cineca.22-01.Tot_ict,1h,-0.1125,0
-cineca.22-01.Tot_ict,1h,-0.1075,0
-cineca.22-01.Tot_ict,1h,-0.1025,0
-cineca.22-01.Tot_ict,1h,-0.0975,0
-cineca.22-01.Tot_ict,1h,-0.0925,0
-cineca.22-01.Tot_ict,1h,-0.0875,0
-cineca.22-01.Tot_ict,1h,-0.0825,0
-cineca.22-01.Tot_ict,1h,-0.0775,0.00138122
-cineca.22-01.Tot_ict,1h,-0.0725,0
-cineca.22-01.Tot_ict,1h,-0.0675,0
-cineca.22-01.Tot_ict,1h,-0.0625,0.00276243
-cineca.22-01.Tot_ict,1h,-0.0575,0.00138122
-cineca.22-01.Tot_ict,1h,-0.0525,0.00414365
-cineca.22-01.Tot_ict,1h,-0.0475,0.00414365
-cineca.22-01.Tot_ict,1h,-0.0425,0.00552486
-cineca.22-01.Tot_ict,1h,-0.0375,0.0138122
-cineca.22-01.Tot_ict,1h,-0.0325,0.019337
-cineca.22-01.Tot_ict,1h,-0.0275,0.0179558
-cineca.22-01.Tot_ict,1h,-0.0225,0.0400552
-cineca.22-01.Tot_ict,1h,-0.0175,0.0469613
-cineca.22-01.Tot_ict,1h,-0.0125,0.0828729
-cineca.22-01.Tot_ict,1h,-0.0075,0.120166
-cineca.22-01.Tot_ict,1h,-0.0025,0.178177
-cineca.22-01.Tot_ict,1h,0.0025,0.168508
-cineca.22-01.Tot_ict,1h,0.0075,0.0828729
-cineca.22-01.Tot_ict,1h,0.0125,0.0690608
-cineca.22-01.Tot_ict,1h,0.0175,0.0303867
-cineca.22-01.Tot_ict,1h,0.0225,0.0303867
-cineca.22-01.Tot_ict,1h,0.0275,0.0179558
-cineca.22-01.Tot_ict,1h,0.0325,0.0179558
-cineca.22-01.Tot_ict,1h,0.0375,0.00828729
-cineca.22-01.Tot_ict,1h,0.0425,0.0124309
-cineca.22-01.Tot_ict,1h,0.0475,0.00690608
-cineca.22-01.Tot_ict,1h,0.0525,0.00138122
-cineca.22-01.Tot_ict,1h,0.0575,0.00414365
-cineca.22-01.Tot_ict,1h,0.0625,0.00138122
-cineca.22-01.Tot_ict,1h,0.0675,0.00276243
-cineca.22-01.Tot_ict,1h,0.0725,0.00138122
-cineca.22-01.Tot_ict,1h,0.0775,0
-cineca.22-01.Tot_ict,1h,0.0825,0.00276243
-cineca.22-01.Tot_ict,1h,0.0875,0
-cineca.22-01.Tot_ict,1h,0.0925,0
-cineca.22-01.Tot_ict,1h,0.0975,0
-cineca.22-01.Tot_ict,1h,0.1025,0
-cineca.22-01.Tot_ict,1h,0.1075,0
-cineca.22-01.Tot_ict,1h,0.1125,0
-cineca.22-01.Tot_ict,1h,0.1175,0
-cineca.22-01.Tot_ict,1h,0.1225,0
-cineca.22-01.Tot_ict,1h,0.1275,0.00138122
-cineca.22-01.Tot_ict,1h,0.1325,0
-cineca.22-01.Tot_ict,1h,0.1375,0
-cineca.22-01.Tot_ict,1h,0.1425,0
-cineca.22-01.Tot_ict,1h,0.1475,0
-cineca.22-01.Tot_ict,1h,0.1525,0
-cineca.22-01.Tot_ict,1h,0.1575,0
-cineca.22-01.Tot_ict,1h,0.1625,0
-cineca.22-01.Tot_ict,1h,0.1675,0
-cineca.22-01.Tot_ict,1h,0.1725,0
-cineca.22-01.Tot_ict,1h,0.1775,0
-cineca.22-01.Tot_ict,1h,0.1825,0
-cineca.22-01.Tot_ict,1h,0.1875,0
-cineca.22-01.Tot_ict,1h,0.1925,0
-cineca.22-01.Tot_ict,1h,0.1975,0.00138122
+series,lag,series_lag,dP_over_P_bin_center,fraction_of_steps
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1975,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1925,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1875,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1825,2.4309e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1775,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1725,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1675,4.8618e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1625,2.4309e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1575,2.4309e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1525,0
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1475,4.8618e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1425,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1375,4.8618e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1325,2.4309e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1275,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1225,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1175,2.4309e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1125,2.4309e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1075,4.8618e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.1025,9.72361e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0975,0.000267399
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0925,9.72361e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0875,0.000194472
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0825,0.000340326
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0775,0.000316017
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0725,0.000704961
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0675,0.000802198
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0625,0.00116683
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0575,0.00158009
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0525,0.00255245
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0475,0.00379221
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0425,0.00503197
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0375,0.00797336
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0325,0.0125435
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0275,0.0187909
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0225,0.0305321
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0175,0.0527506
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0125,0.0835501
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0075,0.128376
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,-0.0025,0.163746
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0025,0.15339
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0075,0.119916
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0125,0.0767436
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0175,0.0459683
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0225,0.0280769
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0275,0.0181588
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0325,0.0109391
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0375,0.0080949
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0425,0.0045701
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0475,0.00306294
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0525,0.00250383
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0575,0.00182318
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0625,0.00123976
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0675,0.00102098
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0725,0.00072927
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0775,0.000777889
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0825,0.000656343
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0875,0.000534798
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0925,0.000948052
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.0975,0.000583416
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1025,0.000559107
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1075,0.000607725
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1125,0.000559107
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1175,0.000316017
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1225,0.00048618
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1275,0.000121545
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1325,9.72361e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1375,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1425,0.000121545
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1475,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1525,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1575,4.8618e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1625,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1675,2.4309e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1725,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1775,4.8618e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1825,0
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1875,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1925,7.2927e-05
+cineca.21-06.Tot_ict,native_1min,cineca.21-06.Tot_ict @native_1min,0.1975,0.000632034
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1975,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1925,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1875,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1825,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1775,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1725,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1675,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1625,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1575,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1525,0.00023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1475,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1425,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1375,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1325,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1275,0.00023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1225,0.00069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1175,0.00023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1125,0.00069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1075,0.0004649
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.1025,0.00069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0975,0.00069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0925,0.00162715
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0875,0.0013947
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0825,0.00069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0775,0.00209205
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0725,0.0009298
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0675,0.0023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0625,0.00302185
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0575,0.00348675
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0525,0.0032543
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0475,0.00395165
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0425,0.00488145
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0375,0.00767085
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0325,0.009298
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0275,0.0120874
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0225,0.0183636
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0175,0.0334728
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0125,0.0602046
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0075,0.123896
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,-0.0025,0.226639
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0025,0.208275
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0075,0.100186
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0125,0.0523013
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0175,0.0327755
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0225,0.0155742
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0275,0.0127848
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0325,0.00999535
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0375,0.0069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0425,0.00534635
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0475,0.00581125
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0525,0.0051139
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0575,0.00255695
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0625,0.00255695
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0675,0.00116225
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0725,0.00255695
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0775,0.00162715
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0825,0.0013947
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0875,0.0018596
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0925,0.0009298
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.0975,0.0004649
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1025,0.00116225
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1075,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1125,0.0009298
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1175,0.00069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1225,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1275,0.0009298
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1325,0.00023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1375,0.0004649
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1425,0.00069735
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1475,0.00023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1525,0.00023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1575,0.00023245
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1625,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1675,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1725,0.0004649
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1775,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1825,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1875,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1925,0
+cineca.21-06.Tot_ict,10min,cineca.21-06.Tot_ict @10min,0.1975,0.00023245
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1975,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1925,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1875,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1825,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1775,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1725,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1675,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1625,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1575,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1525,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1475,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1425,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1375,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1325,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1275,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1225,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1175,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1125,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1075,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.1025,0.0027972
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0975,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0925,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0875,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0825,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0775,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0725,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0675,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0625,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0575,0.00699301
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0525,0.00839161
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0475,0.0125874
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0425,0.0153846
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0375,0.0237762
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0325,0.020979
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0275,0.0181818
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0225,0.0321678
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0175,0.041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0125,0.0769231
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0075,0.106294
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,-0.0025,0.132867
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0025,0.11049
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0075,0.0867133
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0125,0.0629371
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0175,0.0391608
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0225,0.0307692
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0275,0.0251748
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0325,0.0167832
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0375,0.0153846
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0425,0.00839161
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0475,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0525,0.0111888
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0575,0.00699301
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0625,0.0027972
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0675,0.0111888
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0725,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0775,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0825,0.00559441
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0875,0.0027972
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0925,0.0027972
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.0975,0.0041958
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1025,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1075,0.0027972
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1125,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1175,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1225,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1275,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1325,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1375,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1425,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1475,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1525,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1575,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1625,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1675,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1725,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1775,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1825,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1875,0.0013986
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1925,0
+cineca.21-06.Tot_ict,1h,cineca.21-06.Tot_ict @1h,0.1975,0.0027972
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1975,4.69517e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1925,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1875,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1825,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1775,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1725,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1675,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1625,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1575,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1525,4.69517e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1475,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1425,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1375,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1325,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1275,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1225,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1175,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1125,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1075,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.1025,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0975,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0925,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0875,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0825,9.39033e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0775,0.000187807
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0725,0.000211282
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0675,0.000328662
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0625,0.000492992
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0575,0.000704275
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0525,0.00173721
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0475,0.00258234
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0425,0.00518816
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0375,0.00692537
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0325,0.0127474
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0275,0.0207761
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0225,0.0363875
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0175,0.0576801
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0125,0.0886917
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0075,0.124093
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,-0.0025,0.145832
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0025,0.144682
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0075,0.11752
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0125,0.0818133
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0175,0.0564594
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0225,0.0355424
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0275,0.0222786
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0325,0.014555
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0375,0.00805221
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0425,0.00539944
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0475,0.00316924
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0525,0.00192502
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0575,0.000868606
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0625,0.000774702
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0675,0.000892082
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0725,0.000375613
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0775,0.000187807
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0825,4.69517e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0875,4.69517e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0925,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.0975,9.39033e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1025,4.69517e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1075,7.04275e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1125,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1175,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1225,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1275,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1325,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1375,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1425,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1475,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1525,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1575,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1625,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1675,2.34758e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1725,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1775,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1825,4.69517e-05
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1875,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1925,0
+cineca.22-01.Tot_ict,native_1min,cineca.22-01.Tot_ict @native_1min,0.1975,0.000117379
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1975,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1925,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1875,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1825,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1775,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1725,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1675,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1625,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1575,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1525,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1475,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1425,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1375,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1325,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1275,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1225,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1175,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1125,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1075,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.1025,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0975,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0925,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0875,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0825,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0775,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0725,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0675,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0625,0.000458716
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0575,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0525,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0475,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0425,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0375,0.00114679
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0325,0.00504587
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0275,0.00711009
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0225,0.0245413
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0175,0.0419725
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0125,0.0784404
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0075,0.151835
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,-0.0025,0.211239
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0025,0.202064
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0075,0.119037
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0125,0.0681193
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0175,0.037156
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0225,0.0188073
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0275,0.0135321
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0325,0.00733945
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0375,0.00366972
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0425,0.00229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0475,0.00206422
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0525,0.000917431
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0575,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0625,0.000688073
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0675,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0725,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0775,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0825,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0875,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0925,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.0975,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1025,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1075,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1125,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1175,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1225,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1275,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1325,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1375,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1425,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1475,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1525,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1575,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1625,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1675,0.000229358
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1725,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1775,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1825,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1875,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1925,0
+cineca.22-01.Tot_ict,10min,cineca.22-01.Tot_ict @10min,0.1975,0.000229358
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1975,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1925,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1875,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1825,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1775,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1725,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1675,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1625,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1575,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1525,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1475,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1425,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1375,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1325,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1275,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1225,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1175,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1125,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1075,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.1025,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0975,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0925,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0875,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0825,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0775,0.00138122
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0725,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0675,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0625,0.00276243
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0575,0.00138122
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0525,0.00414365
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0475,0.00414365
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0425,0.00552486
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0375,0.0138122
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0325,0.019337
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0275,0.0179558
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0225,0.0400552
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0175,0.0469613
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0125,0.0828729
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0075,0.120166
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,-0.0025,0.178177
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0025,0.168508
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0075,0.0828729
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0125,0.0690608
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0175,0.0303867
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0225,0.0303867
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0275,0.0179558
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0325,0.0179558
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0375,0.00828729
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0425,0.0124309
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0475,0.00690608
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0525,0.00138122
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0575,0.00414365
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0625,0.00138122
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0675,0.00276243
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0725,0.00138122
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0775,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0825,0.00276243
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0875,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0925,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.0975,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1025,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1075,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1125,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1175,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1225,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1275,0.00138122
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1325,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1375,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1425,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1475,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1525,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1575,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1625,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1675,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1725,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1775,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1825,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1875,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1925,0
+cineca.22-01.Tot_ict,1h,cineca.22-01.Tot_ict @1h,0.1975,0.00138122

@@ -1,0 +1,350 @@
+[
+ {
+  "name": "lrz_secinlet_control",
+  "value": {
+   "rack0": {
+    "setTemp_values_degC": [
+     45.0
+    ],
+    "error_pcts_degC": {
+     "p1": -0.4,
+     "p5": -0.2,
+     "p25": -0.1,
+     "p50": 0.0,
+     "p75": 0.1,
+     "p95": 0.3,
+     "p99": 0.7
+    },
+    "error_mean_degC": 0.0449834,
+    "error_std_degC": 0.303407,
+    "frac_abs_error_le_0p1": 0.721188,
+    "priInletTemp_pcts_degC": {
+     "p1": 40.0,
+     "p50": 40.5,
+     "p99": 41.0
+    },
+    "secReturn_minus_secInlet_median_degC": 1.8,
+    "priReturn_minus_priInlet_median_degC": 5.6,
+    "n": 155126
+   },
+   "rack1": {
+    "setTemp_values_degC": [
+     45.0
+    ],
+    "error_pcts_degC": {
+     "p1": -0.3,
+     "p5": -0.2,
+     "p25": -0.1,
+     "p50": 0.0,
+     "p75": 0.1,
+     "p95": 0.2,
+     "p99": 0.3
+    },
+    "error_mean_degC": 0.00221691,
+    "error_std_degC": 0.159584,
+    "frac_abs_error_le_0p1": 0.746374,
+    "priInletTemp_pcts_degC": {
+     "p1": 40.0,
+     "p50": 40.5,
+     "p99": 41.0
+    },
+    "secReturn_minus_secInlet_median_degC": 2.6,
+    "priReturn_minus_priInlet_median_degC": 5.9,
+    "n": 155126
+   },
+   "rack2": {
+    "setTemp_values_degC": [
+     45.0
+    ],
+    "error_pcts_degC": {
+     "p1": -0.3,
+     "p5": -0.2,
+     "p25": -0.1,
+     "p50": 0.0,
+     "p75": 0.1,
+     "p95": 0.2,
+     "p99": 0.3
+    },
+    "error_mean_degC": 0.00435452,
+    "error_std_degC": 0.170174,
+    "frac_abs_error_le_0p1": 0.765462,
+    "priInletTemp_pcts_degC": {
+     "p1": 40.2,
+     "p50": 40.6,
+     "p99": 41.2
+    },
+    "secReturn_minus_secInlet_median_degC": 1.6,
+    "priReturn_minus_priInlet_median_degC": 5.3,
+    "n": 155126
+   }
+  },
+  "unit": "degC",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (rack0..rack2)",
+  "points": [
+   "cool-secInletTemp",
+   "cool-setTemp",
+   "cool-priInletTemp",
+   "cool-priReturnTemp",
+   "cool-secReturnTemp"
+  ],
+  "period": "2019-12-14..2019-12-31 (UTC)",
+  "n": 465378,
+  "method": "secInletTemp - setTemp on 10 s samples (x1e-5 scaling).",
+  "notes": "setTemp is a constant 45.0 degC; the error is quantised to 0.1 degC."
+ },
+ {
+  "name": "lrz_valve_heat_rack_power",
+  "value": {
+   "rack0": {
+    "cool_kW_vs_rack_kW": {
+     "slope": 0.894588,
+     "intercept_kW": 0.76156,
+     "r": 0.932126
+    },
+    "removed_over_rack_power_median": 0.98896,
+    "valve_pct_vs_cool_kW": {
+     "slope_pct_per_kW": 6.62224,
+     "intercept_pct": 7.95481,
+     "r": 0.786084
+    },
+    "flow_m3h_vs_valve_pct": {
+     "slope": 0.0109959,
+     "intercept": 0.574219,
+     "r": 0.742159
+    },
+    "rack_kW_pcts": {
+     "p1": 5.40235,
+     "p50": 8.24558,
+     "p99": 11.4882
+    },
+    "valve_pct_pcts": {
+     "p1": 49.9592,
+     "p50": 59.9,
+     "p99": 100.0
+    },
+    "frac_valve_at_min_10pct": 0.000193349,
+    "frac_valve_at_100pct": 0.0249033,
+    "n_min": 25856
+   },
+   "rack1": {
+    "cool_kW_vs_rack_kW": {
+     "slope": 0.857028,
+     "intercept_kW": 0.576256,
+     "r": 0.950313
+    },
+    "removed_over_rack_power_median": 0.929042,
+    "valve_pct_vs_cool_kW": {
+     "slope_pct_per_kW": 3.02121,
+     "intercept_pct": 33.1427,
+     "r": 0.85019
+    },
+    "flow_m3h_vs_valve_pct": {
+     "slope": 0.0322118,
+     "intercept": -0.694376,
+     "r": 0.865318
+    },
+    "rack_kW_pcts": {
+     "p1": 5.17553,
+     "p50": 8.07517,
+     "p99": 11.0219
+    },
+    "valve_pct_pcts": {
+     "p1": 46.7667,
+     "p50": 55.7667,
+     "p99": 63.9833
+    },
+    "frac_valve_at_min_10pct": 3.86698e-05,
+    "frac_valve_at_100pct": 0.000348028,
+    "n_min": 25856
+   },
+   "rack2": {
+    "cool_kW_vs_rack_kW": {
+     "slope": 0.896722,
+     "intercept_kW": 0.803415,
+     "r": 0.931676
+    },
+    "removed_over_rack_power_median": 1.0037,
+    "valve_pct_vs_cool_kW": {
+     "slope_pct_per_kW": 3.32072,
+     "intercept_pct": 33.4139,
+     "r": 0.815283
+    },
+    "flow_m3h_vs_valve_pct": {
+     "slope": 0.0305864,
+     "intercept": -0.556693,
+     "r": 0.844614
+    },
+    "rack_kW_pcts": {
+     "p1": 5.156,
+     "p50": 7.64908,
+     "p99": 9.6405
+    },
+    "valve_pct_pcts": {
+     "p1": 49.2758,
+     "p50": 59.1,
+     "p99": 65.6
+    },
+    "frac_valve_at_min_10pct": 0.0,
+    "frac_valve_at_100pct": 0.000618716,
+    "n_min": 25856
+   }
+  },
+  "unit": "kW, %, m3/h",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (rack0..rack2)",
+  "points": [
+   "cool-valve",
+   "cool-power",
+   "cool-flow",
+   "powerA01..C05"
+  ],
+  "period": "2019-12-14..2019-12-31 (UTC)",
+  "n": 77568,
+  "method": "OLS on 1-min means (zero-flow dropouts removed).",
+  "notes": "Removed heat tracks rack power almost 1:1 (water removes ~all rack heat in this warm-water design)."
+ },
+ {
+  "name": "lrz_power_to_cooling_lag",
+  "value": {
+   "rack0/rack_kW->cool_kW": {
+    "best_lag_s": 80,
+    "r": 0.295574
+   },
+   "rack0/rack_kW->cool-valve": {
+    "best_lag_s": 40,
+    "r": 0.186589
+   },
+   "rack0/rack_kW->cool-flow": {
+    "best_lag_s": 110,
+    "r": 0.197489
+   },
+   "rack0/rack_kW->cool-secReturnTemp": {
+    "best_lag_s": 20,
+    "r": 0.239977
+   },
+   "rack0/rack_kW->cool-priReturnTemp": {
+    "best_lag_s": 20,
+    "r": 0.168511
+   },
+   "rack1/rack_kW->cool_kW": {
+    "best_lag_s": 80,
+    "r": 0.359611
+   },
+   "rack1/rack_kW->cool-valve": {
+    "best_lag_s": 50,
+    "r": 0.254535
+   },
+   "rack1/rack_kW->cool-flow": {
+    "best_lag_s": 150,
+    "r": 0.240241
+   },
+   "rack1/rack_kW->cool-secReturnTemp": {
+    "best_lag_s": 20,
+    "r": 0.446246
+   },
+   "rack1/rack_kW->cool-priReturnTemp": {
+    "best_lag_s": 30,
+    "r": 0.33706
+   },
+   "rack2/rack_kW->cool_kW": {
+    "best_lag_s": 80,
+    "r": 0.288393
+   },
+   "rack2/rack_kW->cool-valve": {
+    "best_lag_s": 50,
+    "r": 0.194614
+   },
+   "rack2/rack_kW->cool-flow": {
+    "best_lag_s": 160,
+    "r": 0.204896
+   },
+   "rack2/rack_kW->cool-secReturnTemp": {
+    "best_lag_s": 20,
+    "r": 0.345067
+   },
+   "rack2/rack_kW->cool-priReturnTemp": {
+    "best_lag_s": 40,
+    "r": 0.268973
+   },
+   "load_step_events": {
+    "n_events": 134,
+    "fopdt_on_median_normalised_response": {
+     "rack_kW": {
+      "y0": -0.00109114,
+      "K": 1.0308,
+      "theta_min": 0.5,
+      "tau_min": 1.0,
+      "rmse": 0.0433116,
+      "n": 41,
+      "median_abs_final_delta": 1.25279
+     },
+     "cool_kW": {
+      "y0": 0.0219822,
+      "K": 0.998739,
+      "theta_min": 2.5,
+      "tau_min": 0.5,
+      "rmse": 0.0445082,
+      "n": 41,
+      "median_abs_final_delta": 1.07871
+     },
+     "cool-valve": {
+      "y0": -0.0104218,
+      "K": 0.966977,
+      "theta_min": 1.5,
+      "tau_min": 1.0,
+      "rmse": 0.0482022,
+      "n": 41,
+      "median_abs_final_delta": 4.21856
+     },
+     "cool-flow": {
+      "y0": 0.0157,
+      "K": 0.982603,
+      "theta_min": 2.5,
+      "tau_min": 1.5,
+      "rmse": 0.019259,
+      "n": 41,
+      "median_abs_final_delta": 0.132424
+     },
+     "cool-secReturnTemp": {
+      "y0": 0.00478895,
+      "K": 1.08553,
+      "theta_min": 1.5,
+      "tau_min": 0.5,
+      "rmse": 0.127246,
+      "n": 41,
+      "median_abs_final_delta": 0.328636
+     },
+     "cool-priReturnTemp": {
+      "y0": 0.0417076,
+      "K": 1.07187,
+      "theta_min": 1.0,
+      "tau_min": 0.5,
+      "rmse": 0.276729,
+      "n": 41,
+      "median_abs_final_delta": 0.150758
+     }
+    },
+    "per_kW_rack_step": {
+     "cool_kW": 0.862851,
+     "cool-valve": 3.15347,
+     "cool-flow": 0.106217,
+     "cool-secReturnTemp": 0.248252,
+     "cool-priReturnTemp": 0.109922
+    }
+   }
+  },
+  "unit": "s / min / ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (rack0..rack2)",
+  "points": [
+   "powerA01..C05",
+   "cool-power",
+   "cool-valve",
+   "cool-flow",
+   "cool-secReturnTemp",
+   "cool-priReturnTemp"
+  ],
+  "period": "2019-12-14..2019-12-31 (UTC)",
+  "n": 134,
+  "method": "Cross-correlation of 10 s means after removing a 30-min rolling mean (lags +/-15 min). Load steps: 1-min means; events where the 3-min mean after minus the 3-min mean before exceeds 1 kW, >= 20 min apart; responses normalised by their 20-30 min change; FOPDT fitted to the median normalised curve (theta = dead time, tau = time constant, minutes).",
+  "notes": "per_kW_rack_step: median change of each point per kW of rack-power step (native scaled units)."
+ }
+]

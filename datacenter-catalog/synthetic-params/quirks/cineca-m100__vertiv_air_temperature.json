@@ -20,8 +20,8 @@
  },
  "counter_resets": null,
  "outliers": {
-  "method": "n/a (all NaN) (per point; count summed)",
-  "count": 4412
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 393
  },
  "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
  "n": 15621380,
@@ -56,8 +56,8 @@
     "fraction_in_runs_ge_20": 0.576254
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 14
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Return_Air_Temperature/cdz2": {
@@ -89,8 +89,8 @@
     "fraction_in_runs_ge_20": 0.520596
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 14
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Return_Air_Temperature/cdz3": {
@@ -122,8 +122,8 @@
     "fraction_in_runs_ge_20": 0.500861
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 29
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Return_Air_Temperature/cdz4": {
@@ -155,7 +155,7 @@
     "fraction_in_runs_ge_20": 0.707718
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 1
    }
   },
@@ -188,7 +188,7 @@
     "fraction_in_runs_ge_20": 0.585799
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -221,7 +221,7 @@
     "fraction_in_runs_ge_20": 0.614218
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 3
    }
   },
@@ -254,8 +254,8 @@
     "fraction_in_runs_ge_20": 0.393772
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 21
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Supply_Air_Temperature/cdz2": {
@@ -287,8 +287,8 @@
     "fraction_in_runs_ge_20": 0.433316
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 1321
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.372",
+    "count": 0
    }
   },
   "21-06/Supply_Air_Temperature/cdz3": {
@@ -320,8 +320,8 @@
     "fraction_in_runs_ge_20": 0.712396
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 162
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.372",
+    "count": 0
    }
   },
   "21-06/Supply_Air_Temperature/cdz4": {
@@ -353,7 +353,7 @@
     "fraction_in_runs_ge_20": 0.382638
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 85
    }
   },
@@ -386,8 +386,8 @@
     "fraction_in_runs_ge_20": 0.555329
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 56
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.372",
+    "count": 0
    }
   },
   "21-06/Supply_Air_Temperature/cdz6": {
@@ -419,8 +419,8 @@
     "fraction_in_runs_ge_20": 0.821844
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 60
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.372",
+    "count": 0
    }
   },
   "21-06/Ext_Air_Sensor_A_Temperature/cdz1": {
@@ -452,7 +452,7 @@
     "fraction_in_runs_ge_20": 0.304367
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 6
    }
   },
@@ -485,7 +485,7 @@
     "fraction_in_runs_ge_20": 0.229085
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 50
    }
   },
@@ -518,8 +518,8 @@
     "fraction_in_runs_ge_20": 0.267502
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 20
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 1
    }
   },
   "21-06/Ext_Air_Sensor_A_Temperature/cdz4": {
@@ -551,7 +551,7 @@
     "fraction_in_runs_ge_20": 0.359565
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 29
    }
   },
@@ -584,7 +584,7 @@
     "fraction_in_runs_ge_20": 0.523067
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 16
    }
   },
@@ -617,8 +617,8 @@
     "fraction_in_runs_ge_20": 0.425748
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 27
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.372",
+    "count": 0
    }
   },
   "21-06/Ext_Air_Sensor_C_Temperature/cdz1": {
@@ -650,7 +650,7 @@
     "fraction_in_runs_ge_20": 0.44071
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -683,8 +683,8 @@
     "fraction_in_runs_ge_20": 0.325818
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 77
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Ext_Air_Sensor_C_Temperature/cdz3": {
@@ -716,7 +716,7 @@
     "fraction_in_runs_ge_20": 0.463242
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -749,8 +749,8 @@
     "fraction_in_runs_ge_20": 0.354945
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 1
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Ext_Air_Sensor_C_Temperature/cdz5": {
@@ -998,7 +998,7 @@
     "fraction_in_runs_ge_20": 0.649095
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 4
    }
   },
@@ -1031,7 +1031,7 @@
     "fraction_in_runs_ge_20": 0.612066
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 9
    }
   },
@@ -1064,8 +1064,8 @@
     "fraction_in_runs_ge_20": 0.523844
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 14
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "22-01/Return_Air_Temperature/cdz4": {
@@ -1097,7 +1097,7 @@
     "fraction_in_runs_ge_20": 0.507534
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 4
    }
   },
@@ -1130,8 +1130,8 @@
     "fraction_in_runs_ge_20": 0.5432
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 12
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "22-01/Return_Air_Temperature/cdz6": {
@@ -1163,7 +1163,7 @@
     "fraction_in_runs_ge_20": 0.611855
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 3
    }
   },
@@ -1196,7 +1196,7 @@
     "fraction_in_runs_ge_20": 0.594832
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 7
    }
   },
@@ -1229,8 +1229,8 @@
     "fraction_in_runs_ge_20": 0.654176
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 1722
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.372",
+    "count": 0
    }
   },
   "22-01/Supply_Air_Temperature/cdz3": {
@@ -1262,8 +1262,8 @@
     "fraction_in_runs_ge_20": 0.051013
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 161
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "22-01/Supply_Air_Temperature/cdz4": {
@@ -1295,8 +1295,8 @@
     "fraction_in_runs_ge_20": 0.154671
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 265
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 2
    }
   },
   "22-01/Supply_Air_Temperature/cdz5": {
@@ -1328,7 +1328,7 @@
     "fraction_in_runs_ge_20": 0.642785
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 23
    }
   },
@@ -1361,7 +1361,7 @@
     "fraction_in_runs_ge_20": 0.83851
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 27
    }
   },
@@ -1394,7 +1394,7 @@
     "fraction_in_runs_ge_20": 0.316198
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 43
    }
   },
@@ -1427,8 +1427,8 @@
     "fraction_in_runs_ge_20": 0.0991476
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 47
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 1
    }
   },
   "22-01/Ext_Air_Sensor_A_Temperature/cdz3": {
@@ -1460,7 +1460,7 @@
     "fraction_in_runs_ge_20": 0.339771
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 30
    }
   },
@@ -1493,7 +1493,7 @@
     "fraction_in_runs_ge_20": 0.347154
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 29
    }
   },
@@ -1526,7 +1526,7 @@
     "fraction_in_runs_ge_20": 0.57239
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 4
    }
   },
@@ -1559,7 +1559,7 @@
     "fraction_in_runs_ge_20": 0.413946
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 16
    }
   },
@@ -1592,7 +1592,7 @@
     "fraction_in_runs_ge_20": 0.500696
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -1625,7 +1625,7 @@
     "fraction_in_runs_ge_20": 0.17598
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -1658,7 +1658,7 @@
     "fraction_in_runs_ge_20": 0.484876
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -1691,7 +1691,7 @@
     "fraction_in_runs_ge_20": 0.3066
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },

@@ -88,7 +88,7 @@ def main():
     spread = {c: {f'p{int(q*100)}': float(dom[c].quantile(q)) for q in (0, 0.05, 0.25, 0.5, 0.75, 0.95, 1.0)} for c in qcols}
     P.add('google.domain.stat_spread', spread, 'per-stat', SRC, 'measured_power_util (57 domains)', period, len(dom),
           'quantiles across the 57 power domains of each per-domain statistic (load_shape definitions, normalised to each domain mean); '
-          'mean_util etc. in fraction of domain capacity', 'bad_measurement_data rows masked (none were flagged)')
+          'mean_util etc. in fraction of domain capacity', f'bad_measurement_data rows masked ({bad_m} of {n_all} flagged)')
 
     # pooled: equal-weight mean of utilisation across domains (capacities are not published)
     pooled = W.mean(axis=1, skipna=True)
@@ -127,6 +127,17 @@ def main():
           'fraction of capacity', SRC, 'measured_power_util', period, len(dom), 'quantiles across domains of the monthly mean utilisation')
     P.add('google.domain.production_share', float((dom.prod_mean_util / dom.mean_util).median()), 'ratio', SRC,
           'production_power_util / measured_power_util', period, len(dom), 'median across domains of monthly means ratio')
+    W10 = W.tz_convert(TZ).resample('10min').mean()
+    cm = W10.corr().to_numpy()
+    cells = np.array([k.split('_')[0] for k in W.columns])
+    iu = np.triu_indices(len(cells), 1)
+    same = cells[iu[0]] == cells[iu[1]]
+    pr = cm[iu]
+    P.add('google.domain.pairwise_corr_10min', {'same_cell_median': float(np.nanmedian(pr[same])),
+                                                'different_cell_median': float(np.nanmedian(pr[~same])),
+                                                'same_cell_p10_p90': [float(np.nanpercentile(pr[same], 10)), float(np.nanpercentile(pr[same], 90))],
+                                                'n_same_pairs': int(same.sum()), 'n_diff_pairs': int((~same).sum())},
+          'Pearson r', SRC, 'measured_power_util', period, int(len(pr)), 'pairwise correlation of 10-min means between power domains')
     P.save()
     C.save_csv(pd.concat(how_rows, ignore_index=True), 'google_how_profiles.csv')
     C.save_csv(pd.concat(hist_rows, ignore_index=True), 'google_step_hist.csv')

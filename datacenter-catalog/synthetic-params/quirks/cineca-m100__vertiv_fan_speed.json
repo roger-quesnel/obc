@@ -20,8 +20,8 @@
  },
  "counter_resets": null,
  "outliers": {
-  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
-  "count": 5625
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 0
  },
  "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
  "n": 3124276,
@@ -56,8 +56,8 @@
     "fraction_in_runs_ge_20": 0.659674
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 3979
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "21-06/Fan_Speed/cdz2": {
@@ -89,8 +89,8 @@
     "fraction_in_runs_ge_20": 0.921374
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 1096
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "21-06/Fan_Speed/cdz3": {
@@ -122,8 +122,8 @@
     "fraction_in_runs_ge_20": 0.954328
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 24
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 0
    }
   },
   "21-06/Fan_Speed/cdz4": {
@@ -155,8 +155,8 @@
     "fraction_in_runs_ge_20": 0.955259
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 76
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "21-06/Fan_Speed/cdz5": {
@@ -188,8 +188,8 @@
     "fraction_in_runs_ge_20": 0.948509
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 281
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "21-06/Fan_Speed/cdz6": {
@@ -221,8 +221,8 @@
     "fraction_in_runs_ge_20": 0.996769
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 34
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "22-01/Fan_Speed/cdz1": {
@@ -254,8 +254,8 @@
     "fraction_in_runs_ge_20": 0.999254
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 1
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 0
    }
   },
   "22-01/Fan_Speed/cdz2": {
@@ -287,8 +287,8 @@
     "fraction_in_runs_ge_20": 0.965026
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 14
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "22-01/Fan_Speed/cdz3": {
@@ -320,8 +320,8 @@
     "fraction_in_runs_ge_20": 0.99854
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 5
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "22-01/Fan_Speed/cdz4": {
@@ -353,8 +353,8 @@
     "fraction_in_runs_ge_20": 0.970095
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 4
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "22-01/Fan_Speed/cdz5": {
@@ -386,8 +386,8 @@
     "fraction_in_runs_ge_20": 0.996885
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 92
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "22-01/Fan_Speed/cdz6": {
@@ -419,8 +419,8 @@
     "fraction_in_runs_ge_20": 0.998962
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 19
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   }
  }

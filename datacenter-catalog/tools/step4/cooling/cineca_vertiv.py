@@ -490,6 +490,73 @@ params.append(P('cineca_load_to_cooling_lag', lagp, 'min / r / kW per unit', SRC
                 'mean from both series first. Regression: OLS on hourly means.',
                 'Logics totals are sampled about once per 61-63 s. Zero values in Jan 2022 (meter dropouts) removed.'))
 
+# --------------------------------------------------------------------------
+# Natural anomalies (setpoint changes, collector gaps, status dropouts, jumps)
+# --------------------------------------------------------------------------
+an = []
+for m in MONTHS:
+    for met in ['Actual_Return_Air_Temperature_Set_Point', 'Supply_Air_Temperature_Set_Point', 'Humidity_Set_Point']:
+        w = W[m].get(met)
+        if w is None:
+            w = wide(m, met)
+        for d in DEVS:
+            s = w[d].dropna()
+            ch = s.ne(s.shift()) & s.shift().notna()
+            for ts in s.index[ch]:
+                prev = s.shift()[ts]
+                an.append(('cineca-m100 vertiv_pub', met, d, str(ts), None, 'setpoint change',
+                           f'{prev:g} -> {s[ts]:g}'))
+    # collector gaps: no vertiv sample for any device for > 10 min
+    idx = W[m]['Return_Air_Temperature'].index
+    t = tsec(idx)
+    dt = np.diff(t)
+    for k in np.flatnonzero(dt > 600):
+        an.append(('cineca-m100 vertiv_pub', 'all points', 'cdz1..cdz6', str(idx[k]), str(idx[k + 1]), 'data gap',
+                   f'{dt[k] / 60:.0f} min without samples'))
+    # Free_Cooling_Status missing for > 1 h while other points report
+    fs = W[m]['Free_Cooling_Status']
+    for d in DEVS[:4]:
+        nan = fs[d].isna()
+        if nan.all():
+            continue
+        runs = bool_runs(t, nan.to_numpy(), max_gap_s=600)
+        for _, r in runs[runs['state'] & (runs['dur_s'] >= 3600)].iterrows():
+            an.append(('cineca-m100 vertiv_pub', 'Free_Cooling_Status', d, str(pd.Timestamp(r['start_s'], unit='s', tz='UTC')),
+                       str(pd.Timestamp(r['end_s'], unit='s', tz='UTC')), 'point dropout (NaN)',
+                       f'{r["dur_s"] / 3600:.1f} h of NaN while other points report'))
+    # sudden return-air jumps: 1-min mean changes by >= 1.5 degC
+    r1 = W[m]['Return_Air_Temperature'].resample('1min').mean()
+    jump = r1.diff().abs()
+    for d in DEVS:
+        js = jump[d][jump[d] >= 1.5]
+        last = None
+        for ts, v in js.items():
+            if last is not None and ts - last < pd.Timedelta(minutes=30):
+                continue
+            an.append(('cineca-m100 vertiv_pub', 'Return_Air_Temperature', d, str(ts), None, 'sudden change',
+                       f'1-min mean changed by {r1[d].diff()[ts]:+.1f} degC'))
+            last = ts
+    # logics totals: zero readings (meter dropouts)
+    for k in ['Tot_ict', 'Tot_cdz', 'Tot']:
+        s = raw(m, k, 'logics_pub').sort_values('timestamp').set_index('timestamp')['value']
+        z = (s <= 0)
+        if z.any():
+            tt = tsec(s.index)
+            runs = bool_runs(tt, z.to_numpy(), max_gap_s=600)
+            for _, r in runs[runs['state']].iterrows():
+                an.append(('cineca-m100 logics_pub', k, 'generals/pue', str(pd.Timestamp(r['start_s'], unit='s', tz='UTC')),
+                           str(pd.Timestamp(r['end_s'], unit='s', tz='UTC')), 'zero reading (dropout)',
+                           f'{r["dur_s"] / 60:.0f} min at 0'))
+    wx = WX[m]
+    tt = tsec(wx.index)
+    dt = np.diff(tt)
+    for k in np.flatnonzero(dt > 3600):
+        an.append(('cineca-m100 weather_pub', 'temp', 'site', str(wx.index[k]), str(wx.index[k + 1]), 'data gap',
+                   f'{dt[k] / 60:.0f} min without samples'))
+A = pd.DataFrame(an, columns=['source', 'point', 'equip', 'start', 'end', 'type', 'detail'])
+A['tz'] = 'UTC'
+write_csv('faults', 'dc_anomalies_cineca_vertiv.csv', A)
+
 write_params(AREA, 'cineca_vertiv.json', params)
 register_charts(AREA, charts)
-print('done')
+print('done', len(A), 'anomalies')

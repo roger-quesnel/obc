@@ -1,0 +1,451 @@
+[
+ {
+  "name": "meter_summary_by_device",
+  "value": {
+   "ADB1_CRAC3": {
+    "kind": "CRAC",
+    "nominal_interval_s": 45.0,
+    "clean_row_fraction": 0.972517,
+    "P_kW": {
+     "mean": 11.7145,
+     "p5": 0.16,
+     "p50": 4.76,
+     "p95": 28.28,
+     "frac_below_1kW": 0.498186
+    },
+    "current_imbalance_pct": {
+     "p50": 9.05588,
+     "p95": 13.4917,
+     "mean": 9.73756
+    },
+    "phase_current_share": {
+     "L1_Current": 0.365387,
+     "L2_Current": 0.319434,
+     "L3_Current": 0.315178
+    },
+    "phase_current_mean_A": {
+     "L1_Current": 38.7589,
+     "L2_Current": 33.9112,
+     "L3_Current": 33.4696
+    },
+    "voltage_unbalance_pct": {
+     "p50": 0.456084,
+     "p95": 0.594893
+    },
+    "V_LN_mean": {
+     "L1_Phase_voltage": 227.043,
+     "L2_Phase_voltage": 228.923,
+     "L3_Phase_voltage": 228.009
+    },
+    "V_LN_spread_V_p50": 1.9,
+    "abs_PF_3ph": {
+     "p5": 0.93,
+     "p50": 0.97,
+     "p95": 0.98
+    },
+    "PF_sign_negative_frac": 0.0244226,
+    "THD_voltage_as_stored": {
+     "p5": 0.12,
+     "p50": 0.15,
+     "p95": 0.19
+    },
+    "THD_current_as_stored": {
+     "L1_current__THD": {
+      "p5": 0.68,
+      "p50": 0.88,
+      "p95": 1.25
+     },
+     "L2_current__THD": {
+      "p5": 0.74,
+      "p50": 0.96,
+      "p95": 1.43
+     },
+     "L3_current__THD": {
+      "p5": 0.8,
+      "p50": 1.04,
+      "p95": 1.52
+     }
+    },
+    "neutral_A": {
+     "p50": 7.56,
+     "p95": 7.84
+    },
+    "neutral_over_fundamental_vector_sum_p50": 1.35703,
+    "neutral_minus_vector_sum_A_p50": 1.88867,
+    "corr_neutral_vs_vector_sum": 0.915352,
+    "sum_phase_P_minus_3ph_kW": {
+     "mean": -0.016042,
+     "abs_p50": 0.0
+    },
+    "energy_dE_kWh_clean_intervals": 12712.9,
+    "energy_integral_P_kWh": 12777.6,
+    "energy_drift_pct": -0.506763,
+    "combined_energy_decreases_gt_1kWh": 1,
+    "frequency_Hz": {
+     "p1": 49.95,
+     "p50": 50.01,
+     "p99": 50.08
+    },
+    "bad_value_counts_by_column": {
+     "Threephase_Power_Factor": 204,
+     "L3_voltage__THD": 591,
+     "L2L3_Voltage": 1280,
+     "L1_Frequency": 957,
+     "L1_Phase_voltage": 64,
+     "L2_Power_Factor": 188,
+     "L2_current__THD": 49,
+     "L1_Power_Factor": 54,
+     "L1_current__THD": 49,
+     "Cos_L1": 55,
+     "Consumed_active_energy_W": 2229,
+     "L2_Phase_voltage": 196,
+     "L3Power_Factor": 326,
+     "L3_current__THD": 679,
+     "L3_Phase_voltage": 391,
+     "L1L2_Voltage": 957,
+     "L3L1_Voltage": 1280,
+     "Cos_L2": 140,
+     "Cos_L3": 200,
+     "Threephase_Cos": 498
+    }
+   },
+   "ADB1_CRAC4": {
+    "kind": "CRAC",
+    "nominal_interval_s": 45.0,
+    "clean_row_fraction": 0.977095,
+    "P_kW": {
+     "mean": 12.2135,
+     "p5": 0.12,
+     "p50": 19.64,
+     "p95": 29.8,
+     "frac_below_1kW": 0.478316
+    },
+    "current_imbalance_pct": {
+     "p50": 9.65318,
+     "p95": 12.2293,
+     "mean": 9.87629
+    },
+    "phase_current_share": {
+     "L1_Current": 0.366143,
+     "L2_Current": 0.3182,
+     "L3_Current": 0.315657
+    },
+    "phase_current_mean_A": {
+     "L1_Current": 39.4331,
+     "L2_Current": 34.5217,
+     "L3_Current": 34.2354
+    },
+    "voltage_unbalance_pct": {
+     "p50": 0.393357,
+     "p95": 0.527009
+    },
+    "V_LN_mean": {
+     "L1_Phase_voltage": 227.208,
+     "L2_Phase_voltage": 228.788,
+     "L3_Phase_voltage": 228.071
+    },
+    "V_LN_spread_V_p50": 1.6,
+    "abs_PF_3ph": {
+     "p5": 0.92,
+     "p50": 0.93,
+     "p95": 0.97
+    },
+    "PF_sign_negative_frac": 0.00122779,
+    "THD_voltage_as_stored": {
+     "p5": 0.12,
+     "p50": 0.15,
+     "p95": 0.19
+    },
+    "THD_current_as_stored": {
+     "L1_current__THD": {
+      "p5": 0.69,
+      "p50": 0.95,
+      "p95": 1.1
+     },
+     "L2_current__THD": {
+      "p5": 0.73,
+      "p50": 1.06,
+      "p95": 1.25
+     },
+     "L3_current__THD": {
+      "p5": 0.79,
+      "p50": 1.13,
+      "p95": 1.32
+     }
+    },
+    "neutral_A": {
+     "p50": 7.96,
+     "p95": 8.4
+    },
+    "neutral_over_fundamental_vector_sum_p50": 1.57466,
+    "neutral_minus_vector_sum_A_p50": 2.913,
+    "corr_neutral_vs_vector_sum": 0.47182,
+    "sum_phase_P_minus_3ph_kW": {
+     "mean": -0.00959878,
+     "abs_p50": 0.04
+    },
+    "energy_dE_kWh_clean_intervals": 13331.0,
+    "energy_integral_P_kWh": 13363.6,
+    "energy_drift_pct": -0.243833,
+    "combined_energy_decreases_gt_1kWh": 4,
+    "frequency_Hz": {
+     "p1": 49.89,
+     "p50": 49.96,
+     "p99": 50.02
+    },
+    "bad_value_counts_by_column": {
+     "Threephase_Power_Factor": 53,
+     "L1_voltage__THD": 1,
+     "L3_voltage__THD": 237,
+     "L2L3_Voltage": 1220,
+     "L1_Frequency": 1093,
+     "L1_Phase_voltage": 110,
+     "L2_Power_Factor": 83,
+     "L2_current__THD": 25,
+     "L1_Power_Factor": 74,
+     "L1_current__THD": 160,
+     "Cos_L1": 63,
+     "Consumed_active_energy_W": 1755,
+     "L2_Phase_voltage": 113,
+     "L3Power_Factor": 59,
+     "L3_current__THD": 259,
+     "L3_Phase_voltage": 209,
+     "L1L2_Voltage": 1093,
+     "L3L1_Voltage": 1220,
+     "Cos_L2": 21,
+     "Cos_L3": 53,
+     "Threephase_Cos": 412
+    }
+   },
+   "UDB1_ULC_5": {
+    "kind": "rack_load_centre",
+    "nominal_interval_s": 45.0,
+    "clean_row_fraction": 0.974538,
+    "P_kW": {
+     "mean": 7.18607,
+     "p5": 7.08,
+     "p50": 7.16,
+     "p95": 7.32,
+     "frac_below_1kW": 0.0
+    },
+    "current_imbalance_pct": {
+     "p50": 59.7122,
+     "p95": 61.8421,
+     "mean": 59.7535
+    },
+    "phase_current_share": {
+     "L1_Current": 0.532506,
+     "L2_Current": 0.222626,
+     "L3_Current": 0.244867
+    },
+    "phase_current_mean_A": {
+     "L1_Current": 17.7845,
+     "L2_Current": 7.43491,
+     "L3_Current": 8.1774
+    },
+    "voltage_unbalance_pct": {
+     "p50": 0.0865426,
+     "p95": 0.144217
+    },
+    "V_LN_mean": {
+     "L1_Phase_voltage": 231.232,
+     "L2_Phase_voltage": 231.148,
+     "L3_Phase_voltage": 230.875
+    },
+    "V_LN_spread_V_p50": 0.4,
+    "abs_PF_3ph": {
+     "p5": 0.93,
+     "p50": 0.93,
+     "p95": 0.94
+    },
+    "PF_sign_negative_frac": 1.0,
+    "THD_voltage_as_stored": {
+     "p5": 0.07,
+     "p50": 0.08,
+     "p95": 0.09
+    },
+    "THD_current_as_stored": {
+     "L1_current__THD": {
+      "p5": 0.98,
+      "p50": 1.15,
+      "p95": 1.44
+     },
+     "L2_current__THD": {
+      "p5": 2.06,
+      "p50": 2.44,
+      "p95": 2.98
+     },
+     "L3_current__THD": {
+      "p5": 2.02,
+      "p50": 2.4,
+      "p95": 3.07
+     }
+    },
+    "neutral_A": {
+     "p50": 11.68,
+     "p95": 12.2
+    },
+    "neutral_over_fundamental_vector_sum_p50": 1.17108,
+    "neutral_minus_vector_sum_A_p50": 1.7076,
+    "corr_neutral_vs_vector_sum": 0.936633,
+    "sum_phase_P_minus_3ph_kW": {
+     "mean": -0.0416908,
+     "abs_p50": 0.04
+    },
+    "energy_dE_kWh_clean_intervals": 7778.97,
+    "energy_integral_P_kWh": 7814.84,
+    "energy_drift_pct": -0.459052,
+    "combined_energy_decreases_gt_1kWh": 1,
+    "frequency_Hz": {
+     "p1": 49.89,
+     "p50": 49.96,
+     "p99": 50.02
+    },
+    "bad_value_counts_by_column": {
+     "Threephase_Power_Factor": 888,
+     "L3_voltage__THD": 1,
+     "L2L3_Voltage": 1724,
+     "L3_Capacitive_Power": 2,
+     "L2_Apparent_Power": 2,
+     "L1_Frequency": 1006,
+     "L1_Phase_voltage": 130,
+     "L2_Power_Factor": 107,
+     "L3_Current": 3,
+     "L2_current__THD": 1918,
+     "L2_Capacitive_Power": 2,
+     "L1_Power_Factor": 107,
+     "L3_Apparent_Power": 2,
+     "L1_current__THD": 1874,
+     "Cos_L1": 105,
+     "Consumed_active_energy_W": 1764,
+     "L2_Phase_voltage": 130,
+     "L3Power_Factor": 103,
+     "L3_current__THD": 45,
+     "L3_Phase_voltage": 224,
+     "L1L2_Voltage": 1004,
+     "L3L1_Voltage": 1724,
+     "Cos_L2": 107,
+     "Cos_L3": 98,
+     "Threephase_Cos": 794
+    }
+   },
+   "UDB2_ULC_6": {
+    "kind": "rack_load_centre",
+    "nominal_interval_s": 45.0,
+    "clean_row_fraction": 0.975286,
+    "P_kW": {
+     "mean": 7.15719,
+     "p5": 7.04,
+     "p50": 7.16,
+     "p95": 7.28,
+     "frac_below_1kW": 0.0
+    },
+    "current_imbalance_pct": {
+     "p50": 46.778,
+     "p95": 48.9412,
+     "mean": 46.8947
+    },
+    "phase_current_share": {
+     "L1_Current": 0.489647,
+     "L2_Current": 0.237124,
+     "L3_Current": 0.27323
+    },
+    "phase_current_mean_A": {
+     "L1_Current": 16.3272,
+     "L2_Current": 7.90636,
+     "L3_Current": 9.11003
+    },
+    "voltage_unbalance_pct": {
+     "p50": 0.0721293,
+     "p95": 0.115423
+    },
+    "V_LN_mean": {
+     "L1_Phase_voltage": 231.209,
+     "L2_Phase_voltage": 231.069,
+     "L3_Phase_voltage": 230.933
+    },
+    "V_LN_spread_V_p50": 0.3,
+    "abs_PF_3ph": {
+     "p5": 0.92,
+     "p50": 0.93,
+     "p95": 0.94
+    },
+    "PF_sign_negative_frac": 1.0,
+    "THD_voltage_as_stored": {
+     "p5": 0.07,
+     "p50": 0.08,
+     "p95": 0.09
+    },
+    "THD_current_as_stored": {
+     "L1_current__THD": {
+      "p5": 1.03,
+      "p50": 1.22,
+      "p95": 1.61
+     },
+     "L2_current__THD": {
+      "p5": 2.03,
+      "p50": 2.42,
+      "p95": 3.05
+     },
+     "L3_current__THD": {
+      "p5": 1.94,
+      "p50": 2.33,
+      "p95": 3.05
+     }
+    },
+    "neutral_A": {
+     "p50": 8.88,
+     "p95": 9.36
+    },
+    "neutral_over_fundamental_vector_sum_p50": 1.12752,
+    "neutral_minus_vector_sum_A_p50": 1.00427,
+    "corr_neutral_vs_vector_sum": 0.94413,
+    "sum_phase_P_minus_3ph_kW": {
+     "mean": -0.037858,
+     "abs_p50": 0.04
+    },
+    "energy_dE_kWh_clean_intervals": 7792.24,
+    "energy_integral_P_kWh": 7812.8,
+    "energy_drift_pct": -0.263137,
+    "combined_energy_decreases_gt_1kWh": 0,
+    "frequency_Hz": {
+     "p1": 49.9,
+     "p50": 49.97,
+     "p99": 50.04
+    },
+    "bad_value_counts_by_column": {
+     "Threephase_Power_Factor": 941,
+     "L1_voltage__THD": 1,
+     "L3_voltage__THD": 2,
+     "L2L3_Voltage": 1735,
+     "L2_Apparent_Power": 10,
+     "L1_Frequency": 1051,
+     "L1_Phase_voltage": 142,
+     "L2_Power_Factor": 14,
+     "L2_current__THD": 1849,
+     "L2_Capacitive_Power": 10,
+     "L1_Power_Factor": 60,
+     "L1_current__THD": 1805,
+     "Cos_L1": 57,
+     "Consumed_active_energy_W": 1904,
+     "L2_Phase_voltage": 149,
+     "L3Power_Factor": 73,
+     "L3_current__THD": 44,
+     "L3_Phase_voltage": 173,
+     "L1L2_Voltage": 1051,
+     "L3L1_Voltage": 1728,
+     "Cos_L2": 67,
+     "Cos_L3": 73,
+     "Threephase_Cos": 880
+    }
+   }
+  },
+  "unit": "see keys (kW, %, A, V, Hz, kWh)",
+  "source": "Kasetsart University DC power_test.csv.gz (Energy Informatics 2024)",
+  "points": "Active_Threephase_Power, L1-L3_Current, Neutral_Current_N, Lx_Phase_voltage, Threephase_Power_Factor, Lx_voltage__THD, Lx_current__THD, Consumed_active_energy_kW/_W, L1_Frequency",
+  "period": "2018-05-16 14:41:02 to 2018-07-10 10:21:03 Asia/Bangkok local",
+  "n": 393106,
+  "method": "clean rows only (see quirks clean_row_fraction); \"on\" statistics use rows with P > 1 kW; imbalance = 100*max|I_k - I_avg|/I_avg; vector sum = fundamental neutral current for 120 deg phases",
+  "notes": "THD unit not documented: voltage THD values ~0.08-0.16 and current THD ~0.7-2.5 are reported as stored (probably %). kW unit inferred (crosswalk). CRACs cycle: P spans ~0 to >40 kW."
+ }
+]

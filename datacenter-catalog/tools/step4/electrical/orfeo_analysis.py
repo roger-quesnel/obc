@@ -49,36 +49,63 @@ TYPE_RULE = ('gpu_node: gpu00x, dgx00x/DGX00x (NVIDIA DGX); cpu_compute_node: ge
 
 
 def load_pdu():
-    parts = []
+    """Return numpy arrays (t_ns, key_code, value) sorted by key then time, and a meta table.
+
+    Memory-lean: strings stay categorical; no per-row Python strings are built."""
+    ts, kc, val, metas = [], [], [], []
     for f in sorted(glob.glob(os.path.join(D, 'pdu_power_*.parquet'))):
         d = pd.read_parquet(f)
         for c in ('pdu', 'port', 'outlet_num', 'connected_device'):
             d[c] = d[c].astype('category')
-        parts.append(d)
-    d = pd.concat(parts, ignore_index=True)
-    for c in ('pdu', 'port', 'outlet_num', 'connected_device'):
-        d[c] = d[c].astype(str).astype('category')
-    d['pdu_n'] = d['pdu'].astype(str).str.split('-').str[0].astype(int)
-    d['key'] = (d['pdu_n'].astype(str) + '|' + d['outlet_num'].astype(str)).astype('category')
-    return d
+        pn = d['pdu'].cat.categories.str.split('-').str[0].astype(int).to_numpy()[d['pdu'].cat.codes.to_numpy()]
+        on = d['outlet_num'].cat.categories.astype(int).to_numpy()[d['outlet_num'].cat.codes.to_numpy()]
+        kc.append((pn * 100 + on).astype(np.int32))
+        ts.append(d['timestamp'].astype('datetime64[ns, UTC]').astype('int64').to_numpy())
+        val.append(d['value_W'].to_numpy(dtype=np.float32))
+        m = d[['pdu', 'port', 'outlet_num', 'connected_device']].drop_duplicates()
+        metas.append(m.astype(str))
+        del d
+    ts, kc, val = np.concatenate(ts), np.concatenate(kc), np.concatenate(val)
+    order = np.lexsort((ts, kc))
+    ts, kc, val = ts[order], kc[order], val[order]
+    meta = pd.concat(metas).drop_duplicates()
+    meta['pdu_n'] = meta['pdu'].str.split('-').str[0].astype(int)
+    meta['code'] = meta['pdu_n'] * 100 + meta['outlet_num'].astype(int)
+    meta['key'] = meta['pdu_n'].astype(str) + '|' + meta['outlet_num']
+    meta = meta.drop_duplicates('code').set_index('key')
+    return ts, kc, val, meta
 
 
 def main():
-    d = load_pdu()
-    meta = d[['key', 'pdu', 'pdu_n', 'port', 'outlet_num', 'connected_device']].drop_duplicates('key').set_index('key')
+    ts, kc, val, meta = load_pdu()
     meta['side'] = meta['pdu'].astype(str).str.extract(r'PDU-(DX|SX)')[0]
     meta['device_type'] = [device_type(x) for x in meta.connected_device.astype(str)]
+    code2key = {c: k for k, c in zip(meta.index, meta.code)}
     # ---------------------------------------------------------------- quirks
     q = QuirkAcc(30)
-    for k, g in d.groupby('key', observed=True):
-        g = g.sort_values('timestamp')
-        q.add_times(to_seconds(g['timestamp']))
-        x = g['value_W'].to_numpy(dtype=float)
+    bounds = np.flatnonzero(np.diff(kc)) + 1
+    starts = np.r_[0, bounds]
+    ends = np.r_[bounds, len(kc)]
+    for a, b in zip(starts, ends):
+        x = val[a:b].astype(float)
+        q.add_times(ts[a:b] / 1e9)
         q.add_values('value_W', x, phys_bad=x < 0)
-    d['tb'] = d['timestamp'].dt.floor('30s')
-    dup_bins = int(d.duplicated(['key', 'tb']).sum())
-    W = d.pivot_table(index='tb', columns='key', values='value_W', aggfunc='first', observed=True).astype(float)
+    # 30 s bins (floor), wide matrix built directly in numpy
+    t0 = int(pd.Timestamp('2026-03-02', tz='UTC').value)
+    nb = 27 * 2880
+    b_idx = ((ts - t0) // 30_000_000_000).astype(np.int64)
+    keys = list(meta.sort_values('code').index)
+    codes = np.array([meta.loc[k, 'code'] for k in keys])
+    col = np.searchsorted(codes, kc)
+    lin = b_idx * len(keys) + col
+    dup_bins = int(len(lin) - len(np.unique(lin)))
+    M = np.full((nb, len(keys)), np.nan, dtype=np.float64)
+    ok = (b_idx >= 0) & (b_idx < nb)
+    M[b_idx[ok][::-1], col[ok][::-1]] = val[ok][::-1]  # reversed so the first sample in a bin wins
     full_idx = pd.date_range('2026-03-02', '2026-03-29', freq='30s', inclusive='left', tz='UTC')
+    W = pd.DataFrame(M, index=full_idx, columns=keys)
+    del ts, kc, val, b_idx, col, lin, M
+    W = W[W.notna().any(axis=1)]
     missing_bins = int(len(full_idx) - len(W))
     # PDU 3 vs PDU 4 equality
     eq = {}
@@ -146,7 +173,7 @@ def main():
                         'active outlets (mean >= 10 W), all 30 s samples, 10 W bins; device types inferred from names'))
     # ------------------------------------------------- devices and PSU modes
     dup4 = set(meta.index[meta.pdu_n == 4])
-    dev_rows, share_x, share_y, share_t = [], [], [], []
+    dev_rows, share_x, share_y, share_t, share_d = [], [], [], [], []
     for dev, g in meta.groupby('connected_device', observed=True):
         ks = [k for k in g.index if k not in dup4]
         if len(ks) < 2:
@@ -154,13 +181,19 @@ def main():
         sub = W[ks]
         tot = sub.sum(axis=1, min_count=len(ks))
         means = sub.mean()
-        n_act = int((means >= 30).sum())
-        n_sb = int((means < 10).sum())
-        mode = ('active_standby' if n_act == 1 and n_sb == len(ks) - 1 else
-                'sharing' if n_act == len(ks) else 'mixed')
+        lo_k = means.idxmin()
+        frac_sb = float((sub[lo_k].dropna() < 10).mean())
+        if means.max() < 10:
+            mode = 'all_standby'
+        elif frac_sb > 0.99:
+            mode = 'active_standby'
+        elif frac_sb > 0.05:
+            mode = 'hot_spare_wake'
+        else:
+            mode = 'sharing'
         row = {'device': dev, 'device_type': device_type(str(dev)), 'n_psu_outlets': len(ks), 'mode': mode,
                'outlets': ';'.join(ks), 'device_mean_W': tot.mean(), 'device_cv': tot.std() / tot.mean(),
-               'psu_means_W': ';'.join(f'{m:.1f}' for m in means)}
+               'psu_means_W': ';'.join(f'{m:.1f}' for m in means), 'minor_frac_time_lt_10W': frac_sb}
         s5 = sub.resample('5min').mean()
         if len(ks) == 2:
             a, b = ks
@@ -182,6 +215,7 @@ def main():
             share_x.append(tot[ok].to_numpy())
             share_y.append((sub[lo][ok] / tot[ok]).to_numpy())
             share_t.append(np.full(int(ok.sum()), mode, dtype=object))
+            share_d.append(np.full(int(ok.sum()), str(dev), dtype=object))
         else:
             shares = sub.div(tot, axis=0)
             row['psu_share_means'] = ';'.join(f'{m:.3f}' for m in shares.mean())
@@ -196,9 +230,9 @@ def main():
     asb = two[two['mode'] == 'active_standby']
     P.add('psu_mode_counts', dv['mode'].value_counts().to_dict(), 'devices', SRC_P,
           'value_W of outlets with the same connected_device', PERIOD, len(dv),
-          'per multi-outlet device: sharing = every PSU outlet mean >= 30 W; active_standby = one >= 30 W and the '
-          'others < 10 W; mixed = otherwise. PDU 4 (duplicate of PDU 3) excluded, so epyc001-008 and DGX003 are '
-          'counted with 1 or 3 outlets', 'By type: ' + '; '.join(
+          'per multi-outlet device, minor = PSU outlet with the lowest mean; f = fraction of 30 s samples with the '
+          'minor < 10 W: active_standby f > 0.99, hot_spare_wake 0.05 < f <= 0.99, sharing f <= 0.05. PDU 4 '
+          '(duplicate of PDU 3) excluded, so epyc001-008 drop out and DGX003 has 3 outlets', 'By type: ' + '; '.join(
               f"{t}: {g['mode'].value_counts().to_dict()}" for t, g in dv.groupby('device_type')))
     P.add('psu_sharing_split', {'share_major_median_p50': sharing.share_major_median.median(),
                                 'share_major_median_min': sharing.share_major_median.min(),
@@ -216,20 +250,52 @@ def main():
     P.add('psu_active_standby', {'standby_W_p50': asb.minor_standby_W_p50.median(),
                                  'standby_W_min': asb.minor_standby_W_p50.min(),
                                  'standby_W_max': asb.minor_standby_W_p50.max(),
-                                 'n_devices': len(asb),
-                                 'n_with_standby_waking_gt_1pct_time': int((asb.minor_frac_time_gt_50W > 0.01).sum()),
-                                 'wake_devices': {str(r.device): {'frac_time_awake': r.minor_frac_time_gt_50W,
-                                                                  'device_W_awake_p10': r.device_W_when_minor_awake_p10,
-                                                                  'device_W_asleep_p99': r.device_W_when_minor_asleep_p99}
-                                                  for r in asb.itertuples() if r.minor_frac_time_gt_50W > 0.001}},
-          'W / fraction', SRC_P, 'value_W', PERIOD, len(asb),
-          'active_standby devices: the idle PSU draws a constant few W; "awake" = idle-side outlet > 50 W',
-          'genoa nodes: when the node draws ~800+ W the idle PSU wakes and both carry ~50 %; below that one PSU '
-          'carries all. Generator: per device choose mode; for hot-spare devices switch to 50/50 above a threshold '
-          '(device_W_awake_p10 .. device_W_asleep_p99 brackets it).')
+                                 'n_devices': len(asb), 'devices': list(asb.device.astype(str))},
+          'W', SRC_P, 'value_W', PERIOD, len(asb),
+          'active_standby devices (minor PSU < 10 W in > 99 % of samples): median reading of the idle PSU outlet',
+          'Generator: one PSU carries the whole device load, the other reads a constant 2-4 W (0 W = PSU unplugged).')
+    hs = two[two['mode'] == 'hot_spare_wake']
+    P.add('psu_hot_spare_wake', {str(r.device): {'frac_time_minor_asleep': r.minor_frac_time_lt_10W,
+                                                 'device_W_awake_p10': r.device_W_when_minor_awake_p10,
+                                                 'device_W_asleep_p99': r.device_W_when_minor_asleep_p99,
+                                                 'share_major_median': r.share_major_median}
+                                 for r in hs.itertuples()},
+          'fraction / W', SRC_P, 'value_W', PERIOD, len(hs),
+          'devices whose idle PSU wakes for part of the time (awake = minor outlet > 50 W, asleep = < 20 W); device W '
+          '= sum of both outlets', 'See orfeo_psu_wake_vs_load.csv for P(awake) vs device power. When awake the two '
+          'PSUs carry ~50/50.')
     sx, sy, st = np.concatenate(share_x), np.concatenate(share_y), np.concatenate(share_t)
+    sd = np.concatenate(share_d)
+    mostly_asleep = set(hs[hs.minor_frac_time_lt_10W > 0.5].device.astype(str))
+    msk = np.isin(sd, list(mostly_asleep))
+    awake = (sy[msk] * sx[msk] > 50).astype(float)
+    wc = binned_curve(sx[msk], awake, np.arange(0, 1500.1, 50), min_n=50)
+    wc = wc[['x_lo', 'x_hi', 'x_mid', 'n', 'mean']].rename(columns={'x_lo': 'device_W_lo', 'x_hi': 'device_W_hi',
+                                                                  'x_mid': 'device_W_median', 'mean': 'p_minor_awake'})
+    save_csv(wc, 'orfeo_psu_wake_vs_load.csv')
+    charts.append(chart('orfeo_psu_wake_vs_load.csv', 'ORFEO hot-spare PSU: probability the idle PSU is awake vs device power',
+                        'device_W_median', ['p_minor_awake'], 'step',
+                        'hot-spare devices whose idle PSU sleeps > 50 % of the time (genoa*, fat002), pooled; 30 s '
+                        'samples, 50 W bins; awake = minor PSU outlet > 50 W'))
+    thr = {}
+    for dname in sorted(mostly_asleep):
+        m2 = sd == dname
+        cc = binned_curve(sx[m2], (sy[m2] * sx[m2] > 50).astype(float), np.arange(0, 1500.1, 25), min_n=20)
+        ok2 = cc['mean'].to_numpy() >= 0.5
+        # lowest bin from which every higher populated bin has P(awake) >= 0.5
+        idx = next((i for i in range(len(cc)) if ok2[i:].all()), None)
+        thr[dname] = float(cc.x_lo.iloc[idx]) if idx is not None else None
+    tv = [v for v in thr.values() if v is not None]
+    P.add('psu_hot_spare_wake_threshold', {'per_device_W': thr, 'median_W': float(np.median(tv)) if tv else None,
+                                           'p_awake_by_50W_bin_pooled': dict(zip(wc.device_W_lo, wc.p_minor_awake))},
+          'W / probability', SRC_P, 'value_W', PERIOD, int(msk.sum()),
+          'per device: lowest 25 W bin of device total power from which P(minor PSU > 50 W) >= 0.5 in every higher '
+          'bin (bins with >= 20 samples); devices whose idle PSU sleeps > 50 % of the time',
+          'Below the threshold the idle PSU still wakes occasionally (P 0.1-0.4), so model it as a probability curve '
+          'with hysteresis rather than a hard switch. ceph11/ceph12 are the opposite case (asleep only ~7 % of the '
+          'time; mostly sharing).')
     rows = []
-    for mname in ('active_standby', 'sharing'):
+    for mname in ('active_standby', 'hot_spare_wake', 'sharing'):
         msk = st == mname
         c = binned_curve(sx[msk], sy[msk], np.arange(0, 1500.1, 50), min_n=50)
         c.insert(0, 'mode', mname)
@@ -244,13 +310,14 @@ def main():
                         group='mode'))
     edges = np.round(np.arange(0.5, 1.0001, 0.01), 3)
     hh = {'share_major_lo': edges[:-1], 'share_major_mid': edges[:-1] + 0.005}
-    for mname in ('active_standby', 'sharing'):
+    for mname in ('active_standby', 'hot_spare_wake', 'sharing'):
         msk = st == mname
         h, _ = np.histogram(1 - sy[msk], bins=edges)
         hh[f'fraction_{mname}'] = h / max(h.sum(), 1)
     save_csv(pd.DataFrame(hh), 'orfeo_psu_split_hist.csv')
     charts.append(chart('orfeo_psu_split_hist.csv', 'ORFEO dual-PSU split (share of the larger PSU)', 'share_major_mid',
-                        ['fraction_active_standby', 'fraction_sharing'], 'hist', '30 s samples, 0.01 bins'))
+                        ['fraction_active_standby', 'fraction_hot_spare_wake', 'fraction_sharing'], 'hist',
+                        '30 s samples of two-PSU devices by mode, 0.01 bins'))
     multi = dv[dv.n_psu_outlets > 2]
     P.add('multi_psu_dgx', {str(r.device): {'n_psu': r.n_psu_outlets, 'share_means': r.psu_share_means,
                                             'share_std_median': r.psu_share_std_median, 'corr_5min_mean': r.corr_5min,
@@ -264,18 +331,22 @@ def main():
     # --------------------------------------------- outlet sum vs line meter
     e = pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(os.path.join(D, 'energy_meter_*.parquet')))],
                   ignore_index=True)
-    e['short'] = e['description'].str.replace('Basovizza Linea Orfeo 2', '', regex=False).str.strip()
-    E = e.pivot_table(index='timestamp', columns='short', values='value', aggfunc='first')
-    pa = E['P. attiva']
-    chg = pa.ne(pa.shift())
-    live_start = pa.index[chg & (pa.index > pa.index[0])][0]
+    e['description'] = e['description'].astype('category')
+    e['short'] = e['description'].cat.rename_categories(
+        lambda c: c.replace('Basovizza Linea Orfeo 2', '').strip())
+    e['tsr'] = e['timestamp'].dt.round('1s')  # descriptions of one reading differ by a few ms
+    E = e.pivot_table(index='tsr', columns='short', values='value', aggfunc='first', observed=True)
+    pa = E['P. attiva'].dropna()
+    live_start = pa.index[(pa != pa.iloc[0]).to_numpy()][0]
+    fz = E[E.index < live_start]
     frozen = {'start': str(pa.index[0]), 'end': str(live_start), 'value_W': float(pa.iloc[0]),
-              'days': (live_start - pa.index[0]).total_seconds() / 86400}
-    tz = E['Totalizzatore Attiva']
+              'days': (live_start - pa.index[0]).total_seconds() / 86400,
+              'n_unique_values_per_channel_while_frozen': {c: int(fz[c].nunique()) for c in fz.columns}}
+    tz = E['Totalizzatore Attiva'].dropna()
     jump = float(tz[tz.index >= live_start].iloc[0] - tz.iloc[0])
     # energy meter quirks (live and frozen separately reported in notes)
     qe = QuirkAcc(30, counters=['Totalizzatore Attiva'])
-    for s, g in e.groupby('short'):
+    for s, g in e.groupby('short', observed=True):
         g = g.sort_values('timestamp')
         qe.add_times(to_seconds(g['timestamp']))
         x = g['value'].to_numpy(dtype=float)
@@ -284,13 +355,13 @@ def main():
             bad = np.abs(x) > 1
         qe.add_values(s, x, phys_bad=bad)
     live = E[E.index >= live_start]
-    upd = live['P. attiva'].ne(live['P. attiva'].shift())
-    ut = live.index[upd]
+    lpa = live['P. attiva'].dropna()
+    ut = lpa.index[lpa.ne(lpa.shift()).to_numpy()]
     udt = np.diff(ut.values).astype('timedelta64[ms]').astype(float) / 1000
     save_quirks('orfeo', 'energy_meter', qe.result(
         PERIOD,
-        f'Long format, 16 descriptions of one 3-phase line meter (Basovizza Linea Orfeo 2), 30 s rows. ALL values are '
-        f'frozen from {frozen["start"]} to {frozen["end"]} ({frozen["days"]:.1f} days; P. attiva held at '
+        f'Long format, 16 descriptions of one 3-phase line meter (Basovizza Linea Orfeo 2), 30 s rows. Values are '
+        f'frozen (see frozen_period.n_unique_values_per_channel_while_frozen) from {frozen["start"]} to {frozen["end"]} ({frozen["days"]:.1f} days; P. attiva held at '
         f'{frozen["value_W"]:.0f} W); the Wh totaliser then jumps by {jump / 1e6:.2f} MWh at recovery. After '
         f'recovery values are refreshed only every {np.median(udt):.0f} s (median; p10 {np.percentile(udt, 10):.0f} s, '
         f'p90 {np.percentile(udt, 90):.0f} s) and held in between, so 30 s rows repeat. Cosphi is signed (negative '
@@ -392,9 +463,10 @@ def main():
     charts.append(chart('orfeo_line_current_imbalance_hist.csv', 'ORFEO line meter current imbalance', 'imbalance_pct_mid',
                         ['fraction'], 'hist', '100*max|I_k-I_avg|/I_avg, live period rows'))
     # energy totaliser vs integrated power (live)
-    lt = live['Totalizzatore Attiva']
-    lp = live['P. attiva']
-    dt_h = np.diff(live.index.values).astype('timedelta64[ms]').astype(float) / 3.6e6
+    lv = live[['Totalizzatore Attiva', 'P. attiva']].dropna()
+    lt = lv['Totalizzatore Attiva']
+    lp = lv['P. attiva']
+    dt_h = np.diff(lv.index.values).astype('timedelta64[ms]').astype(float) / 3.6e6
     integ = float(np.sum(lp.to_numpy()[:-1] * np.minimum(dt_h, 0.05)))
     dE = float(lt.iloc[-1] - lt.iloc[0])
     P.add('line_totaliser_vs_integrated_power', {'dE_Wh': dE, 'integral_P_Wh': integ,

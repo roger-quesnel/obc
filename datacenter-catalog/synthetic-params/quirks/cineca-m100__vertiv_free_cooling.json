@@ -20,8 +20,8 @@
  },
  "counter_resets": null,
  "outliers": {
-  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
-  "count": 11660
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 99
  },
  "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
  "n": 9372828,
@@ -56,8 +56,8 @@
     "fraction_in_runs_ge_20": 0.922391
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 192
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=35.58",
+    "count": 0
    }
   },
   "21-06/Free_Cooling_Valve_Open_Position/cdz2": {
@@ -89,8 +89,8 @@
     "fraction_in_runs_ge_20": 0.905672
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 347
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=35.58",
+    "count": 0
    }
   },
   "21-06/Free_Cooling_Valve_Open_Position/cdz3": {
@@ -122,8 +122,8 @@
     "fraction_in_runs_ge_20": 0.91729
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 108
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=35.58",
+    "count": 0
    }
   },
   "21-06/Free_Cooling_Valve_Open_Position/cdz4": {
@@ -155,8 +155,8 @@
     "fraction_in_runs_ge_20": 0.850395
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 646
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=35.58",
+    "count": 0
    }
   },
   "21-06/Free_Cooling_Valve_Open_Position/cdz5": {
@@ -188,7 +188,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -221,7 +221,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -254,7 +254,7 @@
     "fraction_in_runs_ge_20": 0.881097
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
     "count": 0
    }
   },
@@ -287,7 +287,7 @@
     "fraction_in_runs_ge_20": 0.975678
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
     "count": 0
    }
   },
@@ -320,7 +320,7 @@
     "fraction_in_runs_ge_20": 0.869965
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
     "count": 0
    }
   },
@@ -353,7 +353,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
     "count": 0
    }
   },
@@ -386,7 +386,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -419,7 +419,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -452,7 +452,7 @@
     "fraction_in_runs_ge_20": 0.525426
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 26
    }
   },
@@ -485,8 +485,8 @@
     "fraction_in_runs_ge_20": 0.481208
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 119
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Free_Cooling_Fluid_Temperature/cdz3": {
@@ -518,8 +518,8 @@
     "fraction_in_runs_ge_20": 0.81738
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 37
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "21-06/Free_Cooling_Fluid_Temperature/cdz4": {
@@ -551,7 +551,7 @@
     "fraction_in_runs_ge_20": 0.718327
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 41
    }
   },
@@ -584,7 +584,7 @@
     "fraction_in_runs_ge_20": 0.80072
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -617,7 +617,7 @@
     "fraction_in_runs_ge_20": 0.804799
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 1
    }
   },
@@ -650,8 +650,8 @@
     "fraction_in_runs_ge_20": 0.916272
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 487
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=35.58",
+    "count": 0
    }
   },
   "22-01/Free_Cooling_Valve_Open_Position/cdz2": {
@@ -683,8 +683,8 @@
     "fraction_in_runs_ge_20": 0.883386
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 1135
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=47.44",
+    "count": 0
    }
   },
   "22-01/Free_Cooling_Valve_Open_Position/cdz3": {
@@ -716,8 +716,8 @@
     "fraction_in_runs_ge_20": 0.909692
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 155
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 2
    }
   },
   "22-01/Free_Cooling_Valve_Open_Position/cdz4": {
@@ -749,8 +749,8 @@
     "fraction_in_runs_ge_20": 0.435402
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
-    "count": 7393
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=35.58",
+    "count": 0
    }
   },
   "22-01/Free_Cooling_Valve_Open_Position/cdz5": {
@@ -782,7 +782,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -815,7 +815,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -848,7 +848,7 @@
     "fraction_in_runs_ge_20": 0.0960036
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
     "count": 0
    }
   },
@@ -881,7 +881,7 @@
     "fraction_in_runs_ge_20": 0.206804
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
     "count": 0
    }
   },
@@ -914,7 +914,7 @@
     "fraction_in_runs_ge_20": 0.03464
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
     "count": 0
    }
   },
@@ -947,7 +947,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -980,7 +980,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1013,7 +1013,7 @@
     "fraction_in_runs_ge_20": 1.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=inf",
     "count": 0
    }
   },
@@ -1046,7 +1046,7 @@
     "fraction_in_runs_ge_20": 0.863808
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 19
    }
   },
@@ -1079,8 +1079,8 @@
     "fraction_in_runs_ge_20": 0.69592
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 528
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   },
   "22-01/Free_Cooling_Fluid_Temperature/cdz3": {
@@ -1112,7 +1112,7 @@
     "fraction_in_runs_ge_20": 0.905767
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 10
    }
   },
@@ -1145,8 +1145,8 @@
     "fraction_in_runs_ge_20": 0.184131
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 415
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.372",
+    "count": 0
    }
   },
   "22-01/Free_Cooling_Fluid_Temperature/cdz5": {
@@ -1178,7 +1178,7 @@
     "fraction_in_runs_ge_20": 0.846154
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
     "count": 0
    }
   },
@@ -1211,8 +1211,8 @@
     "fraction_in_runs_ge_20": 0.86619
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
-    "count": 1
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 0
    }
   }
  }

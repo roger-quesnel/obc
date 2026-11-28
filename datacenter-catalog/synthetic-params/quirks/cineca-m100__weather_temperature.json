@@ -20,8 +20,8 @@
  },
  "counter_resets": null,
  "outliers": {
-  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
-  "count": 2664
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 331
  },
  "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
  "n": 25593,
@@ -56,8 +56,8 @@
     "fraction_in_runs_ge_20": 0.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.1186",
-    "count": 1224
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.542",
+    "count": 35
    }
   },
   "21-06/feels_like": {
@@ -89,8 +89,8 @@
     "fraction_in_runs_ge_20": 0.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.2372",
-    "count": 764
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.542",
+    "count": 35
    }
   },
   "21-06/dew_point": {
@@ -122,8 +122,8 @@
     "fraction_in_runs_ge_20": 0.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=1.423",
-    "count": 109
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=2.016",
+    "count": 59
    }
   },
   "22-01/temp": {
@@ -155,8 +155,8 @@
     "fraction_in_runs_ge_20": 0.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.4744",
-    "count": 307
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.542",
+    "count": 99
    }
   },
   "22-01/feels_like": {
@@ -188,8 +188,8 @@
     "fraction_in_runs_ge_20": 0.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=2.135",
-    "count": 143
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3.558",
+    "count": 15
    }
   },
   "22-01/dew_point": {
@@ -221,8 +221,8 @@
     "fraction_in_runs_ge_20": 0.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.9489",
-    "count": 117
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.542",
+    "count": 88
    }
   }
  }

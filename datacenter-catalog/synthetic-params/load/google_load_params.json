@@ -234,7 +234,7 @@
   "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
   "n": 57,
   "method": "quantiles across the 57 power domains of each per-domain statistic (load_shape definitions, normalised to each domain mean); mean_util etc. in fraction of domain capacity",
-  "notes": "bad_measurement_data rows masked (none were flagged)"
+  "notes": "bad_measurement_data rows masked (24 of 508896 flagged)"
  },
  {
   "name": "google.pooled.weekday_weekend_ratio",
@@ -559,6 +559,26 @@
   "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
   "n": 57,
   "method": "median across domains of monthly means ratio",
+  "notes": ""
+ },
+ {
+  "name": "google.domain.pairwise_corr_10min",
+  "value": {
+   "same_cell_median": 0.960248,
+   "different_cell_median": 0.217001,
+   "same_cell_p10_p90": [
+    0.596363,
+    0.990506
+   ],
+   "n_same_pairs": 186,
+   "n_diff_pairs": 1410
+  },
+  "unit": "Pearson r",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "measured_power_util",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 1596,
+  "method": "pairwise correlation of 10-min means between power domains",
   "notes": ""
  }
 ]

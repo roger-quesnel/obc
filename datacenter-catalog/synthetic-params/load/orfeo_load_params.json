@@ -1341,5 +1341,50 @@
   "n": 195,
   "method": "sum of outlet means per category / total",
   "notes": ""
+ },
+ {
+  "name": "orfeo.outlet.pairwise_corr_10min",
+  "value": {
+   "all_pairs": {
+    "p10": -0.112959,
+    "p25": -0.0349834,
+    "p50": 0.0410353,
+    "p75": 0.131438,
+    "p90": 0.263926
+   },
+   "same_class_median": 0.083942,
+   "different_class_median": 0.0339702
+  },
+  "unit": "Pearson r",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 11175,
+  "method": "pairwise correlation of 10-min means between active outlets (mean >= 5 W)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.device_multi_feed",
+  "value": {
+   "devices_with_2plus_outlets_all": 88,
+   "devices_with_2plus_active_outlets": 44,
+   "corr_median_quantiles": {
+    "p10": -0.750249,
+    "p50": 0.33661,
+    "p90": 0.999868
+   },
+   "max_share_quantiles": {
+    "p10": 0.403728,
+    "p50": 0.54615,
+    "p90": 0.932113
+   }
+  },
+  "unit": "count / Pearson r / fraction",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W grouped by connected_device",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 44,
+  "method": "devices with >=2 active outlets: median pairwise r of 10-min means across their outlets; share of device power on its largest outlet (0.5 = even split for 2 feeds)",
+  "notes": "devices whose second PSU reads near zero are not in this set (see near_zero outlets)"
  }
 ]

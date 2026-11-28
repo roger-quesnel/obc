@@ -1,0 +1,133 @@
+{
+ "nominal_interval_s": 10,
+ "dt_percentiles_s": {
+  "p1": 10.0,
+  "p50": 10.0,
+  "p99": 10.0
+ },
+ "gap_count": 6,
+ "gap_length_s": {
+  "p50": 175.0,
+  "p90": 187.0,
+  "max": 190.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 10.0,
+ "noise_rel_std": 0.00311465,
+ "stuck_runs": {
+  "max_run_samples": 987.0,
+  "fraction_in_runs_ge_20": 0.0806183
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 11
+ },
+ "period_examined": "2019-12-14..2019-12-31 (UTC)",
+ "n": 465378,
+ "notes": "Raw x0.01 % (1000..10000 = 10..100 %); 10 % appears to be the minimum position. Values in per_point are RAW units. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "rack0/cool-valve": {
+   "n": 155126,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 175.0,
+    "p90": 187.0,
+    "max": 190.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 10.0,
+   "distinct_values": 654,
+   "range": [
+    1000.0,
+    10000.0
+   ],
+   "noise_rel_std": 0.00300582,
+   "noise_abs_std": 18.0048,
+   "stuck_runs": {
+    "max_run_samples": 987,
+    "fraction_in_runs_ge_20": 0.115932
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=237.2",
+    "count": 6
+   },
+   "scale_used": 0.01
+  },
+  "rack1/cool-valve": {
+   "n": 155126,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 175.0,
+    "p90": 187.0,
+    "max": 190.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 10.0,
+   "distinct_values": 304,
+   "range": [
+    1000.0,
+    10000.0
+   ],
+   "noise_rel_std": 0.00411961,
+   "noise_abs_std": 22.9874,
+   "stuck_runs": {
+    "max_run_samples": 56,
+    "fraction_in_runs_ge_20": 0.0301046
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=355.8",
+    "count": 1
+   },
+   "scale_used": 0.01
+  },
+  "rack2/cool-valve": {
+   "n": 155126,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 175.0,
+    "p90": 187.0,
+    "max": 190.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 10.0,
+   "distinct_values": 460,
+   "range": [
+    1000.0,
+    10000.0
+   ],
+   "noise_rel_std": 0.00311465,
+   "noise_abs_std": 18.4076,
+   "stuck_runs": {
+    "max_run_samples": 89,
+    "fraction_in_runs_ge_20": 0.0806183
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=237.2",
+    "count": 4
+   },
+   "scale_used": 0.01
+  }
+ }
+}

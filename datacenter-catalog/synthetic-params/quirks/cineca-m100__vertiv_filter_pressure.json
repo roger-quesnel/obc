@@ -20,8 +20,8 @@
  },
  "counter_resets": null,
  "outliers": {
-  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
-  "count": 2451
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 31
  },
  "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
  "n": 3124276,
@@ -56,7 +56,7 @@
     "fraction_in_runs_ge_20": 0.493784
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=6",
     "count": 26
    }
   },
@@ -89,8 +89,8 @@
     "fraction_in_runs_ge_20": 0.603753
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 405
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=47.44",
+    "count": 0
    }
   },
   "21-06/Filter_Pressure_Drop/cdz3": {
@@ -122,8 +122,8 @@
     "fraction_in_runs_ge_20": 0.935607
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 17
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "21-06/Filter_Pressure_Drop/cdz4": {
@@ -155,8 +155,8 @@
     "fraction_in_runs_ge_20": 0.0
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 52
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
    }
   },
   "21-06/Filter_Pressure_Drop/cdz5": {
@@ -188,7 +188,7 @@
     "fraction_in_runs_ge_20": 0.0176809
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=23.72",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=47.44",
     "count": 0
    }
   },
@@ -221,8 +221,8 @@
     "fraction_in_runs_ge_20": 0.798352
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 25
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=47.44",
+    "count": 0
    }
   },
   "22-01/Filter_Pressure_Drop/cdz1": {
@@ -254,8 +254,8 @@
     "fraction_in_runs_ge_20": 0.987896
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 30
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=47.44",
+    "count": 0
    }
   },
   "22-01/Filter_Pressure_Drop/cdz2": {
@@ -287,8 +287,8 @@
     "fraction_in_runs_ge_20": 0.792572
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 1032
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 1
    }
   },
   "22-01/Filter_Pressure_Drop/cdz3": {
@@ -320,8 +320,8 @@
     "fraction_in_runs_ge_20": 0.989009
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 17
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=47.44",
+    "count": 0
    }
   },
   "22-01/Filter_Pressure_Drop/cdz4": {
@@ -353,7 +353,7 @@
     "fraction_in_runs_ge_20": 0.00017495
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=6",
     "count": 4
    }
   },
@@ -386,7 +386,7 @@
     "fraction_in_runs_ge_20": 0.160867
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=47.44",
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=71.16",
     "count": 0
    }
   },
@@ -419,8 +419,8 @@
     "fraction_in_runs_ge_20": 0.840484
    },
    "outliers": {
-    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=6",
-    "count": 843
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=47.44",
+    "count": 0
    }
   }
  }

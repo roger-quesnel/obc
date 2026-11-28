@@ -221,18 +221,36 @@
   "series": 16,
   "samples": 1243856
  },
- "notes": "Long format, 16 descriptions of one 3-phase line meter (Basovizza Linea Orfeo 2), 30 s rows. ALL values are frozen from 2026-03-02 00:00:00.025000+00:00 to 2026-03-02 00:01:30.024000+00:00 (0.0 days; P. attiva held at 54314 W); the Wh totaliser then jumps by 0.00 MWh at recovery. After recovery values are refreshed only every 30 s (median; p10 30 s, p90 210 s) and held in between, so 30 s rows repeat. Cosphi is signed (negative with negative P. reattiva: capacitive). C. trifase = sqrt(3) x mean phase current (checked below).",
+ "notes": "Long format, 16 descriptions of one 3-phase line meter (Basovizza Linea Orfeo 2), 30 s rows. Values are frozen (see frozen_period.n_unique_values_per_channel_while_frozen) from 2026-03-02 00:00:00+00:00 to 2026-03-19 10:04:00+00:00 (17.4 days; P. attiva held at 54314 W); the Wh totaliser then jumps by 26.59 MWh at recovery. After recovery values are refreshed only every 240 s (median; p10 120 s, p90 420 s) and held in between, so 30 s rows repeat. Cosphi is signed (negative with negative P. reattiva: capacitive). C. trifase = sqrt(3) x mean phase current (checked below).",
  "frozen_period": {
-  "start": "2026-03-02 00:00:00.025000+00:00",
-  "end": "2026-03-02 00:01:30.024000+00:00",
+  "start": "2026-03-02 00:00:00+00:00",
+  "end": "2026-03-19 10:04:00+00:00",
   "value_W": 54313.9,
-  "days": 0.00104166
+  "days": 17.4194,
+  "n_unique_values_per_channel_while_frozen": {
+   "C. trifase": 1,
+   "Corrente L1": 1,
+   "Corrente L2": 1,
+   "Corrente L3": 1,
+   "Cosphi": 1,
+   "P. attiva": 1,
+   "P. reattiva": 1,
+   "T. concatenata": 1,
+   "T. stellata": 1,
+   "Tensione L1-L2": 1,
+   "Tensione L1-N": 1,
+   "Tensione L2-L3": 1,
+   "Tensione L2-N": 1,
+   "Tensione L3-L1": 1,
+   "Tensione L3-N": 1,
+   "Totalizzatore Attiva": 1
+  }
  },
- "totaliser_jump_at_recovery_Wh": 0.0,
+ "totaliser_jump_at_recovery_Wh": 26594300.0,
  "refresh_interval_s_live": {
-  "p10": 29.992,
-  "p50": 30.001,
-  "p90": 210.004,
-  "n_updates": 27888
+  "p10": 120.0,
+  "p50": 240.0,
+  "p90": 420.0,
+  "n_updates": 3126
  }
 }

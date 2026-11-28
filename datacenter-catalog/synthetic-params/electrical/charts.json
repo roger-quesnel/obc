@@ -1,5 +1,44 @@
 [
  {
+  "file": "kasetsart_imbalance_vs_kw.csv",
+  "title": "Kasetsart phase-current imbalance vs active power",
+  "x": "kW_median",
+  "y": [
+   "imbalance_pct_p10",
+   "imbalance_pct_p50",
+   "imbalance_pct_p90"
+  ],
+  "kind": "line",
+  "note": "imbalance = 100*max|I_k - I_avg|/I_avg, clean rows",
+  "group": "dev_name"
+ },
+ {
+  "file": "kasetsart_neutral_vs_imbalance.csv",
+  "title": "Kasetsart measured neutral current vs fundamental vector sum",
+  "x": "IN_vector_A_median",
+  "y": [
+   "IN_measured_A_p10",
+   "IN_measured_A_p50",
+   "IN_measured_A_p90"
+  ],
+  "kind": "line",
+  "note": "vector sum = sqrt(I1^2+I2^2+I3^2-I1I2-I2I3-I3I1) (120 deg apart, equal phase angles); excess over the identity line = harmonics / unequal PF; clean rows with P > 1 kW",
+  "group": "dev_name"
+ },
+ {
+  "file": "kasetsart_pf_vs_kw.csv",
+  "title": "Kasetsart |three-phase PF| vs active power",
+  "x": "kW_median",
+  "y": [
+   "abs_PF_p10",
+   "abs_PF_p50",
+   "abs_PF_p90"
+  ],
+  "kind": "line",
+  "note": "clean rows only; 1 kW bins (CRAC) / 0.5 kW bins (load centres); |PF| because the ULC meters report negative PF",
+  "group": "dev_name"
+ },
+ {
   "file": "ntu_ab_split_hist.csv",
   "title": "NTU A/B feed split for dual-corded positions",
   "x": "share_A_mid",
@@ -213,9 +252,20 @@
   "x": "share_major_mid",
   "y": [
    "fraction_active_standby",
+   "fraction_hot_spare_wake",
    "fraction_sharing"
   ],
   "kind": "hist",
-  "note": "30 s samples, 0.01 bins"
+  "note": "30 s samples of two-PSU devices by mode, 0.01 bins"
+ },
+ {
+  "file": "orfeo_psu_wake_vs_load.csv",
+  "title": "ORFEO hot-spare PSU: probability the idle PSU is awake vs device power",
+  "x": "device_W_median",
+  "y": [
+   "p_minor_awake"
+  ],
+  "kind": "step",
+  "note": "hot-spare devices whose idle PSU sleeps > 50 % of the time (genoa*, fat002), pooled; 30 s samples, 50 W bins; awake = minor PSU outlet > 50 W"
  }
 ]

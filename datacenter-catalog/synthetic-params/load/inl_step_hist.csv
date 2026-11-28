@@ -1,161 +1,161 @@
-series,lag,dP_over_P_bin_center,fraction_of_steps
-inl.full_period,1h,-0.1975,0.00150583
-inl.full_period,1h,-0.1925,2.12089e-05
-inl.full_period,1h,-0.1875,0.000106045
-inl.full_period,1h,-0.1825,4.24178e-05
-inl.full_period,1h,-0.1775,0.000148462
-inl.full_period,1h,-0.1725,0.000127253
-inl.full_period,1h,-0.1675,0.000148462
-inl.full_period,1h,-0.1625,0.000127253
-inl.full_period,1h,-0.1575,2.12089e-05
-inl.full_period,1h,-0.1525,0.000127253
-inl.full_period,1h,-0.1475,0.000212089
-inl.full_period,1h,-0.1425,0.000169671
-inl.full_period,1h,-0.1375,0.000148462
-inl.full_period,1h,-0.1325,0.000233298
-inl.full_period,1h,-0.1275,0.000233298
-inl.full_period,1h,-0.1225,0.000233298
-inl.full_period,1h,-0.1175,0.000233298
-inl.full_period,1h,-0.1125,0.000360551
-inl.full_period,1h,-0.1075,0.000318134
-inl.full_period,1h,-0.1025,0.000296925
-inl.full_period,1h,-0.0975,0.000402969
-inl.full_period,1h,-0.0925,0.000657476
-inl.full_period,1h,-0.0875,0.000721103
-inl.full_period,1h,-0.0825,0.000572641
-inl.full_period,1h,-0.0775,0.000954401
-inl.full_period,1h,-0.0725,0.000805938
-inl.full_period,1h,-0.0675,0.00135737
-inl.full_period,1h,-0.0625,0.00156946
-inl.full_period,1h,-0.0575,0.00212089
-inl.full_period,1h,-0.0525,0.00282078
-inl.full_period,1h,-0.0475,0.00419936
-inl.full_period,1h,-0.0425,0.00585366
-inl.full_period,1h,-0.0375,0.007614
-inl.full_period,1h,-0.0325,0.0111135
-inl.full_period,1h,-0.0275,0.0181124
-inl.full_period,1h,-0.0225,0.0274655
-inl.full_period,1h,-0.0175,0.0458324
-inl.full_period,1h,-0.0125,0.0758431
-inl.full_period,1h,-0.0075,0.132131
-inl.full_period,1h,-0.0025,0.188017
-inl.full_period,1h,0.0025,0.171898
-inl.full_period,1h,0.0075,0.0992789
-inl.full_period,1h,0.0125,0.0613998
-inl.full_period,1h,0.0175,0.0372216
-inl.full_period,1h,0.0225,0.0241782
-inl.full_period,1h,0.0275,0.0156946
-inl.full_period,1h,0.0325,0.0121951
-inl.full_period,1h,0.0375,0.0083351
-inl.full_period,1h,0.0425,0.006193
-inl.full_period,1h,0.0475,0.00470838
-inl.full_period,1h,0.0525,0.00390244
-inl.full_period,1h,0.0575,0.00330859
-inl.full_period,1h,0.0625,0.00282078
-inl.full_period,1h,0.0675,0.00199364
-inl.full_period,1h,0.0725,0.00150583
-inl.full_period,1h,0.0775,0.00139979
-inl.full_period,1h,0.0825,0.00103924
-inl.full_period,1h,0.0875,0.00103924
-inl.full_period,1h,0.0925,0.000678685
-inl.full_period,1h,0.0975,0.000593849
-inl.full_period,1h,0.1025,0.000593849
-inl.full_period,1h,0.1075,0.00038176
-inl.full_period,1h,0.1125,0.000551432
-inl.full_period,1h,0.1175,0.000360551
-inl.full_period,1h,0.1225,0.000212089
-inl.full_period,1h,0.1275,0.000233298
-inl.full_period,1h,0.1325,0.000254507
-inl.full_period,1h,0.1375,0.000402969
-inl.full_period,1h,0.1425,0.000169671
-inl.full_period,1h,0.1475,0.00019088
-inl.full_period,1h,0.1525,8.48356e-05
-inl.full_period,1h,0.1575,0.000212089
-inl.full_period,1h,0.1625,0.00019088
-inl.full_period,1h,0.1675,0.000148462
-inl.full_period,1h,0.1725,0.000212089
-inl.full_period,1h,0.1775,0.00019088
-inl.full_period,1h,0.1825,4.24178e-05
-inl.full_period,1h,0.1875,8.48356e-05
-inl.full_period,1h,0.1925,6.36267e-05
-inl.full_period,1h,0.1975,0.00305408
-inl.2025,1h,-0.1975,0.00253485
-inl.2025,1h,-0.1925,0
-inl.2025,1h,-0.1875,0.000345662
-inl.2025,1h,-0.1825,0.000115221
-inl.2025,1h,-0.1775,0.000806545
-inl.2025,1h,-0.1725,0.000576103
-inl.2025,1h,-0.1675,0.000230441
-inl.2025,1h,-0.1625,0.000115221
-inl.2025,1h,-0.1575,0.000115221
-inl.2025,1h,-0.1525,0.000230441
-inl.2025,1h,-0.1475,0.000576103
-inl.2025,1h,-0.1425,0.000230441
-inl.2025,1h,-0.1375,0.000230441
-inl.2025,1h,-0.1325,0.000115221
-inl.2025,1h,-0.1275,0.000345662
-inl.2025,1h,-0.1225,0.000345662
-inl.2025,1h,-0.1175,0.000115221
-inl.2025,1h,-0.1125,0.000230441
-inl.2025,1h,-0.1075,0.000345662
-inl.2025,1h,-0.1025,0.000576103
-inl.2025,1h,-0.0975,0.000576103
-inl.2025,1h,-0.0925,0.00103699
-inl.2025,1h,-0.0875,0.00195875
-inl.2025,1h,-0.0825,0.00115221
-inl.2025,1h,-0.0775,0.00126743
-inl.2025,1h,-0.0725,0.000806545
-inl.2025,1h,-0.0675,0.00184353
-inl.2025,1h,-0.0625,0.00126743
-inl.2025,1h,-0.0575,0.00126743
-inl.2025,1h,-0.0525,0.00161309
-inl.2025,1h,-0.0475,0.00357184
-inl.2025,1h,-0.0425,0.00449361
-inl.2025,1h,-0.0375,0.00506971
-inl.2025,1h,-0.0325,0.00714368
-inl.2025,1h,-0.0275,0.013596
-inl.2025,1h,-0.0225,0.0225832
-inl.2025,1h,-0.0175,0.0390598
-inl.2025,1h,-0.0125,0.0687867
-inl.2025,1h,-0.0075,0.137113
-inl.2025,1h,-0.0025,0.217191
-inl.2025,1h,0.0025,0.182625
-inl.2025,1h,0.0075,0.0989745
-inl.2025,1h,0.0125,0.0594539
-inl.2025,1h,0.0175,0.0314552
-inl.2025,1h,0.0225,0.0205093
-inl.2025,1h,0.0275,0.0155548
-inl.2025,1h,0.0325,0.0108307
-inl.2025,1h,0.0375,0.00541537
-inl.2025,1h,0.0425,0.00460883
-inl.2025,1h,0.0475,0.00322618
-inl.2025,1h,0.0525,0.00253485
-inl.2025,1h,0.0575,0.0033414
-inl.2025,1h,0.0625,0.00207397
-inl.2025,1h,0.0675,0.00207397
-inl.2025,1h,0.0725,0.00161309
-inl.2025,1h,0.0775,0.00115221
-inl.2025,1h,0.0825,0.00138265
-inl.2025,1h,0.0875,0.000576103
-inl.2025,1h,0.0925,0.000691324
-inl.2025,1h,0.0975,0.000806545
-inl.2025,1h,0.1025,0.000691324
-inl.2025,1h,0.1075,0.000576103
-inl.2025,1h,0.1125,0.000691324
-inl.2025,1h,0.1175,0.000345662
-inl.2025,1h,0.1225,0.000345662
-inl.2025,1h,0.1275,0.000460883
-inl.2025,1h,0.1325,0.000460883
-inl.2025,1h,0.1375,0.000576103
-inl.2025,1h,0.1425,0.000115221
-inl.2025,1h,0.1475,0.000345662
-inl.2025,1h,0.1525,0.000230441
-inl.2025,1h,0.1575,0.000691324
-inl.2025,1h,0.1625,0.000115221
-inl.2025,1h,0.1675,0.000115221
-inl.2025,1h,0.1725,0.000230441
-inl.2025,1h,0.1775,0.000115221
-inl.2025,1h,0.1825,0
-inl.2025,1h,0.1875,0.000230441
-inl.2025,1h,0.1925,0
-inl.2025,1h,0.1975,0.00518493
+series,lag,series_lag,dP_over_P_bin_center,fraction_of_steps
+inl.full_period,1h,inl.full_period @1h,-0.1975,0.00150583
+inl.full_period,1h,inl.full_period @1h,-0.1925,2.12089e-05
+inl.full_period,1h,inl.full_period @1h,-0.1875,0.000106045
+inl.full_period,1h,inl.full_period @1h,-0.1825,4.24178e-05
+inl.full_period,1h,inl.full_period @1h,-0.1775,0.000148462
+inl.full_period,1h,inl.full_period @1h,-0.1725,0.000127253
+inl.full_period,1h,inl.full_period @1h,-0.1675,0.000148462
+inl.full_period,1h,inl.full_period @1h,-0.1625,0.000127253
+inl.full_period,1h,inl.full_period @1h,-0.1575,2.12089e-05
+inl.full_period,1h,inl.full_period @1h,-0.1525,0.000127253
+inl.full_period,1h,inl.full_period @1h,-0.1475,0.000212089
+inl.full_period,1h,inl.full_period @1h,-0.1425,0.000169671
+inl.full_period,1h,inl.full_period @1h,-0.1375,0.000148462
+inl.full_period,1h,inl.full_period @1h,-0.1325,0.000233298
+inl.full_period,1h,inl.full_period @1h,-0.1275,0.000233298
+inl.full_period,1h,inl.full_period @1h,-0.1225,0.000233298
+inl.full_period,1h,inl.full_period @1h,-0.1175,0.000233298
+inl.full_period,1h,inl.full_period @1h,-0.1125,0.000360551
+inl.full_period,1h,inl.full_period @1h,-0.1075,0.000318134
+inl.full_period,1h,inl.full_period @1h,-0.1025,0.000296925
+inl.full_period,1h,inl.full_period @1h,-0.0975,0.000402969
+inl.full_period,1h,inl.full_period @1h,-0.0925,0.000657476
+inl.full_period,1h,inl.full_period @1h,-0.0875,0.000721103
+inl.full_period,1h,inl.full_period @1h,-0.0825,0.000572641
+inl.full_period,1h,inl.full_period @1h,-0.0775,0.000954401
+inl.full_period,1h,inl.full_period @1h,-0.0725,0.000805938
+inl.full_period,1h,inl.full_period @1h,-0.0675,0.00135737
+inl.full_period,1h,inl.full_period @1h,-0.0625,0.00156946
+inl.full_period,1h,inl.full_period @1h,-0.0575,0.00212089
+inl.full_period,1h,inl.full_period @1h,-0.0525,0.00282078
+inl.full_period,1h,inl.full_period @1h,-0.0475,0.00419936
+inl.full_period,1h,inl.full_period @1h,-0.0425,0.00585366
+inl.full_period,1h,inl.full_period @1h,-0.0375,0.007614
+inl.full_period,1h,inl.full_period @1h,-0.0325,0.0111135
+inl.full_period,1h,inl.full_period @1h,-0.0275,0.0181124
+inl.full_period,1h,inl.full_period @1h,-0.0225,0.0274655
+inl.full_period,1h,inl.full_period @1h,-0.0175,0.0458324
+inl.full_period,1h,inl.full_period @1h,-0.0125,0.0758431
+inl.full_period,1h,inl.full_period @1h,-0.0075,0.132131
+inl.full_period,1h,inl.full_period @1h,-0.0025,0.188017
+inl.full_period,1h,inl.full_period @1h,0.0025,0.171898
+inl.full_period,1h,inl.full_period @1h,0.0075,0.0992789
+inl.full_period,1h,inl.full_period @1h,0.0125,0.0613998
+inl.full_period,1h,inl.full_period @1h,0.0175,0.0372216
+inl.full_period,1h,inl.full_period @1h,0.0225,0.0241782
+inl.full_period,1h,inl.full_period @1h,0.0275,0.0156946
+inl.full_period,1h,inl.full_period @1h,0.0325,0.0121951
+inl.full_period,1h,inl.full_period @1h,0.0375,0.0083351
+inl.full_period,1h,inl.full_period @1h,0.0425,0.006193
+inl.full_period,1h,inl.full_period @1h,0.0475,0.00470838
+inl.full_period,1h,inl.full_period @1h,0.0525,0.00390244
+inl.full_period,1h,inl.full_period @1h,0.0575,0.00330859
+inl.full_period,1h,inl.full_period @1h,0.0625,0.00282078
+inl.full_period,1h,inl.full_period @1h,0.0675,0.00199364
+inl.full_period,1h,inl.full_period @1h,0.0725,0.00150583
+inl.full_period,1h,inl.full_period @1h,0.0775,0.00139979
+inl.full_period,1h,inl.full_period @1h,0.0825,0.00103924
+inl.full_period,1h,inl.full_period @1h,0.0875,0.00103924
+inl.full_period,1h,inl.full_period @1h,0.0925,0.000678685
+inl.full_period,1h,inl.full_period @1h,0.0975,0.000593849
+inl.full_period,1h,inl.full_period @1h,0.1025,0.000593849
+inl.full_period,1h,inl.full_period @1h,0.1075,0.00038176
+inl.full_period,1h,inl.full_period @1h,0.1125,0.000551432
+inl.full_period,1h,inl.full_period @1h,0.1175,0.000360551
+inl.full_period,1h,inl.full_period @1h,0.1225,0.000212089
+inl.full_period,1h,inl.full_period @1h,0.1275,0.000233298
+inl.full_period,1h,inl.full_period @1h,0.1325,0.000254507
+inl.full_period,1h,inl.full_period @1h,0.1375,0.000402969
+inl.full_period,1h,inl.full_period @1h,0.1425,0.000169671
+inl.full_period,1h,inl.full_period @1h,0.1475,0.00019088
+inl.full_period,1h,inl.full_period @1h,0.1525,8.48356e-05
+inl.full_period,1h,inl.full_period @1h,0.1575,0.000212089
+inl.full_period,1h,inl.full_period @1h,0.1625,0.00019088
+inl.full_period,1h,inl.full_period @1h,0.1675,0.000148462
+inl.full_period,1h,inl.full_period @1h,0.1725,0.000212089
+inl.full_period,1h,inl.full_period @1h,0.1775,0.00019088
+inl.full_period,1h,inl.full_period @1h,0.1825,4.24178e-05
+inl.full_period,1h,inl.full_period @1h,0.1875,8.48356e-05
+inl.full_period,1h,inl.full_period @1h,0.1925,6.36267e-05
+inl.full_period,1h,inl.full_period @1h,0.1975,0.00305408
+inl.2025,1h,inl.2025 @1h,-0.1975,0.00253485
+inl.2025,1h,inl.2025 @1h,-0.1925,0
+inl.2025,1h,inl.2025 @1h,-0.1875,0.000345662
+inl.2025,1h,inl.2025 @1h,-0.1825,0.000115221
+inl.2025,1h,inl.2025 @1h,-0.1775,0.000806545
+inl.2025,1h,inl.2025 @1h,-0.1725,0.000576103
+inl.2025,1h,inl.2025 @1h,-0.1675,0.000230441
+inl.2025,1h,inl.2025 @1h,-0.1625,0.000115221
+inl.2025,1h,inl.2025 @1h,-0.1575,0.000115221
+inl.2025,1h,inl.2025 @1h,-0.1525,0.000230441
+inl.2025,1h,inl.2025 @1h,-0.1475,0.000576103
+inl.2025,1h,inl.2025 @1h,-0.1425,0.000230441
+inl.2025,1h,inl.2025 @1h,-0.1375,0.000230441
+inl.2025,1h,inl.2025 @1h,-0.1325,0.000115221
+inl.2025,1h,inl.2025 @1h,-0.1275,0.000345662
+inl.2025,1h,inl.2025 @1h,-0.1225,0.000345662
+inl.2025,1h,inl.2025 @1h,-0.1175,0.000115221
+inl.2025,1h,inl.2025 @1h,-0.1125,0.000230441
+inl.2025,1h,inl.2025 @1h,-0.1075,0.000345662
+inl.2025,1h,inl.2025 @1h,-0.1025,0.000576103
+inl.2025,1h,inl.2025 @1h,-0.0975,0.000576103
+inl.2025,1h,inl.2025 @1h,-0.0925,0.00103699
+inl.2025,1h,inl.2025 @1h,-0.0875,0.00195875
+inl.2025,1h,inl.2025 @1h,-0.0825,0.00115221
+inl.2025,1h,inl.2025 @1h,-0.0775,0.00126743
+inl.2025,1h,inl.2025 @1h,-0.0725,0.000806545
+inl.2025,1h,inl.2025 @1h,-0.0675,0.00184353
+inl.2025,1h,inl.2025 @1h,-0.0625,0.00126743
+inl.2025,1h,inl.2025 @1h,-0.0575,0.00126743
+inl.2025,1h,inl.2025 @1h,-0.0525,0.00161309
+inl.2025,1h,inl.2025 @1h,-0.0475,0.00357184
+inl.2025,1h,inl.2025 @1h,-0.0425,0.00449361
+inl.2025,1h,inl.2025 @1h,-0.0375,0.00506971
+inl.2025,1h,inl.2025 @1h,-0.0325,0.00714368
+inl.2025,1h,inl.2025 @1h,-0.0275,0.013596
+inl.2025,1h,inl.2025 @1h,-0.0225,0.0225832
+inl.2025,1h,inl.2025 @1h,-0.0175,0.0390598
+inl.2025,1h,inl.2025 @1h,-0.0125,0.0687867
+inl.2025,1h,inl.2025 @1h,-0.0075,0.137113
+inl.2025,1h,inl.2025 @1h,-0.0025,0.217191
+inl.2025,1h,inl.2025 @1h,0.0025,0.182625
+inl.2025,1h,inl.2025 @1h,0.0075,0.0989745
+inl.2025,1h,inl.2025 @1h,0.0125,0.0594539
+inl.2025,1h,inl.2025 @1h,0.0175,0.0314552
+inl.2025,1h,inl.2025 @1h,0.0225,0.0205093
+inl.2025,1h,inl.2025 @1h,0.0275,0.0155548
+inl.2025,1h,inl.2025 @1h,0.0325,0.0108307
+inl.2025,1h,inl.2025 @1h,0.0375,0.00541537
+inl.2025,1h,inl.2025 @1h,0.0425,0.00460883
+inl.2025,1h,inl.2025 @1h,0.0475,0.00322618
+inl.2025,1h,inl.2025 @1h,0.0525,0.00253485
+inl.2025,1h,inl.2025 @1h,0.0575,0.0033414
+inl.2025,1h,inl.2025 @1h,0.0625,0.00207397
+inl.2025,1h,inl.2025 @1h,0.0675,0.00207397
+inl.2025,1h,inl.2025 @1h,0.0725,0.00161309
+inl.2025,1h,inl.2025 @1h,0.0775,0.00115221
+inl.2025,1h,inl.2025 @1h,0.0825,0.00138265
+inl.2025,1h,inl.2025 @1h,0.0875,0.000576103
+inl.2025,1h,inl.2025 @1h,0.0925,0.000691324
+inl.2025,1h,inl.2025 @1h,0.0975,0.000806545
+inl.2025,1h,inl.2025 @1h,0.1025,0.000691324
+inl.2025,1h,inl.2025 @1h,0.1075,0.000576103
+inl.2025,1h,inl.2025 @1h,0.1125,0.000691324
+inl.2025,1h,inl.2025 @1h,0.1175,0.000345662
+inl.2025,1h,inl.2025 @1h,0.1225,0.000345662
+inl.2025,1h,inl.2025 @1h,0.1275,0.000460883
+inl.2025,1h,inl.2025 @1h,0.1325,0.000460883
+inl.2025,1h,inl.2025 @1h,0.1375,0.000576103
+inl.2025,1h,inl.2025 @1h,0.1425,0.000115221
+inl.2025,1h,inl.2025 @1h,0.1475,0.000345662
+inl.2025,1h,inl.2025 @1h,0.1525,0.000230441
+inl.2025,1h,inl.2025 @1h,0.1575,0.000691324
+inl.2025,1h,inl.2025 @1h,0.1625,0.000115221
+inl.2025,1h,inl.2025 @1h,0.1675,0.000115221
+inl.2025,1h,inl.2025 @1h,0.1725,0.000230441
+inl.2025,1h,inl.2025 @1h,0.1775,0.000115221
+inl.2025,1h,inl.2025 @1h,0.1825,0
+inl.2025,1h,inl.2025 @1h,0.1875,0.000230441
+inl.2025,1h,inl.2025 @1h,0.1925,0
+inl.2025,1h,inl.2025 @1h,0.1975,0.00518493

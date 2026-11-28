@@ -127,14 +127,14 @@ def main():
     cols = [SUP] + RET + FLO + WH + [CP, AP, TP, PUE]
     g = d[cols].groupby(d.index.month)
     mon = g.mean()
-    mon.columns = [f'{c} ({units.get(c, "").strip("() ")})' for c in mon.columns]
+    mon.columns = [f'{c} ({units.get(c, "").strip("() ").replace(" ", "")})' for c in mon.columns]
     mon.insert(0, 'n_10min_rows', g.size().values)
     mon.insert(1, 'coverage', g.size().values / (pd.Series([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], index=range(1, 13)) * 144).values)
     e = d[[CP, AP, TP]].groupby(d.index.month).sum()
     mon['PUE_energy_weighted (-)'] = (e[TP] / e[CP]).values
     mon['accessory_over_compute (-)'] = (e[AP] / e[CP]).values
     mon['waste_heat_over_compute (-)'] = (d[WH[-1]].groupby(d.index.month).sum() / e[CP]).values
-    mon['supply_minus_return_avg_C (degC)'] = (d[RET[-1]] - d[SUP]).groupby(d.index.month).mean().values
+    mon['return_avg_minus_supply_C (degC)'] = (d[RET[-1]] - d[SUP]).groupby(d.index.month).mean().values
     mon['supply_temp_p95 (degC)'] = d[SUP].groupby(d.index.month).quantile(0.95).values
     mon = mon.reset_index().rename(columns={'index': 'month', 't': 'month'})
     mon.columns = ['month'] + list(mon.columns[1:])
