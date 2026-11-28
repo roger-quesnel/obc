@@ -20,6 +20,9 @@ Measured behaviour (load shapes, electrical relationships, control dynamics, fau
   - no custom global redeclares a `ph` global.
 - **Not checked:** compilation, slot-override rules, choice narrowing inside `points:` slots, the instance syntax for MultiRef lists, and anything specific to your SkySpark version and its installed libs. **Compile and validate before use.**
 
+## Instantiation rule (from Woolly's validation, 2026-11-28)
+Instantiate through the equip template with `{graph, useSlotSpec}`, never through a bare point spec. Deployed points take the slot qname as their `spec`, such as `com.example.dchall::RdhxLoopPump.points.fault`, which validates with 0 errors even though that slot's type (`AlarmSensor`) is abstract.
+
 ## Decisions for you (before compiling)
 1. **Lib name. DECIDED 2026-11-28:** keep `com.example.dchall` for now. It is a placeholder; replace it with a reverse-DNS prefix you own before publishing (`doc.xeto::Libs`).
 2. **Custom tags. APPROVED AS PROPOSED 2026-11-28.** These are the only non-`ph` tags the lib and crosswalk use; renaming them after deployment orphans records:

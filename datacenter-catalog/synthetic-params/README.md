@@ -12,6 +12,9 @@ Built 2026-11-28 from the acquired datasets (`../ACQUIRED.md`). Every number her
 
 Scripts to rerun everything are in `../tools/step4/` (one folder per area, plus `charts.py`). Each chart below names the CSV holding its exact values.
 
+## Rule for the generator: how to instantiate the model
+Always instantiate through the equip template with `{graph, useSlotSpec}`, never through a bare point spec. Points then take the slot qname as their `spec` (for example `com.example.dchall::RdhxLoopPump.points.fault`). Woolly confirmed against the live SkySpark that this instantiates and validates with 0 errors, including for slots whose type is abstract (`AlarmSensor`). Details are in `../haystack-crosswalk.md`.
+
 ## Headline parameters for the generator
 
 ### Load

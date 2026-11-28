@@ -5,12 +5,17 @@
 Maps every native point in the acquired sources to Project Haystack tags, units and scale factors.
 - `haystack-crosswalk.csv`: 174 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, **xeto_equip, xeto_spec, xeto_markers**, confidence, notes, then haystack4_point_tags and haystack4_nonstandard_tags (reference). Xeto specs without a `ph::` prefix are defined in the draft lib `xeto-draft/com.example.dchall/`; see `xeto-handoff/README.md`.
 - `haystack-equip-model.csv`: 23 equipment templates: equip, **xeto_equip**, refs, notes, then haystack4_equip_tags (reference).
-- `changes.csv`: every cell that changed between the crosswalk at commit `d066aca` (166 rows) and this version (174 rows): source, native_name, field, old, new.
+- `changes.csv`: a running log of every changed cell: source, native_name, field, old, new, revision. Revision 1 is the rules rewrite (commit `e2703a7` against `d066aca`, 166 → 174 rows, 50 changes). Revision 2 is the unit and valve fixes (against `e2703a7`, 29 changes).
 
 **Regenerating.** Run `python3 -I crosswalk.py` from `tools/`. It reads `tools/xeto-vocab.csv`, exported from the target SkySpark (1,921 rows: specs, globals, units), which is the authority for the Xeto columns. The script fails if any emitted spec, marker or unit is missing from that file, apart from five markers that are known not to be Haystack globals (`adjusted`, `pid`, `limit`, `utilization`, `production`); those are dropped and noted on the row.
 
 Every tag was checked against the official Project Haystack defs (`lib:ph`, `lib:phIoT`, `lib:phIct` 4.0.0, from project-haystack.org/download/defs.json on 2026-11-28).
 Tags not in those defs are listed per row in `nonstandard_tags` and summarised below. Native names and units are kept exactly as published.
+
+## How to read the Xeto columns
+`xeto_equip` and `xeto_spec` name the equip template and the point's type. `xeto_spec` is not the `spec` tag of the deployed record.
+
+**Instantiating points (confirmed by Woolly against the live SkySpark, 2026-11-28).** Always create an equip and its points through the equip template, with the `{graph, useSlotSpec}` options; never instantiate a bare point spec. A point deployed this way takes the slot's qname as its `spec` (for example `com.example.dchall::RdhxLoopPump.points.fault`), and that instantiates and validates with 0 errors even where the slot's type is abstract (`ph.points::AlarmSensor`, used for the pump-fault point).
 
 ## Equipment model
 
@@ -78,6 +83,8 @@ If you have a project or site naming convention (for example a SkySpark `dcExt` 
   - `cool-flow` ×0.01 (m³/h) and `cool-power` ×0.01 (kW, i.e. ×10 W); step 4 checked both with a heat balance (removed heat = 1.15 × flow × primary ΔT on all racks).
 - **NTU**: rPDU PF is a fraction, but the single-phase meter PF (SensorGW-5) is in %.
 - **Kasetsart** three-phase columns are kW / kVA / kvar with PF as a fraction, but the per-phase apparent and reactive columns are VA and var (×0.001), and `Cos_L1..L3` are in % (×0.01). Inferred from magnitudes and confirmed by the step 4 electrical analysis.
+- **Kasetsart THD** is taken as % (×1); its unit is not documented by the source.
+- **Dimensionless points** (PUE, DCiE, raw PID outputs) carry the unit `unitless`, because `ph::NumberPoint` requires a unit. The self-check fails on any `NumberPoint` row with a blank unit, except one whose unit is unresolved (NTU `DPSx`); that point cannot be instantiated until its unit is known.
 - **Known unit doubts:** NTU refrigerant pressures are documented as PSI but read 9–24, implausibly low for a DX circuit. CINECA `Ore_lavoro_p10x` is documented as hours but counts minutes.
 - **Google** values are fractions of domain capacity, not kW.
 

@@ -182,8 +182,8 @@ for native, unit, sc, hu, tags in [
     ('Portata_1_hmi / Portata_2_hmi', 'm3/h (x10)', 0.1, 'm³/h', 'sensor water flow hmi'),
     ('Pos_valvola1 / Pos_valvola_2', '% (x100)', 0.01, '%', 'sensor valve water'),
     ('Posizione_ty141 / ty142', '%', 1, '%', 'sensor valve water'),
-    ('Out_pid_val', '(raw)', 1, '', 'cmd valve water pid'),
-    ('Out_pid_pompe', '(raw)', 1, '', 'cmd pump pid'),
+    ('Out_pid_val', '(raw)', 1, 'unitless', 'cmd valve water pid'),
+    ('Out_pid_pompe', '(raw)', 1, 'unitless', 'cmd pump pid'),
     ('Rif_inverter', '% (x100)', 0.01, '%', 'cmd pump vfd speed'),
     ('In_marcia_p101..p104 / P10x_in_marcia', '(bool int)', 1, '', 'sensor pump run'),
     ('P10x_fault', '(bool int)', 1, '', 'sensor pump alarm'),
@@ -216,8 +216,8 @@ for native, unit, sc, hu, tags in [
     ('Tot_chiller', 'kW', 1, 'kW', 'sensor elec ac active power total chiller'),
     ('Tot_qpompe', 'kW', 1, 'kW', 'sensor elec ac active power total pump'),
     ('Tot_servizi', 'kW', 1, 'kW', 'sensor elec ac active power total auxiliary'),
-    ('Pue / pue', '(ratio)', 1, '', 'sensor pue efficiency'),
-    ('Dcie', '(ratio)', 1, '', 'sensor dcie efficiency'),
+    ('Pue / pue', '(ratio)', 1, 'unitless', 'sensor pue efficiency'),
+    ('Dcie', '(ratio)', 1, 'unitless', 'sensor dcie efficiency'),
     ('Bad_values / Comlost / Status', 'flag', 1, '', 'sensor alarm dataQuality'),
 ]:
     P(S, 'electrical panels and meters', native, unit, sc, hu, tags, 'inferred' if unit == 'not stated' else 'documented',
@@ -257,32 +257,33 @@ for native, tags in [('powerA01..A05 / B01..B05 / C01..C05', 'sensor elec ac act
 S = 'Kasetsart DC energy (raw.githubusercontent.com/cchantra/energydata power_test.csv.gz)'
 E(S, 'CRAC power meters (ADB1_CRAC3, ADB1_CRAC4)', 'ac elec meter submeter', 'equipRef->crac (electrical meter of the CRAC)', 'Circutor 3-phase meters, ~15 s; dev_name column.')
 E(S, 'rack load-centre meters (UDB1_ULC_5, UDB2_ULC_6)', 'ac elec meter submeter', 'elecRef->UPS distribution board; feeds racks', 'ULC = UPS load centre feeding racks (per paper).')
-for native, unit, tags in [
-    ('Active_Threephase_Power', 'kW (inferred: CRAC4 p50 19.4 = sum of L1..L3 kW)', 'sensor elec ac active power'),
-    ('L1_Active_Power / L2_ / L3_', 'kW (inferred: p50 5.96-7.28 on CRAC4)', 'sensor elec ac active power phasePower:"L1"|"L2"|"L3"'),
-    ('Apparent_threephase_power', 'kVA (inferred: p50 21.0)', 'sensor elec ac apparent power'),
-    ('L1_Apparent_Power / L2 / L3', 'VA (inferred: p50 7840 on CRAC4; multiply 0.001 for kVA)', 'sensor elec ac apparent power phasePower:"L1"|"L2"|"L3"'),
-    ('L1_Inductive_Power / L2 / L3', 'var (inferred: p50 2520; multiply 0.001 for kVAR)', 'sensor elec ac reactive power phasePower:"L1"|"L2"|"L3" inductive'),
-    ('L1_Capacitive_Power / L2 / L3', 'var (inferred: p50 2520; multiply 0.001 for kVAR)', 'sensor elec ac reactive power phasePower:"L1"|"L2"|"L3" capacitive'),
-    ('Inductive_Threephase_power', 'kvar (inferred: p50 7.04)', 'sensor elec ac reactive power inductive'),
-    ('Capacitive_Threephase_Powe', 'kvar (inferred: p50 7.04)', 'sensor elec ac reactive power capacitive'),
-    ('L1_Current / L2_Current / L3_Current', 'A', 'sensor elec ac current lineCurrent:"L1"|"L2"|"L3"'),
-    ('Neutral_Current_N', 'A', 'sensor elec ac current neutral'),
-    ('L1_Phase_voltage / L2 / L3', 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"'),
-    ('L1L2_Voltage / L2L3_Voltage / L3L1_Voltage', 'V', 'sensor elec ac volt lineVolt:"L1-L2"|"L2-L3"|"L3-L1"'),
-    ('Threephase_Power_Factor / Threephase_Cos', '(ratio; negative on ULC meters)', 'sensor elec ac pf'),
-    ('L1_Power_Factor / L2_Power_Factor / L3Power_Factor', '(ratio; signed)', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
-    ('Cos_L1 / Cos_L2 / Cos_L3', '% (p50 92-97; multiply 0.01)', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
-    ('L1_Frequency', 'Hz', 'sensor elec ac freq'),
-    ('L1/L2/L3_voltage__THD, L1/L2/L3_current__THD', '%', 'sensor elec ac volt|current thd'),
-    ('Consumed_active_energy_kW (+ _W)', 'kWh (+ Wh remainder)', 'sensor elec ac active energy hisTotalized'),
-    ('Maximum_demand_kW_III', 'kW', 'sensor elec ac active demand'),
-    ('Maximum_demand_kVA_III', 'kVA', 'sensor elec ac apparent demand'),
-    ('Maximum_demand_I_L1 / I_L2 / I_L3', 'A', 'sensor elec ac current demand lineCurrent:"L1"|"L2"|"L3"'),
-    ('Maximum_demand_I_AVG', 'A', 'sensor elec ac current demand lineAvg'),
+# (native name, native unit, multiply_by, target unit, Haystack 4 tags).  The x0.01 on
+# Cos_L1..L3 converts % to a power-factor fraction; THD stays in % (x1).
+for native, unit, sc, hu, tags in [
+    ('Active_Threephase_Power', 'kW (inferred: CRAC4 p50 19.4 = sum of L1..L3 kW)', 1, 'kW', 'sensor elec ac active power'),
+    ('L1_Active_Power / L2_ / L3_', 'kW (inferred: p50 5.96-7.28 on CRAC4)', 1, 'kW', 'sensor elec ac active power phasePower:"L1"|"L2"|"L3"'),
+    ('Apparent_threephase_power', 'kVA (inferred: p50 21.0)', 1, 'kVA', 'sensor elec ac apparent power'),
+    ('L1_Apparent_Power / L2 / L3', 'VA (inferred: p50 7840 on CRAC4; multiply 0.001 for kVA)', 0.001, 'kVA', 'sensor elec ac apparent power phasePower:"L1"|"L2"|"L3"'),
+    ('L1_Inductive_Power / L2 / L3', 'var (inferred: p50 2520; multiply 0.001 for kVAR)', 0.001, 'kVAR', 'sensor elec ac reactive power phasePower:"L1"|"L2"|"L3" inductive'),
+    ('L1_Capacitive_Power / L2 / L3', 'var (inferred: p50 2520; multiply 0.001 for kVAR)', 0.001, 'kVAR', 'sensor elec ac reactive power phasePower:"L1"|"L2"|"L3" capacitive'),
+    ('Inductive_Threephase_power', 'kvar (inferred: p50 7.04)', 1, 'kVAR', 'sensor elec ac reactive power inductive'),
+    ('Capacitive_Threephase_Powe', 'kvar (inferred: p50 7.04)', 1, 'kVAR', 'sensor elec ac reactive power capacitive'),
+    ('L1_Current / L2_Current / L3_Current', 'A', 1, 'A', 'sensor elec ac current lineCurrent:"L1"|"L2"|"L3"'),
+    ('Neutral_Current_N', 'A', 1, 'A', 'sensor elec ac current neutral'),
+    ('L1_Phase_voltage / L2 / L3', 'V', 1, 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"'),
+    ('L1L2_Voltage / L2L3_Voltage / L3L1_Voltage', 'V', 1, 'V', 'sensor elec ac volt lineVolt:"L1-L2"|"L2-L3"|"L3-L1"'),
+    ('Threephase_Power_Factor / Threephase_Cos', '(ratio; negative on ULC meters)', 1, 'pf', 'sensor elec ac pf'),
+    ('L1_Power_Factor / L2_Power_Factor / L3Power_Factor', '(ratio; signed)', 1, 'pf', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
+    ('Cos_L1 / Cos_L2 / Cos_L3', '% (p50 92-97; multiply 0.01)', 0.01, 'pf', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
+    ('L1_Frequency', 'Hz', 1, 'Hz', 'sensor elec ac freq'),
+    ('L1/L2/L3_voltage__THD, L1/L2/L3_current__THD', '%', 1, '%', 'sensor elec ac volt|current thd'),
+    ('Consumed_active_energy_kW (+ _W)', 'kWh (+ Wh remainder)', 1, 'kWh', 'sensor elec ac active energy hisTotalized'),
+    ('Maximum_demand_kW_III', 'kW', 1, 'kW', 'sensor elec ac active demand'),
+    ('Maximum_demand_kVA_III', 'kVA', 1, 'kVA', 'sensor elec ac apparent demand'),
+    ('Maximum_demand_I_L1 / I_L2 / I_L3', 'A', 1, 'A', 'sensor elec ac current demand lineCurrent:"L1"|"L2"|"L3"'),
+    ('Maximum_demand_I_AVG', 'A', 1, 'A', 'sensor elec ac current demand lineAvg'),
 ]:
-    sc = 0.001 if unit.startswith(('VA', 'var')) else 0.01 if unit.startswith('%') else 1
-    P(S, 'CRAC / load-centre meters', native, unit, sc, '', tags, 'inferred' if 'inferred' in unit else 'documented',
+    P(S, 'CRAC / load-centre meters', native, unit, sc, hu, tags, 'inferred' if 'inferred' in unit else 'documented',
       'Column names as in power_test.csv.gz. Polled every 30-31 s or 45-46 s per meter (not ~15 s). 2.3-2.7 % of rows are register-shifted. PF sign negative on ULC meters (CT orientation). Per-phase columns use VA/var/% while three-phase columns use kVA/kvar/fraction.')
 
 # ---------------------------------------------------------------- Frontier
@@ -298,7 +299,7 @@ for native, unit, sc, hu, tags in [
     ('Frontier Compute Power', 'MW', 1000, 'kW', 'sensor elec ac active power itLoad'),
     ('Frontier Facility accessory Power', 'MW', 1000, 'kW', 'sensor elec ac active power auxiliary'),
     ('Frontier Total Power', 'MW', 1000, 'kW', 'sensor elec ac active power total'),
-    ('Power Usage Effectiveness', '-', 1, '', 'sensor pue efficiency'),
+    ('Power Usage Effectiveness', '-', 1, 'unitless', 'sensor pue efficiency'),
 ]:
     P(S, 'cooling loop / facility', native, unit, sc, hu, tags, 'documented', 'Units from row 2 of sheet Frontier2023. Total Power and PUE are derived.')
 
@@ -450,7 +451,8 @@ def xeto_spec(tags):
     if 'water' in T and 'pressure' in T:
         return 'PipeWaterPressureSensor', ', '.join(x for x in ['entering' if 'entering' in T else 'leaving', 'secondaryLoop' if 'secondary' in T else ''] if x)
     if 'water' in T and 'flow' in T: return 'PipeWaterFlowSensor', 'entering' + (', total' if 'total' in T else '')
-    if 'valve' in T: return 'WaterValveModulatingSensor', 'cool' if 'economizer' in T else ''  # C1
+    if 'valve' in T:   # C1: free cooling -> cool; carry through cool / reheat / heat
+        return 'WaterValveModulatingSensor', ' '.join(m for m in ('cool', 'reheat', 'heat') if m in T or (m == 'cool' and 'economizer' in T))
     if 'fan' in T and 'speed' in T: return 'DischargeFanSpeedModulatingCmd', ''
     if 'pump' in T and 'run' in T and 'hisTotalized' in T: return 'RuntimeSensor', ''     # C4
     if 'pump' in T and 'run' in T: return 'MotorRunSensor', ''                             # C4 (equip carries pump, C6)
@@ -531,6 +533,11 @@ for r in points:
             _errors.append(f"marker {tok!r} not in vocab: {r['native_name']}")
     if r['haystack_unit'] != '' and r['haystack_unit'] not in VOCAB['unit']:
         _errors.append(f"unit {r['haystack_unit']!r} not in vocab: {r['native_name']}")
+    # ph::NumberPoint requires a unit (use 'unitless' for dimensionless values).
+    # The only exemption is a point whose unit is genuinely unknown (confidence
+    # 'unresolved'): it cannot be instantiated until the unit is settled.
+    if r['xeto_spec'].startswith('NumberPoint') and r['haystack_unit'] == '' and r['confidence'] != 'unresolved':
+        _errors.append(f"NumberPoint with a blank unit: {r['native_name']}")
 for tok in sorted(_dropped_all - EXPECTED_DROPS):
     _errors.append(f'marker {tok!r} is emitted by the rules but is not a global in xeto-vocab.csv (incomplete export?)')
 if not 172 <= len(points) <= 176:
