@@ -204,18 +204,24 @@ for native, unit, sc, hu, tags, *more in [
       (own + ' ' if own else '') + 'schneider.md. mandata = supply to the doors (entering the RDHx), ritorno = return (leaving). Metric set changes between months. hmi, pid, limit: custom markers.')
 E(S, 'electrical panels and meters (qe-cdz-1, qe-cdz-2, smartlink_180/181 ...)', 'elec panel / ac elec meter submeter', 'panel column -> elec-panel; device column (i10, i11 ...) -> circuit with ac-elec-meter points; elecRef->panel',
   'Logics Modbus multimeters, ~61 s. 53 devices on 4 panels in 22-01. qe-cdz = CRAC panels.')
-# The mapping of Tensione and Volt1-3 shows the line-to-neutral slots; which
-# slots a panel deploys through depends on the values it reports.
-_VOLT_LOC = ('Voltage location differs by panel: Tensione (every panel that reports it) and Volt1-3 on the qe-cdz and qe-pc panels read 384-407 V, '
-             'which is line-to-line, so deploy them through l1l2/l2l3/l3l1Voltage; Volt1-3 on the smartlink panels read about 221 V, '
-             'which is line-to-neutral, so deploy them through l1/l2/l3Voltage. The generator selects per panel from the data.')
+# Voltage location on the logics meters, from the values each panel reports.
+# Tensione is a single unlabelled register that reads line-to-line on every
+# panel: it is the representative line-to-line value (tag lineAvg), not L1-L2.
+_TENSIONE_LOC = ('Single unlabelled voltage register. It reads 384-407 V on every panel that reports it, which is line-to-line, so it is taken as the representative '
+                 'line-to-line value and deploys through lineToLineAvgVoltage. A panel whose single register read about 221 V would be line-to-neutral and would use '
+                 'lineAvgVoltage; none does in the acquired months (the smartlink panels, about 221 V, report Volt1-3). The generator picks per panel from the data.')
+# The mapping of Volt1-3 shows the line-to-neutral slots; which slots a panel
+# deploys through depends on the values it reports.
+_VOLT123_LOC = ('Voltage location differs by panel: Volt1-3 on the qe-cdz and qe-pc panels read about 400 V, which is line-to-line, so deploy them through '
+                'l1l2/l2l3/l3l1Voltage; Volt1-3 on the smartlink panels read about 221 V, which is line-to-neutral, so deploy them through l1/l2/l3Voltage. '
+                'The generator selects per panel from the data.')
 # Optional 6th field: a note for that row only.
 for native, unit, sc, hu, tags, *more in [
     ('Potenza_attiva / Potenza', 'kW', 1, 'kW', 'sensor elec ac active power'),
     ('Corrente', 'A', 1, 'A', 'sensor elec ac current'),
     ('Corrente_L1 / L2 / L3', 'A', 1, 'A', 'sensor elec ac current lineCurrent:"L1"|"L2"|"L3"'),
-    ('Tensione', 'V', 1, 'V', 'sensor elec ac volt', _VOLT_LOC),
-    ('Volt1 / Volt2 / Volt3', 'not stated', 1, 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"', _VOLT_LOC),
+    ('Tensione', 'V', 1, 'V', 'sensor elec ac volt lineAvg', _TENSIONE_LOC),
+    ('Volt1 / Volt2 / Volt3', 'not stated', 1, 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"', _VOLT123_LOC),
     ('Fattore_di_potenza', 'COS', 1, 'pf', 'sensor elec ac pf'),
     ('Frequenza', 'Hz', 1, 'Hz', 'sensor elec ac freq'),
     ('Energia', 'kWh', 1, 'kWh', 'sensor elec ac active energy hisTotalized'),
@@ -716,8 +722,6 @@ SLOT_ALIASES = [
      'raw analog feedback and scaled % of the same valve position', 'approved'),
     ('CINECA', {'PLC_PLC_Q101.Ore_lavoro_p10x', 'PLC_PLC_Q101.V_ore_tot_p10x'},
      'the same run-hours counter, in minutes and in hours', 'approved'),
-    ('CINECA', {'Tensione', 'Volt1 / Volt2 / Volt3'},
-     'voltage; the register name depends on the meter model (no panel reports both)', 'approved'),
 ]
 _by_slot = collections.defaultdict(list)
 for r in points:
