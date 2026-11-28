@@ -673,9 +673,20 @@
   "series": 1,
   "samples": 98352
  },
- "notes": "One meter (ADB1_CRAC3) inside a long CSV interleaving 4 meters (~15 s overall, ~45 s per meter, dt alternates 30/45 s). Corrupted rows: register-shifted values (e.g. PF = 8.0, L3 voltage 1.96e7, Cos_Lx 11040) and all-zero rows. Clean rows (all voltages, PFs, currents, THD, frequency and the Wh sub-register plausible): 0.9725 of rows; all-zero-voltage rows: 0.0000. Energy is split into an integer kWh register (Consumed_active_energy_kW) and a 0-999 Wh sub-register (Consumed_active_energy_W): the Wh register \"resets\" every kWh by design; combined E = kWh + Wh/1000. Units differ between per-phase and three-phase columns: Lx_Apparent/Inductive/Capacitive_Power in VA/var, three-phase ones in kVA/kvar; Lx_Active_Power in kW; Cos_Lx in % (x100), PF columns as fractions; PF and Cos are negative on the ULC meters (CT orientation or capacitive load).",
+ "notes": "One meter (ADB1_CRAC3) inside a long CSV holding 4 meters that are read in the same poll (timestamps equal or 1 s apart). Per meter dt is 30-31 s (~1/3 of steps) or 45-46 s (~2/3), sometimes 76-77 s; the ~15 s quoted in the catalog is not what the file shows (nominal set to the median, 45 s). Corrupted rows: register-shifted values (e.g. PF = 8.0, L3 voltage 1.96e7, Cos_Lx 11040) and all-zero rows; noise_rel_std is over raw rows (inflated by them), see noise_rel_std_clean_rows. Clean rows (all voltages, PFs, currents, THD, frequency and the Wh sub-register plausible): 0.9725 of rows; all-zero-voltage rows: 0.0000. Energy is split into an integer kWh register (Consumed_active_energy_kW) and a 0-999 Wh sub-register (Consumed_active_energy_W): the Wh register \"resets\" every kWh by design; combined E = kWh + Wh/1000. Units differ between per-phase and three-phase columns: Lx_Apparent/Inductive/Capacitive_Power in VA/var, three-phase ones in kVA/kvar; Lx_Active_Power in kW; Cos_Lx in % (x100), PF columns as fractions; PF and Cos are negative on the ULC meters (CT orientation or capacitive load).",
  "clean_row_fraction": 0.972517,
  "zero_voltage_row_fraction": 4.06702e-05,
+ "noise_rel_std_clean_rows": {
+  "Active_Threephase_Power": 0.0883385,
+  "L1_Current": 0.0744742,
+  "L2_Current": 0.0782666,
+  "L3_Current": 0.0827052,
+  "Neutral_Current_N": 0.0621542,
+  "L1_Phase_voltage": 0.000850903,
+  "Threephase_Power_Factor": 0.155952,
+  "L1_Frequency": 0.000570338,
+  "L1_current__THD": 0.188402
+ },
  "combined_energy_kWh_decreases_gt_1kWh": 1,
  "combined_energy_decrease_sizes_kWh": [
   -14349.9

@@ -129,16 +129,16 @@ for r in RACKS:
             v = wv[m].to_numpy()
             i = wi[m].to_numpy()
             ok = (x > 0) & (pf > 0) & np.isfinite(v)
-            pf_x.append(x[ok])
-            pf_y.append(pf[ok])
+            pf_x.append(x[ok].astype('float32'))
+            pf_y.append(pf[ok].astype('float32'))
             ipred = 1000 * x[ok] / (v[ok] * pf[ok])
-            ires_x.append(x[ok])
-            ires_y.append(np.column_stack([i[ok], ipred]))
+            ires_x.append(x[ok].astype('float32'))
+            ires_y.append(np.column_stack([i[ok], ipred]).astype('float32'))
         x = wp['TOTAL'].to_numpy()
         pf = wpf['TOTAL'].to_numpy()
         ok = (x > 0) & (pf > 0)
-        pf_xt.append(x[ok])
-        pf_yt.append(pf[ok])
+        pf_xt.append(x[ok].astype('float32'))
+        pf_yt.append(pf[ok].astype('float32'))
     # A/B split, same outlet position on PA and PB
     a, b = Wp['PA'], Wp['PB']
     idx = a.index.intersection(b.index)
@@ -288,8 +288,8 @@ charts.append(chart('ntu_sum_outlets_vs_pdu_total.csv', 'NTU PDU total minus sum
                     ['residual_mean_kW'], 'scatter', 'one point per rPDU; residual = total - sum(outlets), 30 s'))
 
 # ------------------------------------------------------------ PF and current --
-x = np.concatenate(pf_x)
-y = np.concatenate(pf_y)
+x = np.concatenate(pf_x).astype(float)
+y = np.concatenate(pf_y).astype(float)
 edges = np.round(np.arange(0, 0.42, 0.01), 3)
 c1 = binned_curve(x, y, edges, min_n=200)
 c1.insert(0, 'level', 'outlet')
@@ -315,8 +315,8 @@ P.add('pf_vs_outlet_kW_logfit', {'a': coef[0], 'b_per_ln_kW': coef[1], 'rmse': f
       'PF', SRC, 'PMnn col Power Factor vs Power', PERIOD, int(ok.sum()),
       'least squares PF = a + b*ln(P_kW) on 30 s samples of active outlets with P > 0.005 kW; clip at 0.99 '
       '(max observed PF on outlets)', 'Use the binned curve ntu_pf_vs_kw.csv for the shape; the fit is a convenience.')
-iv = np.concatenate(ires_y)
-ix = np.concatenate(ires_x)
+iv = np.concatenate(ires_y).astype(float)
+ix = np.concatenate(ires_x).astype(float)
 rel = (iv[:, 0] - iv[:, 1]) / iv[:, 1]
 c3 = binned_curve(ix, rel, edges, min_n=200)
 c3 = c3.rename(columns={'x_lo': 'kW_lo', 'x_hi': 'kW_hi', 'x_mid': 'kW_median', 'mean': 'rel_resid_mean',
@@ -585,8 +585,9 @@ note_e = ('Headerless TAB files, one per meter per day; timestamps Singapore loc
           f'E frozen. Timestamp duplicates after rounding to the 30 s grid: {dup_after_snap}.')
 save_quirks('ntu-tdc2', 'rpdu_outlet', q_out.result(PERIOD, note_e + ' 576 outlet series (24 rPDUs x 24).',
                                                     phys_desc='P,I,E < 0; PF outside [0,1]; V <= 0'))
-save_quirks('ntu-tdc2', 'rpdu_total', q_tot.result(PERIOD, note_e + ' 24 PDU-total series (PM-Rxxxx-PA/PB).',
-                                                   phys_desc='P,I,E < 0; PF outside [0,1]; V <= 0'))
+# PDU totals (PM-Rxxxx-Px) quirks are owned by another step-4 area (quirks/ntu-tdc2__pdu_total_*.json); the
+# accumulator q_tot is kept only for the numbers quoted in FINDINGS.md.
+print('pdu_total quirks (not saved):', q_tot.result(PERIOD, 'PDU totals')['gap_count'], 'gaps')
 save_quirks('ntu-tdc2', 'rack_temp_humidity', q_th.result(
     PERIOD, 'THFT/THFM/THFB/THBB files live in the PA folder, THBM/THBT in the PB folder. Temp 0.1 C, Humidity '
             '1 % (integer-valued in files). 12 racks x 6 sensors.', phys_desc='RH outside [0,100]; T outside [-10,70] C'))

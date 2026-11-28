@@ -1,0 +1,117 @@
+{
+ "nominal_interval_s": 10,
+ "dt_percentiles_s": {
+  "p1": 10.0,
+  "p50": 10.0,
+  "p99": 10.0
+ },
+ "gap_count": 126,
+ "gap_length_s": {
+  "p50": 175.0,
+  "p90": 190.0,
+  "max": 190.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": {
+  "power_channel": 1.0,
+  "pbA": 1.0,
+  "pbB": 1.0,
+  "pbC": 1.0,
+  "cs1": 1.0,
+  "cs2": 1.0,
+  "rcu": 1.0
+ },
+ "noise_rel_std": {
+  "power_channel": {
+   "median_over_series": 0.0315657,
+   "p10": 0.0262108,
+   "p90": 0.0414515,
+   "n_series": 45
+  },
+  "pbA": {
+   "median_over_series": 0.00117042,
+   "p10": 0.00114116,
+   "p90": 0.00119968,
+   "n_series": 2
+  },
+  "pbB": {
+   "median_over_series": 0.00132014,
+   "p10": 0.00128709,
+   "p90": 0.00135319,
+   "n_series": 2
+  },
+  "pbC": {
+   "median_over_series": 0.00135236,
+   "p10": 0.00125328,
+   "p90": 0.00145143,
+   "n_series": 2
+  },
+  "cs1": {
+   "median_over_series": 0.0240626,
+   "p10": 0.0237592,
+   "p90": 0.027777,
+   "n_series": 3
+  },
+  "cs2": {
+   "median_over_series": 0.0223623,
+   "p10": 0.0219931,
+   "p90": 0.0229082,
+   "n_series": 3
+  },
+  "rcu": {
+   "median_over_series": 0.00782614,
+   "p10": 0.00781187,
+   "p90": 0.0336477,
+   "n_series": 3
+  }
+ },
+ "stuck_runs": {
+  "power_channel": {
+   "max_run_samples": 13,
+   "fraction_in_runs_ge_20": 0.0
+  },
+  "pbA": {
+   "max_run_samples": 155126,
+   "fraction_in_runs_ge_20": 0.670913
+  },
+  "pbB": {
+   "max_run_samples": 155126,
+   "fraction_in_runs_ge_20": 0.521071
+  },
+  "pbC": {
+   "max_run_samples": 155126,
+   "fraction_in_runs_ge_20": 0.563235
+  },
+  "cs1": {
+   "max_run_samples": 10,
+   "fraction_in_runs_ge_20": 0.0
+  },
+  "cs2": {
+   "max_run_samples": 10,
+   "fraction_in_runs_ge_20": 0.0
+  },
+  "rcu": {
+   "max_run_samples": 16,
+   "fraction_in_runs_ge_20": 0.0
+  }
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "residual r = x - centred rolling median(5); outlier if |r| > 8.0 * max(1.4826*MAD(r), value_resolution), per series; physically impossible: value < 0",
+  "count": {
+   "power_channel": 94493,
+   "pbA": 4,
+   "pbB": 5,
+   "pbC": 3,
+   "cs1": 5188,
+   "cs2": 2359,
+   "rcu": 62
+  }
+ },
+ "period_examined": "2019-12-14 00:00:10 to 2019-12-31 22:59:50 UTC",
+ "n": {
+  "series": 63,
+  "samples": 9772938
+ },
+ "notes": "One CSV per channel (Time Unix ns UTC, integer Value), 10 s, aligned timestamps across channels. Units not documented (W assumed). 10 s rows where all 15 channels are 0: 0 across 3 racks. value_resolution 1 (integers). pb channels are almost constant (long stuck runs at 1 W resolution) and are all 0 in rack1. cs1 and cs2 are derived sums of other channels (identity residual std 6.7 W for cs1, ~0 for cs2), so they carry no independent noise. Columns: power_channel = the 15 powerXnn; pb = pb-powerA/B/C; cs1, cs2, rcu."
+}

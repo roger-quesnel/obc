@@ -1,0 +1,170 @@
+[
+ {
+  "name": "dc_natural_anomalies_summary",
+  "value": {
+   "cineca-m100 logics_pub / zero reading (dropout)": {
+    "count": 4,
+    "points": [
+     "Tot_cdz",
+     "Tot_ict"
+    ],
+    "first": "2021-06-14 07:32:16+00:00",
+    "last": "2022-01-20 11:32:51+00:00"
+   },
+   "cineca-m100 schneider_pub / alarm": {
+    "count": 9,
+    "points": [
+     "Allarme_on",
+     "Allarme_presente",
+     "Alm_nostart_p101",
+     "Alm_nostart_p102",
+     "Alm_nostart_p104"
+    ],
+    "first": "2021-06-17 11:07:40+00:00",
+    "last": "2022-01-05 20:56:00+00:00"
+   },
+   "cineca-m100 schneider_pub / panel switch-over": {
+    "count": 58,
+    "points": [
+     "Start_impianto (active panel)"
+    ],
+    "first": "2022-01-01 07:08:00+00:00",
+    "last": "2022-01-31 13:45:20+00:00"
+   },
+   "cineca-m100 schneider_pub / pump set change": {
+    "count": 122,
+    "points": [
+     "In_marcia_p101..p104"
+    ],
+    "first": "2021-06-01 03:16:40+00:00",
+    "last": "2022-01-31 20:11:00+00:00"
+   },
+   "cineca-m100 vertiv_pub / data gap": {
+    "count": 3,
+    "points": [
+     "all points"
+    ],
+    "first": "2021-06-25 14:18:10+00:00",
+    "last": "2022-01-20 18:16:50+00:00"
+   },
+   "cineca-m100 vertiv_pub / point dropout (NaN)": {
+    "count": 141,
+    "points": [
+     "Free_Cooling_Status"
+    ],
+    "first": "2021-06-01 02:20:50+00:00",
+    "last": "2022-01-31 21:35:10+00:00"
+   },
+   "cineca-m100 vertiv_pub / setpoint change": {
+    "count": 8,
+    "points": [
+     "Actual_Return_Air_Temperature_Set_Point"
+    ],
+    "first": "2022-01-27 15:46:50+00:00",
+    "last": "2022-01-27 15:48:40+00:00"
+   },
+   "cineca-m100 vertiv_pub / sudden change": {
+    "count": 42,
+    "points": [
+     "Return_Air_Temperature"
+    ],
+    "first": "2021-06-03 09:43:00+00:00",
+    "last": "2022-01-10 10:20:00+00:00"
+   },
+   "cineca-m100 weather_pub / data gap": {
+    "count": 1,
+    "points": [
+     "temp"
+    ],
+    "first": "2021-06-25 14:10:00+00:00",
+    "last": "2021-06-25 14:10:00+00:00"
+   },
+   "csiro-ahu-faults / all-zero row (dropout)": {
+    "count": 21,
+    "points": [
+     "all columns"
+    ],
+    "first": "2013-06-24 11:20:30",
+    "last": "2014-04-03 13:03:30"
+   },
+   "csiro-ahu-faults / duplicated column": {
+    "count": 1,
+    "points": [
+     "AHU9ahuMaTemp"
+    ],
+    "first": "2013-05-01 09:00:00",
+    "last": "2013-05-01 09:00:00"
+   },
+   "lrz-hpc-oda / data gap": {
+    "count": 6,
+    "points": [
+     "all points"
+    ],
+    "first": "2019-12-14 19:48:30",
+    "last": "2019-12-18 06:31:20"
+   },
+   "lrz-hpc-oda / zero dropout": {
+    "count": 27,
+    "points": [
+     "cool-flow/cool-power"
+    ],
+    "first": "2019-12-14 00:59:10",
+    "last": "2019-12-19 08:21:40"
+   },
+   "ntu-tdc2 / data gap >= 30 min": {
+    "count": 2,
+    "points": [
+     "PCU-4_CM",
+     "PCU-5_CM"
+    ],
+    "first": "2022-10-03 15:00:00",
+    "last": "2022-10-03 15:00:00"
+   },
+   "ntu-tdc2 SensorGW-4 / sensor reads zero while unit runs": {
+    "count": 7,
+    "points": [
+     "PS-SL-1"
+    ],
+    "first": "2022-09-06 12:18:00",
+    "last": "2022-09-12 06:04:00"
+   },
+   "ntu-tdc2 SensorGW-5 / duty unit change": {
+    "count": 26,
+    "points": [
+     "PCU-x-P-EF"
+    ],
+    "first": "2022-09-05",
+    "last": "2023-02-27"
+   }
+  },
+  "unit": "count",
+  "source": "CINECA M100, NTU TDC2.0, LRZ HPC-ODA, CSIRO AHU9",
+  "points": [
+   "AHU9ahuMaTemp",
+   "Actual_Return_Air_Temperature_Set_Point",
+   "Allarme_on",
+   "Allarme_presente",
+   "Alm_nostart_p101",
+   "Alm_nostart_p102",
+   "Alm_nostart_p104",
+   "Free_Cooling_Status",
+   "In_marcia_p101..p104",
+   "PCU-4_CM",
+   "PCU-5_CM",
+   "PCU-x-P-EF",
+   "PS-SL-1",
+   "Return_Air_Temperature",
+   "Start_impianto (active panel)",
+   "Tot_cdz",
+   "Tot_ict",
+   "all columns",
+   "all points",
+   "cool-flow/cool-power",
+   "temp"
+  ],
+  "period": "see per-source periods",
+  "n": 478,
+  "method": "Rules: setpoint change = any change of a setpoint point between consecutive samples; data gap = no samples for > 10 min (CINECA vertiv), > 1 h (weather), > 2 min (LRZ) or >= 30 min (NTU 1-min grid); point dropout = NaN for >= 1 h while sibling points report; sudden change = 1-min mean of Return_Air_Temperature moves >= 1.5 degC (events >= 30 min apart); alarm = run of an Alm_*/Allarme_* point > 0; pump set change / panel switch-over = change of the running-pump bit pattern / of the panel with Start_impianto = 1; zero dropout = meter reads exactly 0.",
+  "notes": "Times are in the tz column (CINECA and LRZ UTC; NTU Singapore local; CSIRO local). Pump rotations and panel switch-overs are scheduled operations, listed because a generator should reproduce them."
+ }
+]

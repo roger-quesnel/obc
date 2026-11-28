@@ -844,104 +844,104 @@
   "name": "ntu_step_response_summary",
   "value": {
    "temperature+airflow+longterm/RATH1": {
-    "n_steps": 18,
+    "n_steps": 17,
     "theta_fit_min_median": 0.5,
-    "tau_fit_min_median": 25.0,
+    "tau_fit_min_median": 24.0,
     "tau_fit_min_p25_p75": [
-     16.5,
-     43.5
+     16.0,
+     44.0
     ],
     "dead_time_threshold_min_median": 7.0,
-    "gain_dy_over_dsp_median": 0.965668,
-    "overshoot_pct_median": 9.45172,
-    "settling_time_min_median": 83.5,
-    "steady_state_error_degC_median": 2.6281,
+    "gain_dy_over_dsp_median": 0.97686,
+    "overshoot_pct_median": 11.6726,
+    "settling_time_min_median": 98.0,
+    "steady_state_error_degC_median": 2.64339,
     "steady_state_error_degC_p10_p90": [
-     0.928512,
-     3.91636
+     1.05,
+     3.9462
     ],
     "up_steps_tau_median": 24.0,
-    "down_steps_tau_median": 41.0
+    "down_steps_tau_median": 56.0
    },
    "temperature+airflow+longterm/RATH2": {
-    "n_steps": 19,
+    "n_steps": 18,
     "theta_fit_min_median": 0.0,
-    "tau_fit_min_median": 22.0,
+    "tau_fit_min_median": 23.0,
     "tau_fit_min_p25_p75": [
-     17.0,
+     18.0,
      38.0
     ],
     "dead_time_threshold_min_median": 6.0,
-    "gain_dy_over_dsp_median": 0.951329,
-    "overshoot_pct_median": 7.81787,
-    "settling_time_min_median": 50.0,
-    "steady_state_error_degC_median": 1.29463,
+    "gain_dy_over_dsp_median": 0.953272,
+    "overshoot_pct_median": 7.77752,
+    "settling_time_min_median": 56.5,
+    "steady_state_error_degC_median": 1.21756,
     "steady_state_error_degC_p10_p90": [
-     0.651736,
-     3.60281
+     0.647645,
+     3.60153
     ],
     "up_steps_tau_median": 20.0,
-    "down_steps_tau_median": 45.0
+    "down_steps_tau_median": 52.0
    },
    "temperature+airflow+longterm/SAT1": {
-    "n_steps": 19,
+    "n_steps": 18,
     "theta_fit_min_median": 0.0,
     "tau_fit_min_median": 3.5,
     "tau_fit_min_p25_p75": [
-     0.75,
-     4.75
+     0.875,
+     4.875
     ],
     "dead_time_threshold_min_median": 2.0,
-    "gain_dy_over_dsp_median": 0.991103,
-    "overshoot_pct_median": 17.4768,
-    "settling_time_min_median": 427.0,
-    "steady_state_error_degC_median": -1.76913,
+    "gain_dy_over_dsp_median": 1.01292,
+    "overshoot_pct_median": 15.2659,
+    "settling_time_min_median": 429.0,
+    "steady_state_error_degC_median": -1.78932,
     "steady_state_error_degC_p10_p90": [
-     -2.09575,
-     -0.173017
+     -2.10022,
+     -0.129566
     ],
     "up_steps_tau_median": 3.5,
-    "down_steps_tau_median": 12.5
+    "down_steps_tau_median": 24.0
    },
    "temperature+airflow+longterm/SATH1": {
-    "n_steps": 19,
+    "n_steps": 18,
     "theta_fit_min_median": 0.0,
-    "tau_fit_min_median": 5.5,
+    "tau_fit_min_median": 7.25,
     "tau_fit_min_p25_p75": [
-     3.0,
-     17.0
+     3.125,
+     17.5
     ],
     "dead_time_threshold_min_median": 3.0,
-    "gain_dy_over_dsp_median": 0.978918,
-    "overshoot_pct_median": 14.4851,
-    "settling_time_min_median": 45.0,
-    "steady_state_error_degC_median": 0.527686,
+    "gain_dy_over_dsp_median": 0.990444,
+    "overshoot_pct_median": 13.7949,
+    "settling_time_min_median": 49.5,
+    "steady_state_error_degC_median": 0.548967,
     "steady_state_error_degC_p10_p90": [
-     0.200992,
-     0.74314
+     0.196116,
+     0.757893
     ],
     "up_steps_tau_median": 5.5,
-    "down_steps_tau_median": 12.5
+    "down_steps_tau_median": 24.0
    },
    "temperature+airflow+longterm/SATH2": {
-    "n_steps": 19,
+    "n_steps": 18,
     "theta_fit_min_median": 0.0,
-    "tau_fit_min_median": 14.0,
+    "tau_fit_min_median": 11.5,
     "tau_fit_min_p25_p75": [
-     4.5,
-     18.0
+     4.25,
+     19.0
     ],
     "dead_time_threshold_min_median": 3.0,
-    "gain_dy_over_dsp_median": 0.951674,
-    "overshoot_pct_median": 13.5666,
-    "settling_time_min_median": 52.0,
-    "steady_state_error_degC_median": 0.388843,
+    "gain_dy_over_dsp_median": 0.960134,
+    "overshoot_pct_median": 12.6976,
+    "settling_time_min_median": 53.5,
+    "steady_state_error_degC_median": 0.400207,
     "steady_state_error_degC_p10_p90": [
-     0.168099,
-     0.72686
+     0.167851,
+     0.735744
     ],
     "up_steps_tau_median": 9.0,
-    "down_steps_tau_median": 26.0
+    "down_steps_tau_median": 38.0
    },
    "temperature+airflow+longterm/THFB_mean": {
     "n_steps": 17,
@@ -964,204 +964,204 @@
     "down_steps_tau_median": 55.0
    },
    "temperature+airflow+longterm/THFT_mean": {
-    "n_steps": 19,
+    "n_steps": 18,
     "theta_fit_min_median": 0.0,
     "tau_fit_min_median": 30.0,
     "tau_fit_min_p25_p75": [
-     23.0,
-     40.0
+     21.5,
+     42.0
     ],
     "dead_time_threshold_min_median": 5.0,
-    "gain_dy_over_dsp_median": 0.950103,
-    "overshoot_pct_median": 9.76838,
-    "settling_time_min_median": 86.0,
-    "steady_state_error_degC_median": 2.44046,
+    "gain_dy_over_dsp_median": 0.952001,
+    "overshoot_pct_median": 9.26062,
+    "settling_time_min_median": 87.0,
+    "steady_state_error_degC_median": 2.39716,
     "steady_state_error_degC_p10_p90": [
-     2.09893,
-     3.33126
+     2.09574,
+     3.29987
     ],
     "up_steps_tau_median": 30.0,
-    "down_steps_tau_median": 36.0
+    "down_steps_tau_median": 44.0
    },
    "temperature+airflow+longterm/THF_mean": {
-    "n_steps": 19,
+    "n_steps": 18,
     "theta_fit_min_median": 0.0,
-    "tau_fit_min_median": 22.0,
+    "tau_fit_min_median": 23.0,
     "tau_fit_min_p25_p75": [
-     14.0,
-     32.0
+     13.0,
+     34.0
     ],
     "dead_time_threshold_min_median": 3.0,
-    "gain_dy_over_dsp_median": 0.959053,
-    "overshoot_pct_median": 8.88601,
-    "settling_time_min_median": 73.0,
-    "steady_state_error_degC_median": 2.02134,
+    "gain_dy_over_dsp_median": 0.959628,
+    "overshoot_pct_median": 8.85646,
+    "settling_time_min_median": 79.5,
+    "steady_state_error_degC_median": 2.00676,
     "steady_state_error_degC_p10_p90": [
-     1.71464,
-     2.43115
+     1.70586,
+     2.4434
     ],
     "up_steps_tau_median": 22.0,
-    "down_steps_tau_median": 30.0
+    "down_steps_tau_median": 42.0
    },
    "rh_test/RATH1": {
-    "n_steps": 15,
-    "theta_fit_min_median": 2.0,
-    "tau_fit_min_median": 22.0,
+    "n_steps": 14,
+    "theta_fit_min_median": 1.25,
+    "tau_fit_min_median": 21.0,
     "tau_fit_min_p25_p75": [
      12.0,
      32.0
     ],
-    "dead_time_threshold_min_median": 6.0,
-    "gain_dy_over_dsp_median": 1.02235,
-    "overshoot_pct_median": 8.06355,
-    "settling_time_min_median": 79.0,
-    "steady_state_error_degC_median": 1.4095,
+    "dead_time_threshold_min_median": 5.5,
+    "gain_dy_over_dsp_median": 1.02577,
+    "overshoot_pct_median": 7.87316,
+    "settling_time_min_median": 67.5,
+    "steady_state_error_degC_median": 1.14132,
     "steady_state_error_degC_p10_p90": [
-     0.57438,
-     3.86992
+     0.573347,
+     3.82963
     ],
     "up_steps_tau_median": 14.0,
-    "down_steps_tau_median": 59.0
+    "down_steps_tau_median": 70.0
    },
    "rh_test/RATH2": {
-    "n_steps": 16,
-    "theta_fit_min_median": 0.75,
+    "n_steps": 15,
+    "theta_fit_min_median": 0.5,
     "tau_fit_min_median": 22.0,
     "tau_fit_min_p25_p75": [
      16.0,
-     38.5
+     29.0
     ],
     "dead_time_threshold_min_median": 5.0,
-    "gain_dy_over_dsp_median": 0.913177,
-    "overshoot_pct_median": 12.2809,
-    "settling_time_min_median": 80.0,
-    "steady_state_error_degC_median": 3.37645,
+    "gain_dy_over_dsp_median": 0.925935,
+    "overshoot_pct_median": 11.1518,
+    "settling_time_min_median": 73.0,
+    "steady_state_error_degC_median": 3.48802,
     "steady_state_error_degC_p10_p90": [
-     0.99814,
-     4.19504
+     0.997769,
+     4.20711
     ],
     "up_steps_tau_median": 18.0,
-    "down_steps_tau_median": 80.0
+    "down_steps_tau_median": 70.0
    },
    "rh_test/SAT1": {
-    "n_steps": 16,
-    "theta_fit_min_median": 0.5,
-    "tau_fit_min_median": 4.0,
-    "tau_fit_min_p25_p75": [
-     1.375,
-     14.625
-    ],
-    "dead_time_threshold_min_median": 2.0,
-    "gain_dy_over_dsp_median": 0.99564,
-    "overshoot_pct_median": 36.3487,
-    "settling_time_min_median": 228.0,
-    "steady_state_error_degC_median": -1.17806,
-    "steady_state_error_degC_p10_p90": [
-     -1.94552,
-     -0.348988
-    ],
-    "up_steps_tau_median": 2.5,
-    "down_steps_tau_median": 77.0
-   },
-   "rh_test/SATH1": {
-    "n_steps": 16,
-    "theta_fit_min_median": 1.0,
-    "tau_fit_min_median": 8.75,
-    "tau_fit_min_p25_p75": [
-     5.875,
-     15.0
-    ],
-    "dead_time_threshold_min_median": 4.0,
-    "gain_dy_over_dsp_median": 1.01371,
-    "overshoot_pct_median": 24.4699,
-    "settling_time_min_median": 157.5,
-    "steady_state_error_degC_median": 0.547521,
-    "steady_state_error_degC_p10_p90": [
-     0.0514463,
-     1.02459
-    ],
-    "up_steps_tau_median": 6.5,
-    "down_steps_tau_median": 49.0
-   },
-   "rh_test/SATH2": {
-    "n_steps": 16,
-    "theta_fit_min_median": 1.5,
-    "tau_fit_min_median": 6.5,
-    "tau_fit_min_p25_p75": [
-     4.375,
-     12.5
-    ],
-    "dead_time_threshold_min_median": 3.0,
-    "gain_dy_over_dsp_median": 1.01587,
-    "overshoot_pct_median": 22.9406,
-    "settling_time_min_median": 218.0,
-    "steady_state_error_degC_median": 0.428512,
-    "steady_state_error_degC_p10_p90": [
-     0.165496,
-     0.746694
-    ],
-    "up_steps_tau_median": 5.75,
-    "down_steps_tau_median": 61.0
-   },
-   "rh_test/THFB_mean": {
-    "n_steps": 16,
-    "theta_fit_min_median": 0.25,
-    "tau_fit_min_median": 11.0,
-    "tau_fit_min_p25_p75": [
-     7.875,
-     18.5
-    ],
-    "dead_time_threshold_min_median": 3.5,
-    "gain_dy_over_dsp_median": 1.02752,
-    "overshoot_pct_median": 15.2507,
-    "settling_time_min_median": 64.5,
-    "steady_state_error_degC_median": 1.0682,
-    "steady_state_error_degC_p10_p90": [
-     0.773554,
-     1.88965
-    ],
-    "up_steps_tau_median": 9.25,
-    "down_steps_tau_median": 63.0
-   },
-   "rh_test/THFT_mean": {
     "n_steps": 15,
     "theta_fit_min_median": 0.0,
-    "tau_fit_min_median": 22.0,
+    "tau_fit_min_median": 3.0,
     "tau_fit_min_p25_p75": [
-     17.0,
-     52.0
+     1.25,
+     6.5
+    ],
+    "dead_time_threshold_min_median": 2.0,
+    "gain_dy_over_dsp_median": 0.996906,
+    "overshoot_pct_median": 36.5183,
+    "settling_time_min_median": 221.0,
+    "steady_state_error_degC_median": -1.08302,
+    "steady_state_error_degC_p10_p90": [
+     -1.94667,
+     -0.343421
+    ],
+    "up_steps_tau_median": 2.5,
+    "down_steps_tau_median": 54.0
+   },
+   "rh_test/SATH1": {
+    "n_steps": 15,
+    "theta_fit_min_median": 0.5,
+    "tau_fit_min_median": 8.5,
+    "tau_fit_min_p25_p75": [
+     5.75,
+     12.0
     ],
     "dead_time_threshold_min_median": 4.0,
-    "gain_dy_over_dsp_median": 0.987811,
-    "overshoot_pct_median": 7.28091,
-    "settling_time_min_median": 64.0,
-    "steady_state_error_degC_median": 2.83189,
+    "gain_dy_over_dsp_median": 1.01603,
+    "overshoot_pct_median": 24.3281,
+    "settling_time_min_median": 135.0,
+    "steady_state_error_degC_median": 0.422727,
     "steady_state_error_degC_p10_p90": [
-     2.7559,
-     3.46049
+     0.0479339,
+     1.02868
+    ],
+    "up_steps_tau_median": 6.5,
+    "down_steps_tau_median": 40.0
+   },
+   "rh_test/SATH2": {
+    "n_steps": 15,
+    "theta_fit_min_median": 1.5,
+    "tau_fit_min_median": 6.0,
+    "tau_fit_min_p25_p75": [
+     4.25,
+     12.0
+    ],
+    "dead_time_threshold_min_median": 3.0,
+    "gain_dy_over_dsp_median": 1.0193,
+    "overshoot_pct_median": 22.9101,
+    "settling_time_min_median": 206.0,
+    "steady_state_error_degC_median": 0.413636,
+    "steady_state_error_degC_p10_p90": [
+     0.165289,
+     0.73
+    ],
+    "up_steps_tau_median": 5.75,
+    "down_steps_tau_median": 52.0
+   },
+   "rh_test/THFB_mean": {
+    "n_steps": 15,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 10.0,
+    "tau_fit_min_p25_p75": [
+     7.75,
+     17.0
+    ],
+    "dead_time_threshold_min_median": 3.0,
+    "gain_dy_over_dsp_median": 1.02954,
+    "overshoot_pct_median": 15.0525,
+    "settling_time_min_median": 58.0,
+    "steady_state_error_degC_median": 0.971247,
+    "steady_state_error_degC_p10_p90": [
+     0.772989,
+     1.85959
+    ],
+    "up_steps_tau_median": 9.25,
+    "down_steps_tau_median": 56.0
+   },
+   "rh_test/THFT_mean": {
+    "n_steps": 14,
+    "theta_fit_min_median": 0.0,
+    "tau_fit_min_median": 20.0,
+    "tau_fit_min_p25_p75": [
+     16.5,
+     33.0
+    ],
+    "dead_time_threshold_min_median": 4.0,
+    "gain_dy_over_dsp_median": 0.991975,
+    "overshoot_pct_median": 6.79992,
+    "settling_time_min_median": 63.0,
+    "steady_state_error_degC_median": 2.82118,
+    "steady_state_error_degC_p10_p90": [
+     2.7537,
+     3.52272
     ],
     "up_steps_tau_median": 18.0,
     "down_steps_tau_median": 90.0
    },
    "rh_test/THF_mean": {
-    "n_steps": 16,
-    "theta_fit_min_median": 0.5,
+    "n_steps": 15,
+    "theta_fit_min_median": 0.0,
     "tau_fit_min_median": 14.0,
     "tau_fit_min_p25_p75": [
      12.0,
-     31.5
+     24.0
     ],
     "dead_time_threshold_min_median": 4.0,
-    "gain_dy_over_dsp_median": 0.99675,
-    "overshoot_pct_median": 8.56485,
-    "settling_time_min_median": 60.0,
-    "steady_state_error_degC_median": 2.24293,
+    "gain_dy_over_dsp_median": 1.0085,
+    "overshoot_pct_median": 8.22769,
+    "settling_time_min_median": 52.0,
+    "steady_state_error_degC_median": 2.10355,
     "steady_state_error_degC_p10_p90": [
-     1.85899,
-     2.53408
+     1.85512,
+     2.50294
     ],
     "up_steps_tau_median": 14.0,
-    "down_steps_tau_median": 70.0
+    "down_steps_tau_median": 60.0
    }
   },
   "unit": "min / degC / %",
@@ -1175,7 +1175,7 @@
    "R05xx/R06xx-PA THFT/THFM/THFB"
   ],
   "period": "steps 2022-09-05..2023-01-16",
-  "n": 280,
+  "n": 264,
   "method": "Per step: 1-min medians; FOPDT y0 + K(1-exp(-(t-theta)/tau)) fitted by grid search (theta 0-60 min, tau 0.5-480 min) on -60..+720 min; dead_time_threshold = first minute the 5-min median deviates from the pre-step mean by > max(3 pre-std, 0.2 degC) in the step direction; final = mean of the last 2 h before the next step (window capped at 48 h); overshoot relative to |final - initial|; settling = last exit (within 0-12 h) from the 10-12 h mean +/- max(0.25 degC, 10 % of |dy|); steady-state error = final - new setpoint. Steps with |dy| <= 0.3 degC excluded from the medians.",
   "notes": "Setpoint = test-plan \"Cold Temperature Setpoint\" (supply air). RH-test steps are summarised separately (dehumidifier running). THF_mean = mean of 36 front sensors of 12 racks."
  },

@@ -1552,5 +1552,160 @@
   "n": null,
   "method": "Cross-correlation over lags -120..+120 min of 1-min means; \"highpass\" removes a centred 3 h rolling mean from both series first. Regression: OLS on hourly means.",
   "notes": "Logics totals are sampled about once per 61-63 s. Zero values in Jan 2022 (meter dropouts) removed."
+ },
+ {
+  "name": "cineca_setpoint_change_response_20220127",
+  "value": {
+   "cdz1": {
+    "sp_before_degC": 25.0,
+    "sp_after_degC": 24.0,
+    "rat_before_degC": 24.7057,
+    "rat_10_12h_degC": 24.2985,
+    "rat_change_degC": -0.40721,
+    "fopdt": {
+     "y0": 24.6834,
+     "K": -0.392198,
+     "theta_min": 0.0,
+     "tau_min": 2.5,
+     "rmse": 0.0873062,
+     "n": 781
+    },
+    "compressor_mean_pct_before_after": [
+     0.0,
+     0.0
+    ],
+    "fc_valve_mean_pct_before_after": [
+     0.0,
+     10.2956
+    ]
+   },
+   "cdz2": {
+    "sp_before_degC": 25.0,
+    "sp_after_degC": 24.0,
+    "rat_before_degC": 25.8904,
+    "rat_10_12h_degC": 25.1285,
+    "rat_change_degC": -0.761848,
+    "fopdt": {
+     "y0": 25.8094,
+     "K": -0.586424,
+     "theta_min": 0.0,
+     "tau_min": 80.0,
+     "rmse": 0.147127,
+     "n": 781
+    },
+    "compressor_mean_pct_before_after": [
+     10.0,
+     11.2733
+    ],
+    "fc_valve_mean_pct_before_after": [
+     19.1603,
+     24.6773
+    ]
+   },
+   "cdz3": {
+    "sp_before_degC": 25.0,
+    "sp_after_degC": 24.0,
+    "rat_before_degC": 25.0736,
+    "rat_10_12h_degC": 24.5047,
+    "rat_change_degC": -0.568872,
+    "fopdt": {
+     "y0": 25.0829,
+     "K": -0.663822,
+     "theta_min": 2.5,
+     "tau_min": 1.0,
+     "rmse": 0.135495,
+     "n": 781
+    },
+    "compressor_mean_pct_before_after": [
+     0.0,
+     0.0
+    ],
+    "fc_valve_mean_pct_before_after": [
+     4.34167,
+     15.4424
+    ]
+   },
+   "cdz4": {
+    "sp_before_degC": 25.0,
+    "sp_after_degC": 24.0,
+    "rat_before_degC": 25.7828,
+    "rat_10_12h_degC": 25.2485,
+    "rat_change_degC": -0.534348,
+    "fopdt": {
+     "y0": 25.7805,
+     "K": -0.538304,
+     "theta_min": 2.5,
+     "tau_min": 2.0,
+     "rmse": 0.0616413,
+     "n": 781
+    },
+    "compressor_mean_pct_before_after": [
+     0.0,
+     0.0
+    ],
+    "fc_valve_mean_pct_before_after": [
+     39.0269,
+     61.6427
+    ]
+   },
+   "cdz5": {
+    "sp_before_degC": 24.0,
+    "sp_after_degC": 27.0,
+    "rat_before_degC": 24.6199,
+    "rat_10_12h_degC": 24.8804,
+    "rat_change_degC": 0.260579,
+    "fopdt": {
+     "y0": 24.5984,
+     "K": 0.22865,
+     "theta_min": 12.5,
+     "tau_min": 6.5,
+     "rmse": 0.116532,
+     "n": 781
+    },
+    "compressor_mean_pct_before_after": [
+     25.0,
+     0.0
+    ],
+    "fc_valve_mean_pct_before_after": [
+     0.0,
+     0.0
+    ]
+   },
+   "cdz6": {
+    "sp_before_degC": 24.0,
+    "sp_after_degC": 27.0,
+    "rat_before_degC": 24.3336,
+    "rat_10_12h_degC": 24.8846,
+    "rat_change_degC": 0.551017,
+    "fopdt": {
+     "y0": 24.3042,
+     "K": 0.494588,
+     "theta_min": 8.0,
+     "tau_min": 26.0,
+     "rmse": 0.0850383,
+     "n": 781
+    },
+    "compressor_mean_pct_before_after": [
+     25.0,
+     0.0
+    ],
+    "fc_valve_mean_pct_before_after": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "unit": "degC / min / %",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Return_Air_Temperature",
+   "Actual_Return_Air_Temperature_Set_Point",
+   "Compressor_Utilization",
+   "Free_Cooling_Valve_Open_Position"
+  ],
+  "period": "2022-01-27 13:47..2022-01-28 03:47 UTC",
+  "n": 6,
+  "method": "FOPDT fit (grid search) of 1-min Return_Air_Temperature on -60..+720 min around the change; before = 2 h before, after = 10-12 h after.",
+  "notes": "One operator event only; the room is shared, so each unit sees the others' changes too."
  }
 ]

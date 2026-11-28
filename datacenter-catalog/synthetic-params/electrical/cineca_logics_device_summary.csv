@@ -1,0 +1,374 @@
+month,panel,device,power_metric,class_from_name,n,dt_p50_s,P_kW_mean,P_kW_p5,P_kW_p50,P_kW_p95,P_kW_max,frac_zero,cv,PF_n,PF_valid_frac,PF_sentinel_frac,PF_eq_2_frac,PF_p5,PF_p50,PF_p95,I_avg_A_mean,imbalance_pct_p50,imbalance_pct_p95,phase_share_L1_L2_L3
+21-06,qe-cdz-2,qf_9_2,Potenza_attiva,qe-cdz breaker (see evidence),41237,63,27.0402,16.486,30.158,34.157,37.41,0,0.250386,41280,1,0,0,1,1,1,45.9373,6.54272,15.4696,0.342;0.346;0.312
+21-06,qe-cdz-2,qf_9_3,Potenza_attiva,qe-cdz breaker (see evidence),41113,63,18.482,6.678,20.468,21.831,35.865,0,0.284021,41276,0.999734,0,0,1,1,1,32.1853,7.1267,12.102,0.343;0.330;0.326
+21-06,qe-cdz-2,qf_9_4,Potenza_attiva,qe-cdz breaker (see evidence),40826,63,27.5648,11.3482,30.794,34.213,36.958,0,0.303697,41263,0.998207,0,0,1,1,1,48.8808,5.47323,16.4229,0.351;0.334;0.315
+21-06,qe-cdz-2,qf_9_5,Potenza_attiva,qe-cdz breaker (see evidence),41226,63,31.3113,19.724,33.8085,36.1918,38.995,0,0.187318,41278,0.999976,0,0,1,1,1,54.7709,4.30947,10.1377,0.341;0.339;0.321
+21-06,qe-cdz-2,qf_9_6,Potenza_attiva,qe-cdz breaker (see evidence),41173,63,24.3902,6.98,20.799,41.728,48.44,0,0.443061,41282,0.998983,0,0,1,1,1,43.0115,4.48154,5.22405,0.323;0.331;0.347
+21-06,qe-cdz-2,qf_9_7,Potenza_attiva,qe-cdz breaker (see evidence),40992,63,13.4575,6.753,16.713,20.882,32.137,0,0.481651,41274,0.999346,0,0,1,1,1,23.2723,8.29159,27.7751,0.333;0.345;0.322
+21-06,smartlink_180,qf_9_8,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-cdz-1,i3,Potenza_attiva,qe-cdz breaker (see evidence),41215,63,28.1615,17.3657,30.917,35.253,38.072,0,0.236989,41281,1,0,0,1,1,1,48.4849,5.96434,13.607,0.344;0.342;0.315
+21-06,qe-cdz-1,i4,Potenza_attiva,qe-cdz breaker (see evidence),41184,63,36.2676,21.3812,36.842,41.2527,44.807,0,0.13447,41278,0.99874,0,0,1,1,1,64.5574,2.78527,3.515,0.326;0.342;0.332
+21-06,qe-cdz-1,i5,Potenza_attiva,qe-cdz breaker (see evidence),41212,63,30.7874,29.108,30.679,33.296,36.122,0,0.0608348,41279,0.999976,0,0,1,1,1,54.0879,4.98328,5.76587,0.339;0.344;0.317
+21-06,qe-cdz-1,i6,Potenza_attiva,qe-cdz breaker (see evidence),41134,63,21.9086,11.7166,19.921,36.6813,42.469,0,0.403914,41280,0.997941,0,0,1,1,1,39.0903,6.14081,6.8877,0.314;0.352;0.334
+21-06,qe-cdz-1,i7,Potenza_attiva,qe-cdz breaker (see evidence),41183,63,28.1692,16.678,31.034,33.2239,36.303,0,0.251759,41280,1,0,0,1,1,1,49.895,4.35053,10.6616,0.340;0.340;0.320
+21-06,smartlink_180,qf_10_1,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_10_2,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_10_3,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_10_3,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_10_4,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_10_4,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_10_5,Potenza_attiva,small_single_phase_breaker,31,86400,1.634,1.634,1.634,1.634,1.634,0,0,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_10_5,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_10_6a,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_10_6,Potenza_attiva,small_single_phase_breaker,31,86400,0.561,0.561,0.561,0.561,0.561,0,0,31,1,0,0,0.35,0.35,0.35,,,,
+21-06,smartlink_181,qf_10_6,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_10_7,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_10_8,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_11_2,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_11_3,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_11_4,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_11_5,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_11_6,Potenza_attiva,small_single_phase_breaker,31,86400,2.36,2.36,2.36,2.36,2.36,0,0,31,1,0,0,0.66,0.66,0.66,,,,
+21-06,smartlink_181,qf_11_6,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_11_7,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_11_8,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-cdz-2,qf_12_2,Potenza_attiva,qe-cdz breaker (see evidence),40842,63,4.58072,1.953,5.973,7.282,8.477,0,0.531375,41277,0.999273,0,0,1,1,1,7.51015,2.53351,4.95206,0.335;0.332;0.333
+21-06,qe-cdz-2,qf_12_3,Potenza_attiva,qe-cdz breaker (see evidence),40,86399,2.33525,0,0,21.3135,21.5,0.85,2.79381,40,0.15,0,0,1,1,1,,,,
+21-06,smartlink_181,qf_12_4,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_12_5,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_12_6a,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_181,qf_12_6b,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_7_6,Potenza_attiva,small_single_phase_breaker,31,86400,1.101,1.101,1.101,1.101,1.101,0,0,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_7_7,Potenza_attiva,small_single_phase_breaker,31,86400,0.741,0.741,0.741,0.741,0.741,0,0,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_7_8,Potenza_attiva,small_single_phase_breaker,31,86400,0.903,0.903,0.903,0.903,0.903,0,0,31,0,0,0,,,,,,,
+21-06,smartlink_180,qf_8_2,Potenza_attiva,small_single_phase_breaker,31,86400,0.87,0.87,0.87,0.87,0.87,0,0,31,0,0,0,,,,,,,
+21-06,qe-cdz-2,qf_8_3,Potenza_attiva,qe-cdz breaker (see evidence),41226,63,34.5571,32.18,33.99,38.666,43.724,0,0.069667,41283,0.998934,0,0,1,1,1,62.9147,1.15913,1.82612,0.337;0.331;0.332
+21-06,smartlink_180,qf_8_3,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-cdz-2,qf_8_4,Potenza_attiva,qe-cdz breaker (see evidence),41193,63,24.5608,13.5896,21.958,41.6194,47.219,0,0.3479,41282,0.998958,0,0,1,1,1,42.6625,4.57884,5.83135,0.322;0.330;0.348
+21-06,smartlink_180,qf_8_4,Potenza_attiva,small_single_phase_breaker,31,86400,0.272,0.272,0.272,0.272,0.272,0,0,31,0,0,0,,,,,,,
+21-06,qe-cdz-2,qf_8_5,Potenza_attiva,qe-cdz breaker (see evidence),41189,63,35.3327,8.972,38.576,45.7468,50.941,0,0.269988,41277,0.998764,0,0,1,1,1,61.3811,4.44501,5.349,0.322;0.330;0.347
+21-06,smartlink_180,qf_8_5,Potenza_attiva,small_single_phase_breaker,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-cdz-2,qf_8_6,Potenza_attiva,qe-cdz breaker (see evidence),41237,63,34.2002,32.7128,34.434,36.772,38.851,0,0.0817281,41281,1,0,0,1,1,1,59.6511,4.31049,5.08037,0.335;0.345;0.320
+21-06,qe-cdz-2,qf_8_7,Potenza_attiva,qe-cdz breaker (see evidence),41140,63,15.6415,12.154,13.207,26.5171,36.43,0,0.292355,41278,0.998692,0,0,1,1,1,27.062,1.73067,4.42796,0.328;0.333;0.339
+21-06,qe-cdz-2,qf_8_8,Potenza_attiva,qe-cdz breaker (see evidence),41134,63,11.2456,7.006,12.825,14.769,35.153,0,0.282415,41273,0.99891,0,0,1,1,1,18.6688,1.85861,4.1854,0.328;0.336;0.336
+21-06,qe-cdz-1,i10,Potenza_attiva,qe-cdz breaker (see evidence),41073,63,9.78525,4.151,10.121,13.8104,24.718,0,0.245691,41282,0.998401,0,0,1,1,1,17.2489,2.73674,5.98268,0.327;0.343;0.330
+21-06,qe-cdz-1,i11,Potenza_attiva,qe-cdz breaker (see evidence),39880,63,3.95862,2.867,2.909,9.70105,11.615,0,0.588456,41278,0.999419,0,0,1,1,1,7.21382,10.0347,10.2464,0.322;0.318;0.360
+21-06,qe-cdz-1,i12,Potenza_attiva,qe-cdz breaker (see evidence),40344,63,7.87521,6.635,6.722,20.2217,36.245,0,0.523181,41269,0.999661,0,0,1,1,1,13.583,1.11671,5.52434,0.331;0.336;0.333
+21-06,qe-cdz-1,i13,Potenza_attiva,qe-cdz breaker (see evidence),41104,63,12.8308,5.333,11.798,18.513,27.69,0,0.270077,41278,0.998958,0,0,1,1,1,22.3337,3.893,6.45703,0.323;0.346;0.331
+21-06,qe-cdz-1,i14,Potenza_attiva,qe-cdz breaker (see evidence),41045,63,15.3489,6.575,19.275,20.408,33.477,0,0.398732,41275,0.999637,0,0,1,1,1,26.7451,8.01052,12.6964,0.333;0.343;0.324
+21-06,qe-cdz-1,i15,Potenza_attiva,qe-cdz breaker (see evidence),41260,63,22.5347,17.8789,21.0835,33.252,37.355,0,0.178035,41279,1,0,0,1,1,1,39.4157,8.37383,11.4991,0.348;0.346;0.306
+21-06,qe-cdz-1,i16,Potenza_attiva,qe-cdz breaker (see evidence),41161,63,13.7396,6.287,16.624,17.718,28.246,0,0.345965,41277,0.999273,0,0,1,1,1,24.0479,10.8857,18.2349,0.307;0.347;0.347
+21-06,qe-cdz-1,i1,Potenza_attiva,qe-cdz breaker (see evidence),41097,63,12.8215,11.954,12.779,13.83,26.155,0,0.0993068,41278,0.997844,0,0,1,1,1,21.7767,5.82485,6.91224,0.316;0.352;0.332
+21-06,qe-cdz-1,i2,Potenza_attiva,qe-cdz breaker (see evidence),41239,63,31.624,19.9659,34.381,38.399,42.688,0,0.211102,41281,0.999952,0,0,1,1,1,55.466,5.12107,11.6493,0.347;0.335;0.318
+21-06,b-c,scorta-cabina-b-1,Potenza,spare_or_emergency,39811,63,408.944,317.44,416,470.4,532.48,0,0.116923,3527,1,0,0,0.95,0.96,0.97,,,,
+21-06,b-c,scorta-cabina-b-2,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,b-c,scorta-cabina-c-1,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,b-c,scorta-cabina-c-2,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,b-c,scorta-cabina-c-3,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,b-c,scorta-cabina-c-4,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+21-06,b-c,scorta-cabina-c-5,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+21-06,locali-interrato,scorta-power-center-2-10,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,locali-interrato,scorta-power-center-2-11,Potenza,spare_or_emergency,27141,65,65.039,24.96,58.92,106.32,137.64,0,0.360839,10803,0.471999,0.528001,0,0.89,0.92,0.96,,,,
+21-06,locali-interrato,scorta-power-center-2,Potenza,spare_or_emergency,13781,126,16.2612,9.6,12.24,26.16,68.16,0,0.430695,11772,1,0,0,0.83,0.85,0.88,,,,
+21-06,qe-cdz-f,scorta,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-cdz-f,selezionatore-generale-qpca1,Potenza,incomer_transformer_ups_busbar,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-cdz-f,selezionatore-generale-qpca2,Potenza,incomer_transformer_ups_busbar,41288,63,0.0476103,0.02,0.047,0.089,0.211,0,0.540692,41002,1,0,0,0.815,0.8812,0.9495,79.3114,9.09091,16.3265,0.343;0.353;0.304
+21-06,smartpiu-m-n-corpo-a-b-d-d1,tecnolog-corpo-a-b,Potenza,other,7505,61,11.8055,4.4,4.88,22.4,33.84,0.0222518,0.714362,5008,0.902157,0.0742812,0.0225639,0.03,0.65,0.67,,,,
+21-06,smartpiu-power,tecolog-corpo-f,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,tr1-cab-a,Potenza,incomer_transformer_ups_busbar,39750,63,295.938,260.8,294.72,339.84,406.08,0,0.0866507,5260,0.594487,0.405513,0,0.99,0.99,1,,,,
+21-06,b-c,tr1-cabina-c,Potenza,incomer_transformer_ups_busbar,40832,63,721.136,624.5,712,847.5,954,0,0.0999753,8965,0.995427,0.00457334,0,0.86,0.88,0.89,,,,
+21-06,smartpiu-power,tr2-cab-a,Potenza,incomer_transformer_ups_busbar,39663,63,286.182,252.16,284.8,328.64,390.72,0,0.0859653,407,0.985258,0.014742,0,0.98,0.99,0.99,,,,
+21-06,b-c,tr2-cabina-c,Potenza,incomer_transformer_ups_busbar,39962,63,1136.52,979.5,1148.5,1251.97,1376,0,0.0770513,884,0.941176,0.0588235,0,0.99,0.99,1,,,,
+21-06,b-c,tr3-cabina-b,Potenza,incomer_transformer_ups_busbar,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,b-c,tr3-cabina-c,Potenza,incomer_transformer_ups_busbar,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,ups-2k-a-cab-c,Potenza,incomer_transformer_ups_busbar,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,ups-2k-a-ge2,Potenza,incomer_transformer_ups_busbar,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,ups-2k-b-cab-b,Potenza,incomer_transformer_ups_busbar,38411,63,572.161,520.5,577,603.5,714.5,2.60342e-05,0.0468264,1245,0.00803213,0.991165,0.000803213,0.99,0.99,0.99,,,,
+21-06,smartpiu-power,ups-2k-b-ge1,Potenza,incomer_transformer_ups_busbar,87,62,349.546,0,537,588.95,599,0.367816,0.76861,35,0.0285714,0.0571429,0.914286,1,1,1,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q19a,Potenza,room_distribution_panel,34432,63,39.9576,39.28,39.92,40.72,42.64,0,0.01104,981,0,1,0,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q19b,Potenza,room_distribution_panel,35452,63,38.3733,37.68,38.32,39.12,41.52,0,0.0117214,1319,0,1,0,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q3a,Potenza,room_distribution_panel,31,86400,2.32,2.32,2.32,2.32,2.32,0,0,31,0,1,0,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q7,Potenza,room_distribution_panel,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,scorta-cab-a-1,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,scorta-cab-a-2,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,scorta-cab-a-3,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,scorta-cab-a-4,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,qe-pc-a1,blindosbarra-a1-1,Potenza,incomer_transformer_ups_busbar,41287,63,149.077,132,147,175,207,0,0.0880907,38794,1,0,0,0.9822,0.9849,0.9897,219.296,9.6823,15.2597,0.302;0.345;0.352
+21-06,qe-pc-a1,blindosbarra-a1-2,Potenza,incomer_transformer_ups_busbar,41286,63,129.072,117,128,147,173,0,0.0777266,39411,1,0,0,0.9814,0.9844,0.9885,189.978,7.55525,13.1148,0.313;0.333;0.354
+21-06,qe-pc-a1,blindosbarra-a1-3,Potenza,incomer_transformer_ups_busbar,41288,63,144.703,128,143,167,197,0,0.0870099,38452,1,0,0,0.984,0.987,0.9907,212.44,7.95455,13.4335,0.307;0.341;0.351
+21-06,qe-pc-a2,blindosbarra-a2-1,Potenza,incomer_transformer_ups_busbar,41286,63,149.52,134,148,171,209,0,0.0817032,38673,1,0,0,0.9824,0.9851,0.9887,218.809,10.6481,15.2092,0.298;0.348;0.354
+21-06,qe-pc-a2,blindosbarra-a2-2,Potenza,incomer_transformer_ups_busbar,41286,63,128.443,117,128,144,174,0,0.0716166,39099,1,0,0,0.9815,0.9845,0.9878,188.171,9.23913,14.2857,0.304;0.343;0.354
+21-06,qe-pc-a2,blindosbarra-a2-3,Potenza,incomer_transformer_ups_busbar,41286,63,140.142,124,139,163,205,0,0.0878497,38652,1,0,0,0.9827,0.9857,0.9896,205.074,9.36995,15.8163,0.303;0.346;0.352
+21-06,locali-interrato,cdz-1-hiross,Potenza,cooling_feeder (name contains cdz/CRAC brand),27829,64,291.198,254.08,290.56,330.24,368,3.59337e-05,0.080723,8172,0.999878,0,0.000122369,0.84,0.85,0.87,,,,
+21-06,locali-interrato,cdz-2-uniflair,Potenza,cooling_feeder (name contains cdz/CRAC brand),28005,64,325.002,269.76,320.32,393.6,441.92,3.57079e-05,0.117289,8503,0.999882,0,0.000117606,0.85,0.86,0.88,,,,
+21-06,b-c,cdz-corpo-d-1,Potenza,cooling_feeder (name contains cdz/CRAC brand),32306,63,18.0802,7.05,26.35,29.65,45.2,6.1908e-05,0.575636,11416,0.999825,0,0.000175193,0.67,0.72,0.8,,,,
+21-06,locali-interrato,cdz-interrato-cdz-sala-m-n,Potenza,cooling_feeder (name contains cdz/CRAC brand),18743,123,15.223,8.88,16.56,17.28,30.96,0,0.187398,8478,1,0,0,0.83,0.84,0.87,,,,
+21-06,qe-cdz-f,cdz1,Potenza,crac_unit (Vertiv cdz1-6 names),41287,63,17.0426,2,21,32,39,0,0.811057,41013,1,0,0,0.799,0.8293,0.9867,30.1021,9.30233,18.1818,0.348;0.355;0.297
+21-06,qe-cdz-f,cdz2,Potenza,crac_unit (Vertiv cdz1-6 names),41287,63,5.90658,2,2,22,39,0,1.21063,41154,1,0,0,0.6307,0.9267,0.9892,10.8685,18.1818,20,0.335;0.365;0.300
+21-06,qe-cdz-f,cdz3,Potenza,crac_unit (Vertiv cdz1-6 names),41287,63,2.73335,2,2,7,39,0,1.25543,41057,1,0,0,0.8645,0.98,0.9882,4.88404,18.1818,18.1818,0.359;0.360;0.281
+21-06,qe-cdz-f,cdz4,Potenza,crac_unit (Vertiv cdz1-6 names),41287,63,2.47594,2,2,4,38,0,1.06741,40895,1,0,0,0.8841,0.9843,0.9897,4.3895,18.1818,18.1818,0.359;0.361;0.280
+21-06,qe-cdz-f,cdz5,Potenza,crac_unit (Vertiv cdz1-6 names),41288,63,13.6781,8,14,21,39,0,0.339111,40981,1,0,0,0.7857,0.8237,0.8779,24.0416,14.2857,31.25,0.350;0.353;0.297
+21-06,locali-interrato,generale-settore-6,Potenza,incomer_transformer_ups_busbar,26147,69,66.5549,26.4,60.48,108,140.16,0,0.35469,10099,0.448757,0.551243,0,0.9,0.92,0.96,,,,
+21-06,qe-q-aux,misura-assorbimento-quadro-aux,Potenza,other,41287,63,0.00149098,0,0.002,0.002,0.007,0.255649,0.589575,41281,0.999976,0,2.42242e-05,1,1,1,,,,
+21-06,qe-qp-1,misura-assorbimento-quadro,Potenza,pumps,41287,63,0.0113708,0,0.011,0.024,0.029,0.331557,0.850824,41285,1,0,0,1,1,1,,,,
+21-06,qe-qp-2,misura-assorbimento-quadro,Potenza,pumps,41288,63,0.0114089,0,0.016,0.024,0.027,0.328086,0.844127,41286,1,0,0,1,1,1,,,,
+21-06,qe-pc-a2,misure-quadro-mt,Potenza,incomer_transformer_ups_busbar,41286,63,-1.0754,-1.246,-1.066,-0.951,-0.7,0,,23120,1,0,0,0.9941,0.9963,1,40.389,3.63636,5.55556,0.327;0.327;0.345
+21-06,locali-interrato,q-1-a-sala-i,Potenza,room_distribution_panel,56,60467,0,0,0,0,0,1,,56,0,0,0,,,,,,,
+21-06,locali-interrato,q-1-b-sala-i,Potenza,room_distribution_panel,56,60468,0,0,0,0,0,1,,56,0,0,0,,,,,,,
+21-06,locali-interrato,q-2-a-sala-i,Potenza,room_distribution_panel,30,86400,0,0,0,0,0,1,,30,0,0,1,,,,,,,
+21-06,locali-interrato,q-2-sala-interrato-corridoio,Potenza,room_distribution_panel,12826,126,0.786568,0.52,0.68,1.16,2.28,0,0.29457,17366,0.00800415,0.991996,0,0.649,0.77,0.85,,,,
+21-06,locali-interrato,q-3-a-sala-i,Potenza,room_distribution_panel,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,locali-interrato,q-3-b-sala-i,Potenza,room_distribution_panel,56,60467,0,0,0,0,0,1,,56,0,0,0,,,,,,,
+21-06,locali-interrato,q-3-sala-interrato-corridoio,Potenza,room_distribution_panel,12627,125,0.593329,0.32,0.56,0.78,0.9,0,0.229233,17582,0.159652,0.840348,0,0.67,0.68,0.75,,,,
+21-06,locali-interrato,q-4-sala-interrato-corridoio,Potenza,room_distribution_panel,14293,126,3.22344,2.864,3.2,3.248,6.672,0,0.11192,4912,0.0533388,0.946661,0,0.97,0.97,0.97,,,,
+21-06,locali-interrato,q-5-sala-interrato-corridoio,Potenza,room_distribution_panel,6250,127,0.56361,0.24,0.28,1.36,19.32,0,0.938923,11892,0,1,0,,,,,,,
+21-06,locali-interrato,q-6-sala-interrato-corridoio,Potenza,room_distribution_panel,12957,127,17.8707,11.552,18.772,19.133,35.378,0,0.143254,9792,1,0,0,0.83,0.84,0.86,,,,
+21-06,locali-interrato,q-7-sala-interrato-corridoio,Potenza,room_distribution_panel,5856,126,0.20543,0,0.24,0.42,0.66,0.384563,0.834102,7718,0.712749,0,0.287251,0.37,0.46,0.63,,,,
+21-06,locali-interrato,q-generale-distribuzione-eni-a-da-cabina-c,Potenza,incomer_transformer_ups_busbar,27086,65,368.074,256.8,377.6,430.8,477.6,0,0.139747,1123,0.9626,0.0373998,0,0.97,0.98,1,,,,
+21-06,locali-interrato,q-generale-distribuzione-eni-a-da-ups-2k-a,Potenza,incomer_transformer_ups_busbar,31,86400,296,296,296,296,296,0,0,31,0,1,0,,,,,,,
+21-06,locali-interrato,q-generale-distribuzione-eni-b-da-cabina-c,Potenza,incomer_transformer_ups_busbar,27046,65,406.058,316.4,413.2,466.4,524,0,0.115985,2118,1,0,0,0.95,0.97,0.98,,,,
+21-06,locali-interrato,q-generale-distribuzione-eni-b-da-ups-2k-b,Potenza,incomer_transformer_ups_busbar,26720,66,361.639,307.2,367.6,396,449.6,0,0.076917,322,0,1,0,,,,,,,
+21-06,locali-interrato,q-generale-distribuzione-ups-2k-a,Potenza,incomer_transformer_ups_busbar,26395,67,560.963,508,566.5,595,682.5,0,0.0496252,3455,0,1,0,,,,,,,
+21-06,locali-interrato,q-generale-distribuzione-ups-2k-b,Potenza,incomer_transformer_ups_busbar,26364,67,563.287,512.5,568,594.5,680,0,0.0466014,1585,0,1,0,,,,,,,
+21-06,eni-a,q-luci,Potenza,room_distribution_panel,5730,126,1.05472,0.78,1.08,1.092,4.044,0,0.118416,2940,0.201701,0.798299,0,0.97,0.97,0.97,,,,
+21-06,eni-a,q14a,Potenza,room_distribution_panel,37990,63,84.1373,72.84,83.64,97.8,113.76,0,0.0965217,2977,0,1,0,,,,,,,
+21-06,eni-a,q14b,Potenza,room_distribution_panel,37440,63,97.0806,85.08,96,111.48,133.92,0,0.0833509,468,0,1,0,,,,,,,
+21-06,eni-a,q15a,Potenza,room_distribution_panel,40555,63,256.859,209.364,263.16,286.44,341.28,0,0.099252,5352,0.490471,0.509529,0,0.99,0.99,0.99,,,,
+21-06,eni-a,q15b,Potenza,room_distribution_panel,31,86400,264.96,264.96,264.96,264.96,264.96,0,0,31,0,1,0,,,,,,,
+21-06,eni-a,q16a,Potenza,room_distribution_panel,37197,63,58.6481,55.92,58.08,62.52,95.28,0,0.0402806,1200,0,1,0,,,,,,,
+21-06,eni-a,q16b,Potenza,room_distribution_panel,37742,63,56.9272,54.6,56.4,60.84,94.44,0,0.0398613,196,0,1,0,,,,,,,
+21-06,eni-a,q17a1,Potenza,room_distribution_panel,29719,63,12.0728,11.75,12.05,12.4,13.4,0,0.0165647,33,0,1,0,,,,,,,
+21-06,eni-a,q17a,Potenza,room_distribution_panel,30152,63,67.9637,60,69.12,71.28,73.32,0,0.0489232,33,0,1,0,,,,,,,
+21-06,eni-a,q17b1,Potenza,room_distribution_panel,26478,63,13.3312,13.05,13.3,13.75,14.55,0,0.0167823,1602,0,1,0,,,,,,,
+21-06,eni-a,q17b,Potenza,room_distribution_panel,30867,63,66.3717,57.6,67.44,69.72,72.12,0,0.0516585,103,0,1,0,,,,,,,
+21-06,eni-a,q18a,Potenza,room_distribution_panel,20303,63,17.9333,17.6,17.92,18.32,18.72,0,0.0126282,1753,0,1,0,,,,,,,
+21-06,eni-a,q18b,Potenza,room_distribution_panel,26010,63,18.4418,18.08,18.4,18.8,19.36,0,0.0120814,4365,0,1,0,,,,,,,
+21-06,k-a,q1a,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,k-a,q1b,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,k-a,q2a,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,k-a,q2b,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,k-a,q3a,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,k-a,q3b,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,marconi-a3,qe-20a-n,Potenza,room_distribution_panel,41287,63,248.756,196,255,282,351,0,0.1117,41287,1,0,0,1,1,1,,,,
+21-06,marconi-a3,qe-20b-n,Potenza,room_distribution_panel,41287,63,251.595,202,258,281,356,0,0.105588,41287,1,0,0,1,1,1,,,,
+21-06,marconi-a3,qe-cdz-6,Potenza,cooling_feeder (name contains cdz/CRAC brand),41287,63,114.288,27,120,160,177,0,0.316538,41286,0.999927,0,0,1,1,1,,,,
+21-06,marconi-a3,qe-cdz5,Potenza,cooling_feeder (name contains cdz/CRAC brand),41287,63,150.837,77,154,198,220,0,0.225135,41287,1,0,0,1,1,1,,,,
+21-06,b-c,quadro-250-kva,Potenza,other,36427,63,31.0041,22.8,30.36,41.88,67.2,0,0.191686,13654,1,0,0,0.92,0.95,0.97,,,,
+21-06,qe-pc-a2,quadro-aux-cabina-a-qe-aux-cab-a,Potenza,other,41287,63,1.49539,0,2,2,7,0.250951,0.583829,40870,1,0,0,0.661,0.6713,0.7612,3.77059,25,50,0.253;0.328;0.419
+21-06,qe-pc-a1,quadro-elettrico-cdz-linea1,Potenza,cooling_feeder (name contains cdz/CRAC brand),31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-pc-a2,quadro-elettrico-cdz-linea2,Potenza,cooling_feeder (name contains cdz/CRAC brand),41286,63,0.0476109,0.02,0.048,0.089,0.215,0,0.541078,40994,1,0,0,0.8147,0.881,0.9494,79.3185,9.09091,15.8416,0.343;0.352;0.304
+21-06,qe-pc-a1,quadro-elettrico-pompe-1-qe-p1,Potenza,pumps,41286,63,11.4031,0,15,24,27,0.328077,0.844888,41124,0.999392,0,0,0.6094,0.714,0.7656,35.1295,2.38095,5.71429,0.334;0.333;0.332
+21-06,qe-pc-a2,quadro-elettrico-pompe-2-qe-p2,Potenza,pumps,41287,63,11.3777,0,11,24,30,0.331484,0.851587,41137,0.99966,0,0,0.6026,0.7133,0.7825,35.638,2.7027,6.19469,0.333;0.334;0.333
+21-06,b-c,quadro-eni-settore-a-cabina-c,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,b-c,quadro-eni-settore-b-cabina-c,Potenza,other,39850,63,367.407,256.32,376.96,430.4,480.96,0,0.140326,2120,0.971698,0.0283019,0,0.97,0.98,1,,,,
+21-06,locali-interrato,quadro-servizi-interrato-corpo-e,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-pc-a1,rifasamento,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,qe-pc-a2,rifasamento,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q11,Potenza,room_distribution_panel,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q12,Potenza,room_distribution_panel,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q13a,Potenza,room_distribution_panel,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q13b,Potenza,room_distribution_panel,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+21-06,smartpiu-power,alim-ups-1k,Potenza,incomer_transformer_ups_busbar,39933,63,525.749,476.4,519,601.2,706.8,0,0.0772469,1644,0,1,0,,,,,,,
+21-06,b-c,alimentazione-power-center-1-da-cabina-c,Potenza,incomer_transformer_ups_busbar,39122,63,588.905,534,594.5,625,733,2.55611e-05,0.0496707,2875,0.00382609,0.995826,0.000347826,0.99,1,1,,,,
+21-06,b-c,alimentazione-power-center-2-cdz-cabina-c,Potenza,cooling_feeder (name contains cdz/CRAC brand),40780,63,717.961,621.975,709,844,948.5,0,0.0996856,8858,0.995371,0.00462858,0,0.86,0.88,0.9,,,,
+21-06,locali-interrato,arrivo-cabina-c,Potenza,incomer_transformer_ups_busbar,28004,64,714.12,619.5,705,838.5,945.5,0,0.0991,6880,0.995349,0.00465116,0,0.87,0.88,0.9,,,,
+21-06,locali-interrato,arrivo-g-e-3,Potenza,incomer_transformer_ups_busbar,68,123,169.676,0,262.5,353.975,359,0.470588,0.968327,43,0.255814,0,0.744186,0.835,0.85,0.9,,,,
+21-06,qe-cdz-f,cdz6,Potenza,crac_unit (Vertiv cdz1-6 names),41288,63,4.67683,3,3,10,38,0,0.750767,41025,1,0,0,0.8267,0.9123,0.9893,7.28582,0,25,0.326;0.351;0.322
+21-06,f-c,chiller1-1,Potenza,chiller,37492,63,82.891,66.444,81.44,104,187.44,0.000186706,0.183359,8038,0.999129,0,0.000870863,0.81,0.84,0.87,,,,
+21-06,f-c,chiller1-2,Potenza,chiller,36982,63,97.1604,83.52,93.96,127.08,177.24,0.00129793,0.143921,10166,0.995278,0,0.00472162,0.78,0.81,0.87,,,,
+21-06,f-a,chiller2-1,Potenza,chiller,38209,63,121.653,30.64,118.8,186.72,198.56,0,0.316201,11991,1,0,0,0.76,0.81,0.86,,,,
+21-06,locali-interrato,q-2-b-sala-i,Potenza,room_distribution_panel,1,,0,0,0,0,0,1,,1,0,0,1,,,,,,,
+21-06,qe-pc-a1,generale-qpca1,Potenza,incomer_transformer_ups_busbar,41288,63,437.245,396,432,501,587,0,0.0794795,37779,1,0,0,0.9853,0.9876,0.9911,641.327,7.69231,11.0754,0.308;0.341;0.351
+21-06,qe-pc-a2,generale-qpca2,Potenza,incomer_transformer_ups_busbar,41286,63,480.793,416,473,572,727,0,0.106271,32482,1,0,0,0.988,0.9935,0.998,697.475,8.62144,11.7563,0.305;0.347;0.348
+21-06,f-a,chiller2-2,Potenza,chiller,17350,63,53.6931,19.2,19.68,131.84,152.8,0.00282421,0.76533,2873,0.983293,0,0.0167073,0.77,0.85,0.89,,,,
+21-06,smartpiu-power,emer-cdz1-cab-b,Potenza,spare_or_emergency,98,61,185.976,0,272.16,307.072,327.04,0.326531,0.722094,63,0.492063,0,0.507937,0.81,0.82,0.85,,,,
+21-06,smartpiu-power,emer-cdz1-ge2,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,emer-sala-f-cab-c,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-power,emer-sala-f-ge1,Potenza,spare_or_emergency,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+21-06,smartpiu-m-n-corpo-a-b-d-d1,generale-piani-corpo-d,Potenza,incomer_transformer_ups_busbar,35817,63,22.6554,16.26,22.14,30.84,52.5,0,0.20538,13565,0.868485,0.131515,0,0.94,0.97,0.98,,,,
+22-01,qe-cdz-1,i10,Potenza_attiva,qe-cdz breaker (see evidence),42511,61,13.3304,4.139,12.203,27.147,41.702,0,0.496412,42759,0.998597,0,2.33869e-05,1,1,1,23.5959,2.60425,5.58229,0.330;0.342;0.328
+22-01,qe-cdz-1,i11,Potenza_attiva,qe-cdz breaker (see evidence),40550,61,3.41375,2.878,2.918,7.487,9.864,0,0.423381,42709,0.999508,0,0,1,1,1,6.20633,10.2227,10.4245,0.321;0.315;0.363
+22-01,qe-cdz-1,i13,Potenza_attiva,qe-cdz breaker (see evidence),42627,61,11.1403,5.242,11.292,17.537,31.934,0,0.344949,42757,0.998199,0,0,1,1,1,19.4269,3.84664,6.08969,0.326;0.345;0.329
+22-01,qe-cdz-1,i14,Potenza_attiva,qe-cdz breaker (see evidence),41311,61,6.62504,6.546,6.62,6.695,20.739,2.42066e-05,0.0323922,42643,0.999977,0,0,1,1,1,11.0129,2.02036,2.24879,0.331;0.340;0.329
+22-01,qe-cdz-1,i15,Potenza_attiva,qe-cdz breaker (see evidence),42741,61,18.3714,13.68,18.905,20.078,34.273,0,0.18166,42757,1,0,0,1,1,1,31.3005,6.49246,11.4254,0.335;0.349;0.316
+22-01,qe-cdz-1,i16,Potenza_attiva,qe-cdz breaker (see evidence),42524,61,12.7091,6.284,15.148,16.6409,29.797,0,0.342265,42759,0.999509,0,0,1,1,1,22.2757,5.05057,9.09357,0.317;0.340;0.343
+22-01,qe-cdz-1,i1,Potenza_attiva,qe-cdz breaker (see evidence),42233,61,8.67896,6.833,7.051,13.656,41.413,0,0.332358,42754,0.999953,0,0,1,1,1,14.1477,4.59739,6.04671,0.325;0.348;0.327
+22-01,qe-cdz-1,i2,Potenza_attiva,qe-cdz breaker (see evidence),42104,61,14.6088,6.622,18.224,19.998,33.074,0,0.396641,42734,0.999906,0,0,1,1,1,26.505,8.01369,11.1262,0.348;0.326;0.326
+22-01,qe-cdz-1,i3,Potenza_attiva,qe-cdz breaker (see evidence),42688,61,23.6579,13.3784,25.298,27.713,29.307,0,0.18185,42761,1,0,0,1,1,1,42.3031,7.81488,22.2023,0.326;0.363;0.311
+22-01,qe-cdz-1,i4,Potenza_attiva,qe-cdz breaker (see evidence),42362,61,11.9311,6.215,11.824,20.832,34.802,0,0.507177,42765,0.999813,0,0,1,1,1,20.4136,3.42409,4.98125,0.329;0.344;0.327
+22-01,qe-cdz-1,i5,Potenza_attiva,qe-cdz breaker (see evidence),42686,61,25.6935,13.3975,27.347,28.327,29.669,0,0.167812,42759,0.999953,0,0,1,1,1,46.3073,3.57031,9.74629,0.340;0.338;0.322
+22-01,qe-cdz-1,i6,Potenza_attiva,qe-cdz breaker (see evidence),42681,61,37.8494,35.856,38.238,39.531,41.729,0,0.054409,42752,0.999906,0,0,1,1,1,66.9634,5.49203,6.11588,0.316;0.351;0.333
+22-01,qe-cdz-1,i7,Potenza_attiva,qe-cdz breaker (see evidence),42612,61,27.8616,27.965,28.624,29.2484,30.572,0,0.141183,42747,0.999696,0,0.000280721,1,1,1,50.1921,2.25672,3.74071,0.338;0.337;0.326
+22-01,smartlink_180,qf_10_3,Potenza_attiva,small_single_phase_breaker,10273,61,0.246311,0,0.134,0.588,1.077,0.456147,1.03268,9717,0,0,0,,,,,,,
+22-01,smartlink_180,qf_11_6,Potenza_attiva,small_single_phase_breaker,41338,61,2.38465,2.316,2.384,2.453,2.572,4.83816e-05,0.0188478,4943,0.999595,0,0,0.66,0.67,0.68,,,,
+22-01,qe-cdz-2,qf_12_2,Potenza_attiva,qe-cdz breaker (see evidence),42363,61,4.51684,1.925,5.32,7.24,7.496,0,0.497846,42762,0.999228,0,4.67705e-05,1,1,1,7.48747,2.07182,4.46513,0.336;0.330;0.334
+22-01,smartlink_180,qf_7_6,Potenza_attiva,small_single_phase_breaker,36563,61,0.376314,0.039,0.462,0.513,1.102,5.47001e-05,0.455412,11135,0,0,0,,,,,,,
+22-01,smartlink_180,qf_7_7,Potenza_attiva,small_single_phase_breaker,21939,61,0.176091,0.009,0.214,0.398,0.706,0.00665482,0.85917,13797,0,0,0,,,,,,,
+22-01,smartlink_180,qf_7_8,Potenza_attiva,small_single_phase_breaker,39770,61,0.529094,0.054,0.62,1.056,1.578,0.000553181,0.779066,29986,0,0,0,,,,,,,
+22-01,smartlink_180,qf_8_2,Potenza_attiva,small_single_phase_breaker,42378,61,0.631639,0.509,0.618,0.8,1.282,4.71943e-05,0.142947,32903,0,0,0,,,,,,,
+22-01,qe-cdz-2,qf_8_3,Potenza_attiva,qe-cdz breaker (see evidence),42568,61,20.6554,6.436,18.229,32.136,39.248,0,0.331361,42761,1,0,0,1,1,1,37.6166,0.861103,2.4457,0.335;0.333;0.332
+22-01,qe-cdz-2,qf_8_8,Potenza_attiva,qe-cdz breaker (see evidence),42614,61,13.9667,7.022,14.108,22.5394,39.825,0,0.308425,42765,0.999906,0,0,1,1,1,23.3299,1.13651,3.36824,0.332;0.334;0.334
+22-01,qe-cdz-2,qf_9_2,Potenza_attiva,qe-cdz breaker (see evidence),42707,61,23.711,15.666,27.598,28.559,30.292,0,0.244371,42756,0.999977,0,0,1,1,1,41.0308,4.36871,11.1998,0.336;0.344;0.321
+22-01,qe-cdz-2,qf_9_3,Potenza_attiva,qe-cdz breaker (see evidence),41288,61,16.6811,0.139,19.598,20.778,34.238,0,0.386464,42745,0.99986,0,0,1,1,1,30.7835,3.4375,8.85709,0.340;0.330;0.329
+22-01,qe-cdz-2,qf_9_4,Potenza_attiva,qe-cdz breaker (see evidence),42412,61,20.0694,6.316,26.6,28.784,30.181,0,0.435617,42755,0.99993,0,0,1,1,1,34.9247,3.54234,10.506,0.341;0.336;0.323
+22-01,qe-cdz-2,qf_9_5,Potenza_attiva,qe-cdz breaker (see evidence),41685,61,29.1201,18.774,31.762,32.34,33.742,2.39894e-05,0.235342,42750,0.999953,0,0,1,1,1,53.151,1.94593,5.36352,0.337;0.336;0.328
+22-01,qe-cdz-2,qf_9_6,Potenza_attiva,qe-cdz breaker (see evidence),42592,61,14.6084,7.001,14.293,20.333,37.602,0,0.316221,42753,1,0,0,1,1,1,25.0706,3.77174,5.02983,0.322;0.337;0.341
+22-01,qe-cdz-2,qf_8_4,Potenza_attiva,qe-cdz breaker (see evidence),42619,61,28.7374,21.193,32.941,38.009,41.403,0,0.235208,42758,1,0,0,1,1,1,51.4671,4.81875,5.63616,0.323;0.327;0.349
+22-01,smartlink_180,qf_8_4,Potenza_attiva,small_single_phase_breaker,31760,61,0.120119,0.013,0.075,0.425,0.57,0.000125945,1.07376,22929,0,0,0,,,,,,,
+22-01,qe-cdz-2,qf_8_5,Potenza_attiva,qe-cdz breaker (see evidence),42712,61,32.6417,30.6386,33.018,35.154,38.26,0,0.0692748,42761,1,0,0,1,1,1,60.1469,3.89141,4.75087,0.323;0.331;0.346
+22-01,smartlink_180,qf_8_5,Potenza_attiva,small_single_phase_breaker,32898,61,0.195569,0.187,0.196,0.204,0.213,6.0794e-05,0.0265979,10350,0,0,0,,,,,,,
+22-01,qe-cdz-2,qf_8_6,Potenza_attiva,qe-cdz breaker (see evidence),42671,61,29.1606,28.096,28.882,31.216,32.783,0,0.0392764,42764,1,0,0,1,1,1,52.8249,6.51046,7.50119,0.331;0.354;0.315
+22-01,qe-cdz-2,qf_8_7,Potenza_attiva,qe-cdz breaker (see evidence),42568,61,13.1865,6.637,12.536,19.795,39.241,0,0.357686,42760,0.999953,0,0,1,1,1,22.5018,1.39494,3.82745,0.330;0.337;0.333
+22-01,qe-cdz-2,qf_9_7,Potenza_attiva,qe-cdz breaker (see evidence),42439,61,15.8079,6.859,16.357,19.265,29.987,0,0.272158,42747,0.999696,0,0,1,1,1,27.8737,5.23225,8.50129,0.333;0.339;0.328
+22-01,smartlink_180,qf_9_8,Potenza_attiva,small_single_phase_breaker,445,671,0.0955371,0,0,0.3108,0.348,0.534831,1.23416,460,0,0,0,,,,,,,
+22-01,qe-cdz-1,i12,Potenza_attiva,qe-cdz breaker (see evidence),41712,61,7.06508,6.69755,6.783,6.87,21.119,0,0.264105,42690,0.999953,0,0,1,1,1,11.7375,1.03428,1.31808,0.331;0.337;0.332
+22-01,smartlink_180,qf_10_1,Potenza_attiva,small_single_phase_breaker,43,86399,0.0133023,0,0,0.09,0.301,0.930233,4.05548,45,0,0,0,,,,,,,
+22-01,smartlink_181,qf_10_2,Potenza_attiva,small_single_phase_breaker,19398,61,0.498496,0.019,0.542,1.33815,2.412,0.000927931,0.933984,10986,0.998544,0,0,0.08,0.43,0.84,,,,
+22-01,smartlink_181,qf_10_3,Potenza_attiva,small_single_phase_breaker,22012,61,1.05635,0.64775,1.056,1.541,2.013,0.0373887,0.297664,17910,0.999107,0,0,0.43,0.52,0.75,,,,
+22-01,smartlink_180,qf_10_4,Potenza_attiva,small_single_phase_breaker,17003,61,0.453728,0,0.758,0.842,1.181,0.411574,0.856963,14894,0,0,0,,,,,,,
+22-01,smartlink_181,qf_10_4,Potenza_attiva,small_single_phase_breaker,15402,61,0.770531,0.42005,0.756,1.20995,2.088,0.01331,0.313586,13551,0.998819,0,0,0.35,0.47,0.64,,,,
+22-01,smartlink_180,qf_10_5,Potenza_attiva,small_single_phase_breaker,10487,61,0.379183,0,0.401,0.549,1.371,0.094784,0.38879,8228,0,0,0,,,,,,,
+22-01,smartlink_181,qf_10_5,Potenza_attiva,small_single_phase_breaker,26105,61,0.333652,0.236,0.322,0.474,0.804,0.00118751,0.222273,21312,0.999249,0,0,0.26,0.3,0.37,,,,
+22-01,smartlink_180,qf_10_6a,Potenza_attiva,small_single_phase_breaker,33,86400,0,0,0,0,0,1,,83,0,0,0,,,,,,,
+22-01,smartlink_180,qf_10_6,Potenza_attiva,small_single_phase_breaker,35,86400,0,0,0,0,0,1,,39,0.948718,0,0,1,1,1,,,,
+22-01,smartlink_181,qf_10_6,Potenza_attiva,small_single_phase_breaker,25524,61,1.88982,1.837,1.893,1.937,1.981,0.000587682,0.0285977,571,0.97373,0,0,0.95,0.95,0.96,,,,
+22-01,smartlink_181,qf_10_7,Potenza_attiva,small_single_phase_breaker,26088,61,0.752044,0.532,0.739,1.149,1.349,0.0243407,0.289417,21256,0.9992,0,0,0.41,0.48,0.71,,,,
+22-01,smartlink_181,qf_10_8,Potenza_attiva,small_single_phase_breaker,2665,61,0.0789861,0,0.049,0.23,0.282,0.470919,1.07828,2587,0.993429,0,0,0.22,0.38,1,,,,
+22-01,smartlink_181,qf_11_2,Potenza_attiva,small_single_phase_breaker,12696,61,0.22544,0,0.288,0.413,1.23,0.280718,0.714551,11884,0.99857,0,0,0.19,0.31,1,,,,
+22-01,smartlink_181,qf_11_3,Potenza_attiva,small_single_phase_breaker,19167,61,0.633972,0,0.67,1.062,1.795,0.0630772,0.453509,13228,0.998715,0,0,0.25,0.46,1,,,,
+22-01,smartlink_181,qf_11_4,Potenza_attiva,small_single_phase_breaker,9637,61,0.0181913,0.009,0.012,0.049,0.345,0.0018678,1.47591,2688,0.993676,0,0,0.05,0.07,0.19,,,,
+22-01,smartlink_181,qf_11_5,Potenza_attiva,small_single_phase_breaker,15981,61,0.51197,0,0.678,0.836,1.487,0.236406,0.636328,14468,0.998825,0,0,0.23,0.4,1,,,,
+22-01,smartlink_181,qf_11_6,Potenza_attiva,small_single_phase_breaker,10272,61,0.185001,0,0.207,0.345,0.755,0.17426,0.609188,8703,0.998276,0,0,0.13,0.21,1,,,,
+22-01,smartlink_181,qf_11_7,Potenza_attiva,small_single_phase_breaker,8275,61,0.20126,0,0.269,0.44,0.738,0.388278,0.900198,7890,0.998226,0,0,0.19,0.32,1,,,,
+22-01,smartlink_181,qf_11_8,Potenza_attiva,small_single_phase_breaker,1388,427,0.118956,0,0,0.343,0.367,0.512248,1.17532,1446,0.990318,0,0,0.2255,1,1,,,,
+22-01,qe-cdz-2,qf_12_3,Potenza_attiva,qe-cdz breaker (see evidence),35,86400,0,0,0,0,0,1,,35,0,0,0,,,,,,,
+22-01,smartlink_181,qf_12_4,Potenza_attiva,small_single_phase_breaker,37,86400,0,0,0,0,0,1,,40,0.6,0,0,1,1,1,,,,
+22-01,smartlink_181,qf_12_5,Potenza_attiva,small_single_phase_breaker,35,86400,0,0,0,0,0,1,,38,0.631579,0,0,1,1,1,,,,
+22-01,smartlink_181,qf_12_6a,Potenza_attiva,small_single_phase_breaker,25574,61,2.48204,2.415,2.483,2.548,2.64,0.000508329,0.0277569,3863,0.996635,0,0,0.66,0.66,0.67,,,,
+22-01,smartlink_181,qf_12_6b,Potenza_attiva,small_single_phase_breaker,25556,61,2.53455,2.468,2.534,2.607,2.762,0.000508687,0.0280637,4980,0.99739,0,0,0.66,0.67,0.68,,,,
+22-01,smartlink_180,qf_8_3,Potenza_attiva,small_single_phase_breaker,31048,61,0.167455,0.011,0.117,0.444,0.708,0.0186163,0.941074,20071,0,0,0,,,,,,,
+22-01,smartpiu-power,alim-ups-1k,Potenza,incomer_transformer_ups_busbar,41420,61,495.163,447.6,496.8,539.4,628.2,0,0.0617818,821,0,1,0,,,,,,,
+22-01,b-c,alimentazione-power-center-1-da-cabina-c,Potenza,incomer_transformer_ups_busbar,40921,61,599.975,555,606,631.5,720.5,2.44373e-05,0.0458696,1787,0.0134303,0.98601,0.000559597,0.99,0.995,1,,,,
+22-01,b-c,alimentazione-power-center-2-cdz-cabina-c,Potenza,cooling_feeder (name contains cdz/CRAC brand),42085,61,580.637,522.5,582.5,635.5,699,0,0.0651572,11176,0.997226,0.0027738,0,0.86,0.88,0.9,,,,
+22-01,locali-interrato,arrivo-cabina-c,Potenza,incomer_transformer_ups_busbar,25286,122,577.593,520,579.5,632,696,0,0.0643724,7804,0.997181,0.00281907,0,0.87,0.88,0.9,,,,
+22-01,qe-pc-a1,blindosbarra-a1-1,Potenza,incomer_transformer_ups_busbar,42767,61,138.099,119,139,153,181,0,0.0755125,40897,1,0,0,0.9782,0.9834,0.9861,205.02,11.4286,17.6471,0.297;0.341;0.363
+22-01,qe-pc-a1,blindosbarra-a1-2,Potenza,incomer_transformer_ups_busbar,42767,61,122.099,110,122,136,161,0,0.0692061,41311,1,0,0,0.9806,0.9843,0.9877,181.096,8.88099,15.3846,0.308;0.333;0.359
+22-01,qe-pc-a1,blindosbarra-a1-3,Potenza,incomer_transformer_ups_busbar,42766,61,137.914,123,138,155,171,0,0.0797025,40400,1,0,0,0.9831,0.9871,0.9897,203.94,7.53425,12.75,0.309;0.345;0.346
+22-01,qe-pc-a2,blindosbarra-a2-1,Potenza,incomer_transformer_ups_busbar,42769,61,146.286,129,147,161,190,0,0.0762957,40399,1,0,0,0.98,0.984,0.9866,216.113,9.01288,14.1379,0.305;0.346;0.349
+22-01,qe-pc-a2,blindosbarra-a2-2,Potenza,incomer_transformer_ups_busbar,42768,61,125.236,112,125,140,158,0,0.0733494,40816,1,0,0,0.9808,0.9848,0.9882,184.876,10,16.2912,0.301;0.342;0.357
+22-01,qe-pc-a2,blindosbarra-a2-3,Potenza,incomer_transformer_ups_busbar,42767,61,131.089,117,132,145,170,0,0.0720655,40884,1,0,0,0.9804,0.985,0.9875,193.478,10.7394,17.12,0.299;0.345;0.356
+22-01,locali-interrato,cdz-1-hiross,Potenza,cooling_feeder (name contains cdz/CRAC brand),25203,122,229.516,203.84,229.76,253.44,296.96,0,0.0669243,10435,1,0,0,0.84,0.86,0.87,,,,
+22-01,locali-interrato,cdz-2-uniflair,Potenza,cooling_feeder (name contains cdz/CRAC brand),25313,122,275.119,231.04,275.2,317.76,371.2,0,0.0941008,8053,1,0,0,0.84,0.85,0.86,,,,
+22-01,b-c,cdz-corpo-d-1,Potenza,cooling_feeder (name contains cdz/CRAC brand),13897,61,1.84264,1.7,1.8,2.1,2.25,0,0.0746472,8499,1,0,0,0.4,0.45,0.47,,,,
+22-01,qe-cdz-f,cdz1,Potenza,crac_unit (Vertiv cdz1-6 names),42763,61,2.0388,2,2,2,27,0,0.417621,42614,1,0,0,0.8518,0.979,0.9867,3.93912,0,18.1818,0.345;0.345;0.309
+22-01,qe-cdz-f,cdz2,Potenza,crac_unit (Vertiv cdz1-6 names),42766,61,2.46457,2,2,7,19,0,0.70734,42663,1,0,0,0.8314,0.9312,0.9904,4.32393,18.1818,20,0.333;0.369;0.297
+22-01,qe-cdz-f,cdz3,Potenza,crac_unit (Vertiv cdz1-6 names),42765,61,2.02039,2,2,2,21,0,0.19746,42512,1,0,0,0.8652,0.9812,0.9868,3.88016,0,18.1818,0.347;0.347;0.305
+22-01,qe-cdz-f,cdz4,Potenza,crac_unit (Vertiv cdz1-6 names),42765,61,2.20891,2,2,3,25,0,0.465498,42306,1,0,0,0.8928,0.9845,0.9894,4.19353,0,18.1818,0.340;0.341;0.319
+22-01,qe-cdz-f,cdz5,Potenza,crac_unit (Vertiv cdz1-6 names),42765,61,7.37591,3,8,10,34,0,0.319147,42636,1,0,0,0.8206,0.8454,0.9877,12.5463,0,32,0.331;0.347;0.322
+22-01,qe-cdz-f,cdz6,Potenza,crac_unit (Vertiv cdz1-6 names),42765,61,3.58047,3,3,8,27,0,0.505691,42516,1,0,0,0.837,0.9837,0.9895,5.2508,0,15.3846,0.332;0.339;0.329
+22-01,f-a,chiller2-2,Potenza,chiller,41389,61,73.7501,57.68,74.4,92.4,142.72,0.000169127,0.150271,24757,0.999636,8.07852e-05,0.000282748,0.78,0.82,0.85,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,generale-piani-corpo-d,Potenza,incomer_transformer_ups_busbar,33612,61,20.3615,13.62,20.94,27.3,51.12,0,0.214929,12395,0.494151,0.505849,0,0.97,0.98,0.99,,,,
+22-01,qe-pc-a1,generale-qpca1,Potenza,incomer_transformer_ups_busbar,42766,61,411.843,371,414,449,506,0,0.0642075,39920,1,0,0,0.9842,0.9875,0.9894,608.695,8.53462,12.8853,0.305;0.340;0.354
+22-01,qe-pc-a2,generale-qpca2,Potenza,incomer_transformer_ups_busbar,42768,61,437.374,394,440,479,547,0,0.069908,39417,1,0,0,0.9867,0.9895,0.9928,642.454,9.02296,12.8976,0.303;0.345;0.352
+22-01,qe-q-aux,misura-assorbimento-quadro-aux,Potenza,other,42782,61,0.00270036,0.002,0.003,0.003,0.004,0,0.170794,42780,0.99986,0,0.000140252,1,1,1,,,,
+22-01,qe-qp-1,misura-assorbimento-quadro,Potenza,pumps,42785,61,0.01162,0,0.012,0.024,0.034,0.26126,0.796199,42779,1,0,0,1,1,1,,,,
+22-01,qe-qp-2,misura-assorbimento-quadro,Potenza,pumps,42787,61,0.0109758,0,0.016,0.023,0.034,0.332414,0.847103,42781,1,0,0,1,1,1,,,,
+22-01,qe-pc-a2,misure-quadro-mt,Potenza,incomer_transformer_ups_busbar,42767,61,-0.954662,-1.028,-0.958,-0.874,-0.595,0,,39159,1,0,0,0.9918,0.9935,0.9952,36.3024,4.20168,6.54206,0.330;0.324;0.346
+22-01,locali-interrato,q-3-sala-interrato-corridoio,Potenza,room_distribution_panel,12482,122,0.527076,0.38,0.52,0.58,0.9,0,0.112972,15789,0.00817025,0.99183,0,0.54,0.7,0.88,,,,
+22-01,locali-interrato,q-4-sala-interrato-corridoio,Potenza,room_distribution_panel,8521,123,3.85453,3.152,3.888,4.56,4.688,0,0.161801,640,0.0953125,0.904687,0,0.99,0.99,0.99,,,,
+22-01,eni-a,q14a,Potenza,room_distribution_panel,40519,61,114.679,98.16,115.56,129.24,139.8,0,0.0841684,3442,0,1,0,,,,,,,
+22-01,eni-a,q14b,Potenza,room_distribution_panel,40390,61,166.29,150.96,167.16,179.52,188.52,0,0.052286,351,0.011396,0.988604,0,0.99,0.99,0.99,,,,
+22-01,eni-a,q15a,Potenza,room_distribution_panel,42110,61,259.201,226.08,264.36,280.44,354.72,0,0.0852219,7488,0.491854,0.508146,0,0.99,0.99,0.99,,,,
+22-01,eni-a,q15b,Potenza,room_distribution_panel,42063,61,257.313,222.36,262.08,279.96,331.2,0,0.0839515,7419,0.493463,0.506537,0,0.99,0.99,0.99,,,,
+22-01,eni-a,q16a,Potenza,room_distribution_panel,16862,61,34.1517,33.84,34.08,34.56,36.24,0,0.00792022,254,0,1,0,,,,,,,
+22-01,eni-a,q16b,Potenza,room_distribution_panel,18761,61,33.685,33.36,33.6,34.2,36,0,0.00735039,488,0,1,0,,,,,,,
+22-01,eni-a,q17a1,Potenza,room_distribution_panel,34859,61,12.3332,11.95,12.3,12.7,13.7,0,0.0186788,159,0,1,0,,,,,,,
+22-01,eni-a,q17a,Potenza,room_distribution_panel,32441,61,68.7364,65.16,69.12,70.68,72.36,0,0.0236336,33,0,1,0,,,,,,,
+22-01,eni-a,q17b1,Potenza,room_distribution_panel,32176,61,13.5846,13.25,13.55,14,15.2,0,0.0172859,9774,0,1,0,,,,,,,
+22-01,eni-a,q17b,Potenza,room_distribution_panel,32952,61,68.9659,65.28,69.36,71.04,73.2,0,0.0248271,33,0,1,0,,,,,,,
+22-01,marconi-a3,qe-20a-n,Potenza,room_distribution_panel,42764,61,256.747,204,264,287,332,0,0.112022,42763,1,0,0,1,1,1,,,,
+22-01,marconi-a3,qe-20b-n,Potenza,room_distribution_panel,42763,61,256.247,209,261,284,340,0,0.0991785,42762,1,0,0,1,1,1,,,,
+22-01,marconi-a3,qe-cdz-6,Potenza,cooling_feeder (name contains cdz/CRAC brand),42763,61,53.677,32,48,96,141,0,0.420211,42763,0.99993,0,0,1,1,1,,,,
+22-01,marconi-a3,qe-cdz5,Potenza,cooling_feeder (name contains cdz/CRAC brand),42764,61,85.2052,59,78,134,179,0,0.259259,42761,1,0,0,1,1,1,,,,
+22-01,b-c,quadro-250-kva,Potenza,other,34741,61,30.6202,20.16,31.2,40.08,60.6,0,0.195695,7292,0.977784,0.0222161,0,0.95,0.97,0.98,,,,
+22-01,qe-pc-a2,quadro-aux-cabina-a-qe-aux-cab-a,Potenza,other,42765,61,0,0,0,0,0,1,,42704,1,0,0,0.8578,0.8823,0.9068,,,,
+22-01,qe-pc-a2,quadro-elettrico-cdz-linea2,Potenza,cooling_feeder (name contains cdz/CRAC brand),42767,61,0.0211911,0.015,0.02,0.028,0.088,0,0.206169,42539,1,0,0,0.9019,0.9334,0.9455,33.169,5.43478,16.3265,0.339;0.347;0.314
+22-01,qe-pc-a1,quadro-elettrico-pompe-1-qe-p1,Potenza,pumps,42755,61,10.9742,0,15,23,34,0.331891,0.847231,42566,0.994738,0,0,0.6093,0.6941,0.7695,35.4071,3.38983,6.42202,0.333;0.334;0.333
+22-01,qe-pc-a2,quadro-elettrico-pompe-2-qe-p2,Potenza,pumps,42765,61,11.5893,0,12,24,34,0.261359,0.797178,42583,0.999202,0,0,0.60114,0.6991,0.9312,33.5637,2.98507,6.32911,0.333;0.334;0.333
+22-01,b-c,quadro-eni-settore-b-cabina-c,Potenza,other,41564,61,314.889,245.76,317.12,377.6,443.2,0,0.129531,3342,0.98474,0.0152603,0,0.97,0.99,1,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q19a,Potenza,room_distribution_panel,36656,61,41.0137,39.28,41.28,42.48,45.04,0,0.0256204,2329,0,1,0,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q19b,Potenza,room_distribution_panel,37153,61,38.9973,37.2,39.28,40.48,42.8,0,0.0286135,3854,0,1,0,,,,,,,
+22-01,b-c,scorta-cabina-b-1,Potenza,spare_or_emergency,41734,61,345.459,285.44,347.2,408,518.4,0,0.108355,1108,1,0,0,0.96,0.97,0.99,,,,
+22-01,qe-cdz-f,selezionatore-generale-qpca2,Potenza,incomer_transformer_ups_busbar,42765,61,0.0211863,0.015,0.02,0.028,0.09,0,0.206175,42508,1,0,0,0.9022,0.9337,0.9455,33.1633,5.43478,16.5049,0.339;0.347;0.314
+22-01,smartpiu-power,tr1-cab-a,Potenza,incomer_transformer_ups_busbar,41851,61,257.199,235.2,257.92,277.12,326.72,0,0.0543775,9974,0.50391,0.49609,0,0.99,0.99,0.99,,,,
+22-01,b-c,tr1-cabina-c,Potenza,incomer_transformer_ups_busbar,42090,61,582.246,524,584,637.5,705.5,0,0.0654479,11194,0.997052,0.00294801,0,0.86,0.88,0.9,,,,
+22-01,smartpiu-power,tr2-cab-a,Potenza,incomer_transformer_ups_busbar,41780,61,248.781,227.52,249.6,268.16,325.12,0,0.0543209,233,0.944206,0.055794,0,0.98,0.99,0.99,,,,
+22-01,b-c,tr2-cabina-c,Potenza,incomer_transformer_ups_busbar,41574,61,956.741,833,960.5,1072.5,1181,0,0.07992,4267,0.727209,0.272791,0,0.99,0.99,1,,,,
+22-01,smartpiu-power,ups-2k-b-cab-b,Potenza,incomer_transformer_ups_busbar,40343,61,625.315,580.5,631.5,655,725,2.47874e-05,0.0419773,3598,0.00305725,0.996665,0.000277932,0.99,0.99,0.99,,,,
+22-01,eni-a,q18a,Potenza,room_distribution_panel,18303,61,14.9634,14.56,14.96,15.36,15.76,0,0.0152661,2209,0,1,0,,,,,,,
+22-01,eni-a,q18b,Potenza,room_distribution_panel,24761,61,15.4799,15.12,15.44,15.84,16.32,0,0.0134656,2552,0,1,0,,,,,,,
+22-01,k-a,q1a,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+22-01,k-a,q1b,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+22-01,k-a,q2a,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+22-01,k-a,q2b,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+22-01,k-a,q3a,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+22-01,k-a,q3b,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+22-01,qe-pc-a1,quadro-elettrico-cdz-linea1,Potenza,cooling_feeder (name contains cdz/CRAC brand),33,86400,0,0,0,0,0,1,,33,0,0,0,,,,,,,
+22-01,b-c,quadro-eni-settore-a-cabina-c,Potenza,other,35,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,locali-interrato,quadro-servizi-interrato-corpo-e,Potenza,other,31,86400,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+22-01,qe-pc-a1,rifasamento,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,0,,,,,,,
+22-01,qe-pc-a2,rifasamento,Potenza,spare_or_emergency,37,86400,0,0,0,0,0,1,,37,0,0,0,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q11,Potenza,room_distribution_panel,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q12,Potenza,room_distribution_panel,35,86399.5,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q13a,Potenza,room_distribution_panel,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q13b,Potenza,room_distribution_panel,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q3a,Potenza,room_distribution_panel,31,86400,2.32,2.32,2.32,2.32,2.32,0,0,31,0,1,0,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,sala-m-n-q7,Potenza,room_distribution_panel,31,86400,0,0,0,0,0,1,,31,0,0,1,,,,,,,
+22-01,smartpiu-power,scorta-cab-a-1,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,smartpiu-power,scorta-cab-a-2,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-power,scorta-cab-a-3,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-power,scorta-cab-a-4,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,b-c,scorta-cabina-b-2,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,b-c,scorta-cabina-c-1,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,b-c,scorta-cabina-c-2,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,b-c,scorta-cabina-c-3,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,b-c,scorta-cabina-c-4,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,b-c,scorta-cabina-c-5,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,locali-interrato,scorta-power-center-2-10,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,locali-interrato,scorta-power-center-2-11,Potenza,spare_or_emergency,23332,122,49.1344,20.76,50.22,85.2,142.2,0,0.441209,12354,0.236118,0.763882,0,0.91,0.94,0.96,,,,
+22-01,locali-interrato,scorta-power-center-2,Potenza,spare_or_emergency,11841,122,11.6602,8.64,11.52,13.68,70.56,0,0.284204,9696,1,0,0,0.84,0.88,0.91,,,,
+22-01,qe-cdz-f,scorta,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,35,0,0,0,,,,,,,
+22-01,qe-cdz-f,selezionatore-generale-qpca1,Potenza,incomer_transformer_ups_busbar,39,86399,0,0,0,0,0,1,,41,0,0,0,,,,,,,
+22-01,smartpiu-m-n-corpo-a-b-d-d1,tecnolog-corpo-a-b,Potenza,other,24129,61,7.0999,6.72,7.2,7.36,8.48,0,0.0351181,11812,1,0,0,0.66,0.67,0.68,,,,
+22-01,smartpiu-power,tecolog-corpo-f,Potenza,other,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,locali-interrato,generale-settore-6,Potenza,incomer_transformer_ups_busbar,21657,122,49.981,20.88,52.56,86.4,150.72,0,0.437328,12387,0.238395,0.761605,0,0.92,0.94,0.96,,,,
+22-01,locali-interrato,q-2-sala-interrato-corridoio,Potenza,room_distribution_panel,7856,122,0.561925,0,0.56,0.76,1.36,0.0673371,0.325044,16902,0.339486,0.629925,0.0305881,0.69,0.72,0.76,,,,
+22-01,locali-interrato,q-3-a-sala-i,Potenza,room_distribution_panel,33,86399.5,0,0,0,0,0,1,,33,0,0,0,,,,,,,
+22-01,locali-interrato,q-5-sala-interrato-corridoio,Potenza,room_distribution_panel,6801,123,0.699603,0.24,0.52,1.2,26.52,0,1.06838,8985,0,1,0,,,,,,,
+22-01,locali-interrato,q-6-sala-interrato-corridoio,Potenza,room_distribution_panel,3111,123,12.7775,10.83,11.552,19.133,33.934,0,0.22,6540,1,0,0,0.82,0.85,0.86,,,,
+22-01,locali-interrato,q-7-sala-interrato-corridoio,Potenza,room_distribution_panel,35,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,locali-interrato,q-generale-distribuzione-eni-a-da-cabina-c,Potenza,incomer_transformer_ups_busbar,33,86400,288.327,281.2,281.2,314.8,314.8,0,0.048379,31,1,0,0,1,1,1,,,,
+22-01,locali-interrato,q-generale-distribuzione-eni-a-da-ups-2k-a,Potenza,incomer_transformer_ups_busbar,31,86400,296,296,296,296,296,0,0,31,0,1,0,,,,,,,
+22-01,locali-interrato,q-generale-distribuzione-eni-b-da-cabina-c,Potenza,incomer_transformer_ups_busbar,24881,122,344.425,285.2,346,406.4,461.6,0,0.107777,652,1,0,0,0.96,0.97,0.99,,,,
+22-01,locali-interrato,q-generale-distribuzione-eni-b-da-ups-2k-b,Potenza,incomer_transformer_ups_busbar,31,86400,368,368,368,368,368,0,0,31,0,1,0,,,,,,,
+22-01,locali-interrato,q-generale-distribuzione-ups-2k-a,Potenza,incomer_transformer_ups_busbar,24213,122,569.011,525.5,575,598,659,0,0.0457447,1734,0,1,0,,,,,,,
+22-01,locali-interrato,q-generale-distribuzione-ups-2k-b,Potenza,incomer_transformer_ups_busbar,24227,122,615.843,572,622,645,683.5,0,0.0418728,1353,0,1,0,,,,,,,
+22-01,eni-a,q-luci,Potenza,room_distribution_panel,7712,122,1.06884,1.044,1.068,1.092,1.116,0,0.0145133,3560,0.0988764,0.901124,0,0.97,0.97,0.97,,,,
+22-01,locali-interrato,cdz-interrato-cdz-sala-m-n,Potenza,cooling_feeder (name contains cdz/CRAC brand),8333,122,9.85575,8.88,9.36,14.88,24.72,0,0.176922,4758,1,0,0,0.83,0.87,0.88,,,,
+22-01,f-c,chiller1-1,Potenza,chiller,34014,61,41.8027,20.56,28.48,85.76,145.28,0.000205798,0.623878,10016,0.999301,0,0.000698882,0.82,0.94,0.95,,,,
+22-01,f-c,chiller1-2,Potenza,chiller,335,1038.5,2.18185,0,0,1.44,108.6,0.558209,5.40592,349,0.401146,0.0487106,0.550143,0.65,0.77,0.8,,,,
+22-01,f-a,chiller2-1,Potenza,chiller,17897,61,24.1606,10.48,25.2,30.96,135.68,0,0.434066,1456,1,0,0,0.77,0.79,0.86,,,,
+22-01,smartpiu-power,emer-cdz1-cab-b,Potenza,spare_or_emergency,37,86400,0,0,0,0,0,1,,37,0,0,1,,,,,,,
+22-01,smartpiu-power,emer-cdz1-ge2,Potenza,spare_or_emergency,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,smartpiu-power,emer-sala-f-cab-c,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,smartpiu-power,emer-sala-f-ge1,Potenza,spare_or_emergency,35,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,locali-interrato,q-1-a-sala-i,Potenza,room_distribution_panel,31,43199.5,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+22-01,locali-interrato,q-1-b-sala-i,Potenza,room_distribution_panel,31,43199.5,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+22-01,locali-interrato,q-2-a-sala-i,Potenza,room_distribution_panel,18,86400,0,0,0,0,0,1,,18,0,0,1,,,,,,,
+22-01,locali-interrato,q-3-b-sala-i,Potenza,room_distribution_panel,31,43199.5,0,0,0,0,0,1,,31,0,0,0,,,,,,,
+22-01,locali-interrato,arrivo-g-e-3,Potenza,incomer_transformer_ups_busbar,62,30475,248.766,0,0,590.425,618,0.548387,1.13743,51,0.333333,0,0.666667,0.828,0.84,0.876,,,,
+22-01,b-c,tr3-cabina-b,Potenza,incomer_transformer_ups_busbar,36,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,b-c,tr3-cabina-c,Potenza,incomer_transformer_ups_busbar,36,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-power,ups-2k-a-cab-c,Potenza,incomer_transformer_ups_busbar,33,86400,0,0,0,0,0,1,,33,0,0,1,,,,,,,
+22-01,smartpiu-power,ups-2k-a-ge2,Potenza,incomer_transformer_ups_busbar,35,86400,0,0,0,0,0,1,,35,0,0,1,,,,,,,
+22-01,smartpiu-power,ups-2k-b-ge1,Potenza,incomer_transformer_ups_busbar,89,61,385.348,0,628.5,682.3,689.5,0.404494,0.82985,37,0.027027,0.0540541,0.918919,0.99,0.99,0.99,,,,

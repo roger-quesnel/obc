@@ -1,5 +1,40 @@
 [
  {
+  "file": "cineca_breaker_imbalance_vs_kw.csv",
+  "title": "CINECA 3-phase breakers: current imbalance vs power",
+  "x": "kW_median",
+  "y": [
+   "imbalance_pct_p10",
+   "imbalance_pct_p50",
+   "imbalance_pct_p90"
+  ],
+  "kind": "line",
+  "note": "1 min means; all devices with Corrente_L1..L3 (qe-cdz-1/2, smartlink, qe-cdz-f, qe-pc-a1/a2) below 42 kW; both months"
+ },
+ {
+  "file": "cineca_qe_cdz_pf_vs_kw.csv",
+  "title": "CINECA qe-cdz-1/2 breakers: power factor vs power",
+  "x": "kW_median",
+  "y": [
+   "PF_p10",
+   "PF_p50",
+   "PF_p90"
+  ],
+  "kind": "line",
+  "note": "Potenza_attiva joined to the nearest Fattore_di_potenza within 30 s; valid PF only; 2 kW bins; both months pooled"
+ },
+ {
+  "file": "cineca_qe_cdz_power_hist.csv",
+  "title": "CINECA qe-cdz-1/2 breaker power distribution",
+  "x": "kW_mid",
+  "y": [
+   "fraction_21-06",
+   "fraction_22-01"
+  ],
+  "kind": "hist",
+  "note": "all raw ~61 s samples of the 28 breakers, 1 kW bins"
+ },
+ {
   "file": "kasetsart_imbalance_vs_kw.csv",
   "title": "Kasetsart phase-current imbalance vs active power",
   "x": "kW_median",
@@ -37,6 +72,18 @@
   "kind": "line",
   "note": "clean rows only; 1 kW bins (CRAC) / 0.5 kW bins (load centres); |PF| because the ULC meters report negative PF",
   "group": "dev_name"
+ },
+ {
+  "file": "lrz_channel_to_cs_mapping.csv",
+  "title": "LRZ: NNLS weight of each power channel in cs1 and cs2",
+  "x": "channel",
+  "y": [
+   "nnls_coef_cs1",
+   "nnls_coef_cs2"
+  ],
+  "kind": "step",
+  "note": "weights ~1 mark the channels that sum into that supply; one row per rack and channel",
+  "group": "rack"
  },
  {
   "file": "ntu_ab_split_hist.csv",

@@ -1,0 +1,53 @@
+# Xeto handoff package (step 5)
+
+This package gives Woolly, or anyone authoring the Xeto specs inside SkySpark, everything measured outside SkySpark about the data center hall model. It has four parts:
+
+| File | What it is |
+|---|---|
+| `../xeto-draft/com.example.dchall/` | **Unvalidated** Xeto lib draft. `lib.xeto` (pragma), `globals.xeto` (custom tags and choices), `equips.xeto` (equipment specs with their points, plus concrete point types), `examples.xeto` (instances modelled on NTU rack R0501 and CRAC PCU-4). |
+| `../haystack-crosswalk.csv` | 166 native points from 7 real sources. Each has its Haystack 4 tags, unit, scale factor (`multiply_by`), confidence, and the proposed Xeto mapping (`xeto_equip`, `xeto_spec`, `xeto_markers`). |
+| `../haystack-equip-model.csv` | Equipment templates and the refs between them (site, hall, rack, rack PDU, outlet, IT device, CRAC, loops, meters, weather). |
+| `point-ranges.csv` | 1,248 rows of typical values per native point and source: p1/p5/p50/p95/p99, min/max, share of zeros, median sampling interval. **Values are native, before `multiply_by`.** |
+
+Measured behaviour (load shapes, electrical relationships, control dynamics, fault templates, data quirks) is in `../synthetic-params/README.md`. It informs the generator, not the specs.
+
+## How the draft was made
+- Written against the Project Haystack Xeto sources at github.com/Project-Haystack/xeto, commit `2bbe854` (2026-11-20). These are the `ph` libs version **5.0.0, maturity alpha**: `ph`, `ph.points`, `ph.points.x`, `ph.elec`, `ph.elec.x`.
+- **Checked:**
+  - every referenced spec exists in those sources, and none is `<abstract>` except where `ph.doc::EquipTemplates` itself uses `NumberPoint`/`BoolPoint <notHaystack>`;
+  - every marker used is a global in `ph` or in the draft;
+  - no custom global redeclares a `ph` global.
+- **Not checked:** compilation, slot-override rules, choice narrowing inside `points:` slots, the instance syntax for MultiRef lists, and anything specific to your SkySpark version and its installed libs. **Compile and validate before use.**
+
+## Decisions for you (before compiling)
+1. **Lib name.** `com.example.dchall` is a placeholder. Use a reverse-DNS prefix you own (`doc.xeto::Libs`).
+2. **Custom tags.** Approve or rename these; renaming after deployment orphans records:
+   - **Equipment and loads:** `rackPdu`, `outlet`, `outletNum`, `outletPort`, `rdhx`, `rackCoolingUnit`, `itLoad`, `auxiliary`, `pue`, `hmi`, `dataQuality`, `remote`, `dehumidifier`.
+   - **Rack and refrigerant positions:** the choices `rackFace` (`rackFront`/`rackBack`), `rackHeight` (`rackTop`/`rackMiddle`/`rackBottom`) and `refrigLine` (`suction`/`discharge`/`liquid`/`expansion`).
+   - **Feeds:** the choice `pduFeed` (`pduFeedA`/`pduFeedB`).
+3. **Rack air sensors.** The Haystack 4 crosswalk reuses the duct-section tags `inlet`/`exhaust` for rack front/back. The Xeto draft uses its own `rackFace`/`rackHeight` choices instead, because `ph.doc::EquipTemplates` warns against reusing a close-but-wrong standard type, and a rack face is not a duct section. Pick one convention for both.
+4. **Outlet → server link.** Both use the standard `elecRef`: the server lists the outlet(s) feeding it. `elecRef` is a `FedByRef` (MultiRef), so a dual-PSU server lists both. The earlier custom `servesRef` was dropped.
+5. **Server → rack.** `equipRef` to the rack, as `ph.doc::DataCenters` describes. Its example shows a `rackRef` tag that is not defined anywhere in the libs.
+6. **Haystack 4 vs Xeto 5 electrical tags.** The crosswalk's Haystack 4 tags (`volt`, `lineCurrent:"L1"`, `phaseVolt:"L1-N"`) become, in Xeto 5:
+   - `voltage`;
+   - `elecLocation` choice markers (`elecL1`, `elecL1L2`, `total`, ...);
+   - `elecDirection` (`import`);
+   - specs such as `ElecAcRmsCurrentSensor` / `ElecAcTotalImportActivePowerSensor`.
+
+   If your SkySpark still runs Haystack 4 tagging, use the crosswalk's `point_tags`; if it runs Xeto 5, use `xeto_spec` + `xeto_markers`.
+7. **Unresolved units.** Confirm or exclude these points before setting ranges:
+   - NTU refrigerant pressures: documented PSI, but they read 9–24.
+   - NTU cold-aisle `DPSx`: no unit.
+   - LRZ: all units inferred from value ranges and a heat balance.
+   - Kasetsart THD.
+8. **Limits vs typical ranges.** Use `minVal`/`maxVal` meta only for physical limits, such as PF 0–1 or RH 0–100. Typical operating ranges belong in the generator, or in your own meta such as `<typicalMin, typicalMax>` if you want them in the specs. p99 values sometimes include glitch spikes, so prefer p1–p99 of a clean source or p5–p95.
+
+## Prompt to paste into Woolly
+> I'm attaching a draft Xeto library (`com.example.dchall`) for a data center hall in which every rack-PDU outlet is a point, plus a crosswalk of 166 real source points and a table of their typical value ranges. The draft was written against the Project Haystack `ph` libs 5.0.0 (alpha) outside SkySpark and has never been compiled.
+> 1. Rename the lib to `<our prefix>.dchall` and the custom tags per the attached decisions.
+> 2. Compile it against the libs installed here and fix every error. Keep the spec names and point slot names unless a name is invalid. Report each change you make and why.
+> 3. Where a standard spec in our installed libs fits better than the draft's choice or a `<notHaystack>` point, propose the swap; don't apply it silently.
+> 4. Instantiate `examples.xeto` and validate the instances. Then create one `DcRack` with two `RackPdu` (feeds A and B), 24 `RackPduOutlet` each, one dual-PSU `ServerComputer` on outlet 1 of both, and one `DxCrac` with all its points, and validate those.
+> 5. For each point spec, add only physical limits (`minVal`/`maxVal`) where the attached ranges and physics make them unambiguous. List the limits you set.
+
+Attach the four files in the table above, plus this README's "Decisions" section with your answers filled in.

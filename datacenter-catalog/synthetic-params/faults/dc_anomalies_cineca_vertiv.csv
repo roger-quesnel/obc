@@ -1,0 +1,200 @@
+source,point,equip,start,end,type,detail,tz
+cineca-m100 vertiv_pub,all points,cdz1..cdz6,2021-06-25 14:18:10+00:00,2021-06-25 16:46:10+00:00,data gap,148 min without samples,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-01 03:53:10+00:00,2021-06-01 06:40:40+00:00,point dropout (NaN),2.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-01 18:57:30+00:00,2021-06-01 22:51:50+00:00,point dropout (NaN),3.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-02 03:44:40+00:00,2021-06-02 06:23:00+00:00,point dropout (NaN),2.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-02 21:17:10+00:00,2021-06-03 00:03:30+00:00,point dropout (NaN),2.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-04 03:38:30+00:00,2021-06-04 05:55:40+00:00,point dropout (NaN),2.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-06 01:03:20+00:00,2021-06-06 04:58:40+00:00,point dropout (NaN),3.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-06 19:05:10+00:00,2021-06-07 07:27:50+00:00,point dropout (NaN),12.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-09 02:05:10+00:00,2021-06-09 04:39:20+00:00,point dropout (NaN),2.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-09 21:21:20+00:00,2021-06-10 06:01:50+00:00,point dropout (NaN),8.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-10 19:17:00+00:00,2021-06-11 06:18:30+00:00,point dropout (NaN),11.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-11 21:40:10+00:00,2021-06-12 06:19:00+00:00,point dropout (NaN),8.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-13 03:13:20+00:00,2021-06-13 05:22:00+00:00,point dropout (NaN),2.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-15 23:12:40+00:00,2021-06-16 03:05:20+00:00,point dropout (NaN),3.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-17 03:06:00+00:00,2021-06-17 05:38:50+00:00,point dropout (NaN),2.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-23 03:37:50+00:00,2021-06-23 05:29:50+00:00,point dropout (NaN),1.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-25 01:16:40+00:00,2021-06-25 05:37:30+00:00,point dropout (NaN),4.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-26 04:22:30+00:00,2021-06-26 05:32:40+00:00,point dropout (NaN),1.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-27 01:30:30+00:00,2021-06-27 05:32:20+00:00,point dropout (NaN),4.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2021-06-28 02:22:50+00:00,2021-06-28 05:28:40+00:00,point dropout (NaN),3.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2021-06-06 19:36:20+00:00,2021-06-06 20:46:50+00:00,point dropout (NaN),1.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2021-06-11 21:00:40+00:00,2021-06-11 23:31:10+00:00,point dropout (NaN),2.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2021-06-13 00:25:30+00:00,2021-06-13 03:34:50+00:00,point dropout (NaN),3.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2021-06-23 02:52:40+00:00,2021-06-23 05:42:10+00:00,point dropout (NaN),2.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2021-06-24 04:10:50+00:00,2021-06-24 05:29:40+00:00,point dropout (NaN),1.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2021-06-28 01:42:40+00:00,2021-06-28 05:34:20+00:00,point dropout (NaN),3.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-01 02:20:50+00:00,2021-06-01 07:01:20+00:00,point dropout (NaN),4.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-01 20:07:40+00:00,2021-06-02 06:19:10+00:00,point dropout (NaN),10.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-03 02:33:00+00:00,2021-06-03 06:31:00+00:00,point dropout (NaN),4.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-03 23:38:20+00:00,2021-06-04 05:55:30+00:00,point dropout (NaN),6.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-06 02:48:50+00:00,2021-06-06 04:58:40+00:00,point dropout (NaN),2.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-06 19:08:40+00:00,2021-06-07 06:03:10+00:00,point dropout (NaN),10.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-07 19:11:00+00:00,2021-06-08 05:34:30+00:00,point dropout (NaN),10.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-08 18:19:00+00:00,2021-06-09 06:44:50+00:00,point dropout (NaN),12.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-10 00:04:30+00:00,2021-06-10 06:17:50+00:00,point dropout (NaN),6.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-11 00:00:30+00:00,2021-06-11 06:16:40+00:00,point dropout (NaN),6.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-12 00:43:30+00:00,2021-06-12 06:17:20+00:00,point dropout (NaN),5.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-13 01:47:40+00:00,2021-06-13 05:22:00+00:00,point dropout (NaN),3.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-17 02:24:00+00:00,2021-06-17 04:32:40+00:00,point dropout (NaN),2.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-25 02:46:50+00:00,2021-06-25 05:42:00+00:00,point dropout (NaN),2.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2021-06-27 03:32:30+00:00,2021-06-27 05:42:40+00:00,point dropout (NaN),2.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2021-06-11 09:39:00+00:00,,sudden change,1-min mean changed by +2.0 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2021-06-11 12:08:00+00:00,,sudden change,1-min mean changed by +1.7 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2021-06-24 10:04:00+00:00,,sudden change,1-min mean changed by +1.5 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2021-06-24 11:01:00+00:00,,sudden change,1-min mean changed by +2.0 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2021-06-24 11:31:00+00:00,,sudden change,1-min mean changed by +1.5 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-03 09:43:00+00:00,,sudden change,1-min mean changed by -2.3 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-03 12:53:00+00:00,,sudden change,1-min mean changed by +1.9 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-03 13:41:00+00:00,,sudden change,1-min mean changed by -1.6 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-04 09:27:00+00:00,,sudden change,1-min mean changed by +2.2 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-07 08:28:00+00:00,,sudden change,1-min mean changed by +2.1 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-07 10:04:00+00:00,,sudden change,1-min mean changed by +2.2 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-15 09:38:00+00:00,,sudden change,1-min mean changed by +1.9 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-15 11:40:00+00:00,,sudden change,1-min mean changed by -1.9 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-15 13:07:00+00:00,,sudden change,1-min mean changed by +2.5 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-23 12:53:00+00:00,,sudden change,1-min mean changed by +2.3 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-23 13:43:00+00:00,,sudden change,1-min mean changed by -2.5 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-24 10:04:00+00:00,,sudden change,1-min mean changed by +2.5 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-24 11:01:00+00:00,,sudden change,1-min mean changed by +2.1 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-24 11:59:00+00:00,,sudden change,1-min mean changed by -1.6 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-29 14:06:00+00:00,,sudden change,1-min mean changed by +2.2 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2021-06-29 14:38:00+00:00,,sudden change,1-min mean changed by -1.9 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-03 11:23:00+00:00,,sudden change,1-min mean changed by +2.1 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-11 09:39:00+00:00,,sudden change,1-min mean changed by +1.6 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-16 12:19:00+00:00,,sudden change,1-min mean changed by +1.7 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-17 08:51:00+00:00,,sudden change,1-min mean changed by +1.8 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-17 09:48:00+00:00,,sudden change,1-min mean changed by +1.9 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-17 13:38:00+00:00,,sudden change,1-min mean changed by +2.1 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-17 14:11:00+00:00,,sudden change,1-min mean changed by -2.4 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-18 11:26:00+00:00,,sudden change,1-min mean changed by +2.0 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-29 14:05:00+00:00,,sudden change,1-min mean changed by +2.4 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-29 14:39:00+00:00,,sudden change,1-min mean changed by -2.2 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2021-06-30 12:31:00+00:00,,sudden change,1-min mean changed by +1.7 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz4,2021-06-07 09:09:00+00:00,,sudden change,1-min mean changed by +2.6 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz4,2021-06-17 14:34:00+00:00,,sudden change,1-min mean changed by +1.8 degC,UTC
+cineca-m100 logics_pub,Tot_cdz,generals/pue,2021-06-14 07:32:16+00:00,2021-06-14 07:33:19+00:00,zero reading (dropout),1 min at 0,UTC
+cineca-m100 weather_pub,temp,site,2021-06-25 14:10:00+00:00,2021-06-25 16:50:01+00:00,data gap,160 min without samples,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz1,2022-01-27 15:48:20+00:00,,setpoint change,25 -> 24,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz2,2022-01-27 15:48:30+00:00,,setpoint change,25 -> 24,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz3,2022-01-27 15:48:30+00:00,,setpoint change,25 -> 24,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz4,2022-01-27 15:48:40+00:00,,setpoint change,25 -> 24,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz5,2022-01-27 15:46:50+00:00,,setpoint change,24 -> 26,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz5,2022-01-27 15:47:00+00:00,,setpoint change,26 -> 27,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz6,2022-01-27 15:46:50+00:00,,setpoint change,24 -> 26,UTC
+cineca-m100 vertiv_pub,Actual_Return_Air_Temperature_Set_Point,cdz6,2022-01-27 15:47:00+00:00,,setpoint change,26 -> 27,UTC
+cineca-m100 vertiv_pub,all points,cdz1..cdz6,2022-01-15 23:53:00+00:00,2022-01-16 00:07:10+00:00,data gap,14 min without samples,UTC
+cineca-m100 vertiv_pub,all points,cdz1..cdz6,2022-01-20 18:16:50+00:00,2022-01-21 04:15:20+00:00,data gap,598 min without samples,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-01 00:00:00+00:00,2022-01-04 14:31:30+00:00,point dropout (NaN),86.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-04 15:02:20+00:00,2022-01-05 10:54:00+00:00,point dropout (NaN),19.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-05 14:05:50+00:00,2022-01-07 10:32:20+00:00,point dropout (NaN),44.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-07 10:37:00+00:00,2022-01-15 23:53:00+00:00,point dropout (NaN),205.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-16 00:07:10+00:00,2022-01-17 23:54:50+00:00,point dropout (NaN),47.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-18 00:32:40+00:00,2022-01-18 11:04:40+00:00,point dropout (NaN),10.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-18 11:15:10+00:00,2022-01-20 18:16:50+00:00,point dropout (NaN),55.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-21 04:15:20+00:00,2022-01-25 12:30:10+00:00,point dropout (NaN),104.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-25 12:42:30+00:00,2022-01-25 14:01:40+00:00,point dropout (NaN),1.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-25 14:08:50+00:00,2022-01-26 11:21:40+00:00,point dropout (NaN),21.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-26 11:27:00+00:00,2022-01-26 12:58:40+00:00,point dropout (NaN),1.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-26 17:49:30+00:00,2022-01-27 17:02:00+00:00,point dropout (NaN),23.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-27 21:19:20+00:00,2022-01-28 02:16:10+00:00,point dropout (NaN),4.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-28 04:59:30+00:00,2022-01-28 06:42:50+00:00,point dropout (NaN),1.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-29 02:10:20+00:00,2022-01-29 05:24:00+00:00,point dropout (NaN),3.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-29 09:59:40+00:00,2022-01-29 17:56:20+00:00,point dropout (NaN),7.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-29 21:58:40+00:00,2022-01-30 00:15:30+00:00,point dropout (NaN),2.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-30 09:23:20+00:00,2022-01-30 17:58:10+00:00,point dropout (NaN),8.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-31 14:34:40+00:00,2022-01-31 17:34:50+00:00,point dropout (NaN),3.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-31 19:41:20+00:00,2022-01-31 21:04:00+00:00,point dropout (NaN),1.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz1,2022-01-31 21:35:10+00:00,2022-01-31 23:59:50+00:00,point dropout (NaN),2.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-01 00:00:00+00:00,2022-01-01 07:30:30+00:00,point dropout (NaN),7.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-01 08:11:00+00:00,2022-01-02 07:37:20+00:00,point dropout (NaN),23.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-02 09:17:20+00:00,2022-01-02 19:20:30+00:00,point dropout (NaN),10.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-02 21:13:20+00:00,2022-01-02 23:10:40+00:00,point dropout (NaN),2.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-02 23:14:50+00:00,2022-01-03 06:08:20+00:00,point dropout (NaN),6.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-03 10:22:30+00:00,2022-01-03 13:40:00+00:00,point dropout (NaN),3.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-03 19:40:30+00:00,2022-01-04 10:23:10+00:00,point dropout (NaN),14.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-04 11:16:40+00:00,2022-01-04 12:29:20+00:00,point dropout (NaN),1.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-04 18:18:30+00:00,2022-01-04 19:40:20+00:00,point dropout (NaN),1.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-04 20:39:40+00:00,2022-01-04 22:49:40+00:00,point dropout (NaN),2.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-04 23:29:40+00:00,2022-01-05 08:42:50+00:00,point dropout (NaN),9.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-05 10:02:00+00:00,2022-01-06 08:08:50+00:00,point dropout (NaN),22.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-06 09:57:40+00:00,2022-01-06 12:17:50+00:00,point dropout (NaN),2.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-06 14:55:30+00:00,2022-01-07 13:48:50+00:00,point dropout (NaN),22.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-07 14:20:30+00:00,2022-01-08 14:52:40+00:00,point dropout (NaN),24.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-08 15:21:10+00:00,2022-01-09 15:45:00+00:00,point dropout (NaN),24.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-09 16:16:30+00:00,2022-01-10 02:40:30+00:00,point dropout (NaN),10.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-10 10:47:00+00:00,2022-01-10 16:24:50+00:00,point dropout (NaN),5.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-10 17:29:20+00:00,2022-01-11 17:35:50+00:00,point dropout (NaN),24.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-11 18:28:50+00:00,2022-01-12 14:08:10+00:00,point dropout (NaN),19.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-12 14:08:50+00:00,2022-01-12 18:29:00+00:00,point dropout (NaN),4.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-12 19:22:30+00:00,2022-01-13 04:02:10+00:00,point dropout (NaN),8.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-13 11:53:50+00:00,2022-01-13 14:36:40+00:00,point dropout (NaN),2.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-13 15:03:40+00:00,2022-01-13 19:31:10+00:00,point dropout (NaN),4.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-13 20:24:30+00:00,2022-01-14 21:11:10+00:00,point dropout (NaN),24.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-14 21:31:40+00:00,2022-01-15 00:36:40+00:00,point dropout (NaN),3.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-15 00:41:20+00:00,2022-01-15 05:12:20+00:00,point dropout (NaN),4.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-15 05:17:00+00:00,2022-01-15 07:03:20+00:00,point dropout (NaN),1.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-15 07:20:30+00:00,2022-01-15 08:26:30+00:00,point dropout (NaN),1.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-15 08:49:30+00:00,2022-01-15 21:33:20+00:00,point dropout (NaN),12.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-15 22:48:50+00:00,2022-01-15 23:53:00+00:00,point dropout (NaN),1.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-16 00:07:10+00:00,2022-01-16 19:39:20+00:00,point dropout (NaN),19.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-16 19:43:20+00:00,2022-01-16 22:32:40+00:00,point dropout (NaN),2.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-16 23:36:30+00:00,2022-01-17 10:02:50+00:00,point dropout (NaN),10.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-17 10:03:50+00:00,2022-01-17 23:37:40+00:00,point dropout (NaN),13.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-18 00:34:20+00:00,2022-01-18 10:55:30+00:00,point dropout (NaN),10.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-18 11:12:30+00:00,2022-01-18 13:11:50+00:00,point dropout (NaN),2.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-18 14:17:20+00:00,2022-01-18 16:16:10+00:00,point dropout (NaN),2.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-18 16:19:50+00:00,2022-01-18 17:49:20+00:00,point dropout (NaN),1.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-18 17:53:20+00:00,2022-01-19 00:36:30+00:00,point dropout (NaN),6.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-19 01:34:50+00:00,2022-01-20 18:16:50+00:00,point dropout (NaN),40.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-21 04:15:20+00:00,2022-01-21 11:08:10+00:00,point dropout (NaN),6.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-21 11:27:10+00:00,2022-01-21 14:19:10+00:00,point dropout (NaN),2.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-21 14:24:30+00:00,2022-01-21 16:03:10+00:00,point dropout (NaN),1.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-21 20:57:40+00:00,2022-01-22 04:25:00+00:00,point dropout (NaN),7.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-22 04:40:30+00:00,2022-01-22 07:02:10+00:00,point dropout (NaN),2.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-22 10:09:30+00:00,2022-01-22 16:46:10+00:00,point dropout (NaN),6.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-23 00:49:10+00:00,2022-01-23 04:39:30+00:00,point dropout (NaN),3.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-23 05:43:30+00:00,2022-01-23 17:42:20+00:00,point dropout (NaN),12.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-23 18:06:00+00:00,2022-01-24 00:03:20+00:00,point dropout (NaN),6.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-24 10:57:00+00:00,2022-01-25 11:23:30+00:00,point dropout (NaN),24.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-25 23:16:00+00:00,2022-01-26 07:27:10+00:00,point dropout (NaN),8.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz2,2022-01-26 08:42:40+00:00,2022-01-26 10:52:00+00:00,point dropout (NaN),2.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-01 00:00:00+00:00,2022-01-04 13:56:00+00:00,point dropout (NaN),85.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-04 14:53:20+00:00,2022-01-05 08:45:50+00:00,point dropout (NaN),17.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-05 09:01:40+00:00,2022-01-07 10:35:00+00:00,point dropout (NaN),49.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-07 10:36:10+00:00,2022-01-10 10:18:20+00:00,point dropout (NaN),71.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-10 10:29:40+00:00,2022-01-13 06:06:00+00:00,point dropout (NaN),67.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-13 07:46:00+00:00,2022-01-15 23:53:00+00:00,point dropout (NaN),64.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-16 00:07:10+00:00,2022-01-17 13:10:20+00:00,point dropout (NaN),37.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-17 13:59:40+00:00,2022-01-17 23:33:50+00:00,point dropout (NaN),9.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-18 00:36:30+00:00,2022-01-18 02:09:10+00:00,point dropout (NaN),1.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-18 05:57:10+00:00,2022-01-18 08:36:00+00:00,point dropout (NaN),2.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-18 08:48:30+00:00,2022-01-18 10:56:20+00:00,point dropout (NaN),2.1 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-18 11:29:50+00:00,2022-01-19 07:21:40+00:00,point dropout (NaN),19.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-19 10:14:40+00:00,2022-01-20 18:16:50+00:00,point dropout (NaN),32.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-21 04:15:20+00:00,2022-01-24 06:10:30+00:00,point dropout (NaN),73.9 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-24 06:34:30+00:00,2022-01-25 12:06:00+00:00,point dropout (NaN),29.5 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-25 18:49:50+00:00,2022-01-26 08:25:10+00:00,point dropout (NaN),13.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-26 08:30:50+00:00,2022-01-27 12:09:30+00:00,point dropout (NaN),27.6 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-27 21:29:20+00:00,2022-01-28 04:17:00+00:00,point dropout (NaN),6.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-28 07:22:10+00:00,2022-01-29 00:12:10+00:00,point dropout (NaN),16.8 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-29 01:00:20+00:00,2022-01-29 02:01:10+00:00,point dropout (NaN),1.0 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-29 02:03:10+00:00,2022-01-29 03:26:10+00:00,point dropout (NaN),1.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-29 03:28:40+00:00,2022-01-29 05:42:10+00:00,point dropout (NaN),2.2 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-29 06:08:50+00:00,2022-01-29 07:48:10+00:00,point dropout (NaN),1.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-29 08:35:50+00:00,2022-01-31 01:01:20+00:00,point dropout (NaN),40.4 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-31 01:06:00+00:00,2022-01-31 10:48:40+00:00,point dropout (NaN),9.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-31 10:51:30+00:00,2022-01-31 21:10:30+00:00,point dropout (NaN),10.3 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Free_Cooling_Status,cdz3,2022-01-31 21:19:00+00:00,2022-01-31 23:59:50+00:00,point dropout (NaN),2.7 h of NaN while other points report,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2022-01-04 14:32:00+00:00,,sudden change,1-min mean changed by +1.7 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2022-01-05 10:54:00+00:00,,sudden change,1-min mean changed by +2.5 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2022-01-05 13:02:00+00:00,,sudden change,1-min mean changed by +1.9 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2022-01-05 13:52:00+00:00,,sudden change,1-min mean changed by +2.3 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz1,2022-01-07 10:32:00+00:00,,sudden change,1-min mean changed by +1.6 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz2,2022-01-03 10:17:00+00:00,,sudden change,1-min mean changed by -1.6 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2022-01-07 10:35:00+00:00,,sudden change,1-min mean changed by +1.5 degC,UTC
+cineca-m100 vertiv_pub,Return_Air_Temperature,cdz3,2022-01-10 10:20:00+00:00,,sudden change,1-min mean changed by -1.9 degC,UTC
+cineca-m100 logics_pub,Tot_ict,generals/pue,2022-01-20 11:32:51+00:00,2022-01-20 11:32:51+00:00,zero reading (dropout),0 min at 0,UTC
+cineca-m100 logics_pub,Tot_cdz,generals/pue,2022-01-20 11:18:24+00:00,2022-01-20 11:19:25+00:00,zero reading (dropout),1 min at 0,UTC
+cineca-m100 logics_pub,Tot_cdz,generals/pue,2022-01-20 11:23:30+00:00,2022-01-20 11:23:30+00:00,zero reading (dropout),0 min at 0,UTC

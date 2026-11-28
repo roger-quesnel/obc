@@ -1,0 +1,199 @@
+{
+ "nominal_interval_s": 60,
+ "dt_percentiles_s": {
+  "p1": 60.0,
+  "p50": 61.0,
+  "p99": 183.0
+ },
+ "gap_count": 31855,
+ "gap_length_s": {
+  "p50": 307.0,
+  "p90": 1769.0,
+  "max": 86404.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": {
+  "Potenza_attiva": 0.0009994,
+  "Potenza": 0.319977,
+  "Potenza_min_over_series": 0.0009999,
+  "Corrente": 1.2,
+  "Corrente_min_over_series": 0.12,
+  "Corrente_L1": 0.0009994,
+  "Corrente_L1_min_over_series": 0.0009994,
+  "Corrente_L2": 0.0009994,
+  "Corrente_L2_min_over_series": 0.0009994,
+  "Corrente_L3": 0.0009994,
+  "Corrente_L3_min_over_series": 0.0009994,
+  "Fattore_di_potenza": 0.01,
+  "Fattore_di_potenza_min_over_series": 0.0001,
+  "Tensione": 1.0,
+  "Volt1": 1.0,
+  "Volt2": 1.0,
+  "Volt3": 1.0,
+  "Energia": 0.36,
+  "Energia_min_over_series": 0.0001,
+  "Frequenza": 0.0999985,
+  "Frequenza_min_over_series": 0.0999984
+ },
+ "noise_rel_std": {
+  "Potenza_attiva": {
+   "median_over_series": 0.0747573,
+   "p10": 0.00601698,
+   "p90": 0.461174,
+   "n_series": 88
+  },
+  "Potenza": {
+   "median_over_series": 0.0175944,
+   "p10": 0.00550805,
+   "p90": 0.130822,
+   "n_series": 161
+  },
+  "Corrente": {
+   "median_over_series": 0.0163415,
+   "p10": 0.00557762,
+   "p90": 0.228769,
+   "n_series": 122
+  },
+  "Corrente_L1": {
+   "median_over_series": 0.0426103,
+   "p10": 0.0102442,
+   "p90": 0.339194,
+   "n_series": 107
+  },
+  "Corrente_L2": {
+   "median_over_series": 0.043808,
+   "p10": 0.0101401,
+   "p90": 0.289318,
+   "n_series": 104
+  },
+  "Corrente_L3": {
+   "median_over_series": 0.0427129,
+   "p10": 0.0105443,
+   "p90": 0.325652,
+   "n_series": 103
+  },
+  "Fattore_di_potenza": {
+   "median_over_series": null,
+   "p10": null,
+   "p90": null,
+   "n_series": 333
+  },
+  "Tensione": {
+   "median_over_series": 0.00181206,
+   "p10": 0.000984502,
+   "p90": 0.00212094,
+   "n_series": 209
+  },
+  "Volt1": {
+   "median_over_series": 0.00130453,
+   "p10": 0.000847847,
+   "p90": 0.010991,
+   "n_series": 64
+  },
+  "Volt2": {
+   "median_over_series": 0.00131622,
+   "p10": 0.00113375,
+   "p90": 0.0106854,
+   "n_series": 59
+  },
+  "Volt3": {
+   "median_over_series": 0.00130457,
+   "p10": 0.00103166,
+   "p90": 0.00657014,
+   "n_series": 56
+  },
+  "Energia": null,
+  "Frequenza": {
+   "median_over_series": 0.0,
+   "p10": 0.0,
+   "p90": 0.000461665,
+   "n_series": 254
+  }
+ },
+ "stuck_runs": {
+  "Potenza_attiva": {
+   "max_run_samples": 37,
+   "fraction_in_runs_ge_20": 0.000431168
+  },
+  "Potenza": {
+   "max_run_samples": 42765,
+   "fraction_in_runs_ge_20": 0.1461
+  },
+  "Corrente": {
+   "max_run_samples": 4168,
+   "fraction_in_runs_ge_20": 0.0675565
+  },
+  "Corrente_L1": {
+   "max_run_samples": 16744,
+   "fraction_in_runs_ge_20": 0.122768
+  },
+  "Corrente_L2": {
+   "max_run_samples": 42766,
+   "fraction_in_runs_ge_20": 0.126094
+  },
+  "Corrente_L3": {
+   "max_run_samples": 6502,
+   "fraction_in_runs_ge_20": 0.0903813
+  },
+  "Fattore_di_potenza": {
+   "max_run_samples": 42781,
+   "fraction_in_runs_ge_20": 0.558774
+  },
+  "Tensione": {
+   "max_run_samples": 91,
+   "fraction_in_runs_ge_20": 0.00946722
+  },
+  "Volt1": {
+   "max_run_samples": 61,
+   "fraction_in_runs_ge_20": 0.019367
+  },
+  "Volt2": {
+   "max_run_samples": 57,
+   "fraction_in_runs_ge_20": 0.016432
+  },
+  "Volt3": {
+   "max_run_samples": 83,
+   "fraction_in_runs_ge_20": 0.0226669
+  },
+  "Energia": {
+   "max_run_samples": 193,
+   "fraction_in_runs_ge_20": 0.0493715
+  },
+  "Frequenza": {
+   "max_run_samples": 42779,
+   "fraction_in_runs_ge_20": 0.868602
+  }
+ },
+ "counter_resets": {
+  "Energia": {
+   "count": 101,
+   "drop_size_median": 1402.74,
+   "drop_size_max": 3807770.0
+  }
+ },
+ "outliers": {
+  "method": "residual r = x - centred rolling median(5); outlier if |r| > 8.0 * max(1.4826*MAD(r), value_resolution), per series; physically impossible: PF outside [-1,1] (incl. sentinel and 2.00); currents or powers < -1",
+  "count": {
+   "Potenza_attiva": 257920,
+   "Potenza": 73972,
+   "Potenza_physically_impossible": 38240,
+   "Corrente": 16205,
+   "Corrente_L1": 213389,
+   "Corrente_L2": 214980,
+   "Corrente_L3": 207011,
+   "Fattore_di_potenza": 146131,
+   "Fattore_di_potenza_physically_impossible": 389162,
+   "Tensione": 1923,
+   "Volt1": 71,
+   "Volt2": 63,
+   "Volt3": 51,
+   "Frequenza": 7522
+  }
+ },
+ "period_examined": "June 2021 and January 2022 (UTC)",
+ "n": {
+  "series": 122,
+  "samples": 2834162
+ },
+ "notes": "Long format per metric (timestamp, value, panel, device); each metric file has its own timestamps, so join metrics by nearest time. Sampling ~61 s per device with gaps (dt stats from the power metric). Fattore_di_potenza contains the sentinel 21474840 ((2^31-1)/100, overflow/invalid; mean fraction per device 0.151) and 2.00 on idle/spare breakers; PF rows are much sparser than power rows on many devices. Spare breakers (scorta*, emer-*) have ~33 rows per month, all 0. Units as metric names say (Potenza kW, Corrente A, Tensione/Volt V, Energia kWh); misure-quadro-mt Volt* is the MV side (~15 kV)."
+}

@@ -1,0 +1,126 @@
+//
+// Custom tags and choices that Project Haystack does not define (yet).
+// Each one corresponds to a "non-standard tag" in haystack-crosswalk.md.
+// Review the names before compiling: renaming later orphans deployed recs.
+//
+
++PhEntity {
+
+  // Rack power distribution unit (rPDU): the power strip mounted in a rack
+  // that feeds IT equipment through outlets.  Modeled as an ElecPanel.
+  *rackPdu: Marker
+
+  // One outlet (receptacle) of a rack PDU.  Modeled as a Circuit.
+  *outlet: Marker
+
+  // Outlet index on its rack PDU, as printed on the unit (1-based).
+  *outletNum: Number <minVal:1>
+
+  // Vendor label of the outlet's port or bank, when the source gives one
+  // (for example ORFEO "psu-dx", "PSUa", "pw1").
+  *outletPort: Str
+
+  // Rear-door heat exchanger: a water coil on the back door of a rack.
+  *rdhx: Marker
+
+  // Per-rack liquid cooling unit (for example LRZ CooLMUC-3 warm-water
+  // rack cooling units) that exchanges heat between a facility (primary)
+  // loop and a rack (secondary) loop.
+  *rackCoolingUnit: Marker
+
+  // Point measures power of the IT load (servers, storage, network)
+  // rather than the facility overhead.
+  *itLoad: Marker
+
+  // Point measures power of facility auxiliary services (lighting,
+  // offices, other non-IT and non-cooling loads).
+  *auxiliary: Marker
+
+  // Power usage effectiveness point (total facility power / IT power).
+  *pue: Marker
+
+  // Point duplicates another point as read from an HMI panel rather than
+  // from the controller (CINECA Schneider PLC "_hmi" metrics).
+  *hmi: Marker
+
+  // Point flags the reliability of the data for another point (bad value,
+  // lost communication, source quality flags).
+  *dataQuality: Marker
+
+  // Dehumidifier (Haystack defines humidifier but not dehumidifier).
+  *dehumidifier: Marker
+
+  // Remote air probe connected to a cooling unit but mounted elsewhere
+  // in the room (CINECA Vertiv Ext_Air_Sensor_A/B/C).
+  *remote: Marker
+}
+
+// Side of a rack where an air sensor is mounted.
+RackFace: Choice
+
+// Front of the rack (cold aisle, server air intake).
+RackFrontFace: RackFace { rackFront }
+
+// Back of the rack (hot aisle, server air exhaust).
+RackBackFace: RackFace { rackBack }
+
+// Height of a rack-mounted sensor.
+RackHeight: Choice
+
+// Sensor in the top third of the rack.
+RackTopHeight: RackHeight { rackTop }
+
+// Sensor in the middle third of the rack.
+RackMiddleHeight: RackHeight { rackMiddle }
+
+// Sensor in the bottom third of the rack.
+RackBottomHeight: RackHeight { rackBottom }
+
+// Power feed of a rack PDU in an A/B (2N) power design.
+PduFeed: Choice
+
+// "A" feed.
+PduFeedA: PduFeed { pduFeedA }
+
+// "B" feed.
+PduFeedB: PduFeed { pduFeedB }
+
+// Section of a refrigerant circuit where a sensor is mounted.
+RefrigLine: Choice
+
+// Suction line: compressor inlet, low-pressure vapour.
+SuctionRefrigLine: RefrigLine { suction }
+
+// Discharge line: compressor outlet, high-pressure hot gas.
+DischargeRefrigLine: RefrigLine { discharge }
+
+// Liquid line: condenser outlet to expansion device.
+LiquidRefrigLine: RefrigLine { liquid }
+
+// Expansion line: expansion device outlet to evaporator.
+ExpansionRefrigLine: RefrigLine { expansion }
+
++PhEntity {
+  // Face of the rack where an air sensor is mounted.
+  *rackFace: RackFace
+
+  // Height of a rack-mounted sensor.
+  *rackHeight: RackHeight
+
+  // A or B feed of a rack PDU.
+  *pduFeed: PduFeed
+
+  // Refrigerant circuit section of a refrigerant sensor.
+  *refrigLine: RefrigLine
+
+  *rackFront: Marker
+  *rackBack: Marker
+  *rackTop: Marker
+  *rackMiddle: Marker
+  *rackBottom: Marker
+  *pduFeedA: Marker
+  *pduFeedB: Marker
+  *suction: Marker
+  *liquid: Marker
+  *expansion: Marker
+}

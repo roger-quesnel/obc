@@ -92,6 +92,18 @@
   "group": "series"
  },
  {
+  "file": "cineca_vertiv_setpoint_change_20220127.csv",
+  "title": "CINECA CRACs: response to the operator return-air setpoint change of 2022-01-27 15:47 UTC",
+  "x": "t_from_change_min",
+  "y": [
+   "return_air_temp_degC",
+   "return_air_sp_degC"
+  ],
+  "kind": "line",
+  "note": "cdz1-4: 25 -> 24 degC, cdz5-6: 24 -> 27 degC; 1-min means",
+  "group": "device"
+ },
+ {
   "file": "cineca_vertiv_staging_units_on.csv",
   "title": "CINECA: number of CRACs (of 6) running at once",
   "x": "units_on",
@@ -111,6 +123,18 @@
   ],
   "kind": "hist",
   "note": "Samples with Compressor_Utilization > 0 or Free_Cooling_Valve_Open_Position > 0; 0.25 degC bins",
+  "group": "series"
+ },
+ {
+  "file": "frontier_compute_wasteheat_xcorr.csv",
+  "title": "Frontier: cross-correlation of compute power with waste heat and coolant temperatures",
+  "x": "lag_min",
+  "y": [
+   "r_highpass",
+   "r_raw"
+  ],
+  "kind": "line",
+  "note": "10-min data; positive lag = target lags compute power",
   "group": "series"
  },
  {

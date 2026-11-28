@@ -75,8 +75,10 @@ for gw, codes in GW.items():
 NOTES = {
     'SensorGW-1_supply_air_velocity': ('SAAV1/SAAV2 contain "-" tokens (no reading), read as NaN: about 3 % of SAAV1 '
                                        'and 30 % of SAAV2 samples. Values bimodal (~0.7-1.3 m/s and ~2.3-2.7 m/s), '
-                                       'jumping between levels from sample to sample.'),
-    'SensorGW-1_supply_air_temperature': 'SAT1, 0.01 degC resolution (values like 20.87, 20.91: ~0.04 degC ADC steps).',
+                                       'jumping between levels from sample to sample (so the Hampel outlier count is mostly level switches).'),
+    'SensorGW-1_supply_air_temperature': ('SAT1, 0.01 degC resolution (values like 20.87, 20.91: ~0.04 degC ADC steps). '
+                                          'The Hampel outlier count is dominated by genuine ~2-3 degC supply-air dips each time '
+                                          'compressor CP2 cycles (about once per duty hour), not by sensor glitches.'),
     'SensorGW-2_air_temperature': ('SATH/RATH/OATH temperatures, 0.1 degC steps. Index 1/2 appear to belong to '
                                    'PCU-4/PCU-5 (RATH of the running unit reads warmer).'),
     'SensorGW-2_air_humidity': 'Integer %RH in the second column of SATH/RATH/OATH files.',
@@ -90,7 +92,8 @@ NOTES = {
                                           'for long stretches while the compressor runs (dead channel). Units psi '
                                           '(gauge assumed); 0.1-0.3 psi steps.'),
     'SensorGW-5_power': ('Integer watts. Idle compressors read 40-300 W (crankcase heaters / controls), so ON must '
-                         'be detected with a threshold (1000 W used). DEHUM01 starts 2022-10-03.'),
+                         'be detected with a threshold (1000 W used). DEHUM01 starts 2022-10-03. The Hampel outlier '
+                         'count reflects CP2 on/off switching (~4.5 kW steps lasting ~3 min), i.e. real transitions.'),
     'SensorGW-5_energy': 'kWh counters with 0.1 kWh resolution; counter_resets counts decreases.',
     'SensorGW-5_voltage': 'Phase voltages L1/L2/L3 (three-phase meters) or V (single-phase), 0.01 V.',
     'SensorGW-5_current_pf': 'Single-phase meters only (CF, DEHUM01): current A and PF in percent (integer).',

@@ -1,0 +1,165 @@
+//
+// Example instances, modeled on NTU TDC2.0 rack R0501 and cooling unit
+// PCU-4.  UNVALIDATED DRAFT (see lib.xeto).  Ids are lib-local names.
+//
+
+@ex-site: Site {
+  dis: "Example DC site"
+  geoCountry: "SG"
+  tz: "Singapore"
+}
+
+@ex-hall: DataCenter {
+  dis: "Hall 1"
+  siteRef: @ex-site
+}
+
+@ex-r0501: DcRack {
+  dis: "R0501"
+  siteRef: @ex-site
+  spaceRef: @ex-hall
+}
+
+@ex-r0501-pa: RackPdu {
+  dis: "R0501 rPDU A"
+  pduFeedA
+  siteRef: @ex-site
+  spaceRef: @ex-hall
+  equipRef: @ex-r0501
+}
+
+@ex-r0501-pb: RackPdu {
+  dis: "R0501 rPDU B"
+  pduFeedB
+  siteRef: @ex-site
+  spaceRef: @ex-hall
+  equipRef: @ex-r0501
+}
+
+// Dual-PSU server fed by outlet 1 of both rack PDUs.
+@ex-server-01: ServerComputer {
+  dis: "R0501 server U01"
+  elecRef: [@ex-r0501-pa-pm01, @ex-r0501-pb-pm01]
+  equipRef: @ex-r0501
+  siteRef: @ex-site
+  spaceRef: @ex-hall
+}
+
+@ex-r0501-pa-pm01: RackPduOutlet {
+  dis: "R0501-PA PM01"
+  outletNum: 1
+  elecRef: @ex-r0501-pa
+  equipRef: @ex-r0501-pa
+  siteRef: @ex-site
+  spaceRef: @ex-hall
+}
+
+@ex-r0501-pb-pm01: RackPduOutlet {
+  dis: "R0501-PB PM01"
+  outletNum: 1
+  elecRef: @ex-r0501-pb
+  equipRef: @ex-r0501-pb
+  siteRef: @ex-site
+  spaceRef: @ex-hall
+}
+
+// Source: NTU PM01-YYYY-MM-DD.csv column "Power" (kW, 30 s)
+@ex-r0501-pa-pm01-power: ElecAcTotalImportActivePowerSensor {
+  dis: "R0501-PA PM01 Power"
+  his
+  unit: "kW"
+  equipRef: @ex-r0501-pa-pm01
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+// Source: NTU PM01 column "Current" (A)
+@ex-r0501-pa-pm01-current: ElecAcRmsCurrentSensor {
+  dis: "R0501-PA PM01 Current"
+  his
+  total
+  unit: "A"
+  equipRef: @ex-r0501-pa-pm01
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+// Source: NTU PM01 column "Voltage" (V)
+@ex-r0501-pa-pm01-voltage: ElecAcRmsVoltageSensor {
+  dis: "R0501-PA PM01 Voltage"
+  his
+  elecL1
+  unit: "V"
+  equipRef: @ex-r0501-pa-pm01
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+// Source: NTU PM01 column "Power Factor" (fraction)
+@ex-r0501-pa-pm01-pf: ElecAcTotalPfSensor {
+  dis: "R0501-PA PM01 PF"
+  his
+  equipRef: @ex-r0501-pa-pm01
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+// Source: NTU PM01 column "Energy" (kWh, cumulative)
+@ex-r0501-pa-pm01-energy: ElecAcTotalImportActiveEnergySensor {
+  dis: "R0501-PA PM01 Energy"
+  his
+  unit: "kWh"
+  equipRef: @ex-r0501-pa-pm01
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+// Source: NTU THFT-YYYY-MM-DD.csv column "Temp" (°C)
+@ex-r0501-front-top-temp: RackAirTempSensor {
+  dis: "R0501 front top temp"
+  his
+  rackFront
+  rackTop
+  unit: "°C"
+  equipRef: @ex-r0501
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+@ex-pcu4: DxCrac {
+  dis: "PCU-4"
+  siteRef: @ex-site
+  spaceRef: @ex-hall
+}
+
+// Source: NTU SensorGW-2 RATH1 "Temp" (°C)
+@ex-pcu4-rat: ReturnAirTempSensor {
+  dis: "PCU-4 return air temp"
+  his
+  unit: "°C"
+  equipRef: @ex-pcu4
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+// Source: NTU SensorGW-3 PS-SL-1 (PSI)
+@ex-pcu4-suction-pressure: RefrigPressureSensor {
+  dis: "PCU-4 suction pressure"
+  his
+  suction
+  unit: "psi"
+  equipRef: @ex-pcu4
+  siteRef: @ex-site
+  tz: "Singapore"
+}
+
+// Source: NTU SensorGW-5 PCU-4-P-CP1 "Power" (W, scaled x0.001)
+@ex-pcu4-cp1-power: ElecAcTotalImportActivePowerSensor {
+  dis: "PCU-4 compressor 1 power"
+  his
+  compressor
+  unit: "kW"
+  equipRef: @ex-pcu4
+  siteRef: @ex-site
+  tz: "Singapore"
+}

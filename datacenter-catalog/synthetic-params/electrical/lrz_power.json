@@ -1,0 +1,255 @@
+[
+ {
+  "name": "lrz_power_hierarchy",
+  "value": {
+   "cs1": "sum of powerA01-03, powerB01-03, powerC01-03",
+   "cs2": "sum of powerA04-05, powerB04-05, powerC04-05 + pb-powerA + pb-powerB + pb-powerC + rcu-power",
+   "rack_total": "cs1 + cs2",
+   "residual_cs1_mean_by_rack": [
+    0.00879873,
+    -0.144273,
+    -1.19596e-15
+   ],
+   "residual_cs1_std_by_rack": [
+    0.561686,
+    6.71644,
+    5.0369e-13
+   ],
+   "residual_cs2_mean_by_rack": [
+    4.2914e-15,
+    3.34166e-16,
+    9.1456e-16
+   ],
+   "residual_cs2_std_by_rack": [
+    5.05607e-13,
+    2.9958e-13,
+    3.33765e-13
+   ],
+   "nnls_fits": {
+    "rack0": {
+     "cs1_nnls_on_15": {
+      "coef": {
+       "powerA01": 1.00043,
+       "powerA02": 1.0055,
+       "powerA03": 0.998091,
+       "powerA04": 3.15138e-05,
+       "powerA05": 0.0,
+       "powerB01": 0.996676,
+       "powerB02": 0.988996,
+       "powerB03": 1.00308,
+       "powerB04": 0.0,
+       "powerB05": 0.0,
+       "powerC01": 1.00272,
+       "powerC02": 1.00618,
+       "powerC03": 0.998649,
+       "powerC04": 0.0,
+       "powerC05": 0.0,
+       "const": 0.449551
+      },
+      "R2": 0.999999,
+      "resid_std": 0.561352
+     },
+     "cs2_nnls_on_15_pb_rcu": {
+      "coef": {
+       "powerA01": 0.0,
+       "powerA02": 0.0,
+       "powerA03": 0.0,
+       "powerA04": 1.0,
+       "powerA05": 1.0,
+       "powerB01": 0.0,
+       "powerB02": 0.0,
+       "powerB03": 0.0,
+       "powerB04": 1.0,
+       "powerB05": 1.0,
+       "powerC01": 0.0,
+       "powerC02": 0.0,
+       "powerC03": 0.0,
+       "powerC04": 1.0,
+       "powerC05": 1.0,
+       "pb-powerA": 1.0,
+       "pb-powerB": 1.0,
+       "pb-powerC": 1.0,
+       "rcu-power": 1.0,
+       "const": 5.35211e-12
+      },
+      "R2": 1.0,
+      "resid_std": 5.70423e-13
+     }
+    },
+    "rack1": {
+     "cs1_nnls_on_15": {
+      "coef": {
+       "powerA01": 1.09689,
+       "powerA02": 1.0017,
+       "powerA03": 0.846778,
+       "powerA04": 0.0,
+       "powerA05": 0.0,
+       "powerB01": 0.888395,
+       "powerB02": 1.00115,
+       "powerB03": 0.924377,
+       "powerB04": 0.00079812,
+       "powerB05": 0.0,
+       "powerC01": 1.00751,
+       "powerC02": 0.99714,
+       "powerC03": 1.22378,
+       "powerC04": 0.0,
+       "powerC05": 0.0,
+       "const": 0.0
+      },
+      "R2": 0.99992,
+      "resid_std": 6.71309
+     },
+     "cs2_nnls_on_15_pb_rcu": {
+      "coef": {
+       "powerA01": 0.0,
+       "powerA02": 0.0,
+       "powerA03": 0.0,
+       "powerA04": 1.0,
+       "powerA05": 1.0,
+       "powerB01": 0.0,
+       "powerB02": 0.0,
+       "powerB03": 0.0,
+       "powerB04": 1.0,
+       "powerB05": 1.0,
+       "powerC01": 0.0,
+       "powerC02": 0.0,
+       "powerC03": 0.0,
+       "powerC04": 1.0,
+       "powerC05": 1.0,
+       "pb-powerA": 0.0,
+       "pb-powerB": 0.0,
+       "pb-powerC": 0.0,
+       "rcu-power": 1.0,
+       "const": 0.0
+      },
+      "R2": 1.0,
+      "resid_std": 2.61079e-13
+     }
+    },
+    "rack2": {
+     "cs1_nnls_on_15": {
+      "coef": {
+       "powerA01": 1.0,
+       "powerA02": 1.0,
+       "powerA03": 1.0,
+       "powerA04": 0.0,
+       "powerA05": 0.0,
+       "powerB01": 1.0,
+       "powerB02": 1.0,
+       "powerB03": 1.0,
+       "powerB04": 0.0,
+       "powerB05": 0.0,
+       "powerC01": 1.0,
+       "powerC02": 1.0,
+       "powerC03": 1.0,
+       "powerC04": 0.0,
+       "powerC05": 0.0,
+       "const": 0.0
+      },
+      "R2": 1.0,
+      "resid_std": 5.85793e-13
+     },
+     "cs2_nnls_on_15_pb_rcu": {
+      "coef": {
+       "powerA01": 0.0,
+       "powerA02": 0.0,
+       "powerA03": 0.0,
+       "powerA04": 1.0,
+       "powerA05": 1.0,
+       "powerB01": 0.0,
+       "powerB02": 0.0,
+       "powerB03": 0.0,
+       "powerB04": 1.0,
+       "powerB05": 1.0,
+       "powerC01": 0.0,
+       "powerC02": 0.0,
+       "powerC03": 0.0,
+       "powerC04": 1.0,
+       "powerC05": 1.0,
+       "pb-powerA": 1.0,
+       "pb-powerB": 1.0,
+       "pb-powerC": 1.0,
+       "rcu-power": 1.0,
+       "const": 4.08023e-11
+      },
+      "R2": 1.0,
+      "resid_std": 2.52543e-13
+     }
+    }
+   }
+  },
+  "unit": "W (assumed)",
+  "source": "LRZ HPC-ODA infrastructure segment (Zenodo 4671477)",
+  "points": "rackN.powerA01..C05, pb-powerA/B/C, cs1-power, cs2-power, rcu-power",
+  "period": "2019-12-14 00:00:10 to 2019-12-31 22:59:50 UTC",
+  "n": 77568,
+  "method": "1 min means; NNLS of cs1 on the 15 channels and of cs2 on the 15 channels + pb + rcu (with intercept); then explicit residuals of the identities",
+  "notes": "Evidence, not documentation: in every rack NNLS gives weight ~1 to exactly the channels listed and ~0 to the rest (R2 > 0.9999). Residual means/stds are a few W. Highly correlated channels of the same unit can trade weight in NNLS (e.g. rack1 cs1 weights 0.85-1.22); the explicit identity residuals settle it. cs2 matches its sum to floating-point precision and cs1 to < 7 W std: they are computed (virtual) points. rack1 has no pb load (pb channels read 0). Generator: compute cs1, cs2 and the rack total from the channels instead of simulating them."
+ },
+ {
+  "name": "lrz_channel_letters_and_numbers",
+  "value": {
+   "corr_same_number_across_letters_by_rack": [
+    0.992176,
+    0.996057,
+    0.999903
+   ],
+   "corr_same_letter_across_numbers_by_rack": [
+    0.815823,
+    0.644719,
+    0.410486
+   ],
+   "pb_channel_std_W_by_rack": [
+    0.5011,
+    0.0,
+    0.512352
+   ],
+   "pb_sum_mean_W_by_rack": [
+    961.267,
+    0.0,
+    798.257
+   ],
+   "phase_sum_mean_W_by_rack": [
+    {
+     "A": 2771.98,
+     "B": 2776.68,
+     "C": 2727.77
+    },
+    {
+     "A": 2718.12,
+     "B": 2691.14,
+     "C": 2674.4
+    },
+    {
+     "A": 2535.0,
+     "B": 2514.38,
+     "C": 2542.29
+    }
+   ],
+   "corr_pbX_vs_sum_of_X_channels_by_rack": [
+    {
+     "A": -0.339741,
+     "B": -0.0791031,
+     "C": 0.0121728
+    },
+    {
+     "A": null,
+     "B": null,
+     "C": null
+    },
+    {
+     "A": 0.231191,
+     "B": 0.160896,
+     "C": 0.260111
+    }
+   ]
+  },
+  "unit": "r / W",
+  "source": "LRZ HPC-ODA infrastructure segment (Zenodo 4671477)",
+  "points": "powerA01..C05, pb-powerA/B/C",
+  "period": "2019-12-14 00:00:10 to 2019-12-31 22:59:50 UTC",
+  "n": 3,
+  "method": "mean pairwise Pearson r of 1 min means: same number nn across letters A/B/C vs same letter across numbers",
+  "notes": "Same-number channels (A01, B01, C01) move together (r ~1) while numbers differ more: consistent with letters = the three phases and numbers = five supply units (inferred). pb-powerA/B/C are nearly constant (~320 W each, std < 1 W) and are not phase totals of the 15 channels (they are ~9x smaller and do not correlate with them); they add into cs2 together with rcu-power."
+ }
+]

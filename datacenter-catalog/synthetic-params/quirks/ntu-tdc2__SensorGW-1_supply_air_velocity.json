@@ -25,7 +25,7 @@
  },
  "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
  "n": 1042466,
- "notes": "SAAV1/SAAV2 contain \"-\" tokens (no reading), read as NaN: about 3 % of SAAV1 and 30 % of SAAV2 samples. Values bimodal (~0.7-1.3 m/s and ~2.3-2.7 m/s), jumping between levels from sample to sample. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "notes": "SAAV1/SAAV2 contain \"-\" tokens (no reading), read as NaN: about 3 % of SAAV1 and 30 % of SAAV2 samples. Values bimodal (~0.7-1.3 m/s and ~2.3-2.7 m/s), jumping between levels from sample to sample (so the Hampel outlier count is mostly level switches). Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
  "per_point": {
   "SensorGW-1/SAAV1/v_ms": {
    "n": 521233,

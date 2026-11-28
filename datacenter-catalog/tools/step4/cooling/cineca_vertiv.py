@@ -491,6 +491,47 @@ params.append(P('cineca_load_to_cooling_lag', lagp, 'min / r / kW per unit', SRC
                 'Logics totals are sampled about once per 61-63 s. Zero values in Jan 2022 (meter dropouts) removed.'))
 
 # --------------------------------------------------------------------------
+# Operator setpoint change 2022-01-27 ~15:47 UTC (cdz1-4 25->24, cdz5-6 24->27): real step response
+# --------------------------------------------------------------------------
+from common import fopdt_fit
+T0 = pd.Timestamp('2022-01-27 15:47:00', tz='UTC')
+w = W['22-01']
+seg = {k: w[k].loc[T0 - pd.Timedelta(hours=2): T0 + pd.Timedelta(hours=12)].resample('1min').mean()
+       for k in ['Return_Air_Temperature', 'Actual_Return_Air_Temperature_Set_Point', 'Supply_Air_Temperature',
+                 'Compressor_Utilization', 'Free_Cooling_Valve_Open_Position', 'Fan_Speed']}
+rel = ((seg['Return_Air_Temperature'].index - T0).total_seconds() / 60).round().astype(int)
+sp_rows = []
+sp_fit = {}
+for d in DEVS:
+    for i_, tm in enumerate(rel):
+        sp_rows.append((int(tm), d) + tuple(float(seg[k][d].iloc[i_]) for k in seg))
+    y = seg['Return_Air_Temperature'][d]
+    pre = y[rel < 0].mean()
+    fin = y[(rel >= 600) & (rel <= 720)].mean()
+    f = fopdt_fit(rel[(rel >= -60) & (rel <= 720)].to_numpy(float), y[(rel >= -60) & (rel <= 720)].to_numpy())
+    spo = seg['Actual_Return_Air_Temperature_Set_Point'][d]
+    sp_fit[d] = {'sp_before_degC': float(spo[rel < 0].median()), 'sp_after_degC': float(spo[rel > 5].median()),
+                 'rat_before_degC': float(pre), 'rat_10_12h_degC': float(fin), 'rat_change_degC': float(fin - pre),
+                 'fopdt': f,
+                 'compressor_mean_pct_before_after': [float(seg['Compressor_Utilization'][d][rel < 0].mean()),
+                                                      float(seg['Compressor_Utilization'][d][rel >= 60].mean())],
+                 'fc_valve_mean_pct_before_after': [float(seg['Free_Cooling_Valve_Open_Position'][d][rel < 0].mean()),
+                                                    float(seg['Free_Cooling_Valve_Open_Position'][d][rel >= 60].mean())]}
+spd = pd.DataFrame(sp_rows, columns=['t_from_change_min', 'device', 'return_air_temp_degC', 'return_air_sp_degC',
+                                     'supply_air_temp_degC', 'compressor_util_pct', 'fc_valve_pct', 'fan_speed_pct'])
+write_csv(AREA, 'cineca_vertiv_setpoint_change_20220127.csv', spd)
+charts.append(chart('cineca_vertiv_setpoint_change_20220127.csv',
+                    'CINECA CRACs: response to the operator return-air setpoint change of 2022-01-27 15:47 UTC',
+                    't_from_change_min', ['return_air_temp_degC', 'return_air_sp_degC'], 'line',
+                    'cdz1-4: 25 -> 24 degC, cdz5-6: 24 -> 27 degC; 1-min means', group='device'))
+params.append(P('cineca_setpoint_change_response_20220127', sp_fit, 'degC / min / %', SRC,
+                ['Return_Air_Temperature', 'Actual_Return_Air_Temperature_Set_Point', 'Compressor_Utilization',
+                 'Free_Cooling_Valve_Open_Position'], '2022-01-27 13:47..2022-01-28 03:47 UTC', len(DEVS),
+                'FOPDT fit (grid search) of 1-min Return_Air_Temperature on -60..+720 min around the change; '
+                'before = 2 h before, after = 10-12 h after.',
+                'One operator event only; the room is shared, so each unit sees the others\' changes too.'))
+
+# --------------------------------------------------------------------------
 # Natural anomalies (setpoint changes, collector gaps, status dropouts, jumps)
 # --------------------------------------------------------------------------
 an = []

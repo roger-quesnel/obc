@@ -55,15 +55,15 @@ E('all', 'data hall', 'dataCenter space', 'siteRef', 'Haystack docHaystack::Data
 E('all', 'rack', 'rack', 'spaceRef->data hall, siteRef', 'rack is a Haystack 4 equip. The Haystack docs example puts rackRef on servers, but rackRef is NOT in the 4.0.0 defs; use equipRef->rack.')
 E('all', 'rack PDU (rPDU)', 'elec panel rackPdu', 'equipRef->rack, elecRef->upstream RPP/circuit, spaceRef, siteRef',
   'No rack-PDU def in Haystack 4.0.0. Modelled as elec-panel (it houses outlets/breakers) plus custom marker rackPdu. Feed side: custom str pduFeed:"A"|"B".')
-E('all', 'rPDU outlet', 'circuit outlet', 'elecRef->rack PDU, equipRef->rack PDU, outletNum:<n>, servesRef->IT device',
-  'Haystack circuit = an electrical circuit with its breaker; an outlet is the closest standard equip. Custom: outlet marker, outletNum, servesRef (to the server/computer device).')
-E('all', 'IT device', 'server computer device', 'equipRef->rack, spaceRef, siteRef', 'Haystack 4 server-computer is a device; outlet->device link via custom servesRef.')
+E('all', 'rPDU outlet', 'circuit outlet', 'elecRef->rack PDU, equipRef->rack PDU, outletNum:<n>',
+  'Haystack circuit = an electrical circuit with its breaker; an outlet is the closest standard equip. Custom: outlet marker, outletNum.')
+E('all', 'IT device', 'server computer device', 'elecRef->[outlet A, outlet B] (standard; elecRef is a multi-ref in Xeto), equipRef->rack, spaceRef, siteRef', 'Standard pattern: the consumer references the outlet(s) that feed it. Replaces the earlier custom servesRef.')
 
 # ---------------------------------------------------------------- ORFEO
 S = 'ORFEO (Zenodo 19456383, 19453592)'
 E(S, 'rack PDU', 'elec panel rackPdu', 'pdu column e.g. "1-PDU-DX-Array1-Rack01": DX/SX = right/left feed -> pduFeed; ArrayN-RackNN -> rack',
   '15 PDUs, 30 s. Rack and feed parsed from the PDU name.')
-E(S, 'rPDU outlet', 'circuit outlet', 'outlet_num -> outletNum; connected_device -> servesRef; port (pw, psu-dx, psu-01, PSUa ...) -> custom str outletPort', '195 outlets.')
+E(S, 'rPDU outlet', 'circuit outlet', 'outlet_num -> outletNum; connected_device -> device rec whose elecRef lists this outlet; port (pw, psu-dx, psu-01, PSUa ...) -> custom str outletPort', '195 outlets.')
 P(S, 'rPDU outlet', 'value_W', 'W', 0.001, 'kW', 'sensor elec ac active power', 'documented', 'Integer watts per outlet every 30 s; Haystack prefUnit for active-power is kW (W also valid).')
 E(S, 'building line meter', 'ac elec meter submeter', 'elecRef->utility, siteRef', 'description e.g. "... Basovizza Linea Orfeo 2"; 3-phase line feeding the hall.')
 for native, unit, tags, sc, hu in [
@@ -118,14 +118,15 @@ for code, tags, nunit, hu, note in [
     ('T-DL-x', 'sensor refrig temp discharge', '°C', '°C', 'Temperature Sensor, Discharge Line (Haystack `discharge` is a duct section; reused for the refrigerant line)'),
     ('T-LL-x', 'sensor refrig temp liquid', '°C', '°C', 'Temperature Sensor, Liquid Line'),
     ('T-EL-x', 'sensor refrig temp expansion', '°C', '°C', 'Temperature Sensor, Expansion Line'),
-    ('PS-SL-x', 'sensor refrig pressure suction', 'PSI', 'psi', 'Pressure Sensor, Suction Line'),
+    ('PS-SL-x', 'sensor refrig pressure suction', 'PSI (documented; values 9-24 are implausibly low for a DX circuit in psi - unit unresolved)', 'psi', 'Pressure Sensor, Suction Line'),
     ('PS-DL-x', 'sensor refrig pressure discharge', 'PSI', 'psi', 'Pressure Sensor, Discharge Line'),
     ('PS-LL-x', 'sensor refrig pressure liquid', 'PSI', 'psi', 'Pressure Sensor, Liquid Line'),
     ('PS-EL-x', 'sensor refrig pressure expansion', 'PSI', 'psi', 'Pressure Sensor, Expansion Line'),
     ('DPSx', 'sensor air pressure differential', 'not stated', 'Pa?', 'Differential Pressure Sensor at cold aisle (DPS1-3). Unit not given in file-structure PDF.'),
 ]:
     P(S, 'CRAC (PCU-4, PCU-5)' if not code.startswith('DPS') else 'data hall', code, nunit, 1, hu, tags,
-      'inferred' if 'not stated' in nunit else 'documented', note)
+      'inferred' if ('not stated' in nunit or 'unresolved' in nunit) else 'documented',
+      note + ('. Step 4: values (off 9-18, running 13-24) are implausibly low for psi; unit unresolved. Probes also show 40-90 glitch spikes per day (+80-110).' if code.startswith('PS-') else ''))
 for code, eq, tags, cols in [
     ('PCU-x-P-CM', 'CRAC main', 'sensor elec ac active power', 'three-phase: Power W, L1/L2/L3 V, Energy kWh'),
     ('PCU-x-P-CP1 / CP2', 'compressor 1/2', 'sensor elec ac active power compressor', 'three-phase'),
@@ -165,7 +166,7 @@ for native, unit, tags, hu in [
     ('Ext_Air_Sensor_A/B/C_Humidity', '%RH', 'sensor air humidity remote', '%RH'),
 ]:
     P(S, 'CRAC (cdz1..cdz6)', native, unit, 1, hu, tags, 'documented',
-      'vertiv.md; 10 s per device. Ext_Air_Sensor_* described as "exit air" remote probes; `remote` custom marker.' if 'Ext_' in native else 'vertiv.md; 10 s per device.')
+      'vertiv.md; 10 s per device. Ext_Air_Sensor_* documented as "exit air" remote probes (`remote` custom marker), but step 4 found Ext_Air_Sensor_C tracks outdoor temperature (r 0.82-0.90) and Ext_Air_Sensor_B is all NaN.' if 'Ext_' in native else 'vertiv.md; 10 s per device.')
 E(S, 'RDHx water loop (panels Q101, Q102)', 'heatExchanger rdhx', 'panel column -> equip; pumps p101..p104 and valves ty141/ty142 as sub-equips (pump-motor, valve)',
   'Schneider PLC for the rear-door heat-exchanger liquid circuit. Two redundant panels. rdhx is custom.')
 for native, unit, sc, hu, tags in [
@@ -188,7 +189,8 @@ for native, unit, sc, hu, tags in [
     ('Alm_* (e.g. Alm_max_t_mandata, Alm_min_portata, Alm_TY141)', '(bool int)', 1, '', 'sensor alarm'),
     ('Allarme_on', '(bool int)', 1, '', 'sensor alarm'),
     ('Max_t_mandata / Min_t_mandata / Max_t_ritorno', '°C (x10)', 0.1, '°C', 'sp water temp alarm limit'),
-    ('Ore_lavoro_p10x / V_ore_tot_p10x', 'hours', 1, 'h', 'sensor pump run hisTotalized'),
+    ('Ore_lavoro_p10x', 'hours (documented) but counts MINUTES (equals Min_lavoro_p10x, step 4)', 1/60, 'h', 'sensor pump run hisTotalized'),
+    ('V_ore_tot_p10x', 'hours', 1, 'h', 'sensor pump run hisTotalized'),
 ]:
     P(S, 'RDHx water loop (panels Q101, Q102)', 'PLC_PLC_Q101.' + native, unit, sc, hu, tags, 'documented',
       'schneider.md. mandata = supply to the doors (entering the RDHx), ritorno = return (leaving). Metric set changes between months. hmi, pid, limit: custom markers.')
@@ -234,13 +236,13 @@ for native, nunit, sc, hu, tags, conf in [
     ('cool-setTemp', 'not stated (4500000)', 1e-5, '°C', 'sp entering water temp secondary', 'inferred'),
     ('cool-secInletPres', 'not stated (170)', 0.01, 'bar', 'sensor entering water pressure secondary', 'inferred'),
     ('cool-secReturnPres', 'not stated (120)', 0.01, 'bar', 'sensor leaving water pressure secondary', 'inferred'),
-    ('cool-flow', 'not stated (130, max 180)', None, '?', 'sensor water flow', 'unknown'),
+    ('cool-flow', 'not stated (130, max 180)', 0.01, 'm³/h', 'sensor water flow', 'inferred'),
     ('cool-valve', 'not stated (1000..10000)', 0.01, '%', 'sensor valve water', 'inferred'),
-    ('cool-power', 'not stated (median 810)', None, 'W? (removed heat)', 'sensor water cool power', 'unknown'),
+    ('cool-power', 'not stated (median 810)', 0.01, 'kW (removed heat)', 'sensor water cool power', 'inferred'),
     ('rcu-power', 'not stated (median 130)', 1, 'W', 'sensor elec ac active power', 'inferred'),
 ]:
     P(S, 'rack cooling unit', 'rackN.' + native, nunit, sc if sc is not None else '', hu, tags, conf,
-      'Units undocumented in the readme; scale inferred from value ranges (warm-water inlet ~40 °C, setpoint 45 °C). Confirm before use. primary/secondary are custom markers.')
+      'Units undocumented in the readme; scales inferred from value ranges (warm-water inlet ~40 °C, setpoint 45 °C). cool-flow (x0.01 m³/h, primary side) and cool-power (x10 W) checked by heat balance: cool-power = 1.15 x flow x primary delta-T on all racks (step 4 cooling). Confirm before use. primary/secondary are custom markers (Xeto: primaryLoop/secondaryLoop).')
 for native, tags in [('powerA01..A05 / B01..B05 / C01..C05', 'sensor elec ac active power'),
                      ('pb-powerA / pb-powerB / pb-powerC', 'sensor elec ac active power'),
                      ('cs1-power / cs2-power', 'sensor elec ac active power')]:
@@ -252,24 +254,27 @@ S = 'Kasetsart DC energy (raw.githubusercontent.com/cchantra/energydata power_te
 E(S, 'CRAC power meters (ADB1_CRAC3, ADB1_CRAC4)', 'ac elec meter submeter', 'equipRef->crac (electrical meter of the CRAC)', 'Circutor 3-phase meters, ~15 s; dev_name column.')
 E(S, 'rack load-centre meters (UDB1_ULC_5, UDB2_ULC_6)', 'ac elec meter submeter', 'elecRef->UPS distribution board; feeds racks', 'ULC = UPS load centre feeding racks (per paper).')
 for native, unit, tags in [
-    ('Active_Threephase_Power', 'kW (inferred from magnitudes 4.8-19 per CRAC)', 'sensor elec ac active power'),
-    ('L1_Active_Power / L2_ / L3_', 'kW (inferred)', 'sensor elec ac active power phasePower:"L1"|"L2"|"L3"'),
-    ('Apparent_threephase_power', 'kVA (inferred)', 'sensor elec ac apparent power'),
-    ('L1_Apparent_Power / L2 / L3', 'kVA (inferred)', 'sensor elec ac apparent power phasePower:"L1"|"L2"|"L3"'),
-    ('Inductive_Threephase_power / Capacitive_Threephase_Powe', 'kvar (inferred)', 'sensor elec ac reactive power'),
+    ('Active_Threephase_Power', 'kW (inferred: CRAC4 p50 19.4 = sum of L1..L3 kW)', 'sensor elec ac active power'),
+    ('L1_Active_Power / L2_ / L3_', 'kW (inferred: p50 5.96-7.28 on CRAC4)', 'sensor elec ac active power phasePower:"L1"|"L2"|"L3"'),
+    ('Apparent_threephase_power', 'kVA (inferred: p50 21.0)', 'sensor elec ac apparent power'),
+    ('L1_Apparent_Power / L2 / L3', 'VA (inferred: p50 7840 on CRAC4; multiply 0.001 for kVA)', 'sensor elec ac apparent power phasePower:"L1"|"L2"|"L3"'),
+    ('L1_Inductive_Power / L2 / L3 (and _Capacitive_)', 'var (inferred: p50 2520; multiply 0.001 for kVAR)', 'sensor elec ac reactive power phasePower:"L1"|"L2"|"L3"'),
+    ('Inductive_Threephase_power / Capacitive_Threephase_Powe', 'kvar (inferred: p50 7.04)', 'sensor elec ac reactive power'),
     ('L1_Current / L2_Current / L3_Current', 'A', 'sensor elec ac current lineCurrent:"L1"|"L2"|"L3"'),
     ('Neutral_Current_N', 'A', 'sensor elec ac current neutral'),
     ('L1_Phase_voltage / L2 / L3', 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"'),
     ('L1L2_Voltage / L2L3_Voltage / L3L1_Voltage', 'V', 'sensor elec ac volt lineVolt:"L1-L2"|"L2-L3"|"L3-L1"'),
     ('Threephase_Power_Factor / Threephase_Cos', '(ratio; negative on ULC meters)', 'sensor elec ac pf'),
-    ('L1_Power_Factor / L2_Power_Factor / L3Power_Factor / Cos_L1..L3', '(ratio)', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
+    ('L1_Power_Factor / L2_Power_Factor / L3Power_Factor', '(ratio; signed)', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
+    ('Cos_L1 / Cos_L2 / Cos_L3', '% (p50 92-97; multiply 0.01)', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
     ('L1_Frequency', 'Hz', 'sensor elec ac freq'),
     ('L1/L2/L3_voltage__THD, L1/L2/L3_current__THD', '%', 'sensor elec ac volt|current thd'),
     ('Consumed_active_energy_kW (+ _W)', 'kWh (+ Wh remainder)', 'sensor elec ac active energy hisTotalized'),
     ('Maximum_demand_kW_III / kVA_III / I_L1..I_AVG', 'kW / kVA / A', 'sensor elec ac demand'),
 ]:
-    P(S, 'CRAC / load-centre meters', native, unit, 1, '', tags, 'inferred' if 'inferred' in unit else 'documented',
-      'Column names as in power_test.csv.gz. Paper notes counter resets/negative values. PF sign negative on ULC meters (CT orientation).')
+    sc = 0.001 if unit.startswith(('VA', 'var')) else 0.01 if unit.startswith('%') else 1
+    P(S, 'CRAC / load-centre meters', native, unit, sc, '', tags, 'inferred' if 'inferred' in unit else 'documented',
+      'Column names as in power_test.csv.gz. Polled every 30-31 s or 45-46 s per meter (not ~15 s). 2.3-2.7 % of rows are register-shifted. PF sign negative on ULC meters (CT orientation). Per-phase columns use VA/var/% while three-phase columns use kVA/kvar/fraction.')
 
 # ---------------------------------------------------------------- Frontier
 S = 'ORNL Frontier HPC & facility data (Figshare 24391240)'
@@ -294,6 +299,103 @@ E(S, 'power domain ("pdu" in Google terms: ~300-2,800 machines incl. floor cooli
 P(S, 'power domain', 'measured_power_util', 'fraction of domain capacity [0,1]', 100, '%', 'sensor elec ac active power utilization', 'documented', 'Normalised; no absolute kW. 5 min. time = microseconds from trace start.')
 P(S, 'power domain', 'production_power_util', 'fraction [0,1]', 100, '%', 'sensor elec ac active power utilization production', 'documented', '')
 P(S, 'power domain', 'bad_measurement_data / bad_production_power_data', 'bool', 1, '', 'sensor dataQuality', 'documented', '')
+
+
+
+# ---------------------------------------------------------------- Xeto 5 mapping
+# Rule-based translation of each row's Haystack 4 tags to a Project Haystack
+# Xeto 5.0.0 spec (github.com/Project-Haystack/xeto @2bbe854) or to a spec in
+# the draft lib com.example.dchall.  UNVALIDATED: check in SkySpark/Woolly.
+EQUIP_X = [('outlet', 'RackPduOutlet'), ('rPDU', 'RackPdu'), ('rack PDU', 'RackPdu'), ('power channels', 'RackPdu'),
+           ('CRAC', 'DxCrac'), ('RDHx', 'RearDoorHxLoop'), ('rack cooling unit', 'RackCoolingUnit'),
+           ('weather', 'ph::WeatherStation'), ('cooling loop', 'ph::HeatExchanger'), ('power domain', 'ph::ElecPanel'),
+           ('building line meter', 'ThreePhaseMeter'), ('panels and meters', 'ThreePhaseMeter'), ('load-centre', 'ThreePhaseMeter'),
+           ('data hall', 'ph::DataCenter'), ('rack', 'DcRack')]
+
+def xeto_equip(equip):
+    for k, v in EQUIP_X:
+        if k.lower() in equip.lower():
+            return v
+    return 'ph::Equip'
+
+def xeto_spec(tags):
+    T = set(tagset(tags)); vals = dict(x.split(':', 1) for x in tags.split() if ':' in x)
+    line = lambda s: {'"L1"': 'elecL1', '"L2"': 'elecL2', '"L3"': 'elecL3', '"L1-N"': 'elecL1', '"L1-L2"': 'elecL1L2'}.get(s.split('|')[0], 'elecL1')
+    extra = [m for m in ['compressor', 'evaporator', 'condenser', 'fan', 'itLoad', 'auxiliary', 'crac', 'chiller', 'pump', 'dehumidifier', 'hmi', 'remote', 'production', 'utilization'] if m in T]
+    if 'elec' in T:
+        if 'thd' in T: return 'ElecAcQualityVoltageSensor | ElecAcQualityCurrentSensor', 'elecThd, elecL1|elecL2|elecL3'
+        if 'demand' in T: return 'ElecAcTotalImportActiveDemandSensor', ''
+        if 'energy' in T: return 'ElecAcTotalImportActiveEnergySensor', ' '.join(extra)
+        if 'pf' in T: return ('ElecAcPfSensor', line(vals['phasePf'])) if 'phasePf' in vals else ('ElecAcTotalPfSensor', '')
+        if 'freq' in T: return 'ElecAcFreqSensor', 'total'
+        if 'current' in T:
+            if 'neutral' in T: return 'ElecAcNeutralRmsCurrentSensor', ''
+            if 'lineAvg' in T: return 'ElecAcLineAvgRmsCurrentSensor', ''
+            if 'lineCurrent' in vals: return 'ElecAcRmsCurrentSensor', 'elecL1|elecL2|elecL3'
+            return 'ElecAcRmsCurrentSensor', 'total'
+        if 'volt' in T:
+            if 'phaseAvg' in T: return 'ElecAcLineAvgRmsVoltageSensor', ''
+            if 'lineAvg' in T: return 'ElecAcLineToLineAvgRmsVoltageSensor', ''
+            if 'lineVolt' in vals: return 'ElecAcRmsVoltageSensor', 'elecL1L2|elecL2L3|elecL3L1'
+            if 'phaseVolt' in vals: return 'ElecAcRmsVoltageSensor', 'elecL1|elecL2|elecL3'
+            return 'ElecAcRmsVoltageSensor', 'elecL1'
+        if 'reactive' in T: return 'ElecAcTotalImportReactivePowerSensor', ''
+        if 'apparent' in T: return ('ElecAcApparentPowerSensor', 'elecL1|elecL2|elecL3') if 'phasePower' in vals else ('ElecAcTotalApparentPowerSensor', '')
+        if 'utilization' in T: return 'NumberPoint <notHaystack>', 'sensor elec power ' + ' '.join(extra)
+        if 'power' in T:
+            if 'phasePower' in vals: return 'ElecAcActivePowerSensor', 'import, elecL1|elecL2|elecL3'
+            return 'ElecAcTotalImportActivePowerSensor', ' '.join(extra)
+    if 'weather' in T:
+        for k, v in [('dewPoint', 'WeatherDewPointPoint'), ('humidity', 'WeatherHumidityPoint'), ('pressure', 'WeatherAtmosphericPressurePoint'),
+                     ('wind', 'WeatherWindSpeedPoint'), ('cloudage', 'WeatherCloudagePoint'), ('temp', 'WeatherTempPoint')]:
+            if k in T: return v, ''
+    if {'pue', 'dcie', 'dataQuality', 'pid', 'limit'} & T or ('cool' in T and 'power' in T):
+        return ('BoolPoint <notHaystack>' if 'dataQuality' in T else 'NumberPoint <notHaystack>'), ' '.join(sorted(T - {'point', 'his'}))
+    if 'refrig' in T:
+        sec = next((s for s in ['suction', 'discharge', 'liquid', 'expansion'] if s in T), '')
+        return ('RefrigTempSensor' if 'temp' in T else 'RefrigPressureSensor'), sec
+    if 'air' in T and ('temp' in T or 'humidity' in T):
+        h = 'humidity' in T; sp = 'sp' in T
+        if 'inlet' in T or 'exhaust' in T:
+            return ('RackAirHumiditySensor' if h else 'RackAirTempSensor'), ('rackFront' if 'inlet' in T else 'rackBack') + ', rackTop|rackMiddle|rackBottom'
+        if 'remote' in T: return ('RemoteAirHumiditySensor' if h else 'RemoteAirTempSensor'), ''
+        if 'outside' in T: return ('OutsideAirHumiditySensor' if h else 'OutsideAirTempSensor'), ''
+        if 'return' in T:
+            if h: return ('DuctAirHumiditySp' if sp else 'DuctAirHumiditySensor'), 'return'
+            return ('ReturnAirTempSp' if sp else 'ReturnAirTempSensor'), ''
+        if 'discharge' in T:
+            if h: return ('DischargeAirHumiditySp' if sp else 'DischargeAirHumiditySensor'), ''
+            return ('DischargeAirTempSp' if sp else 'DischargeAirTempSensor'), ''
+        return ('NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))) if h else (('AirTempSp' if sp else 'AirTempSensor'), '')
+    if 'air' in T and 'velocity' in T: return 'NumberPoint <notHaystack>', 'sensor air velocity discharge'
+    if 'air' in T and 'pressure' in T:
+        if 'filter' in T: return 'AirPressureSensor', 'filter'
+        if 'differential' in T: return 'NumberPoint <notHaystack>', 'sensor air pressure delta'
+        return 'DuctAirPressureSensor', 'discharge'
+    if 'water' in T and 'temp' in T:
+        loop = 'primaryLoop' if 'primary' in T else 'secondaryLoop' if 'secondary' in T else ''
+        sec = 'entering' if 'entering' in T else 'leaving' if 'leaving' in T else ''
+        if 'economizer' in T: return 'WaterTempSensor', 'economizer'
+        if 'delta' in T: return 'NumberPoint <notHaystack>', 'sensor water temp delta'
+        if not sec: return 'WaterTempSensor', ''
+        return ('PipeWaterTempSp' if 'sp' in T else 'PipeWaterTempSensor'), ', '.join(x for x in [sec, loop, 'avg' if 'avg' in T else ''] if x)
+    if 'water' in T and 'pressure' in T:
+        return 'PipeWaterPressureSensor', ', '.join(x for x in ['entering' if 'entering' in T else 'leaving', 'secondaryLoop' if 'secondary' in T else ''] if x)
+    if 'water' in T and 'flow' in T: return 'PipeWaterFlowSensor', 'entering' + (', total' if 'total' in T else '')
+    if 'valve' in T: return 'WaterValveModulatingSensor', 'economizer' if 'economizer' in T else ''
+    if 'fan' in T and 'speed' in T: return 'DischargeFanSpeedModulatingCmd', ''
+    if 'pump' in T and 'run' in T: return 'MotorRunSensor', 'pump' + (' hisTotalized (run hours: NumberPoint <notHaystack>)' if 'hisTotalized' in T else '')
+    if 'pump' in T and 'speed' in T: return 'MotorSpeedModulatingCmd', 'pump'
+    if 'alarm' in T: return 'CoolingAlarmSensor', ''
+    if 'compressor' in T and 'load' in T: return 'CoolModulatingSensor', 'compressor'
+    if 'load' in T or 'economizer' in T: return 'NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))
+    return 'NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))
+
+for r in points:
+    s, m = xeto_spec(r['point_tags'])
+    r['xeto_equip'] = xeto_equip(r['equip'])
+    r['xeto_spec'] = s
+    r['xeto_markers'] = m
 
 # ---------------------------------------------------------------- write
 with open(f'{OUT}/haystack-crosswalk.csv', 'w', newline='') as f:

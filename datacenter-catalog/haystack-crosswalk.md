@@ -1,7 +1,7 @@
 # Haystack crosswalk (step 3)
 
 Maps every native point in the acquired sources to Project Haystack tags, units and scale factors.
-- `haystack-crosswalk.csv`: 163 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, point_tags, nonstandard_tags, confidence, notes.
+- `haystack-crosswalk.csv`: 166 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, point_tags, nonstandard_tags, confidence, notes, and the Xeto 5 mapping xeto_equip, xeto_spec, xeto_markers (see `xeto-handoff/`).
 - `haystack-equip-model.csv`: 23 equipment templates with equip tags and refs.
 
 Every tag was checked against the official Project Haystack defs (`lib:ph`, `lib:phIoT`, `lib:phIct` 4.0.0, from project-haystack.org/download/defs.json on 2026-11-28).
@@ -14,9 +14,9 @@ site
 └─ dataCenter space (hall)
    ├─ rack equip ─────────────── spaceRef → hall
    │  ├─ elec panel rackPdu equip ── equipRef → rack, elecRef → upstream RPP/circuit, pduFeed:"A"|"B"
-   │  │  └─ circuit outlet equip ──── elecRef → rPDU, outletNum:n, servesRef → server
+   │  │  └─ circuit outlet equip ──── elecRef → rPDU, outletNum:n
    │  │     └─ points: elec ac active power / volt / current / pf / active energy hisTotalized
-   │  └─ server computer device ──── equipRef → rack
+   │  └─ server computer device ──── equipRef → rack, elecRef → [outlet A, outlet B]
    ├─ crac fcu equip (dxCooling for DX units) ── points: return/discharge air temp, humidity, sp, fan, compressor ...
    ├─ heatExchanger rdhx | rackCoolingUnit equip ── entering/leaving water temp, flow, valve, pumps
    └─ elec panel / ac elec meter submeter equips ── breakers, CRAC panels, facility totals
@@ -27,6 +27,7 @@ Why this shape:
 - **rack** is a standard Haystack 4 equip; **crac** is a standard subtype of `fcu`. The data-center chapter (docHaystack::DataCenters) models only `dataCenter` and `rack`.
 - **Rack PDU**: Haystack 4.0.0 has no rack-PDU def. It is modelled as an `elec-panel` (it distributes power to outlets) with the custom marker `rackPdu`. An alternative is `ac-elec-meter submeter` if you prefer to treat it as a meter only.
 - **Outlet**: modelled as a `circuit` equip, the standard Haystack 4 entity for one electrical circuit fed from a panel via `elecRef`, plus the custom marker `outlet`. The Haystack docs say circuit tags "have not yet been formalized", so expect to revisit this.
+- **Outlet → server**: the server (or switch, storage) carries `elecRef` to the outlet(s) feeding it, the standard Haystack direction ("electricity flows from the referent to this entity"). In Xeto `elecRef` is a multi-ref, so a dual-PSU server lists both outlets.
 - **Rack front/back sensors** reuse the standard duct sections `inlet` (front, cold aisle) and `exhaust` (back, hot aisle) on the rack.
 - **CRAC supply air** uses Haystack's `discharge` (Haystack has no `supply` tag).
 - **Water loops**: Haystack uses `entering`/`leaving` relative to the equip. For a rear-door or rack cooling unit, the facility "supply" (Italian *mandata*) is `entering` and the "return" (*ritorno*) is `leaving`.
@@ -42,7 +43,6 @@ Why this shape:
 | `pduFeed` | str "A"/"B" | rPDU feed side (NTU PA/PB, ORFEO SX/DX) |
 | `outletNum` | number | outlet index (NTU PM01..PM24, ORFEO outlet_num) |
 | `outletPort` | str | ORFEO `port` label (pw, psu-dx, PSUa ...) |
-| `servesRef` | ref | outlet → IT device it powers (ORFEO connected_device) |
 | `rackPos` | str top/middle/bottom | NTU rack sensor height |
 | `rdhx` | marker | CINECA rear-door heat-exchanger loop |
 | `rackCoolingUnit` | marker | LRZ per-rack warm-water unit |
@@ -69,9 +69,10 @@ If you have a project or site naming convention (for example a SkySpark `dcExt` 
   - temperatures ×1e-5 (warm-water inlet about 40 °C, setpoint 45 °C);
   - valve ×0.01 (%);
   - pressures ×0.01 (bar).
-  - `cool-flow` and `cool-power` are left unscaled.
+  - `cool-flow` ×0.01 (m³/h) and `cool-power` ×0.01 (kW, i.e. ×10 W); step 4 checked both with a heat balance (removed heat = 1.15 × flow × primary ΔT on all racks).
 - **NTU**: rPDU PF is a fraction, but the single-phase meter PF (SensorGW-5) is in %.
-- **Kasetsart** power columns are taken as kW and kVA, inferred from magnitudes (CRAC 4.8–19, load centres about 7).
+- **Kasetsart** three-phase columns are kW / kVA / kvar with PF as a fraction, but the per-phase apparent and reactive columns are VA and var (×0.001), and `Cos_L1..L3` are in % (×0.01). Inferred from magnitudes and confirmed by the step 4 electrical analysis.
+- **Known unit doubts:** NTU refrigerant pressures are documented as PSI but read 9–24, implausibly low for a DX circuit. CINECA `Ore_lavoro_p10x` is documented as hours but counts minutes.
 - **Google** values are fractions of domain capacity, not kW.
 
 ## Confidence column

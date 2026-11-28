@@ -10,7 +10,7 @@
    "AHU9ahuAvgZoneTemp_delta_degC"
   ],
   "kind": "line",
-  "note": "6 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+  "note": "3 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
  },
  {
   "file": "csiro_fault_trace_hw_valve_proxy_stuck_open.csv",
@@ -52,7 +52,7 @@
    "AHU9ahuAvgZoneTemp_delta_degC"
   ],
   "kind": "line",
-  "note": "5 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+  "note": "1 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
  },
  {
   "file": "csiro_fault_trace_ra_damper_stuck_open.csv",
@@ -66,7 +66,7 @@
    "AHU9ahuAvgZoneTemp_delta_degC"
   ],
   "kind": "line",
-  "note": "22 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+  "note": "19 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
  },
  {
   "file": "csiro_fault_trace_sa_duct_leakage.csv",
@@ -94,7 +94,7 @@
    "AHU9ahuAvgZoneTemp_delta_degC"
   ],
   "kind": "line",
-  "note": "27 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+  "note": "26 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
  },
  {
   "file": "csiro_fault_trace_untyped_hw_valve_prx_30.csv",
@@ -118,7 +118,7 @@
    "SaTempErr_delta_degC"
   ],
   "kind": "line",
-  "note": "13 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+  "note": "9 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
  },
  {
   "file": "csiro_fault_trace_zone_temp_drift.csv",

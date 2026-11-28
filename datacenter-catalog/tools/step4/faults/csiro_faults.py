@@ -97,7 +97,9 @@ f9['Fault Type'] = f9['Fault Type'].fillna('(untyped) ' + f9['Fault Name'].astyp
 f9['dur_min_logged'] = f9['Duration (h:mm)'].map(dur_min)
 f9['dur_min'] = (f9['End Datetime'] - f9['Start Datetime']).dt.total_seconds() / 60
 f9 = f9.sort_values('Start Datetime').reset_index(drop=True)
-f9['prev_end'] = f9['End Datetime'].shift()
+f9['prev_end'] = f9['End Datetime'].cummax().shift()  # latest end of any earlier-starting fault
+_st, _en = f9['Start Datetime'].to_numpy(), f9['End Datetime'].to_numpy()
+f9['overlaps_other_fault'] = [bool(((_st < e) & (_en > s_) ).sum() > 1) for s_, e in zip(_st, _en)]
 f9['gap_from_prev_min'] = (f9['Start Datetime'] - f9['prev_end']).dt.total_seconds() / 60
 in_range = (f9['Start Datetime'] >= d.index.min()) & (f9['End Datetime'] <= d.index.max())
 f9['in_data_range'] = in_range
@@ -153,8 +155,9 @@ for i, ev in f9[f9['in_data_range']].iterrows():
     rec = {'event_id': int(i), 'fault_type': ev['Fault Type'], 'fault_name': ev['Fault Name'],
            'magnitude': ev['Magnitude'], 'start': str(st), 'end': str(en), 'dur_min': ev['dur_min'],
            'pre_window_min': pre_len, 'pre_coverage': pre_cov,
-           'previous_fault_within_60min': contaminated,
-           'usable': bool(pre_len >= 10 and pre_cov >= 0.5 and dur['AHU9ahuSaTemp'].notna().sum() >= 1)}
+           'previous_fault_within_60min': contaminated, 'overlaps_other_fault': bool(ev['overlaps_other_fault']),
+           'usable': bool(pre_len >= 10 and pre_cov >= 0.5 and dur['AHU9ahuSaTemp'].notna().sum() >= 1
+                          and not ev['overlaps_other_fault'])}
     sm = m1.rolling(3, center=True, min_periods=1).median()
     for c in cols:
         pm, ps = pre[c].mean(), pre[c].std()
@@ -232,7 +235,8 @@ params.append(P('csiro_fault_response_by_type', summ, 'native units (see unit pe
                 'shift, only when |z| >= 2; recovery63 = minutes after the fault end until the deviation falls back '
                 'below 37 % of the shift (NaN if not within 120 min or no data). When another AHU9 fault ended less '
                 'than 70 min before the start, the pre-window is shortened to start 10 min after that fault ended. '
-                'Usable = pre-window >= 10 min long and >= 50 % covered, and data during the fault. '
+                'Usable = pre-window >= 10 min long and >= 50 % covered, data during the fault, and no other AHU9 '
+                'fault overlapping the fault window (combined-fault tests excluded). '
                 'SaTempErr = SaTemp - SaTempSP.',
                 'AHU9ahuMaTemp duplicates AHU9ahuSaTemp in this copy, so its response equals SaTemp. '
                 'Back-to-back experiments are common; events with a shortened pre-window carry the previous '

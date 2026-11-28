@@ -296,10 +296,13 @@ S['sp_old'] = S['sp'].shift()
 S['t_next'] = S['t'].shift(-1)
 # end times of the test blocks
 S.loc[S['t'] == pd.Timestamp('2022-09-30 23:10'), 't_next'] = pd.Timestamp('2022-10-02 23:10')
+S.loc[S['t'] == pd.Timestamp('2022-11-11 18:00'), 't_next'] = pd.Timestamp('2022-11-13 18:00')
 S.loc[S['test'] == 'Longterm Reliability Test', 't_next'] = pd.Timestamp('2023-02-28 23:59')
-# block starts: previous setpoint unknown if the preceding block ended > 1 day earlier
-gap = (S['t'] - S['t'].shift()).dt.total_seconds() / 3600
+# block starts: the previous setpoint is unknown when the preceding block ended > 1 h earlier
+# (2022-10-03 RH test start, 2022-12-03 airflow test start) or for the very first row
+gap = (S['t'] - S['t_next'].shift()).dt.total_seconds() / 3600
 S.loc[S.index[0], 'sp_old'] = np.nan
+S.loc[gap > 1, 'sp_old'] = np.nan
 S['prev_block_gap_h'] = gap
 
 SENS = ['SATH1', 'SATH2', 'SAT1', 'RATH1', 'RATH2', 'THF_mean', 'THFB_mean', 'THFT_mean']

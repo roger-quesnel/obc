@@ -553,7 +553,7 @@
   "format": "gzip CSV (long format: Timestamp, dev_name, ~57 Circutor CVM-C10 registers)",
   "total_size": "power_test.csv.gz 21.8 MB (3-month sample); full 1-year raw in repo folders, size unknown",
   "time_span": "2018-05-16 14:41 to 2018-07-10 10:21 (about 8 weeks; full file read 2026-11-28). Paper says about 1 year collected; the rest is not public.",
-  "sampling_interval": "~14-15 s per meter (observed)",
+  "sampling_interval": "30-31 s or 45-46 s per meter (measured 2026-11-28; earlier ~15 s estimate was wrong)",
   "processing": "raw",
   "equipment_classes": [
    {

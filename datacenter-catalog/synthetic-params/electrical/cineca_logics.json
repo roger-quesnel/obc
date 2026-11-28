@@ -1,0 +1,406 @@
+[
+ {
+  "name": "breaker_groups_vs_facility_totals",
+  "value": {
+   "21-06 chillers f-a + f-c": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.992592,
+    "corr_5min_diff": 0.89492,
+    "ratio_group_over_that_total": 0.999652,
+    "group_mean_kW": 321.257,
+    "total_mean_kW": 321.369
+   },
+   "21-06 locali-interrato cdz-1-hiross + cdz-2-uniflair": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.737278,
+    "corr_5min_diff": 0.0110622,
+    "ratio_group_over_that_total": 1.91627,
+    "group_mean_kW": 615.723,
+    "total_mean_kW": 321.313
+   },
+   "21-06 marconi-a3 qe-20a-n + qe-20b-n": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.177294,
+    "corr_5min_diff": -0.0152132,
+    "ratio_group_over_that_total": 1.55723,
+    "group_mean_kW": 500.357,
+    "total_mean_kW": 321.313
+   },
+   "21-06 marconi-a3 qe-cdz5 + qe-cdz-6": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.605024,
+    "corr_5min_diff": 0.00795523,
+    "ratio_group_over_that_total": 0.825789,
+    "group_mean_kW": 265.337,
+    "total_mean_kW": 321.313
+   },
+   "21-06 pumps qe-pc-a1/a2 pompe": {
+    "best_total": "Tot_qpompe",
+    "corr_5min": 0.977313,
+    "corr_5min_diff": 0.695072,
+    "ratio_group_over_that_total": 0.994731,
+    "group_mean_kW": 22.7836,
+    "total_mean_kW": 22.9042
+   },
+   "21-06 qe-cdz-1 (all breakers)": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.544403,
+    "corr_5min_diff": -0.0115781,
+    "ratio_group_over_that_total": 0.857564,
+    "group_mean_kW": 275.547,
+    "total_mean_kW": 321.313
+   },
+   "21-06 qe-cdz-1 + qe-cdz-2": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.742729,
+    "corr_5min_diff": -0.00497523,
+    "ratio_group_over_that_total": 1.79701,
+    "group_mean_kW": 577.402,
+    "total_mean_kW": 321.313
+   },
+   "21-06 qe-cdz-2 (all breakers)": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.693237,
+    "corr_5min_diff": 0.00373708,
+    "ratio_group_over_that_total": 0.939444,
+    "group_mean_kW": 301.856,
+    "total_mean_kW": 321.313
+   },
+   "21-06 qe-cdz-f cdz1..cdz6": {
+    "best_total": "Tot_cdz",
+    "corr_5min": 0.996949,
+    "corr_5min_diff": 0.9787,
+    "ratio_group_over_that_total": 0.97564,
+    "group_mean_kW": 46.4992,
+    "total_mean_kW": 47.6601
+   },
+   "21-06 qe-pc-a1 + a2 generale": {
+    "best_total": "Tot_ict",
+    "corr_5min": 0.960305,
+    "corr_5min_diff": 0.930459,
+    "ratio_group_over_that_total": 1.09159,
+    "group_mean_kW": 918.131,
+    "total_mean_kW": 841.097
+   },
+   "22-01 chillers f-a + f-c": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.994533,
+    "corr_5min_diff": 0.971407,
+    "ratio_group_over_that_total": 0.999818,
+    "group_mean_kW": 135.263,
+    "total_mean_kW": 135.288
+   },
+   "22-01 locali-interrato cdz-1-hiross + cdz-2-uniflair": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.400019,
+    "corr_5min_diff": 0.00623413,
+    "ratio_group_over_that_total": 3.79029,
+    "group_mean_kW": 504.57,
+    "total_mean_kW": 133.122
+   },
+   "22-01 marconi-a3 qe-20a-n + qe-20b-n": {
+    "best_total": "Tot_servizi",
+    "corr_5min": 0.390356,
+    "corr_5min_diff": 0.0368387,
+    "ratio_group_over_that_total": 137.148,
+    "group_mean_kW": 512.915,
+    "total_mean_kW": 3.73986
+   },
+   "22-01 marconi-a3 qe-cdz5 + qe-cdz-6": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.633396,
+    "corr_5min_diff": 0.0222374,
+    "ratio_group_over_that_total": 1.0435,
+    "group_mean_kW": 138.907,
+    "total_mean_kW": 133.117
+   },
+   "22-01 pumps qe-pc-a1/a2 pompe": {
+    "best_total": "Tot_qpompe",
+    "corr_5min": 0.970606,
+    "corr_5min_diff": 0.490733,
+    "ratio_group_over_that_total": 0.995329,
+    "group_mean_kW": 22.5652,
+    "total_mean_kW": 22.671
+   },
+   "22-01 qe-cdz-1 (all breakers)": {
+    "best_total": "Tot_servizi",
+    "corr_5min": 0.202679,
+    "corr_5min_diff": 0.0226689,
+    "ratio_group_over_that_total": 59.485,
+    "group_mean_kW": 222.484,
+    "total_mean_kW": 3.74018
+   },
+   "22-01 qe-cdz-1 + qe-cdz-2": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.384044,
+    "corr_5min_diff": 0.0242788,
+    "ratio_group_over_that_total": 3.63734,
+    "group_mean_kW": 484.153,
+    "total_mean_kW": 133.106
+   },
+   "22-01 qe-cdz-2 (all breakers)": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.338568,
+    "corr_5min_diff": 0.0226809,
+    "ratio_group_over_that_total": 1.96467,
+    "group_mean_kW": 261.495,
+    "total_mean_kW": 133.099
+   },
+   "22-01 qe-cdz-f cdz1..cdz6": {
+    "best_total": "Tot_cdz",
+    "corr_5min": 0.981999,
+    "corr_5min_diff": 0.968969,
+    "ratio_group_over_that_total": 0.926533,
+    "group_mean_kW": 19.6901,
+    "total_mean_kW": 21.2514
+   },
+   "22-01 qe-pc-a1 + a2 generale": {
+    "best_total": "Tot_ict",
+    "corr_5min": 0.992619,
+    "corr_5min_diff": 0.825491,
+    "ratio_group_over_that_total": 1.06053,
+    "group_mean_kW": 849.223,
+    "total_mean_kW": 800.756
+   },
+   "22-01 smartlink_180 + 181": {
+    "best_total": "Tot_chiller",
+    "corr_5min": 0.552907,
+    "corr_5min_diff": 0.462774,
+    "ratio_group_over_that_total": 0.0976983,
+    "group_mean_kW": 14.0714,
+    "total_mean_kW": 144.029
+   }
+  },
+  "unit": "r / ratio / kW",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Potenza_attiva / Potenza per panel/device; Tot, Tot_cdz, Tot_ict, Tot_chiller, Tot_qpompe, Tot_servizi",
+  "period": "June 2021 and January 2022 (UTC)",
+  "n": 125,
+  "method": "5 min means per device, summed per group (>= 80 % of devices present), Pearson r with each facility total; the total with the highest r is reported (all pairs in cineca_logics_group_vs_totals.csv)",
+  "notes": "Evidence for what the qe-cdz-1/2 breakers feed: compare their ratio and r with Tot_ict vs Tot_cdz."
+ },
+ {
+  "name": "qe_cdz_1_2_identity_21-06",
+  "value": {
+   "sum_mean_kW": 577.402,
+   "vs_Tot_ict": {
+    "ratio_group_over_total": 0.686487,
+    "corr_5min": 0.0880866,
+    "corr_5min_diff": 0.0130944
+   },
+   "vs_Tot_cdz": {
+    "ratio_group_over_total": 12.115,
+    "corr_5min": 0.537281,
+    "corr_5min_diff": 0.0268655
+   },
+   "qe-cdz-f_cdz1-6_vs_Tot_cdz": {
+    "ratio_group_over_total": 0.97564,
+    "corr_5min": 0.996949
+   }
+  },
+  "unit": "kW / ratio / r",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "qe-cdz-1 i*, qe-cdz-2 qf_*; qe-cdz-f cdz1..cdz6; Tot_ict, Tot_cdz",
+  "period": "21-06",
+  "n": 28,
+  "method": "5 min means, group sums, mean ratio and Pearson r",
+  "notes": "Tot_cdz is reproduced by qe-cdz-f cdz1..cdz6 (the Vertiv CRACs), not by qe-cdz-1/2, whose sum is 12-23x Tot_cdz and does not track Tot_ict either (see qe_cdz_1_2_weather_dependence)."
+ },
+ {
+  "name": "qe_cdz_1_2_identity_22-01",
+  "value": {
+   "sum_mean_kW": 484.153,
+   "vs_Tot_ict": {
+    "ratio_group_over_total": 0.604688,
+    "corr_5min": 0.0437,
+    "corr_5min_diff": 0.0562127
+   },
+   "vs_Tot_cdz": {
+    "ratio_group_over_total": 22.7821,
+    "corr_5min": 0.00224055,
+    "corr_5min_diff": 0.0170261
+   },
+   "qe-cdz-f_cdz1-6_vs_Tot_cdz": {
+    "ratio_group_over_total": 0.926533,
+    "corr_5min": 0.981999
+   }
+  },
+  "unit": "kW / ratio / r",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "qe-cdz-1 i*, qe-cdz-2 qf_*; qe-cdz-f cdz1..cdz6; Tot_ict, Tot_cdz",
+  "period": "22-01",
+  "n": 28,
+  "method": "5 min means, group sums, mean ratio and Pearson r",
+  "notes": "Tot_cdz is reproduced by qe-cdz-f cdz1..cdz6 (the Vertiv CRACs), not by qe-cdz-1/2, whose sum is 12-23x Tot_cdz and does not track Tot_ict either (see qe_cdz_1_2_weather_dependence)."
+ },
+ {
+  "name": "qe_cdz_1_2_weather_dependence",
+  "value": {
+   "21-06": {
+    "corr_10min_sum_vs_outdoor_temp": 0.802913,
+    "slope_kW_per_C": 7.57994,
+    "sum_mean_kW": 577.462,
+    "hour_of_day_profile_range_kW": 95.3503,
+    "PF_fraction_exactly_1": 0.999213
+   },
+   "22-01": {
+    "corr_10min_sum_vs_outdoor_temp": 0.326658,
+    "slope_kW_per_C": 2.68502,
+    "sum_mean_kW": 484.202,
+    "hour_of_day_profile_range_kW": 22.0769,
+    "PF_fraction_exactly_1": 0.999728
+   }
+  },
+  "unit": "r / kW per C / kW / fraction",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942) + weather_pub temp",
+  "points": "qe-cdz-1 i*, qe-cdz-2 qf_* Potenza_attiva; weather_pub temp; Fattore_di_potenza",
+  "period": "June 2021 and January 2022 (UTC)",
+  "n": 2,
+  "method": "10 min means; sum over breakers (>= 80 % present); Pearson r and OLS slope against outdoor temperature",
+  "notes": "The qe-cdz-1/2 sum follows outdoor temperature (strongly in June) and is higher in summer, while it does not track Tot_ict or Tot_cdz: consistent with cooling equipment outside the Tot_cdz set (the panel name means \"condizionamento\"), not IT racks. Exact equipment is not documented. Their PF reads exactly 1.00 in >99.9 % of rows: a placeholder, not a measurement."
+ },
+ {
+  "name": "device_stats_by_class",
+  "value": {
+   "chiller": {
+    "n_device_months": 7,
+    "P_kW_mean_p50": 73.7501,
+    "P_kW_mean_min": 24.1606,
+    "P_kW_mean_max": 121.653,
+    "cv_p50": 0.316201,
+    "PF_p50_median": 0.82,
+    "PF_p50_min": 0.79,
+    "PF_p50_max": 0.94,
+    "imbalance_pct_p50_median": null
+   },
+   "cooling_feeder (name contains cdz/CRAC brand)": {
+    "n_device_months": 14,
+    "P_kW_mean_p50": 132.562,
+    "P_kW_mean_min": 1.84264,
+    "P_kW_mean_max": 717.961,
+    "cv_p50": 0.147105,
+    "PF_p50_median": 0.865,
+    "PF_p50_min": 0.45,
+    "PF_p50_max": 1.0,
+    "imbalance_pct_p50_median": null
+   },
+   "crac_unit (Vertiv cdz1-6 names)": {
+    "n_device_months": 12,
+    "P_kW_mean_p50": 3.15691,
+    "P_kW_mean_min": 2.02039,
+    "P_kW_mean_max": 17.0426,
+    "cv_p50": 0.606516,
+    "PF_p50_median": 0.9551,
+    "PF_p50_min": 0.8237,
+    "PF_p50_max": 0.9845,
+    "imbalance_pct_p50_median": 4.65116
+   },
+   "incomer_transformer_ups_busbar": {
+    "n_device_months": 44,
+    "P_kW_mean_p50": 364.856,
+    "P_kW_mean_min": 20.3615,
+    "P_kW_mean_max": 1136.52,
+    "cv_p50": 0.0769842,
+    "PF_p50_median": 0.985,
+    "PF_p50_min": 0.88,
+    "PF_p50_max": 1.0,
+    "imbalance_pct_p50_median": 9.01792
+   },
+   "other": {
+    "n_device_months": 7,
+    "P_kW_mean_p50": 30.6202,
+    "P_kW_mean_min": 1.49539,
+    "P_kW_mean_max": 367.407,
+    "cv_p50": 0.191686,
+    "PF_p50_median": 0.95,
+    "PF_p50_min": 0.65,
+    "PF_p50_max": 0.99,
+    "imbalance_pct_p50_median": 25.0
+   },
+   "pumps": {
+    "n_device_months": 4,
+    "P_kW_mean_p50": 11.3904,
+    "P_kW_mean_min": 10.9742,
+    "P_kW_mean_max": 11.5893,
+    "cv_p50": 0.84606,
+    "PF_p50_median": 0.7062,
+    "PF_p50_min": 0.6941,
+    "PF_p50_max": 0.714,
+    "imbalance_pct_p50_median": 2.84389
+   },
+   "qe-cdz breaker (see evidence)": {
+    "n_device_months": 54,
+    "P_kW_mean_p50": 18.4267,
+    "P_kW_mean_min": 3.41375,
+    "P_kW_mean_max": 37.8494,
+    "cv_p50": 0.277286,
+    "PF_p50_median": 1.0,
+    "PF_p50_min": 1.0,
+    "PF_p50_max": 1.0,
+    "imbalance_pct_p50_median": 4.35962
+   },
+   "room_distribution_panel": {
+    "n_device_months": 44,
+    "P_kW_mean_p50": 33.9183,
+    "P_kW_mean_min": 0.20543,
+    "P_kW_mean_max": 259.201,
+    "cv_p50": 0.0678185,
+    "PF_p50_median": 0.97,
+    "PF_p50_min": 0.46,
+    "PF_p50_max": 1.0,
+    "imbalance_pct_p50_median": null
+   },
+   "small_single_phase_breaker": {
+    "n_device_months": 26,
+    "P_kW_mean_p50": 0.416456,
+    "P_kW_mean_min": 0.0789861,
+    "P_kW_mean_max": 2.53455,
+    "cv_p50": 0.5323,
+    "PF_p50_median": 0.465,
+    "PF_p50_min": 0.21,
+    "PF_p50_max": 1.0,
+    "imbalance_pct_p50_median": null
+   },
+   "spare_or_emergency": {
+    "n_device_months": 6,
+    "P_kW_mean_p50": 57.0867,
+    "P_kW_mean_min": 11.6602,
+    "P_kW_mean_max": 408.944,
+    "cv_p50": 0.322522,
+    "PF_p50_median": 0.93,
+    "PF_p50_min": 0.85,
+    "PF_p50_max": 0.97,
+    "imbalance_pct_p50_median": null
+   }
+  },
+  "unit": "kW / PF / %",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Potenza(_attiva), Fattore_di_potenza, Corrente_L1..L3",
+  "period": "June 2021 and January 2022",
+  "n": 218,
+  "method": "per device-month: mean power, CV, median valid PF (0 < PF <= 1), median 1 min current imbalance (100*max|I_k-I_avg|/I_avg, all phases > 0.5 A); then summarised per name-based class",
+  "notes": "Classes come from panel/device names only (see name_class() in the script) and are guesses except qe-cdz-f cdz1..cdz6, whose names match the Vertiv CRAC devices."
+ },
+ {
+  "name": "qe_cdz_breaker_stats",
+  "value": {
+   "n_device_months": 54,
+   "P_kW_mean_p10": 7.30812,
+   "P_kW_mean_p50": 18.4267,
+   "P_kW_mean_p90": 32.3364,
+   "P_kW_max": 50.941,
+   "cv_p50": 0.277286,
+   "PF_p50_median": 1.0,
+   "PF_p5_median": 1.0,
+   "imbalance_pct_p50_median": 4.35962,
+   "imbalance_pct_p95_median": 6.10279
+  },
+  "unit": "kW / PF / %",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "qe-cdz-1 i*, qe-cdz-2 qf_*",
+  "period": "June 2021 and January 2022",
+  "n": 54,
+  "method": "per breaker-month statistics, then quantiles across breakers",
+  "notes": ""
+ }
+]

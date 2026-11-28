@@ -235,10 +235,10 @@
  {
   "name": "current_vs_P_over_V_PF",
   "value": {
-   "rel_resid_median": 0.000190458,
-   "rel_resid_p5": -0.00799557,
+   "rel_resid_median": 0.000190478,
+   "rel_resid_p5": -0.00799564,
    "rel_resid_p95": 0.0122792,
-   "rel_resid_std_above_0p1kW": 0.00219781,
+   "rel_resid_std_above_0p1kW": 0.00224238,
    "abs_resid_A_median": 0.00128242
   },
   "unit": "fraction / A",

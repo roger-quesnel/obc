@@ -1,0 +1,71 @@
+[
+ {
+  "name": "frontier_wasteheat_coupling",
+  "value": {
+   "Frontier Compute Power->Overall_WasteHeat": {
+    "best_lag_min_highpass": 0,
+    "r_highpass": 0.726227,
+    "r_at_lag0_highpass": 0.726227,
+    "best_lag_min_raw": 0,
+    "r_raw": 0.811013
+   },
+   "Frontier Compute Power->Overall-average Coolant Return Temp": {
+    "best_lag_min_highpass": 0,
+    "r_highpass": 0.572932,
+    "r_at_lag0_highpass": 0.572932,
+    "best_lag_min_raw": 0,
+    "r_raw": 0.533644
+   },
+   "Frontier Compute Power->Overall Coolant FLow": {
+    "best_lag_min_highpass": 0,
+    "r_highpass": 0.376564,
+    "r_at_lag0_highpass": 0.376564,
+    "best_lag_min_raw": 0,
+    "r_raw": 0.143895
+   },
+   "Frontier Compute Power->Overall Coolant Supply Temp": {
+    "best_lag_min_highpass": 10,
+    "r_highpass": 0.0826979,
+    "r_at_lag0_highpass": 0.0692941,
+    "best_lag_min_raw": -120,
+    "r_raw": -0.036653
+   },
+   "waste_heat_vs_compute_power": {
+    "slope_MW_per_MW": 0.760272,
+    "intercept_MW": 0.274182,
+    "r": 0.806383,
+    "ratio_median": 0.808241,
+    "ratio_p10_p90": [
+     0.582165,
+     0.93573
+    ],
+    "n_10min": 49669
+   },
+   "wasteheat_10min_step_std_MW": 1.8361,
+   "compute_10min_step_std_MW": 1.61443,
+   "coolant_supply_temp_pcts_degC": {
+    "p1": 11.3333,
+    "p50": 20.5,
+    "p99": 28.8889
+   },
+   "coolant_return_minus_supply_pcts_degC": {
+    "p1": 2.94196,
+    "p50": 10.2107,
+    "p99": 24.2327
+   }
+  },
+  "unit": "MW / min / degC",
+  "source": "Frontier 2023 (frontier2023.xlsx, sheet Frontier2023)",
+  "points": [
+   "Frontier Compute Power",
+   "Overall_WasteHeat",
+   "Overall-average Coolant Return Temp",
+   "Overall Coolant Supply Temp",
+   "Overall Coolant FLow"
+  ],
+  "period": "2023-01-01 00:00:00..2023-12-31 23:50:00",
+  "n": 49669,
+  "method": "Cross-correlation of 10-min means over lags +/-120 min, raw and after removing a centred 6 h rolling mean; OLS of Overall_WasteHeat on Frontier Compute Power.",
+  "notes": "At 10-min resolution the waste-heat response appears within the same or next sample; finer lags cannot be resolved. Waste heat is a derived flow x dT quantity and is much noisier than compute power."
+ }
+]

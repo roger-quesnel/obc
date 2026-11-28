@@ -333,5 +333,6 @@ ev = [('cineca-m100 schneider_pub', r['point'], r['panel'], str(r['start_utc']),
        f'duration {r["duration_min"]:.1f} min' + (' (censored)' if r['censored'] else '')) for _, r in al.iterrows()]
 ev += pump_events
 evdf = pd.DataFrame(ev, columns=['source', 'point', 'equip', 'start', 'end', 'type', 'detail'])
+evdf['tz'] = 'UTC'
 write_csv('faults', 'dc_anomalies_cineca_schneider.csv', evdf)
 print('done', len(al), 'alarm runs', len(pump_events), 'pump/panel events')

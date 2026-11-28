@@ -14,7 +14,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from common import (ACQ, Params, QuirkAcc, binned_curve, chart, register_charts,  # noqa: E402
-                    save_csv, save_quirks, to_seconds)
+                    rolling_median5, save_csv, save_quirks, to_seconds)
 
 F = os.path.join(ACQ, 'kasetsart', 'power_test.csv.gz')
 SRC = 'Kasetsart University DC power_test.csv.gz (Energy Informatics 2024)'
@@ -92,6 +92,14 @@ def main():
         zero_rows = (g[VLN].sum(axis=1) == 0).to_numpy()
         bad_cols = {c: int(np.asarray(phys_bad(c, g[c].to_numpy(dtype=float))).sum())
                     for c in num if phys_bad(c, g[c].to_numpy(dtype=float)) is not None}
+        gk = g[ok]
+        noise_clean = {}
+        for cname in ['Active_Threephase_Power', 'L1_Current', 'L2_Current', 'L3_Current', 'Neutral_Current_N',
+                      'L1_Phase_voltage', 'Threephase_Power_Factor', 'L1_Frequency', 'L1_current__THD']:
+            xx = gk[cname].to_numpy(dtype=float)
+            rr = xx - rolling_median5(xx)
+            md = np.nanmedian(np.abs(xx))
+            noise_clean[cname] = float(np.nanstd(rr) / md) if md > 0 else None
         E = g['Consumed_active_energy_kW'] + g['Consumed_active_energy_W'] / 1000
         Ec = E[ok]
         dE = Ec.diff()
@@ -104,9 +112,12 @@ def main():
         dEsum = float(dE[okint].sum())
         save_quirks('kasetsart', dn, q.result(
             period,
-            f'One meter ({dn}) inside a long CSV interleaving 4 meters (~15 s overall, ~{nominal:.0f} s per meter, '
-            'dt alternates 30/45 s). Corrupted rows: register-shifted values (e.g. PF = 8.0, L3 voltage 1.96e7, '
-            f'Cos_Lx 11040) and all-zero rows. Clean rows (all voltages, PFs, currents, THD, frequency and the Wh '
+            f'One meter ({dn}) inside a long CSV holding 4 meters that are read in the same poll (timestamps equal '
+            'or 1 s apart). Per meter dt is 30-31 s (~1/3 of steps) or 45-46 s (~2/3), sometimes 76-77 s; the '
+            f'~15 s quoted in the catalog is not what the file shows (nominal set to the median, {nominal:.0f} s). '
+            'Corrupted rows: register-shifted values (e.g. PF = 8.0, L3 voltage 1.96e7, '
+            f'Cos_Lx 11040) and all-zero rows; noise_rel_std is over raw rows (inflated by them), see '
+            f'noise_rel_std_clean_rows. Clean rows (all voltages, PFs, currents, THD, frequency and the Wh '
             f'sub-register plausible): {ok.mean():.4f} of rows; all-zero-voltage rows: {zero_rows.mean():.4f}. '
             'Energy is split into an integer kWh register (Consumed_active_energy_kW) and a 0-999 Wh sub-register '
             '(Consumed_active_energy_W): the Wh register "resets" every kWh by design; combined E = kWh + Wh/1000. '
@@ -116,6 +127,7 @@ def main():
             phys_desc='per column plausibility limits (V_LN 180-260, V_LL 320-450, |PF| <= 1, |Cos| <= 100, f 45-55 Hz, '
                       'I 0-200 A, THD 0-100, Wh sub-register 0-999, powers >= -0.5)',
             extra={'clean_row_fraction': float(ok.mean()), 'zero_voltage_row_fraction': float(zero_rows.mean()),
+                   'noise_rel_std_clean_rows': noise_clean,
                    'combined_energy_kWh_decreases_gt_1kWh': int(len(resets)),
                    'combined_energy_decrease_sizes_kWh': resets.round(3).tolist()[:20]}))
         c = g[ok]

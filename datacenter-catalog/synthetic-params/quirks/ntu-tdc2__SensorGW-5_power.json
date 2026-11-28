@@ -25,7 +25,7 @@
  },
  "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
  "n": 5637225,
- "notes": "Integer watts. Idle compressors read 40-300 W (crankcase heaters / controls), so ON must be detected with a threshold (1000 W used). DEHUM01 starts 2022-10-03. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "notes": "Integer watts. Idle compressors read 40-300 W (crankcase heaters / controls), so ON must be detected with a threshold (1000 W used). DEHUM01 starts 2022-10-03. The Hampel outlier count reflects CP2 on/off switching (~4.5 kW steps lasting ~3 min), i.e. real transitions. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
  "per_point": {
   "SensorGW-5/PCU-4-P-CM/p_W": {
    "n": 521025,

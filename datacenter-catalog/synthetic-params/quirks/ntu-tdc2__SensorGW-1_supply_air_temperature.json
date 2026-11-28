@@ -25,7 +25,7 @@
  },
  "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
  "n": 521233,
- "notes": "SAT1, 0.01 degC resolution (values like 20.87, 20.91: ~0.04 degC ADC steps). Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "notes": "SAT1, 0.01 degC resolution (values like 20.87, 20.91: ~0.04 degC ADC steps). The Hampel outlier count is dominated by genuine ~2-3 degC supply-air dips each time compressor CP2 cycles (about once per duty hour), not by sensor glitches. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
  "per_point": {
   "SensorGW-1/SAT1/t_degC": {
    "n": 521233,
