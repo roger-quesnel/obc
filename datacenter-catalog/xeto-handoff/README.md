@@ -5,7 +5,7 @@ This package gives Woolly, or anyone authoring the Xeto specs inside SkySpark, e
 | File | What it is |
 |---|---|
 | `../xeto-draft/com.example.dchall/` | **Unvalidated** Xeto lib draft. `lib.xeto` (pragma), `globals.xeto` (custom tags and choices), `equips.xeto` (equipment specs with their points, plus concrete point types), `examples.xeto` (instances modelled on NTU rack R0501 and CRAC PCU-4). |
-| `../haystack-crosswalk.csv` | 166 native points from 7 real sources. Each has its unit, scale factor (`multiply_by`), the Xeto mapping (`xeto_equip`, `xeto_spec`, `xeto_markers`) and confidence. Haystack 4 tags are kept at the end for reference only. |
+| `../haystack-crosswalk.csv` | 174 native points from 7 real sources. Each has its unit, scale factor (`multiply_by`), the Xeto mapping (`xeto_equip`, `xeto_spec`, `xeto_markers`) and confidence. Haystack 4 tags are kept at the end for reference only. |
 | `../haystack-equip-model.csv` | Equipment templates with their Xeto equip spec and the refs between them (site, hall, rack, rack PDU, outlet, IT device, CRAC, loops, meters, weather). |
 | `point-ranges.csv` | 1,248 rows of typical values per native point and source: p1/p5/p50/p95/p99, min/max, share of zeros, median sampling interval. **Values are native, before `multiply_by`.** |
 | `DECISIONS.md` | The 21 Haystack 5 / Xeto modelling decisions behind the draft, each with rationale, `ph` source references, alternatives and a review question. **Woolly reviews these first.** |
@@ -48,7 +48,7 @@ Upload `woolly-handoff.zip`, or the files below if Woolly can't open a zip, and 
 
 > You're receiving `woolly-handoff.zip`, prepared outside SkySpark for a data center hall model in which every rack-PDU outlet is a point. Contents:
 > - `xeto-draft/com.example.dchall/`: a draft Xeto lib (`lib.xeto`, `globals.xeto`, `equips.xeto`, `examples.xeto`). It was written against the Project Haystack `ph` libs 5.0.0 (alpha, github.com/Project-Haystack/xeto commit 2bbe854) and has never been compiled.
-> - `haystack-crosswalk.csv`: 166 points from 7 real data center datasets, with native units, scale factors and the proposed Xeto spec and markers (the `xeto_*` columns; the `haystack4_*` columns are reference only).
+> - `haystack-crosswalk.csv`: 174 points from 7 real data center datasets, with native units, scale factors and the proposed Xeto spec and markers (the `xeto_*` columns; the `haystack4_*` columns are reference only).
 > - `haystack-equip-model.csv`: equipment templates and the refs between them.
 > - `xeto-handoff/point-ranges.csv`: typical values per native point, in native units (before `multiply_by`).
 > - `xeto-handoff/DECISIONS.md`: 21 modelling decisions (D1–D21), each with rationale, sources, alternatives and a question for you.

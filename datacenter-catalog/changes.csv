@@ -1,0 +1,51 @@
+source,native_name,field,old,new
+NTU TDC2.0,PS-SL-x,confidence,inferred,unresolved
+NTU TDC2.0,PS-DL-x,confidence,documented,unresolved
+NTU TDC2.0,PS-LL-x,confidence,documented,unresolved
+NTU TDC2.0,PS-EL-x,confidence,documented,unresolved
+NTU TDC2.0,DPSx,haystack_unit,Pa?,
+NTU TDC2.0,DPSx,confidence,inferred,unresolved
+CINECA M100 ExaData,Reheat_Utilization,xeto_spec,NumberPoint <notHaystack>,HeatModulatingSensor
+CINECA M100 ExaData,Reheat_Utilization,xeto_markers,load reheat sensor,reheat
+CINECA M100 ExaData,Free_Cooling_Valve_Open_Position,xeto_markers,economizer,cool
+CINECA M100 ExaData,Free_Cooling_Fluid_Temperature,xeto_markers,economizer,cool
+CINECA M100 ExaData,Free_Cooling_Status,xeto_spec,NumberPoint <notHaystack>,BoolPoint <notHaystack>
+CINECA M100 ExaData,Free_Cooling_Status,xeto_markers,economizer enable sensor,sensor cool enable
+CINECA M100 ExaData,Filter_Pressure_Drop,xeto_markers,filter,filter delta
+CINECA M100 ExaData,PLC_PLC_Q101.Delta_temp,haystack_unit,°C,Δ°C
+CINECA M100 ExaData,PLC_PLC_Q101.In_marcia_p101..p104 / P10x_in_marcia,xeto_equip,RearDoorHxLoop,RdhxLoopPump
+CINECA M100 ExaData,PLC_PLC_Q101.In_marcia_p101..p104 / P10x_in_marcia,xeto_markers,pump,
+CINECA M100 ExaData,PLC_PLC_Q101.P10x_fault,xeto_equip,RearDoorHxLoop,RdhxLoopPump
+CINECA M100 ExaData,PLC_PLC_Q101.P10x_fault,xeto_spec,CoolingAlarmSensor,AlarmSensor
+CINECA M100 ExaData,PLC_PLC_Q101.P10x_fault,xeto_markers,,motor
+CINECA M100 ExaData,PLC_PLC_Q101.Ore_lavoro_p10x,xeto_equip,RearDoorHxLoop,RdhxLoopPump
+CINECA M100 ExaData,PLC_PLC_Q101.Ore_lavoro_p10x,xeto_spec,MotorRunSensor,RuntimeSensor
+CINECA M100 ExaData,PLC_PLC_Q101.Ore_lavoro_p10x,xeto_markers,pump hisTotalized (run hours: NumberPoint <notHaystack>),
+CINECA M100 ExaData,PLC_PLC_Q101.Ore_lavoro_p10x,haystack_unit,h,hr
+CINECA M100 ExaData,PLC_PLC_Q101.V_ore_tot_p10x,xeto_equip,RearDoorHxLoop,RdhxLoopPump
+CINECA M100 ExaData,PLC_PLC_Q101.V_ore_tot_p10x,xeto_spec,MotorRunSensor,RuntimeSensor
+CINECA M100 ExaData,PLC_PLC_Q101.V_ore_tot_p10x,xeto_markers,pump hisTotalized (run hours: NumberPoint <notHaystack>),
+CINECA M100 ExaData,PLC_PLC_Q101.V_ore_tot_p10x,haystack_unit,h,hr
+CINECA M100 ExaData,Frequenza,xeto_markers,total,
+CINECA M100 ExaData,Mw,NEW ROW,,ThreePhaseMeter | ElecAcTotalImportActivePowerSensor |  | kW | documented | x1000
+CINECA M100 ExaData,Mwh,NEW ROW,,ThreePhaseMeter | ElecAcTotalImportActiveEnergySensor |  | kWh | documented | x1000
+CINECA M100 ExaData,Mvar,NEW ROW,,ThreePhaseMeter | ElecAcTotalImportReactivePowerSensor |  | kVAR | documented | x1000
+CINECA M100 ExaData,Mvarh,NEW ROW,,ThreePhaseMeter | ElecAcTotalImportReactiveEnergySensor |  | kVARh | documented | x1000
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-power,haystack_unit,kW (removed heat),kW
+Kasetsart DC energy,L1_Active_Power / L2_ / L3_,xeto_markers,"import, elecL1|elecL2|elecL3",import elecL1|elecL2|elecL3
+Kasetsart DC energy,L1_Inductive_Power / L2 / L3,NEW ROW,,ThreePhaseMeter | ElecAcReactivePowerSensor | import elecL1|elecL2|elecL3 |  | inferred | x0.001
+Kasetsart DC energy,L1_Capacitive_Power / L2 / L3,NEW ROW,,ThreePhaseMeter | ElecAcReactivePowerSensor | export elecL1|elecL2|elecL3 |  | inferred | x0.001
+Kasetsart DC energy,Inductive_Threephase_power,NEW ROW,,ThreePhaseMeter | ElecAcTotalImportReactivePowerSensor |  |  | inferred | x1
+Kasetsart DC energy,Capacitive_Threephase_Powe,NEW ROW,,ThreePhaseMeter | ElecAcTotalExportReactivePowerSensor |  |  | inferred | x1
+Kasetsart DC energy,L1_Power_Factor / L2_Power_Factor / L3Power_Factor,xeto_markers,elecL1,elecL1|elecL2|elecL3
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,xeto_markers,elecL1,elecL1|elecL2|elecL3
+Kasetsart DC energy,L1_Frequency,xeto_markers,total,
+Kasetsart DC energy,"L1/L2/L3_voltage__THD, L1/L2/L3_current__THD",xeto_markers,"elecThd, elecL1|elecL2|elecL3",elecThd elecL1|elecL2|elecL3
+Kasetsart DC energy,Maximum_demand_kW_III,NEW ROW,,ThreePhaseMeter | ElecAcTotalImportActiveDemandSensor |  |  | documented | x1
+Kasetsart DC energy,Maximum_demand_kVA_III,NEW ROW,,ThreePhaseMeter | ElecAcTotalImportApparentDemandSensor |  |  | documented | x1
+Kasetsart DC energy,Maximum_demand_I_L1 / I_L2 / I_L3,NEW ROW,,ThreePhaseMeter | ElecAcCurrentDemandSensor | elecL1|elecL2|elecL3 |  | documented | x1
+Kasetsart DC energy,Maximum_demand_I_AVG,NEW ROW,,ThreePhaseMeter | ElecAcCurrentDemandSensor | elecLineAvg |  | documented | x1
+CINECA M100 ExaData,Mw / Mwh / Mvar / Mvarh,REMOVED (split),ElecAcTotalImportActiveEnergySensor |  | kW / kWh / kVAR / kVARh,
+Kasetsart DC energy,L1_Inductive_Power / L2 / L3 (and _Capacitive_),REMOVED (split),ElecAcTotalImportReactivePowerSensor |  | ,
+Kasetsart DC energy,Inductive_Threephase_power / Capacitive_Threephase_Powe,REMOVED (split),ElecAcTotalImportReactivePowerSensor |  | ,
+Kasetsart DC energy,Maximum_demand_kW_III / kVA_III / I_L1..I_AVG,REMOVED (split),ElecAcTotalImportActiveDemandSensor |  | ,

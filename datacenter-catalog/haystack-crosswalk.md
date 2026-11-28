@@ -3,8 +3,11 @@
 **Target: Xeto 5 specs** (decided 2026-11-28). The `xeto_*` columns are the mapping to use; the `haystack4_*` columns keep the Haystack 4 tags for reference only. Rack air sensors use the custom `rackFace` / `rackHeight` choices.
 
 Maps every native point in the acquired sources to Project Haystack tags, units and scale factors.
-- `haystack-crosswalk.csv`: 166 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, **xeto_equip, xeto_spec, xeto_markers**, confidence, notes, then haystack4_point_tags and haystack4_nonstandard_tags (reference). Xeto specs without a `ph::` prefix are defined in the draft lib `xeto-draft/com.example.dchall/`; see `xeto-handoff/README.md`.
+- `haystack-crosswalk.csv`: 174 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, **xeto_equip, xeto_spec, xeto_markers**, confidence, notes, then haystack4_point_tags and haystack4_nonstandard_tags (reference). Xeto specs without a `ph::` prefix are defined in the draft lib `xeto-draft/com.example.dchall/`; see `xeto-handoff/README.md`.
 - `haystack-equip-model.csv`: 23 equipment templates: equip, **xeto_equip**, refs, notes, then haystack4_equip_tags (reference).
+- `changes.csv`: every cell that changed between the crosswalk at commit `d066aca` (166 rows) and this version (174 rows): source, native_name, field, old, new.
+
+**Regenerating.** Run `python3 -I crosswalk.py` from `tools/`. It reads `tools/xeto-vocab.csv`, exported from the target SkySpark (1,921 rows: specs, globals, units), which is the authority for the Xeto columns. The script fails if any emitted spec, marker or unit is missing from that file, apart from five markers that are known not to be Haystack globals (`adjusted`, `pid`, `limit`, `utilization`, `production`); those are dropped and noted on the row.
 
 Every tag was checked against the official Project Haystack defs (`lib:ph`, `lib:phIoT`, `lib:phIct` 4.0.0, from project-haystack.org/download/defs.json on 2026-11-28).
 Tags not in those defs are listed per row in `nonstandard_tags` and summarised below. Native names and units are kept exactly as published.
@@ -80,8 +83,8 @@ If you have a project or site naming convention (for example a SkySpark `dcExt` 
 
 ## Confidence column
 - `documented`: name, meaning and unit come from the publisher's README, file-structure PDF, plugin doc, units row or schematic legend.
-- `inferred`: meaning or unit is reasoned from value ranges or naming. Confirm before relying on it.
-- `unknown`: no defensible unit. Map it, but treat it as an uncalibrated signal.
+- `inferred`: meaning or unit is reasoned from value ranges or naming, including units that are not stated but whose scale was confirmed (LRZ by heat balance). Confirm before relying on it.
+- `unresolved`: the documented unit is contradicted by the observed values, or no unit can be defended (NTU refrigerant pressures `PS-*`, cold-aisle `DPSx`). Map it, but treat it as an uncalibrated signal.
 
 ## Topology recoverable from the sources
 | Source | Rack ↔ PDU | Outlet ↔ device | Cooling unit ↔ zone/sensors |

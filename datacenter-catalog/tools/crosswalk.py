@@ -491,9 +491,16 @@ def norm_unit(u, T):
         u = 'Δ°C'
     return u
 
+# Markers the rules emit that are known not to be Haystack globals.  Any other
+# marker missing from the vocabulary means the export is incomplete: fail
+# rather than silently dropping it.
+EXPECTED_DROPS = {'adjusted', 'pid', 'limit', 'utilization', 'production'}
+_dropped_all = set()
+
 for r in points:
     s, m = xeto_spec(r['point_tags'])
     m, dropped = keep_defined(m)
+    _dropped_all.update(dropped.split())
     if dropped:
         r['notes'] = (r['notes'] + ' ' if r['notes'] else '') + f'Xeto: marker(s) {dropped} not in xeto-vocab.csv globals, dropped; use dis to carry the meaning.'
     r['xeto_equip'] = xeto_equip(r['equip'])
@@ -507,8 +514,10 @@ for r in points:
     r['xeto_markers'] = m
     # D. units and confidence
     r['haystack_unit'] = norm_unit(str(r['haystack_unit']), T)
-    if ('unresolved' in r['native_unit'] or 'not stated' in r['native_unit']
-            or r['native_name'].startswith(('PS-', 'DPS'))):
+    # 'unresolved' only where the documented unit is contradicted by the observed
+    # values.  A unit that is merely 'not stated' but whose scale was inferred
+    # and confirmed (LRZ, CINECA Volt1-3) keeps 'inferred'.
+    if 'unresolved' in r['native_unit'] or r['native_name'].startswith(('PS-', 'DPS')):
         r['confidence'] = 'unresolved'
 
 # F. Self-check against the target vocabulary
@@ -522,6 +531,8 @@ for r in points:
             _errors.append(f"marker {tok!r} not in vocab: {r['native_name']}")
     if r['haystack_unit'] != '' and r['haystack_unit'] not in VOCAB['unit']:
         _errors.append(f"unit {r['haystack_unit']!r} not in vocab: {r['native_name']}")
+for tok in sorted(_dropped_all - EXPECTED_DROPS):
+    _errors.append(f'marker {tok!r} is emitted by the rules but is not a global in xeto-vocab.csv (incomplete export?)')
 if not 172 <= len(points) <= 176:
     _errors.append(f'expected 172-176 point rows, got {len(points)}')
 if _errors:
@@ -549,4 +560,5 @@ with open(f'{OUT}/haystack-equip-model.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=ECOLS); w.writeheader(); w.writerows(equips)
 allns = sorted({t for r in points + equips for t in r['haystack4_nonstandard_tags'].split() if t})
 print(len(points), 'point rows;', len(equips), 'equip rows')
+print('markers dropped (not in vocabulary):', ' '.join(sorted(_dropped_all)) or 'none')
 print('non-standard tags used:', ' '.join(allns))
