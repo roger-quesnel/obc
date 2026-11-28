@@ -1,8 +1,10 @@
 # Haystack crosswalk (step 3)
 
+**Target: Xeto 5 specs** (decided 2026-11-28). The `xeto_*` columns are the mapping to use; the `haystack4_*` columns keep the Haystack 4 tags for reference only. Rack air sensors use the custom `rackFace` / `rackHeight` choices.
+
 Maps every native point in the acquired sources to Project Haystack tags, units and scale factors.
-- `haystack-crosswalk.csv`: 166 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, point_tags, nonstandard_tags, confidence, notes, and the Xeto 5 mapping xeto_equip, xeto_spec, xeto_markers (see `xeto-handoff/`).
-- `haystack-equip-model.csv`: 23 equipment templates with equip tags and refs.
+- `haystack-crosswalk.csv`: 166 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, **xeto_equip, xeto_spec, xeto_markers**, confidence, notes, then haystack4_point_tags and haystack4_nonstandard_tags (reference). Xeto specs without a `ph::` prefix are defined in the draft lib `xeto-draft/com.example.dchall/`; see `xeto-handoff/README.md`.
+- `haystack-equip-model.csv`: 23 equipment templates: equip, **xeto_equip**, refs, notes, then haystack4_equip_tags (reference).
 
 Every tag was checked against the official Project Haystack defs (`lib:ph`, `lib:phIoT`, `lib:phIct` 4.0.0, from project-haystack.org/download/defs.json on 2026-11-28).
 Tags not in those defs are listed per row in `nonstandard_tags` and summarised below. Native names and units are kept exactly as published.
@@ -28,7 +30,7 @@ Why this shape:
 - **Rack PDU**: Haystack 4.0.0 has no rack-PDU def. It is modelled as an `elec-panel` (it distributes power to outlets) with the custom marker `rackPdu`. An alternative is `ac-elec-meter submeter` if you prefer to treat it as a meter only.
 - **Outlet**: modelled as a `circuit` equip, the standard Haystack 4 entity for one electrical circuit fed from a panel via `elecRef`, plus the custom marker `outlet`. The Haystack docs say circuit tags "have not yet been formalized", so expect to revisit this.
 - **Outlet → server**: the server (or switch, storage) carries `elecRef` to the outlet(s) feeding it, the standard Haystack direction ("electricity flows from the referent to this entity"). In Xeto `elecRef` is a multi-ref, so a dual-PSU server lists both outlets.
-- **Rack front/back sensors** reuse the standard duct sections `inlet` (front, cold aisle) and `exhaust` (back, hot aisle) on the rack.
+- **Rack front/back sensors** use the custom choices `rackFace` (`rackFront`, `rackBack`) and `rackHeight` (`rackTop`, `rackMiddle`, `rackBottom`), on the Xeto point types `RackAirTempSensor` / `RackAirHumiditySensor`. A rack face is not a duct section, so the Haystack duct tags `inlet`/`exhaust` are not reused (decided 2026-11-28).
 - **CRAC supply air** uses Haystack's `discharge` (Haystack has no `supply` tag).
 - **Water loops**: Haystack uses `entering`/`leaving` relative to the equip. For a rear-door or rack cooling unit, the facility "supply" (Italian *mandata*) is `entering` and the "return" (*ritorno*) is `leaving`.
 - **Phase tags**: per-line current uses `lineCurrent:"L1"`, line-to-neutral voltage uses `phaseVolt:"L1-N"`, and line-to-line voltage uses `lineVolt:"L1-L2"`. The older `phase` tag is deprecated in 4.0.0.
@@ -43,7 +45,8 @@ Why this shape:
 | `pduFeed` | str "A"/"B" | rPDU feed side (NTU PA/PB, ORFEO SX/DX) |
 | `outletNum` | number | outlet index (NTU PM01..PM24, ORFEO outlet_num) |
 | `outletPort` | str | ORFEO `port` label (pw, psu-dx, PSUa ...) |
-| `rackPos` | str top/middle/bottom | NTU rack sensor height |
+| `rackFront`, `rackBack` (choice `rackFace`) | marker | rack air sensor on the cold-aisle (front) or hot-aisle (back) face |
+| `rackTop`, `rackMiddle`, `rackBottom` (choice `rackHeight`) | marker | NTU rack sensor height |
 | `rdhx` | marker | CINECA rear-door heat-exchanger loop |
 | `rackCoolingUnit` | marker | LRZ per-rack warm-water unit |
 | `coolingLoop` | marker | Frontier subloops |
@@ -60,7 +63,7 @@ Why this shape:
 | `powerDomain` | marker | Google power domain (not a rack PDU) |
 | `dataQuality` | marker | source quality flags (CINECA Bad_values/Comlost/Status, Google bad_* flags) |
 
-If you have a project or site naming convention (for example a SkySpark `dcExt` library), substitute these names there. Everything else in `point_tags` is a 4.0.0 def.
+If you have a project or site naming convention (for example a SkySpark `dcExt` library), substitute these names there. Everything else in `haystack4_point_tags` is a Haystack 4.0.0 def. For the Xeto 5 side, `xeto-handoff/README.md` lists every custom tag and choice the draft lib defines.
 
 ## Units and scaling
 - `multiply_by` converts the native value to `haystack_unit`, which uses Haystack unit-database symbols (`kW`, `kVAR`, `kWh`, `pf`, `%RH`, `°C`, `m³/h`, `gal/min`, `psi`, `Pa`, `bar`, `h`).

@@ -83,7 +83,7 @@ for native, unit, tags, sc, hu in [
 
 # ---------------------------------------------------------------- NTU TDC2.0
 S = 'NTU TDC2.0 (doi:10.21979/N9/BLBQ2T)'
-E(S, 'rack', 'rack', 'R0501..R0506, R0601..R0606 (12 racks)', 'From folder names and testbed schematic SD-NTUTDC20-220804.')
+E(S, 'rack', 'rack', 'R0501..R0506, R0601..R0606 (12 racks)', 'From folder names and testbed schematic SD-NTUTDC20-220804. Xeto: DcRack with RackAirTempSensor / RackAirHumiditySensor points (rackFace, rackHeight choices).')
 E(S, 'rack PDU', 'elec panel rackPdu', 'Rxxxx-PA -> pduFeed:"A", Rxxxx-PB -> pduFeed:"B"; equipRef->rack', 'Schematic legend: "Power rPDU-A (24x Power Meter for Server)". Vendor: Clever Power rPDU.')
 E(S, 'rPDU outlet', 'circuit outlet', 'PM01..PM24 -> outletNum 1..24', '24 sockets per PDU, A and B feeds.')
 for col, nunit, tags, sc, hu in [
@@ -99,10 +99,11 @@ for col, nunit, tags, sc, hu in [
       'Aggregate meter per PDU; same columns as outlets. `total` marker distinguishes it from outlet points.')
 for code, pos in [('THFT', 'front top'), ('THFM', 'front middle'), ('THFB', 'front bottom'),
                   ('THBT', 'back top'), ('THBM', 'back middle'), ('THBB', 'back bottom')]:
-    sect = 'inlet' if code[2] == 'F' else 'exhaust'
-    P(S, 'rack', f'{code} col Temp', '°C', 1, '°C', f'sensor air temp {sect} rackPos:"{pos.split()[1]}"', 'documented',
-      f'Rack {pos} sensor. Front = cold-aisle inlet, back = hot-aisle exhaust (Haystack ductSection inlet/exhaust reused for rack faces). rackPos custom str.')
-    P(S, 'rack', f'{code} col Humidity', '%', 1, '%RH', f'sensor air humidity {sect} rackPos:"{pos.split()[1]}"', 'documented', '')
+    face = 'rackFront' if code[2] == 'F' else 'rackBack'
+    height = {'top': 'rackTop', 'middle': 'rackMiddle', 'bottom': 'rackBottom'}[pos.split()[1]]
+    P(S, 'rack', f'{code} col Temp', '°C', 1, '°C', f'sensor air temp {face} {height}', 'documented',
+      f'Rack {pos} sensor. Front = cold aisle (server intake), back = hot aisle (exhaust). Rack face and height use the custom choices rackFace (rackFront/rackBack) and rackHeight (rackTop/rackMiddle/rackBottom), decided 2026-11-28.')
+    P(S, 'rack', f'{code} col Humidity', '%', 1, '%RH', f'sensor air humidity {face} {height}', 'documented', '')
 E(S, 'CRAC (PCU-4, PCU-5)', 'crac fcu dxCooling', 'spaceRef->hall; PCU-4 -> SensorGW-3 refrigerant sensors + SATH1/RATH1/SAAV1/OATH1(condenser-4); PCU-5 -> SensorGW-4 + SATH2/RATH2/SAAV2/OATH2(condenser-5)',
   'Schematic legend: "PCU-x Precision Cooling Unit". DX units with remote condensers; mapping of gateways to units read from the schematic wiring.')
 for code, tags, nunit, hu, note in [
@@ -306,7 +307,7 @@ P(S, 'power domain', 'bad_measurement_data / bad_production_power_data', 'bool',
 # Rule-based translation of each row's Haystack 4 tags to a Project Haystack
 # Xeto 5.0.0 spec (github.com/Project-Haystack/xeto @2bbe854) or to a spec in
 # the draft lib com.example.dchall.  UNVALIDATED: check in SkySpark/Woolly.
-EQUIP_X = [('outlet', 'RackPduOutlet'), ('rPDU', 'RackPdu'), ('rack PDU', 'RackPdu'), ('power channels', 'RackPdu'),
+EQUIP_X = [('CRAC power meters', 'ThreePhaseMeter'), ('CRAC / load-centre meters', 'ThreePhaseMeter'), ('subloop', 'ph::HeatExchanger'), ('outlet', 'RackPduOutlet'), ('rPDU', 'RackPdu'), ('rack PDU', 'RackPdu'), ('power channels', 'RackPdu'),
            ('CRAC', 'DxCrac'), ('RDHx', 'RearDoorHxLoop'), ('rack cooling unit', 'RackCoolingUnit'),
            ('weather', 'ph::WeatherStation'), ('cooling loop', 'ph::HeatExchanger'), ('power domain', 'ph::ElecPanel'),
            ('building line meter', 'ThreePhaseMeter'), ('panels and meters', 'ThreePhaseMeter'), ('load-centre', 'ThreePhaseMeter'),
@@ -350,14 +351,14 @@ def xeto_spec(tags):
                      ('wind', 'WeatherWindSpeedPoint'), ('cloudage', 'WeatherCloudagePoint'), ('temp', 'WeatherTempPoint')]:
             if k in T: return v, ''
     if {'pue', 'dcie', 'dataQuality', 'pid', 'limit'} & T or ('cool' in T and 'power' in T):
-        return ('BoolPoint <notHaystack>' if 'dataQuality' in T else 'NumberPoint <notHaystack>'), ' '.join(sorted(T - {'point', 'his'}))
+        return ('BoolPoint <notHaystack>' if 'dataQuality' in T else 'NumberPoint <notHaystack>'), ' '.join(sorted(T - {'point', 'his', 'efficiency'}))
     if 'refrig' in T:
         sec = next((s for s in ['suction', 'discharge', 'liquid', 'expansion'] if s in T), '')
         return ('RefrigTempSensor' if 'temp' in T else 'RefrigPressureSensor'), sec
     if 'air' in T and ('temp' in T or 'humidity' in T):
         h = 'humidity' in T; sp = 'sp' in T
-        if 'inlet' in T or 'exhaust' in T:
-            return ('RackAirHumiditySensor' if h else 'RackAirTempSensor'), ('rackFront' if 'inlet' in T else 'rackBack') + ', rackTop|rackMiddle|rackBottom'
+        if 'rackFront' in T or 'rackBack' in T:
+            return ('RackAirHumiditySensor' if h else 'RackAirTempSensor'), ', '.join(m for m in ['rackFront', 'rackBack', 'rackTop', 'rackMiddle', 'rackBottom'] if m in T)
         if 'remote' in T: return ('RemoteAirHumiditySensor' if h else 'RemoteAirTempSensor'), ''
         if 'outside' in T: return ('OutsideAirHumiditySensor' if h else 'OutsideAirTempSensor'), ''
         if 'return' in T:
@@ -394,14 +395,32 @@ def xeto_spec(tags):
 for r in points:
     s, m = xeto_spec(r['point_tags'])
     r['xeto_equip'] = xeto_equip(r['equip'])
+    T = set(tagset(r['point_tags']))
+    if (T & {'itLoad', 'pue', 'dcie', 'auxiliary', 'siteMeter'} or (r['source'].startswith('CINECA') and r['native_name'].startswith(('Tot', 'Pue', 'Dcie')))
+            or ('Frontier' in r['source'] and 'elec' in T)):
+        r['xeto_equip'] = 'HallPowerRollup'
     r['xeto_spec'] = s
     r['xeto_markers'] = m
 
 # ---------------------------------------------------------------- write
+# Target is Xeto 5 (decided 2026-11-28); Haystack 4 tags are kept for reference.
+PCOLS = ['source', 'equip', 'native_name', 'native_unit', 'multiply_by', 'haystack_unit',
+         'xeto_equip', 'xeto_spec', 'xeto_markers', 'confidence', 'notes',
+         'haystack4_point_tags', 'haystack4_nonstandard_tags']
+for r in points:
+    r['haystack4_point_tags'] = r.pop('point_tags')
+    r['haystack4_nonstandard_tags'] = r.pop('nonstandard_tags')
+for e in equips:
+    e['xeto_equip'] = xeto_equip(e['equip']) if e['source'] != 'all' else {
+        'site / hall': 'ph::Site', 'data hall': 'ph::DataCenter', 'rack': 'DcRack', 'rack PDU (rPDU)': 'RackPdu',
+        'rPDU outlet': 'RackPduOutlet', 'IT device': 'ph::ServerComputer (or other ph::Device)'}.get(e['equip'], '')
+    e['haystack4_equip_tags'] = e.pop('equip_tags')
+    e['haystack4_nonstandard_tags'] = e.pop('nonstandard_tags')
+ECOLS = ['source', 'equip', 'xeto_equip', 'refs', 'notes', 'haystack4_equip_tags', 'haystack4_nonstandard_tags']
 with open(f'{OUT}/haystack-crosswalk.csv', 'w', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=list(points[0])); w.writeheader(); w.writerows(points)
+    w = csv.DictWriter(f, fieldnames=PCOLS); w.writeheader(); w.writerows(points)
 with open(f'{OUT}/haystack-equip-model.csv', 'w', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=list(equips[0])); w.writeheader(); w.writerows(equips)
-allns = sorted({t for r in points + equips for t in r['nonstandard_tags'].split() if t})
+    w = csv.DictWriter(f, fieldnames=ECOLS); w.writeheader(); w.writerows(equips)
+allns = sorted({t for r in points + equips for t in r['haystack4_nonstandard_tags'].split() if t})
 print(len(points), 'point rows;', len(equips), 'equip rows')
 print('non-standard tags used:', ' '.join(allns))

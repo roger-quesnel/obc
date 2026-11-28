@@ -39,6 +39,10 @@
   // Power usage effectiveness point (total facility power / IT power).
   *pue: Marker
 
+  // Data center infrastructure efficiency point (IT power / total facility
+  // power, the inverse of PUE).
+  *dcie: Marker
+
   // Point duplicates another point as read from an HMI panel rather than
   // from the controller (CINECA Schneider PLC "_hmi" metrics).
   *hmi: Marker

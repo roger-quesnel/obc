@@ -188,6 +188,7 @@ HallPowerRollup: AcElecMeter {
     pumpPower:       ElecAcTotalImportActivePowerSensor? { pump, unit: "kW" }
     auxiliaryPower:  ElecAcTotalImportActivePowerSensor? { auxiliary, unit: "kW" }
     pue:             NumberPoint? <notHaystack> { sensor, pue, unit: "unitless" }
+    dcie:            NumberPoint? <notHaystack> { sensor, dcie, unit: "unitless" }
   }
 }
 
