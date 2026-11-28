@@ -1,6 +1,6 @@
 # Haystack 5 / Xeto modelling decisions, for Woolly to review
 
-**Status, 2026-11-28:** reviewed. The outcomes are in `../xeto-draft/com.example.dchall/CHANGELOG.md`, and the lib in that folder is the validated source (0.2.0). The text below is the original request, kept as a record.
+**Status, 2026-11-28:** reviewed. The outcomes are in `../xeto-draft/com.example.dchall/CHANGELOG.md`, and the lib in that folder is the validated source (0.3.0). The text below is the original request, kept as a record.
 
 The draft lib `com.example.dchall` and the crosswalk rest on the decisions below. They were made outside SkySpark, against the Project Haystack Xeto sources at github.com/Project-Haystack/xeto, commit `2bbe854` (2026-11-20, `ph` libs 5.0.0, maturity alpha), and have not been compiled or validated.
 

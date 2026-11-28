@@ -6,7 +6,7 @@ against the Project Haystack defs (lib:ph/phIoT/phIct 4.0.0) downloaded to
 tools/haystack/defs.json; any tag not defined there is reported in the
 `nonstandard_tags` column so it can be reviewed before use in SkySpark.
 """
-import csv, itertools, json, re, sys
+import collections, csv, itertools, json, re, sys
 
 DEFS = json.load(open('/home/user/tools/haystack/defs.json'))
 KNOWN = set()
@@ -259,6 +259,9 @@ E(S, 'CRAC power meters (ADB1_CRAC3, ADB1_CRAC4)', 'ac elec meter submeter', 'eq
 E(S, 'rack load-centre meters (UDB1_ULC_5, UDB2_ULC_6)', 'ac elec meter submeter', 'elecRef->UPS distribution board; feeds racks', 'ULC = UPS load centre feeding racks (per paper).')
 # (native name, native unit, multiply_by, target unit, Haystack 4 tags).  The x0.01 on
 # Cos_L1..L3 converts % to a power-factor fraction; THD stays in % (x1).
+# The meters report true power factor (*_Power_Factor) and cos-phi (Cos_*,
+# Threephase_Cos) as separate registers; cos-phi rows carry the custom marker
+# `displacement` (Xeto: elecPfDisplacement).
 for native, unit, sc, hu, tags in [
     ('Active_Threephase_Power', 'kW (inferred: CRAC4 p50 19.4 = sum of L1..L3 kW)', 1, 'kW', 'sensor elec ac active power'),
     ('L1_Active_Power / L2_ / L3_', 'kW (inferred: p50 5.96-7.28 on CRAC4)', 1, 'kW', 'sensor elec ac active power phasePower:"L1"|"L2"|"L3"'),
@@ -272,9 +275,10 @@ for native, unit, sc, hu, tags in [
     ('Neutral_Current_N', 'A', 1, 'A', 'sensor elec ac current neutral'),
     ('L1_Phase_voltage / L2 / L3', 'V', 1, 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"'),
     ('L1L2_Voltage / L2L3_Voltage / L3L1_Voltage', 'V', 1, 'V', 'sensor elec ac volt lineVolt:"L1-L2"|"L2-L3"|"L3-L1"'),
-    ('Threephase_Power_Factor / Threephase_Cos', '(ratio; negative on ULC meters)', 1, 'pf', 'sensor elec ac pf'),
+    ('Threephase_Power_Factor', '(ratio; negative on ULC meters)', 1, 'pf', 'sensor elec ac pf'),
+    ('Threephase_Cos', '(ratio; negative on ULC meters)', 1, 'pf', 'sensor elec ac pf displacement'),
     ('L1_Power_Factor / L2_Power_Factor / L3Power_Factor', '(ratio; signed)', 1, 'pf', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
-    ('Cos_L1 / Cos_L2 / Cos_L3', '% (inferred: p50 92-97; multiply 0.01)', 0.01, 'pf', 'sensor elec ac pf phasePf:"L1"|"L2"|"L3"'),
+    ('Cos_L1 / Cos_L2 / Cos_L3', '% (inferred: p50 92-97; multiply 0.01)', 0.01, 'pf', 'sensor elec ac pf displacement phasePf:"L1"|"L2"|"L3"'),
     ('L1_Frequency', 'Hz', 1, 'Hz', 'sensor elec ac freq'),
     ('L1/L2/L3_voltage__THD, L1/L2/L3_current__THD', '% (inferred: not documented; values 0.08-2.4)', 1, '%', 'sensor elec ac volt|current thd'),
     ('Consumed_active_energy_kW (+ _W)', 'kWh (+ Wh remainder)', 1, 'kWh', 'sensor elec ac active energy hisTotalized'),
@@ -377,6 +381,10 @@ def read_templates(path):
     return out
 
 TEMPLATES = read_templates(_LIB_SRC)
+# Templates whose power-factor slots state the scope (ph.elec::ElecPfScope).
+# ph.elec reads a power factor with no scope as true power factor, so
+# elecPfTrue is only stated where the template states it.
+_PF_SCOPED = {t for t, slots in TEMPLATES.items() if any('elecPfTrue' in sl['markers'] for sl in slots.values())}
 
 def slot_for(equip, spec, markers):
     """Slots of template `equip` whose type and marker set equal the row's.
@@ -445,7 +453,7 @@ _NOT_MARKERS = {'point', 'his', 'load'}
 def _generic(T, *drop):
     return ' '.join(sorted(T - _NOT_MARKERS - set(drop)))
 
-def elec_spec(T, vals):
+def elec_spec(T, vals, equip=''):
     extras = ' '.join(m for m in EXTRAS if m in T)
     direction = 'export' if ('capacitive' in T or 'leading' in T) else 'import'
     if 'neutral' in T:
@@ -473,9 +481,11 @@ def elec_spec(T, vals):
                  or ['ElecAcQualityVoltageSensor'])
         return ' | '.join(specs), _join('elecThd', LINES if loc == 'total' else loc, extras)
     if 'pf' in T:
+        # cos-phi is displacement power factor; anything else is true power factor
+        scope = 'elecPfDisplacement' if 'displacement' in T else 'elecPfTrue' if equip in _PF_SCOPED else ''
         if loc == 'total' and 'ElecAcTotalPfSensor' in VOCAB['spec']:
-            return 'ElecAcTotalPfSensor', extras
-        return 'ElecAcPfSensor', _join(loc, extras)
+            return 'ElecAcTotalPfSensor', _join(scope, extras)
+        return 'ElecAcPfSensor', _join(loc, scope, extras)
     if 'demand' in T and 'current' in T:
         cand = 'ElecAc' + total + 'CurrentDemandSensor'
         if loc == 'total' and cand in VOCAB['spec']:
@@ -500,13 +510,13 @@ def elec_spec(T, vals):
         return cand, extras
     return 'ElecAc' + quantity + kind + 'Sensor', _join(direction if has_dir else '', loc, extras)
 
-def xeto_spec(tags):
+def xeto_spec(tags, equip=''):
     T = set(tagset(tags)); vals = dict(x.split(':', 1) for x in tags.split() if ':' in x)
     if 'elec' in T:
         # normalised utilisation is not an electrical quantity spec
         if 'utilization' in T:
             return 'NumberPoint <notHaystack>', 'sensor elec power ' + ' '.join(m for m in ['production', 'utilization'] if m in T)
-        return elec_spec(T, vals)
+        return elec_spec(T, vals, equip)
     if 'weather' in T:
         for k, v in [('dewPoint', 'WeatherDewPointPoint'), ('humidity', 'WeatherHumidityPoint'), ('pressure', 'WeatherAtmosphericPressurePoint'),
                      ('wind', 'WeatherWindSpeedPoint'), ('cloudage', 'WeatherCloudagePoint'), ('temp', 'WeatherTempPoint')]:
@@ -598,11 +608,6 @@ _dropped_all = set()
 _slot_gaps = []
 
 for r in points:
-    s, m = xeto_spec(r['point_tags'])
-    m, dropped = keep_defined(m)
-    _dropped_all.update(dropped.split())
-    if dropped:
-        r['notes'] = (r['notes'] + ' ' if r['notes'] else '') + f'Xeto: marker(s) {dropped} not in xeto-vocab.csv globals, dropped; use dis to carry the meaning.'
     r['xeto_equip'] = xeto_equip(r['equip'])
     T = set(tagset(r['point_tags']))
     if (T & {'itLoad', 'pue', 'dcie', 'auxiliary', 'siteMeter'} or (r['source'].startswith('CINECA') and r['native_name'].startswith(('Tot', 'Pue', 'Dcie')))
@@ -610,6 +615,11 @@ for r in points:
         r['xeto_equip'] = 'HallPowerRollup'
     if r['source'].startswith('CINECA') and 'pump' in T and ('run' in T or 'alarm' in T):   # C6
         r['xeto_equip'] = 'RdhxLoopPump'
+    s, m = xeto_spec(r['point_tags'], r['xeto_equip'])
+    m, dropped = keep_defined(m)
+    _dropped_all.update(dropped.split())
+    if dropped:
+        r['notes'] = (r['notes'] + ' ' if r['notes'] else '') + f'Xeto: marker(s) {dropped} not in xeto-vocab.csv globals, dropped; use dis to carry the meaning.'
     r['xeto_spec'] = s
     r['xeto_markers'] = m
     names, why, near = slot_for(r['xeto_equip'], s, m)
@@ -655,6 +665,51 @@ for r in points:
             su = TEMPLATES[r['xeto_equip']][q[len(pre):]]['unit']
             if su not in ('', r['haystack_unit']):
                 _errors.append(f"unit {r['haystack_unit']!r} differs from slot {q[len(pre):]} {su!r}: {r['native_name']}")
+# Shared slots.  A deployed equip has one point per slot, so two rows of one
+# source may deploy through the same slot only when all but one of them are
+# HMI copies (hmi tag) or the rows are a documented alias below.  Anything
+# else is two different quantities on one slot (as true power factor and
+# cos-phi were before lib 0.3.0) and fails.
+# (source prefix, native names, why the rows may share a slot, status)
+SLOT_ALIASES = [
+    ('NTU', {'SATHx Temp', 'SAT1 Temperature'},
+     'two supply-air probes of the same CRAC', 'approved'),
+    ('CINECA', {'Potenza_attiva / Potenza', 'Mw'},
+     'active power; the register name depends on the meter model', 'approved'),
+    ('CINECA', {'Energia', 'Mwh'},
+     'active energy; the register name depends on the meter model', 'approved'),
+    ('LRZ', {'rackN.powerA01..A05 / B01..B05 / C01..C05', 'rackN.pb-powerA / pb-powerB / pb-powerC', 'rackN.cs1-power / cs2-power'},
+     'PDU channels, power-bus phases and chassis supplies, all read as rack PDU power (inferred)', 'approved'),
+    # Found by this check in revision 5 and not in the approved list.  Each is
+    # backed by the acquired data (xeto-handoff/point-ranges.csv); confirm or reject.
+    ('CINECA', {'PLC_PLC_Q101.Portata_attiva', 'PLC_PLC_Q101.Portata_1 / Portata_2'},
+     'Portata_attiva repeats the active flow sensor (same percentiles as Portata_2_hmi in both months)', 'proposed'),
+    ('CINECA', {'PLC_PLC_Q101.Pos_valvola1 / Pos_valvola_2', 'PLC_PLC_Q101.Posizione_ty141 / ty142'},
+     'raw analog feedback and scaled % of the same valve position', 'proposed'),
+    ('CINECA', {'PLC_PLC_Q101.Ore_lavoro_p10x', 'PLC_PLC_Q101.V_ore_tot_p10x'},
+     'the same run-hours counter, in minutes and in hours', 'proposed'),
+    ('CINECA', {'PLC_PLC_Q101.Alm_* (e.g. Alm_max_t_mandata, Alm_min_portata, Alm_TY141)', 'PLC_PLC_Q101.Allarme_on'},
+     'individual alarm bits and the summary alarm of the same controller', 'proposed'),
+    ('CINECA', {'Tensione', 'Volt1 / Volt2 / Volt3'},
+     'voltage; the register name depends on the meter model (no panel reports both)', 'proposed'),
+]
+_by_slot = collections.defaultdict(list)
+for r in points:
+    for q in filter(None, r['xeto_slot'].split(' | ')):
+        _by_slot[(r['source'], q)].append(r)
+_alias_used = set()
+for (src, q), rs in _by_slot.items():
+    names = {r['native_name'] for r in rs if 'hmi' not in tagset(r['point_tags'])}
+    if len(names) < 2:
+        continue
+    hit = [i for i, a in enumerate(SLOT_ALIASES) if src.startswith(a[0]) and names <= a[1]]
+    if hit:
+        _alias_used.update(hit)
+    else:
+        _errors.append(f"rows share slot {q.split('::')[1]} and are neither HMI copies nor a documented alias: {sorted(names)}")
+for i, a in enumerate(SLOT_ALIASES):
+    if i not in _alias_used:
+        _errors.append(f'alias {sorted(a[1])} is listed but its rows do not share a slot')
 for tok in sorted(_dropped_all - EXPECTED_DROPS):
     _errors.append(f'marker {tok!r} is emitted by the rules but is not a global in xeto-vocab.csv (incomplete export?)')
 if not 172 <= len(points) <= 176:
@@ -689,6 +744,10 @@ with open(f'{OUT}/xeto-slot-gaps.csv', 'w', newline='') as f:
 _filled = sum(1 for r in points if r['xeto_slot'])
 _bare = sum(1 for r in points if r['xeto_equip'] not in TEMPLATES)
 print(f'xeto_slot: {_filled} rows filled; {_bare} blank (bare ph:: equip, no template); {len(_slot_gaps)} blank (template has no matching slot, see xeto-slot-gaps.csv)')
+print(f"shared slots: {sum(a[3] == 'approved' for a in SLOT_ALIASES)} approved alias groups; {sum(a[3] == 'proposed' for a in SLOT_ALIASES)} proposed, awaiting confirmation:")
+for a in SLOT_ALIASES:
+    if a[3] == 'proposed':
+        print(f'  {sorted(a[1])}: {a[2]}')
 allns = sorted({t for r in points + equips for t in r['haystack4_nonstandard_tags'].split() if t})
 print(len(points), 'point rows;', len(equips), 'equip rows')
 print('markers dropped (not in vocabulary):', ' '.join(sorted(_dropped_all)) or 'none')

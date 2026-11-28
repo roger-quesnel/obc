@@ -253,3 +253,13 @@ Kasetsart DC energy,Maximum_demand_I_AVG,xeto_slot,,com.example.dchall::ThreePha
 ORNL Frontier HPC & facility data,SubLoopN_WasteHeat / Overall_WasteHeat,xeto_markers,cool power sensor water,cool power sensor thermal water,4
 Google PowerData2019,bad_measurement_data / bad_production_power_data,xeto_spec,BoolPoint <notHaystack>,DataQualityFlag,4
 Google PowerData2019,bad_measurement_data / bad_production_power_data,xeto_markers,dataQuality sensor,,4
+ORFEO,Cosphi <line name>,xeto_markers,,elecPfTrue,5
+CINECA M100 ExaData,Fattore_di_potenza,xeto_markers,,elecPfTrue,5
+Kasetsart DC energy,Threephase_Power_Factor,NEW ROW,,ThreePhaseMeter | ElecAcTotalPfSensor | elecPfTrue | pf | documented | x1 | com.example.dchall::ThreePhaseMeter.points.totalPf,5
+Kasetsart DC energy,Threephase_Cos,NEW ROW,,ThreePhaseMeter | ElecAcTotalPfSensor | elecPfDisplacement | pf | documented | x1 | com.example.dchall::ThreePhaseMeter.points.totalDisplacementPf,5
+Kasetsart DC energy,L1_Power_Factor / L2_Power_Factor / L3Power_Factor,xeto_markers,elecL1|elecL2|elecL3,elecL1|elecL2|elecL3 elecPfTrue,5
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,xeto_markers,elecL1|elecL2|elecL3,elecL1|elecL2|elecL3 elecPfDisplacement,5
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,xeto_slot,com.example.dchall::ThreePhaseMeter.points.l1Pf | com.example.dchall::ThreePhaseMeter.points.l2Pf | com.example.dchall::ThreePhaseMeter.points.l3Pf,com.example.dchall::ThreePhaseMeter.points.l1DisplacementPf | com.example.dchall::ThreePhaseMeter.points.l2DisplacementPf | com.example.dchall::ThreePhaseMeter.points.l3DisplacementPf,5
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,haystack4_point_tags,"point his sensor elec ac pf phasePf:""L1""|""L2""|""L3""","point his sensor elec ac pf displacement phasePf:""L1""|""L2""|""L3""",5
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,haystack4_nonstandard_tags,,displacement,5
+Kasetsart DC energy,Threephase_Power_Factor / Threephase_Cos,REMOVED (split),ThreePhaseMeter | ElecAcTotalPfSensor |  | pf | documented | x1 | com.example.dchall::ThreePhaseMeter.points.totalPf,,5

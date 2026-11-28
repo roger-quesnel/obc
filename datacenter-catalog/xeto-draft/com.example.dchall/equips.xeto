@@ -544,6 +544,12 @@ ThreePhaseMeter: AcElecMeter {
       unit: "kVA"
     }
     totalPf: ElecAcTotalPfSensor? {
+      elecPfTrue
+      minVal: "-1"
+      maxVal: 1
+    }
+    totalDisplacementPf: ElecAcTotalPfSensor? {
+      elecPfDisplacement
       minVal: "-1"
       maxVal: 1
     }
@@ -669,16 +675,37 @@ ThreePhaseMeter: AcElecMeter {
     }
     l1Pf: ElecAcPfSensor? {
       elecL1
+      elecPfTrue
+      minVal: "-1"
+      maxVal: 1
+    }
+    l1DisplacementPf: ElecAcPfSensor? {
+      elecL1
+      elecPfDisplacement
       minVal: "-1"
       maxVal: 1
     }
     l2Pf: ElecAcPfSensor? {
       elecL2
+      elecPfTrue
+      minVal: "-1"
+      maxVal: 1
+    }
+    l2DisplacementPf: ElecAcPfSensor? {
+      elecL2
+      elecPfDisplacement
       minVal: "-1"
       maxVal: 1
     }
     l3Pf: ElecAcPfSensor? {
       elecL3
+      elecPfTrue
+      minVal: "-1"
+      maxVal: 1
+    }
+    l3DisplacementPf: ElecAcPfSensor? {
+      elecL3
+      elecPfDisplacement
       minVal: "-1"
       maxVal: 1
     }

@@ -1,6 +1,20 @@
 # com.example.dchall - change log
 
-## 0.2.0 (2026-11-29) - close the crosswalk slot gaps
+## 0.3.0 (2026-11-28) - true vs displacement power factor
+
+Kasetsart meters report both true power factor (L1_Power_Factor, Threephase_
+Power_Factor) and cos-phi (Cos_L1..L3, Threephase_Cos).  They are different
+quantities and cannot share a slot.
+
+- ThreePhaseMeter: totalPf, l1Pf, l2Pf, l3Pf now carry `elecPfTrue`
+  (ph.elec::ElecPfTrue).  Additive: existing recs still validate.
+- ThreePhaseMeter: +totalDisplacementPf, l1DisplacementPf, l2DisplacementPf,
+  l3DisplacementPf with `elecPfDisplacement` (ph.elec::ElecPfDisplacement).
+- Crosswalk rule: `*_Power_Factor` -> true PF slots; `Cos_*` -> displacement
+  PF slots.  Split the Kasetsart `Threephase_Power_Factor / Threephase_Cos`
+  row into two.
+
+## 0.2.0 (2026-11-28) - close the crosswalk slot gaps
 
 Every point in haystack-crosswalk.csv that targets a lib equip now has a
 template slot (xeto_slot).  Only rows on bare ph:: equips and the two
@@ -11,7 +25,8 @@ CINECA humidity rows with no Haystack home stay unslotted.
   ExportReactivePower, Pf, VoltageThd, CurrentThd; totalExportReactivePower,
   totalActiveDemand, totalApparentDemand, l1/l2/l3/lineAvg CurrentDemand,
   dataQuality.
-- RackPdu: +totalCurrent (NTU PM-Rxxxx-Px Current, CINECA Corrente).
+- RackPdu: +totalCurrent (NTU PM-Rxxxx-Px Current).  CINECA Corrente deploys
+  through ThreePhaseMeter.totalCurrent.
 - DxCrac: +outsideAirTemp, outsideAirHumidity (NTU OATHx), dischargeAirPressure
   (CINECA Underflow_Static_Pressure), dehumidifierPower (NTU DEHUM01),
   freeCoolingEnabled (CINECA Free_Cooling_Status), reheatValve (CINECA
