@@ -1,0 +1,89 @@
+# Haystack crosswalk (step 3)
+
+Maps every native point in the acquired sources to Project Haystack tags, units and scale factors.
+- `haystack-crosswalk.csv`: 163 point rows. Columns: source, equip, native_name, native_unit, multiply_by, haystack_unit, point_tags, nonstandard_tags, confidence, notes.
+- `haystack-equip-model.csv`: 23 equipment templates with equip tags and refs.
+
+Every tag was checked against the official Project Haystack defs (`lib:ph`, `lib:phIoT`, `lib:phIct` 4.0.0, from project-haystack.org/download/defs.json on 2026-11-28).
+Tags not in those defs are listed per row in `nonstandard_tags` and summarised below. Native names and units are kept exactly as published.
+
+## Equipment model
+
+```
+site
+└─ dataCenter space (hall)
+   ├─ rack equip ─────────────── spaceRef → hall
+   │  ├─ elec panel rackPdu equip ── equipRef → rack, elecRef → upstream RPP/circuit, pduFeed:"A"|"B"
+   │  │  └─ circuit outlet equip ──── elecRef → rPDU, outletNum:n, servesRef → server
+   │  │     └─ points: elec ac active power / volt / current / pf / active energy hisTotalized
+   │  └─ server computer device ──── equipRef → rack
+   ├─ crac fcu equip (dxCooling for DX units) ── points: return/discharge air temp, humidity, sp, fan, compressor ...
+   ├─ heatExchanger rdhx | rackCoolingUnit equip ── entering/leaving water temp, flow, valve, pumps
+   └─ elec panel / ac elec meter submeter equips ── breakers, CRAC panels, facility totals
+weatherStation ── outside air temp, humidity, dewPoint ...
+```
+
+Why this shape:
+- **rack** is a standard Haystack 4 equip; **crac** is a standard subtype of `fcu`. The data-center chapter (docHaystack::DataCenters) models only `dataCenter` and `rack`.
+- **Rack PDU**: Haystack 4.0.0 has no rack-PDU def. It is modelled as an `elec-panel` (it distributes power to outlets) with the custom marker `rackPdu`. An alternative is `ac-elec-meter submeter` if you prefer to treat it as a meter only.
+- **Outlet**: modelled as a `circuit` equip, the standard Haystack 4 entity for one electrical circuit fed from a panel via `elecRef`, plus the custom marker `outlet`. The Haystack docs say circuit tags "have not yet been formalized", so expect to revisit this.
+- **Rack front/back sensors** reuse the standard duct sections `inlet` (front, cold aisle) and `exhaust` (back, hot aisle) on the rack.
+- **CRAC supply air** uses Haystack's `discharge` (Haystack has no `supply` tag).
+- **Water loops**: Haystack uses `entering`/`leaving` relative to the equip. For a rear-door or rack cooling unit, the facility "supply" (Italian *mandata*) is `entering` and the "return" (*ritorno*) is `leaving`.
+- **Phase tags**: per-line current uses `lineCurrent:"L1"`, line-to-neutral voltage uses `phaseVolt:"L1-N"`, and line-to-line voltage uses `lineVolt:"L1-L2"`. The older `phase` tag is deprecated in 4.0.0.
+  - Watch for an inconsistency in the published defs: `phaseCurrent` is documented and enumerated as line-to-line. The crosswalk therefore avoids `phaseCurrent` and uses `lineCurrent` for currents.
+
+## Non-standard tags used (review before loading into SkySpark)
+
+| Tag | Kind | Used for |
+|---|---|---|
+| `rackPdu` | marker | rack PDU equip |
+| `outlet` | marker | rPDU outlet circuit |
+| `pduFeed` | str "A"/"B" | rPDU feed side (NTU PA/PB, ORFEO SX/DX) |
+| `outletNum` | number | outlet index (NTU PM01..PM24, ORFEO outlet_num) |
+| `outletPort` | str | ORFEO `port` label (pw, psu-dx, PSUa ...) |
+| `servesRef` | ref | outlet → IT device it powers (ORFEO connected_device) |
+| `rackPos` | str top/middle/bottom | NTU rack sensor height |
+| `rdhx` | marker | CINECA rear-door heat-exchanger loop |
+| `rackCoolingUnit` | marker | LRZ per-rack warm-water unit |
+| `coolingLoop` | marker | Frontier subloops |
+| `primary`, `secondary` | marker | LRZ facility-side vs rack-side water |
+| `suction`, `expansion` | marker | NTU refrigerant line sections (`discharge` and `liquid` already exist in Haystack) |
+| `dehumidifier` | marker | CRAC dehumidifier power or utilisation (`humidifier` exists) |
+| `remote` | marker | CINECA external air probes |
+| `adjusted` | marker | CINECA Adjusted_Humidity |
+| `differential` | marker | NTU cold-aisle differential pressure (could use `delta` instead) |
+| `hmi`, `pid`, `limit` | marker | CINECA PLC duplicates, PID outputs, alarm limits |
+| `itLoad`, `auxiliary` | marker | facility IT and auxiliary power totals |
+| `pue`, `dcie` | marker | PUE and DCiE points (Haystack `efficiency` is defined for chillers only) |
+| `utilization`, `production` | marker | Google normalised power domain points |
+| `powerDomain` | marker | Google power domain (not a rack PDU) |
+| `dataQuality` | marker | source quality flags (CINECA Bad_values/Comlost/Status, Google bad_* flags) |
+
+If you have a project or site naming convention (for example a SkySpark `dcExt` library), substitute these names there. Everything else in `point_tags` is a 4.0.0 def.
+
+## Units and scaling
+- `multiply_by` converts the native value to `haystack_unit`, which uses Haystack unit-database symbols (`kW`, `kVAR`, `kWh`, `pf`, `%RH`, `°C`, `m³/h`, `gal/min`, `psi`, `Pa`, `bar`, `h`).
+- **CINECA schneider** stores scaled integers: °C ×10, m³/h ×10 or ×50, % ×100. These are documented in `schneider.md` and handled in the CSV.
+- **LRZ** units are not documented. The scales are inferred from value ranges and the rows are marked `confidence: inferred` or `unknown`:
+  - temperatures ×1e-5 (warm-water inlet about 40 °C, setpoint 45 °C);
+  - valve ×0.01 (%);
+  - pressures ×0.01 (bar).
+  - `cool-flow` and `cool-power` are left unscaled.
+- **NTU**: rPDU PF is a fraction, but the single-phase meter PF (SensorGW-5) is in %.
+- **Kasetsart** power columns are taken as kW and kVA, inferred from magnitudes (CRAC 4.8–19, load centres about 7).
+- **Google** values are fractions of domain capacity, not kW.
+
+## Confidence column
+- `documented`: name, meaning and unit come from the publisher's README, file-structure PDF, plugin doc, units row or schematic legend.
+- `inferred`: meaning or unit is reasoned from value ranges or naming. Confirm before relying on it.
+- `unknown`: no defensible unit. Map it, but treat it as an uncalibrated signal.
+
+## Topology recoverable from the sources
+| Source | Rack ↔ PDU | Outlet ↔ device | Cooling unit ↔ zone/sensors |
+|---|---|---|---|
+| NTU TDC2.0 | folder `R0501-PA` = rack R0501, feed A | outlet number only (no device names) | schematic: PCU-4 ↔ SATH1/RATH1/SAAV1/condenser-4, PCU-5 ↔ SATH2/RATH2/SAAV2/condenser-5; racks R05xx and R06xx face one cold aisle |
+| ORFEO | PDU name `n-PDU-DX/SX-ArrayA-RackRR` | `connected_device` per outlet | none |
+| CINECA | none | none | 6 CRACs in room F; RDHx loop with 2 panels and 4 pumps |
+| LRZ | power channels per rack | none | one cooling unit per rack |
+| Kasetsart | meters per load centre | none | CRAC3, CRAC4 meters |

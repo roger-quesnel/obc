@@ -408,7 +408,7 @@
   "topology": "PDU names encode A/B feed and rack: e.g. '1-PDU-DX-Array1-Rack01', '2-PDU-SX-Array1-Rack01' (DX/SX = right/left feeds), 2 arrays x 4 racks; outlet->connected_device mapping given per row",
   "events_alarms_faults": "none found",
   "linked_workload_weather": "Slurm job table and LLM API usage table (same period); no weather",
-  "quality_problems": "PDU timestamps jitter (18-41 s gaps around 30 s); many outlets read 3-4 W (idle/empty); integer W resolution | pdu_power record 10.5281/zenodo.19456383 holds 27 daily files, one fewer than the 28 days stated (lead check 2026-11-27); outlet power only (value_W, integer W), no current/voltage/PF.",
+  "quality_problems": "PDU timestamps jitter (18-41 s gaps around 30 s); many outlets read 3-4 W (idle/empty); integer W resolution | pdu_power record 10.5281/zenodo.19456383 holds 27 daily files covering 2026-03-02 00:00 to 2026-03-29 00:00 continuously (no day missing; the 28 days counts the end date; corrected 2026-11-28). Outlet power only (value_W, integer W), no current/voltage/PF.",
   "status": "Confirmed",
   "verification": "Opened Zenodo API records and README/index; downloaded one pdu_power day and one energy_meter day and read with pandas, 2026-11-27 | Lead re-checked 2026-11-27: record 19468082 (CC-BY-4.0) index lists pdu_power in 10.5281/zenodo.19456383 (27 files, 33,361,478 B); sample day has 195 outlets x 2,880 rows, median interval 30.0 s; columns timestamp, pdu, port, outlet_num, connected_device, value_W.",
   "sample": "/home/user/samples/orfeo-hpc-infra-measures/: pdu_power_2026-03-07_2026-03-08.parquet (561,600 rows; cols timestamp[UTC], pdu, port, outlet_num, connected_device, value_W int W; 15 PDUs, 195 outlets; 30 s; 2026-03-07 00:00:03 to 23:59:33); energy_meter_2026-03-07_2026-03-08.parquet (46,080 rows; timestamp, unit, value, description; 16 quantities at 30 s); README.md; dataset_index.json",
@@ -552,7 +552,7 @@
   "license_terms": "Paper CC BY 4.0; repo license not stated (README has none)",
   "format": "gzip CSV (long format: Timestamp, dev_name, ~57 Circutor CVM-C10 registers)",
   "total_size": "power_test.csv.gz 21.8 MB (3-month sample); full 1-year raw in repo folders, size unknown",
-  "time_span": "sample starts 2018-05-16 14:41; paper says 3-month sample published, ~1 year collected",
+  "time_span": "2018-05-16 14:41 to 2018-07-10 10:21 (about 8 weeks; full file read 2026-11-28). Paper says about 1 year collected; the rest is not public.",
   "sampling_interval": "~14-15 s per meter (observed)",
   "processing": "raw",
   "equipment_classes": [
