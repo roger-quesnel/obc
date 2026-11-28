@@ -44,18 +44,27 @@ Measured behaviour (load shapes, electrical relationships, control dynamics, fau
 8. **Limits vs typical ranges.** Use `minVal`/`maxVal` meta only for physical limits, such as PF 0–1 or RH 0–100. Typical operating ranges belong in the generator, or in your own meta such as `<typicalMin, typicalMax>` if you want them in the specs. p99 values sometimes include glitch spikes, so prefer p1–p99 of a clean source or p5–p95.
 
 ## Prompt to paste into Woolly
-> I'm attaching a draft Xeto library (`com.example.dchall`) for a data center hall in which every rack-PDU outlet is a point. With it come a crosswalk of 166 real source points, a table of their typical value ranges, and `DECISIONS.md`, which lists the 21 Haystack 5 / Xeto modelling decisions the draft rests on. The draft was written against the Project Haystack `ph` libs 5.0.0 (alpha) outside SkySpark and has never been compiled.
->
-> **First, review the decisions. Change nothing yet.**
-> 1. For each decision D1–D21 in `DECISIONS.md`, answer **agree**, **change** (to what, and why) or **can't tell** (what is missing). Base each answer on the libs installed in this SkySpark and cite the spec or doc you relied on. For decisions marked *owner-decided*, report technical problems only.
-> 2. Spot-check the `xeto_spec` / `xeto_markers` columns of the crosswalk as D21 asks, and list any rows you would map differently.
-> 3. Stop and give me the review as a table: decision, verdict, reason, proposed change. I'll confirm which changes to apply.
->
-> **Then, once I've confirmed:**
-> 4. Keep the lib name `com.example.dchall`. Keep the custom tags and choices as named in `globals.xeto`; they are approved. We model in Xeto 5 specs; rack air sensors use the lib's `rackFace` / `rackHeight` choices. Apply only the changes I confirmed from the review.
-> 5. Compile the lib against the libs installed here and fix every error. Keep the spec names and point slot names unless a name is invalid. Report each change you make and why.
-> 6. Where a standard spec in our installed libs fits better than the draft's choice or a `<notHaystack>` point and was not already settled in the review, propose the swap; don't apply it silently.
-> 7. Instantiate `examples.xeto` and validate the instances. Then create one `DcRack` with two `RackPdu` (feeds A and B), 24 `RackPduOutlet` each, one dual-PSU `ServerComputer` on outlet 1 of both, and one `DxCrac` with all its points, and validate those.
-> 8. For each point spec, add only physical limits (`minVal`/`maxVal`) where the attached ranges and physics make them unambiguous. List the limits you set.
+Upload `woolly-handoff.zip`, or the files below if Woolly can't open a zip, and paste:
 
-Attach the five files in the table above (the draft lib folder, the crosswalk, the equipment model, `point-ranges.csv` and `DECISIONS.md`), plus this README's "Decisions" section.
+> You're receiving `woolly-handoff.zip`, prepared outside SkySpark for a data center hall model in which every rack-PDU outlet is a point. Contents:
+> - `xeto-draft/com.example.dchall/`: a draft Xeto lib (`lib.xeto`, `globals.xeto`, `equips.xeto`, `examples.xeto`). It was written against the Project Haystack `ph` libs 5.0.0 (alpha, github.com/Project-Haystack/xeto commit 2bbe854) and has never been compiled.
+> - `haystack-crosswalk.csv`: 166 points from 7 real data center datasets, with native units, scale factors and the proposed Xeto spec and markers (the `xeto_*` columns; the `haystack4_*` columns are reference only).
+> - `haystack-equip-model.csv`: equipment templates and the refs between them.
+> - `xeto-handoff/point-ranges.csv`: typical values per native point, in native units (before `multiply_by`).
+> - `xeto-handoff/DECISIONS.md`: 21 modelling decisions (D1–D21), each with rationale, sources, alternatives and a question for you.
+> - `xeto-handoff/README.md`: background and the owner's decisions.
+>
+> **Already decided by me (don't change):** lib name `com.example.dchall` for now; we model in Xeto 5 specs; the custom tags and choices in `globals.xeto` are approved as named; rack air sensors use the `rackFace` / `rackHeight` choices.
+>
+> **Stage 1: review only. Change nothing.**
+> 1. Tell me which libs in `lib.xeto`'s `depends` are installed here, and at what versions.
+> 2. For each decision D1–D21 in `DECISIONS.md`, answer **agree**, **change** (to what, and why) or **can't tell** (what is missing). Cite the spec or doc in our installed libs that you relied on. For decisions marked *owner-decided*, report technical problems only.
+> 3. Spot-check the `xeto_spec` / `xeto_markers` columns of the crosswalk, especially the electrical, refrigerant and water rows, and list any rows you would map differently.
+> 4. Give me the results as one table (decision, verdict, reason, proposed change). Then stop and wait for me to confirm which changes to apply.
+>
+> **Stage 2: after I confirm.**
+> 5. Apply only the changes I confirmed. Compile the lib against the libs installed here and fix every error, keeping spec names and point slot names unless a name is invalid. Report each change and why.
+> 6. Where a standard spec in our installed libs fits better than the draft's choice or a `<notHaystack>` point, and the review didn't already settle it, propose the swap; don't apply it silently.
+> 7. Instantiate `examples.xeto` and validate it. Then build and validate a test rack: one `DcRack`, two `RackPdu` (feeds A and B) with 24 `RackPduOutlet` each, one dual-PSU `ServerComputer` fed by outlet 1 of both PDUs, and one `DxCrac` with all its points.
+> 8. Add only physical limits (`minVal` / `maxVal`) where the ranges and physics make them unambiguous, and list them.
+> 9. Give me the final lib files and a change log listing every difference from the draft.
