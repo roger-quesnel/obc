@@ -53,6 +53,7 @@ Upload `woolly-handoff.zip`, or the files below if Woolly can't open a zip, and 
 > - `xeto-handoff/point-ranges.csv`: typical values per native point, in native units (before `multiply_by`).
 > - `xeto-handoff/DECISIONS.md`: 21 modelling decisions (D1–D21), each with rationale, sources, alternatives and a question for you.
 > - `xeto-handoff/README.md`: background and the owner's decisions.
+> - `tools/crosswalk.py`: the script that generated the crosswalk, including the Haystack 4 → Xeto translation rules (function `xeto_spec`). Read-only reference; it won't run outside the build environment.
 >
 > **Already decided by me (don't change):** lib name `com.example.dchall` for now; we model in Xeto 5 specs; the custom tags and choices in `globals.xeto` are approved as named; rack air sensors use the `rackFace` / `rackHeight` choices.
 >

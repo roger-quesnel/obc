@@ -163,7 +163,7 @@ The draft lib `com.example.dchall` and the crosswalk rest on the decisions below
 - **Question:** which of these have a standard spec in the installed libs?
 
 ## D21. Haystack 4 → Xeto 5 translation rules
-- **Rules:** `tools/crosswalk.py`, function `xeto_spec`, maps each point's Haystack 4 tag set to a Xeto spec plus narrowing markers. Examples:
+- **Rules:** `tools/crosswalk.py` (in the zip as a read-only reference; it reads files from the build environment and won't run as is), function `xeto_spec`, maps each point's Haystack 4 tag set to a Xeto spec plus narrowing markers. Examples:
   - `volt` → `voltage`;
   - `lineCurrent:"L1"` → `elecL1`;
   - `phaseVolt:"L1-N"` → `elecL1`;
