@@ -1,0 +1,78 @@
+[
+ {
+  "name": "power_step_thermal_response",
+  "value": {
+   "R0503": {
+    "step_threshold_kW": 0.02535,
+    "n_events": 205,
+    "front_C_per_kW_20_60min": 1.80315,
+    "back_C_per_kW_20_60min": 2.44899,
+    "dT_C_per_kW_20_60min": 0.645846,
+    "corr_1h_P_front": -0.401085,
+    "slope_W_per_C_P_vs_front": -7.27502
+   },
+   "R0504": {
+    "step_threshold_kW": 0.0907595,
+    "n_events": 191,
+    "front_C_per_kW_20_60min": 1.7974,
+    "back_C_per_kW_20_60min": 1.52503,
+    "dT_C_per_kW_20_60min": -0.272365,
+    "corr_1h_P_front": 0.81975,
+    "slope_W_per_C_P_vs_front": 24.8226
+   },
+   "R0506": {
+    "step_threshold_kW": 0.0343,
+    "n_events": 326,
+    "front_C_per_kW_20_60min": 2.16909,
+    "back_C_per_kW_20_60min": 1.86367,
+    "dT_C_per_kW_20_60min": -0.305419,
+    "corr_1h_P_front": -0.372035,
+    "slope_W_per_C_P_vs_front": -12.127
+   },
+   "R0602": {
+    "step_threshold_kW": 0.0417,
+    "n_events": 273,
+    "front_C_per_kW_20_60min": 0.899349,
+    "back_C_per_kW_20_60min": 0.855339,
+    "dT_C_per_kW_20_60min": -0.0440096,
+    "corr_1h_P_front": 0.358206,
+    "slope_W_per_C_P_vs_front": 3.40903
+   }
+  },
+  "unit": "C per kW of step / W per C",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM-Rxxxx-PA + PB Power; THFT/THFM/THFB, THBT/THBM/THBB Temp",
+  "period": "2022-09-01 to 2023-02-28 Asia/Singapore (full dataset; includes setpoint experiments)",
+  "n": 995,
+  "method": "event-triggered average (see script docstring); *_20_60min = mean response 20..60 min after the step",
+  "notes": "After a power step the inlet (front) temperature moves by 0.9..2.2 C per kW, about as much as the exhaust (0.9..2.4 C/kW), so dT changes only -0.31..0.65 C/kW and the inlet already moves during the step: the largest power steps here coincide with inlet temperature changes (setpoint tests, CRAC cycling; plausibly server fans), not IT load steps. A clean power -> exhaust lag cannot be isolated from this data; ntuevt_power_step_response.csv shows the shapes."
+ },
+ {
+  "name": "rack_power_vs_inlet_temperature",
+  "value": {
+   "R0503": {
+    "corr_1h": -0.401085,
+    "slope_W_per_C": -7.27502
+   },
+   "R0504": {
+    "corr_1h": 0.81975,
+    "slope_W_per_C": 24.8226
+   },
+   "R0506": {
+    "corr_1h": -0.372035,
+    "slope_W_per_C": -12.127
+   },
+   "R0602": {
+    "corr_1h": 0.358206,
+    "slope_W_per_C": 3.40903
+   }
+  },
+  "unit": "W/C",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "rack Power vs mean(THFT,THFM,THFB)",
+  "period": "2022-09-01 to 2023-02-28 Asia/Singapore (full dataset; includes setpoint experiments)",
+  "n": 4,
+  "method": "OLS of hourly rack kW on hourly front mean temperature over the full dataset",
+  "notes": "Mixed signs: confounded by slow load drift over the 6 months; R0504 shows a clear rise above ~30 C inlet (see ntuevt_rack_kw_vs_inlet.csv)."
+ }
+]

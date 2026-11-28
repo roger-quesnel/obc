@@ -1,0 +1,493 @@
+{
+ "nominal_interval_s": 600,
+ "dt_percentiles_s": {
+  "p1": 590.0,
+  "p50": 600.0,
+  "p99": 1200.5
+ },
+ "gap_count": 14,
+ "gap_length_s": {
+  "p50": 5702.0,
+  "p90": 8821.2,
+  "max": 9601.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1.0,
+ "noise_rel_std": 0.0519876,
+ "stuck_runs": {
+  "max_run_samples": 2292.0,
+  "fraction_in_runs_ge_20": 0.384028
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
+  "count": 8033
+ },
+ "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
+ "n": 59717,
+ "notes": "OpenWeatherMap \"current\" values for Casalecchio di Reno, nominal 10 min. Timestamps are not aligned to the 10-min grid (seconds jitter). The value only changes when the provider refreshes, so runs of identical values are normal. Files are not time-sorted. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "21-06/humidity": {
+   "n": 4155,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1201.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 5702.0,
+    "p90": 8821.2,
+    "max": 9601.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 72,
+   "range": [
+    25.0,
+    100.0
+   ],
+   "noise_rel_std": 0.0316248,
+   "noise_abs_std": 1.80261,
+   "stuck_runs": {
+    "max_run_samples": 16,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 287
+   }
+  },
+  "21-06/pressure": {
+   "n": 4155,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1201.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 5702.0,
+    "p90": 8821.2,
+    "max": 9601.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 17,
+   "range": [
+    1007.0,
+    1023.0
+   ],
+   "noise_rel_std": 0.00015114,
+   "noise_abs_std": 0.153559,
+   "stuck_runs": {
+    "max_run_samples": 84,
+    "fraction_in_runs_ge_20": 0.48929
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "21-06/clouds": {
+   "n": 4155,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1201.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 5702.0,
+    "p90": 8821.2,
+    "max": 9601.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 30,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 4.12251,
+   "stuck_runs": {
+    "max_run_samples": 338,
+    "fraction_in_runs_ge_20": 0.851986
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 102
+   }
+  },
+  "21-06/uvi": {
+   "n": 4155,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1201.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 5702.0,
+    "p90": 8821.2,
+    "max": 9601.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 299,
+   "range": [
+    0.0,
+    8.71
+   ],
+   "noise_rel_std": 0.00077559,
+   "noise_abs_std": 0.000310236,
+   "stuck_runs": {
+    "max_run_samples": 60,
+    "fraction_in_runs_ge_20": 0.416366
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.03",
+    "count": 25
+   }
+  },
+  "21-06/visibility": {
+   "n": 4155,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1201.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 5702.0,
+    "p90": 8821.2,
+    "max": 9601.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1000.0,
+   "distinct_values": 8,
+   "range": [
+    2000.0,
+    10000.0
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 2292,
+    "fraction_in_runs_ge_20": 0.974248
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3000",
+    "count": 0
+   }
+  },
+  "21-06/wind_deg": {
+   "n": 4155,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1201.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 5702.0,
+    "p90": 8821.2,
+    "max": 9601.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 61,
+   "range": [
+    0.0,
+    360.0
+   ],
+   "noise_rel_std": 0.0941482,
+   "noise_abs_std": 17.8882,
+   "stuck_runs": {
+    "max_run_samples": 31,
+    "fraction_in_runs_ge_20": 0.012515
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 1622
+   }
+  },
+  "21-06/wind_speed": {
+   "n": 4155,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1201.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 5702.0,
+    "p90": 8821.2,
+    "max": 9601.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.02,
+   "distinct_values": 31,
+   "range": [
+    0.22,
+    8.23
+   ],
+   "noise_rel_std": 0.0723504,
+   "noise_abs_std": 0.185941,
+   "stuck_runs": {
+    "max_run_samples": 18,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.06",
+    "count": 1391
+   }
+  },
+  "22-01/humidity": {
+   "n": 4376,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1200.0
+   },
+   "gap_count": 0,
+   "gap_length_s": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 63,
+   "range": [
+    37.0,
+    100.0
+   ],
+   "noise_rel_std": 0.0154845,
+   "noise_abs_std": 1.34715,
+   "stuck_runs": {
+    "max_run_samples": 31,
+    "fraction_in_runs_ge_20": 0.0169104
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 167
+   }
+  },
+  "22-01/pressure": {
+   "n": 4376,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1200.0
+   },
+   "gap_count": 0,
+   "gap_length_s": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 41,
+   "range": [
+    998.0,
+    1038.0
+   ],
+   "noise_rel_std": 0.000167453,
+   "noise_abs_std": 0.17164,
+   "stuck_runs": {
+    "max_run_samples": 68,
+    "fraction_in_runs_ge_20": 0.351691
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "22-01/clouds": {
+   "n": 4376,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1200.0
+   },
+   "gap_count": 0,
+   "gap_length_s": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 66,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": 0.72476,
+   "noise_abs_std": 7.2476,
+   "stuck_runs": {
+    "max_run_samples": 695,
+    "fraction_in_runs_ge_20": 0.69904
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 217
+   }
+  },
+  "22-01/uvi": {
+   "n": 4376,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1200.0
+   },
+   "gap_count": 0,
+   "gap_length_s": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 123,
+   "range": [
+    0.0,
+    1.54
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 96,
+    "fraction_in_runs_ge_20": 0.664077
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.03",
+    "count": 4
+   }
+  },
+  "22-01/visibility": {
+   "n": 4376,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1200.0
+   },
+   "gap_count": 0,
+   "gap_length_s": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 4.0,
+   "distinct_values": 45,
+   "range": [
+    50.0,
+    10000.0
+   ],
+   "noise_rel_std": 0.111324,
+   "noise_abs_std": 1113.24,
+   "stuck_runs": {
+    "max_run_samples": 865,
+    "fraction_in_runs_ge_20": 0.568327
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=12",
+    "count": 370
+   }
+  },
+  "22-01/wind_deg": {
+   "n": 4376,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1200.0
+   },
+   "gap_count": 0,
+   "gap_length_s": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 234,
+   "range": [
+    0.0,
+    360.0
+   ],
+   "noise_rel_std": 0.28781,
+   "noise_abs_std": 60.44,
+   "stuck_runs": {
+    "max_run_samples": 21,
+    "fraction_in_runs_ge_20": 0.0047989
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 2048
+   }
+  },
+  "22-01/wind_speed": {
+   "n": 4376,
+   "nan_count": 0,
+   "nominal_interval_s": 600,
+   "dt_percentiles_s": {
+    "p1": 590.0,
+    "p50": 600.0,
+    "p99": 1200.0
+   },
+   "gap_count": 0,
+   "gap_length_s": {
+    "p50": null,
+    "p90": null,
+    "max": null
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 82,
+   "range": [
+    0.0,
+    6.69
+   ],
+   "noise_rel_std": 0.222406,
+   "noise_abs_std": 0.342506,
+   "stuck_runs": {
+    "max_run_samples": 21,
+    "fraction_in_runs_ge_20": 0.0047989
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.03",
+    "count": 1800
+   }
+  }
+ }
+}

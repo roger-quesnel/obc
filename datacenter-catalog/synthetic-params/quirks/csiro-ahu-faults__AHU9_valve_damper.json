@@ -1,0 +1,167 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 30.0,
+  "p50": 30.0,
+  "p99": 300.0
+ },
+ "gap_count": 26432,
+ "gap_length_s": {
+  "p50": 300.0,
+  "p90": 300.0,
+  "max": 13910100.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.00025,
+ "noise_rel_std": 15.0816,
+ "stuck_runs": {
+  "max_run_samples": 51694.0,
+  "fraction_in_runs_ge_20": 0.954279
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 9753
+ },
+ "period_examined": "2013-05-01..2015-05-22 (local)",
+ "n": 1830612,
+ "notes": "Data exist only 09:00-17:00 local each day (overnight gaps of ~16 h are by design, counted as gaps); nominal 30 s, with stretches at 300 s. 21 rows are all-zero (logger dropouts written as 0). AHU9ahuMaTemp is identical to AHU9ahuSaTemp in every row (duplicated column, not a real mixed-air reading). Zone temps contain 0.0 dropouts. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "AHU9ahuCcValve": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 126629,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": 30.1525,
+   "noise_abs_std": 2.77492,
+   "stuck_runs": {
+    "max_run_samples": 6287,
+    "fraction_in_runs_ge_20": 0.5211
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3.515",
+    "count": 9218
+   },
+   "zero_fraction": 0.48558
+  },
+  "AHU9ahuHcValve": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 28867,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 1.44149,
+   "stuck_runs": {
+    "max_run_samples": 51694,
+    "fraction_in_runs_ge_20": 0.912986
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=4.974",
+    "count": 535
+   },
+   "zero_fraction": 0.751049
+  },
+  "AHU9ahuOaDamper": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0004,
+   "distinct_values": 654,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.985755,
+   "stuck_runs": {
+    "max_run_samples": 31260,
+    "fraction_in_runs_ge_20": 0.995726
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=144.8",
+    "count": 0
+   },
+   "zero_fraction": 0.908662
+  },
+  "AHU9ahuRaDamper": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0004,
+   "distinct_values": 652,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": 0.0107062,
+   "noise_abs_std": 1.07062,
+   "stuck_runs": {
+    "max_run_samples": 26313,
+    "fraction_in_runs_ge_20": 0.995571
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=348.6",
+    "count": 0
+   },
+   "zero_fraction": 0.0837053
+  }
+ }
+}

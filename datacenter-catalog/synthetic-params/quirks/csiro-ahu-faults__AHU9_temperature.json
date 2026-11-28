@@ -1,0 +1,337 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 30.0,
+  "p50": 30.0,
+  "p99": 300.0
+ },
+ "gap_count": 59472,
+ "gap_length_s": {
+  "p50": 300.0,
+  "p90": 300.0,
+  "max": 13910100.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.0001,
+ "noise_rel_std": 0.00400166,
+ "stuck_runs": {
+  "max_run_samples": 82072.0,
+  "fraction_in_runs_ge_20": 0.599157
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 13789
+ },
+ "period_examined": "2013-05-01..2015-05-22 (local)",
+ "n": 4118877,
+ "notes": "Data exist only 09:00-17:00 local each day (overnight gaps of ~16 h are by design, counted as gaps); nominal 30 s, with stretches at 300 s. 21 rows are all-zero (logger dropouts written as 0). AHU9ahuMaTemp is identical to AHU9ahuSaTemp in every row (duplicated column, not a real mixed-air reading). Zone temps contain 0.0 dropouts. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "AHU9ahuZoneTemp": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 1645,
+   "range": [
+    0.0,
+    29.9313
+   ],
+   "noise_rel_std": 0.00398181,
+   "noise_abs_std": 0.0949159,
+   "stuck_runs": {
+    "max_run_samples": 5616,
+    "fraction_in_runs_ge_20": 0.72869
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3558",
+    "count": 55
+   },
+   "zero_fraction": 0.000388941
+  },
+  "AHU9ahuZoneTemp.1": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0277,
+   "distinct_values": 338,
+   "range": [
+    0.0,
+    29.3133
+   ],
+   "noise_rel_std": 0.00403935,
+   "noise_abs_std": 0.101126,
+   "stuck_runs": {
+    "max_run_samples": 5675,
+    "fraction_in_runs_ge_20": 0.746454
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.6589",
+    "count": 21
+   },
+   "zero_fraction": 0.000391126
+  },
+  "AHU9ahuZoneTemp.2": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 950,
+   "range": [
+    0.0,
+    28.3619
+   ],
+   "noise_rel_std": 0.00400166,
+   "noise_abs_std": 0.0940829,
+   "stuck_runs": {
+    "max_run_samples": 5762,
+    "fraction_in_runs_ge_20": 0.746823
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.4744",
+    "count": 28
+   },
+   "zero_fraction": 0.000380201
+  },
+  "AHU9ahuAvgZoneTemp": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 22477,
+   "range": [
+    0.0,
+    29.2776
+   ],
+   "noise_rel_std": 0.0047796,
+   "noise_abs_std": 0.115584,
+   "stuck_runs": {
+    "max_run_samples": 5604,
+    "fraction_in_runs_ge_20": 0.48544
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.1098",
+    "count": 401
+   },
+   "zero_fraction": 0.000179175
+  },
+  "AHU9ahuMaTemp": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 5541,
+   "range": [
+    0.0,
+    43.3119
+   ],
+   "noise_rel_std": 0.00370014,
+   "noise_abs_std": 0.0774126,
+   "stuck_runs": {
+    "max_run_samples": 5577,
+    "fraction_in_runs_ge_20": 0.333469
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3558",
+    "count": 5755
+   },
+   "zero_fraction": 0.000384571
+  },
+  "AHU9ahuOaTemp": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0002,
+   "distinct_values": 14042,
+   "range": [
+    0.0,
+    37.315
+   ],
+   "noise_rel_std": 0.0017288,
+   "noise_abs_std": 0.0398186,
+   "stuck_runs": {
+    "max_run_samples": 5574,
+    "fraction_in_runs_ge_20": 0.198522
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.2372",
+    "count": 1504
+   },
+   "zero_fraction": 0.00380638
+  },
+  "AHU9ahuRaTemp": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0003,
+   "distinct_values": 3434,
+   "range": [
+    0.0,
+    28.6484
+   ],
+   "noise_rel_std": 0.00532666,
+   "noise_abs_std": 0.123179,
+   "stuck_runs": {
+    "max_run_samples": 5595,
+    "fraction_in_runs_ge_20": 0.599157
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.2372",
+    "count": 205
+   },
+   "zero_fraction": 0.0011843
+  },
+  "AHU9ahuSaTemp": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 5541,
+   "range": [
+    0.0,
+    43.3119
+   ],
+   "noise_rel_std": 0.00370014,
+   "noise_abs_std": 0.0774126,
+   "stuck_runs": {
+    "max_run_samples": 5577,
+    "fraction_in_runs_ge_20": 0.333469
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3558",
+    "count": 5755
+   },
+   "zero_fraction": 0.000384571
+  },
+  "AHU9ahuSaTempSP": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 15299,
+   "range": [
+    0.0,
+    28.0
+   ],
+   "noise_rel_std": 0.00407307,
+   "noise_abs_std": 0.0695843,
+   "stuck_runs": {
+    "max_run_samples": 82072,
+    "fraction_in_runs_ge_20": 0.777858
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.4349",
+    "count": 65
+   },
+   "zero_fraction": 0.000233802
+  }
+ }
+}

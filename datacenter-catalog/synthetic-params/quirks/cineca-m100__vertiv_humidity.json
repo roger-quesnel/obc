@@ -1,0 +1,1915 @@
+{
+ "nominal_interval_s": 10,
+ "dt_percentiles_s": {
+  "p1": 10.0,
+  "p50": 10.0,
+  "p99": 10.0
+ },
+ "gap_count": 5620,
+ "gap_length_s": {
+  "p50": 65.0,
+  "p90": 145.0,
+  "max": 35920.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.1,
+ "noise_rel_std": 0.000848132,
+ "stuck_runs": {
+  "max_run_samples": 55201.0,
+  "fraction_in_runs_ge_20": 0.141024
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "n/a (all NaN) (per point; count summed)",
+  "count": 61033
+ },
+ "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
+ "n": 15621380,
+ "notes": "Return_Humidity and Adjusted_Humidity are identical series. 0.1 %RH steps. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "21-06/Return_Humidity/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 361,
+   "range": [
+    29.4,
+    65.4
+   ],
+   "noise_rel_std": 0.000713669,
+   "noise_abs_std": 0.0293318,
+   "stuck_runs": {
+    "max_run_samples": 101,
+    "fraction_in_runs_ge_20": 0.106423
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 185
+   }
+  },
+  "21-06/Return_Humidity/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 380,
+   "range": [
+    28.8,
+    66.7
+   ],
+   "noise_rel_std": 0.000791532,
+   "noise_abs_std": 0.0330069,
+   "stuck_runs": {
+    "max_run_samples": 72,
+    "fraction_in_runs_ge_20": 0.0786257
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 415
+   }
+  },
+  "21-06/Return_Humidity/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 381,
+   "range": [
+    26.9,
+    64.9
+   ],
+   "noise_rel_std": 0.000729588,
+   "noise_abs_std": 0.0286728,
+   "stuck_runs": {
+    "max_run_samples": 105,
+    "fraction_in_runs_ge_20": 0.0880206
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 261
+   }
+  },
+  "21-06/Return_Humidity/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 390,
+   "range": [
+    26.2,
+    65.1
+   ],
+   "noise_rel_std": 0.000616119,
+   "noise_abs_std": 0.0237206,
+   "stuck_runs": {
+    "max_run_samples": 190,
+    "fraction_in_runs_ge_20": 0.223948
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 66
+   }
+  },
+  "21-06/Return_Humidity/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 369,
+   "range": [
+    31.3,
+    68.1
+   ],
+   "noise_rel_std": 0.000585903,
+   "noise_abs_std": 0.0253696,
+   "stuck_runs": {
+    "max_run_samples": 84,
+    "fraction_in_runs_ge_20": 0.136485
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 19
+   }
+  },
+  "21-06/Return_Humidity/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 369,
+   "range": [
+    30.7,
+    67.5
+   ],
+   "noise_rel_std": 0.000538241,
+   "noise_abs_std": 0.0229291,
+   "stuck_runs": {
+    "max_run_samples": 98,
+    "fraction_in_runs_ge_20": 0.173776
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 15
+   }
+  },
+  "21-06/Adjusted_Humidity/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 361,
+   "range": [
+    29.4,
+    65.4
+   ],
+   "noise_rel_std": 0.000713684,
+   "noise_abs_std": 0.0293324,
+   "stuck_runs": {
+    "max_run_samples": 101,
+    "fraction_in_runs_ge_20": 0.106451
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 183
+   }
+  },
+  "21-06/Adjusted_Humidity/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 380,
+   "range": [
+    28.8,
+    66.7
+   ],
+   "noise_rel_std": 0.000792363,
+   "noise_abs_std": 0.0330415,
+   "stuck_runs": {
+    "max_run_samples": 72,
+    "fraction_in_runs_ge_20": 0.0785753
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 412
+   }
+  },
+  "21-06/Adjusted_Humidity/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 381,
+   "range": [
+    26.9,
+    64.9
+   ],
+   "noise_rel_std": 0.000729811,
+   "noise_abs_std": 0.0286816,
+   "stuck_runs": {
+    "max_run_samples": 105,
+    "fraction_in_runs_ge_20": 0.0883348
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 262
+   }
+  },
+  "21-06/Adjusted_Humidity/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 390,
+   "range": [
+    26.2,
+    65.1
+   ],
+   "noise_rel_std": 0.000617095,
+   "noise_abs_std": 0.0237582,
+   "stuck_runs": {
+    "max_run_samples": 190,
+    "fraction_in_runs_ge_20": 0.223746
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 66
+   }
+  },
+  "21-06/Adjusted_Humidity/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 369,
+   "range": [
+    31.3,
+    68.1
+   ],
+   "noise_rel_std": 0.000585762,
+   "noise_abs_std": 0.0253635,
+   "stuck_runs": {
+    "max_run_samples": 84,
+    "fraction_in_runs_ge_20": 0.136703
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 19
+   }
+  },
+  "21-06/Adjusted_Humidity/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 369,
+   "range": [
+    30.7,
+    67.5
+   ],
+   "noise_rel_std": 0.000538441,
+   "noise_abs_std": 0.0229376,
+   "stuck_runs": {
+    "max_run_samples": 98,
+    "fraction_in_runs_ge_20": 0.174098
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 15
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Humidity/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 378,
+   "range": [
+    25.5,
+    63.6
+   ],
+   "noise_rel_std": 0.000847942,
+   "noise_abs_std": 0.0330697,
+   "stuck_runs": {
+    "max_run_samples": 42,
+    "fraction_in_runs_ge_20": 0.023201
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 51
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Humidity/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 397,
+   "range": [
+    27.2,
+    66.8
+   ],
+   "noise_rel_std": 0.00105504,
+   "noise_abs_std": 0.042518,
+   "stuck_runs": {
+    "max_run_samples": 42,
+    "fraction_in_runs_ge_20": 0.00865818
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 374
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Humidity/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 398,
+   "range": [
+    22.7,
+    62.7
+   ],
+   "noise_rel_std": 0.000956968,
+   "noise_abs_std": 0.0368433,
+   "stuck_runs": {
+    "max_run_samples": 81,
+    "fraction_in_runs_ge_20": 0.0224134
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 121
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Humidity/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 367,
+   "range": [
+    25.1,
+    61.7
+   ],
+   "noise_rel_std": 0.000848323,
+   "noise_abs_std": 0.0316424,
+   "stuck_runs": {
+    "max_run_samples": 75,
+    "fraction_in_runs_ge_20": 0.0455833
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 125
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Humidity/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 364,
+   "range": [
+    24.8,
+    61.1
+   ],
+   "noise_rel_std": 0.000755628,
+   "noise_abs_std": 0.0278827,
+   "stuck_runs": {
+    "max_run_samples": 76,
+    "fraction_in_runs_ge_20": 0.112617
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 93
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Humidity/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 379,
+   "range": [
+    20.9,
+    58.8
+   ],
+   "noise_rel_std": 0.000841871,
+   "noise_abs_std": 0.0290446,
+   "stuck_runs": {
+    "max_run_samples": 85,
+    "fraction_in_runs_ge_20": 0.0663677
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 90
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Humidity/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 668,
+   "range": [
+    16.1,
+    82.9
+   ],
+   "noise_rel_std": 0.00222829,
+   "noise_abs_std": 0.0926969,
+   "stuck_runs": {
+    "max_run_samples": 23,
+    "fraction_in_runs_ge_20": 0.000674965
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=1.186",
+    "count": 41
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Humidity/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 532,
+   "range": [
+    5.9,
+    59.0
+   ],
+   "noise_rel_std": 0.00165307,
+   "noise_abs_std": 0.0737271,
+   "stuck_runs": {
+    "max_run_samples": 6132,
+    "fraction_in_runs_ge_20": 0.161976
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 8361
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Humidity/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 559,
+   "range": [
+    17.5,
+    73.3
+   ],
+   "noise_rel_std": 0.00118503,
+   "noise_abs_std": 0.0477567,
+   "stuck_runs": {
+    "max_run_samples": 62,
+    "fraction_in_runs_ge_20": 0.0230302
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 3160
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Humidity/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 688,
+   "range": [
+    13.8,
+    82.5
+   ],
+   "noise_rel_std": 0.00156514,
+   "noise_abs_std": 0.0630753,
+   "stuck_runs": {
+    "max_run_samples": 44,
+    "fraction_in_runs_ge_20": 0.0088521
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 6231
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Humidity/cdz5": {
+   "n": 257793,
+   "nan_count": 257793,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Humidity/cdz6": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Humidity/cdz1": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Humidity/cdz2": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Humidity/cdz3": {
+   "n": 257792,
+   "nan_count": 257792,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Humidity/cdz4": {
+   "n": 257792,
+   "nan_count": 257792,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Humidity/cdz5": {
+   "n": 257793,
+   "nan_count": 257793,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Humidity/cdz6": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Return_Humidity/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 304,
+   "range": [
+    15.3,
+    46.9
+   ],
+   "noise_rel_std": 0.00085783,
+   "noise_abs_std": 0.0223036,
+   "stuck_runs": {
+    "max_run_samples": 319,
+    "fraction_in_runs_ge_20": 0.337108
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 13
+   }
+  },
+  "22-01/Return_Humidity/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 326,
+   "range": [
+    15.1,
+    48.1
+   ],
+   "noise_rel_std": 0.00092634,
+   "noise_abs_std": 0.0236217,
+   "stuck_runs": {
+    "max_run_samples": 271,
+    "fraction_in_runs_ge_20": 0.327803
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 21
+   }
+  },
+  "22-01/Return_Humidity/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 270,
+   "range": [
+    14.7,
+    41.6
+   ],
+   "noise_rel_std": 0.00102916,
+   "noise_abs_std": 0.0256261,
+   "stuck_runs": {
+    "max_run_samples": 184,
+    "fraction_in_runs_ge_20": 0.22486
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 16
+   }
+  },
+  "22-01/Return_Humidity/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 279,
+   "range": [
+    16.0,
+    43.8
+   ],
+   "noise_rel_std": 0.000842803,
+   "noise_abs_std": 0.0232613,
+   "stuck_runs": {
+    "max_run_samples": 235,
+    "fraction_in_runs_ge_20": 0.219924
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 6
+   }
+  },
+  "22-01/Return_Humidity/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 283,
+   "range": [
+    18.5,
+    46.9
+   ],
+   "noise_rel_std": 0.000851892,
+   "noise_abs_std": 0.0254716,
+   "stuck_runs": {
+    "max_run_samples": 129,
+    "fraction_in_runs_ge_20": 0.2368
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 19
+   }
+  },
+  "22-01/Return_Humidity/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 278,
+   "range": [
+    17.2,
+    44.9
+   ],
+   "noise_rel_std": 0.00081227,
+   "noise_abs_std": 0.0233121,
+   "stuck_runs": {
+    "max_run_samples": 157,
+    "fraction_in_runs_ge_20": 0.30715
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1
+   }
+  },
+  "22-01/Adjusted_Humidity/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 304,
+   "range": [
+    15.3,
+    46.9
+   ],
+   "noise_rel_std": 0.00085878,
+   "noise_abs_std": 0.0223283,
+   "stuck_runs": {
+    "max_run_samples": 319,
+    "fraction_in_runs_ge_20": 0.337142
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 13
+   }
+  },
+  "22-01/Adjusted_Humidity/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 326,
+   "range": [
+    15.1,
+    48.1
+   ],
+   "noise_rel_std": 0.000926466,
+   "noise_abs_std": 0.0236249,
+   "stuck_runs": {
+    "max_run_samples": 271,
+    "fraction_in_runs_ge_20": 0.328256
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 21
+   }
+  },
+  "22-01/Adjusted_Humidity/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 270,
+   "range": [
+    14.7,
+    41.6
+   ],
+   "noise_rel_std": 0.00102827,
+   "noise_abs_std": 0.0256038,
+   "stuck_runs": {
+    "max_run_samples": 184,
+    "fraction_in_runs_ge_20": 0.224993
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 16
+   }
+  },
+  "22-01/Adjusted_Humidity/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 279,
+   "range": [
+    16.0,
+    43.8
+   ],
+   "noise_rel_std": 0.000843543,
+   "noise_abs_std": 0.0232818,
+   "stuck_runs": {
+    "max_run_samples": 235,
+    "fraction_in_runs_ge_20": 0.219418
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 6
+   }
+  },
+  "22-01/Adjusted_Humidity/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 283,
+   "range": [
+    18.5,
+    46.9
+   ],
+   "noise_rel_std": 0.000852416,
+   "noise_abs_std": 0.0254872,
+   "stuck_runs": {
+    "max_run_samples": 129,
+    "fraction_in_runs_ge_20": 0.236157
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 19
+   }
+  },
+  "22-01/Adjusted_Humidity/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 278,
+   "range": [
+    17.2,
+    44.9
+   ],
+   "noise_rel_std": 0.00081298,
+   "noise_abs_std": 0.0233325,
+   "stuck_runs": {
+    "max_run_samples": 157,
+    "fraction_in_runs_ge_20": 0.306964
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Humidity/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 283,
+   "range": [
+    13.0,
+    41.3
+   ],
+   "noise_rel_std": 0.0010916,
+   "noise_abs_std": 0.0263075,
+   "stuck_runs": {
+    "max_run_samples": 228,
+    "fraction_in_runs_ge_20": 0.145344
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 50
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Humidity/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 306,
+   "range": [
+    12.5,
+    43.2
+   ],
+   "noise_rel_std": 0.00128004,
+   "noise_abs_std": 0.0309769,
+   "stuck_runs": {
+    "max_run_samples": 72,
+    "fraction_in_runs_ge_20": 0.0646569
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 88
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Humidity/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 288,
+   "range": [
+    12.2,
+    41.2
+   ],
+   "noise_rel_std": 0.00110468,
+   "noise_abs_std": 0.0266228,
+   "stuck_runs": {
+    "max_run_samples": 181,
+    "fraction_in_runs_ge_20": 0.173223
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 53
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Humidity/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 256,
+   "range": [
+    12.9,
+    38.6
+   ],
+   "noise_rel_std": 0.00116483,
+   "noise_abs_std": 0.027723,
+   "stuck_runs": {
+    "max_run_samples": 120,
+    "fraction_in_runs_ge_20": 0.132704
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 47
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Humidity/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 254,
+   "range": [
+    12.6,
+    38.1
+   ],
+   "noise_rel_std": 0.00107838,
+   "noise_abs_std": 0.025342,
+   "stuck_runs": {
+    "max_run_samples": 298,
+    "fraction_in_runs_ge_20": 0.211093
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 24
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Humidity/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 257,
+   "range": [
+    10.1,
+    35.8
+   ],
+   "noise_rel_std": 0.00122901,
+   "noise_abs_std": 0.0256863,
+   "stuck_runs": {
+    "max_run_samples": 135,
+    "fraction_in_runs_ge_20": 0.164795
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 29
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Humidity/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 543,
+   "range": [
+    28.4,
+    82.6
+   ],
+   "noise_rel_std": 0.000779542,
+   "noise_abs_std": 0.049345,
+   "stuck_runs": {
+    "max_run_samples": 27,
+    "fraction_in_runs_ge_20": 0.000756982
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 7349
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Humidity/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 485,
+   "range": [
+    5.7,
+    54.1
+   ],
+   "noise_rel_std": 0.00974885,
+   "noise_abs_std": 0.0896894,
+   "stuck_runs": {
+    "max_run_samples": 55201,
+    "fraction_in_runs_ge_20": 0.456036
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 26668
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Humidity/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 480,
+   "range": [
+    23.7,
+    71.8
+   ],
+   "noise_rel_std": 0.000650528,
+   "noise_abs_std": 0.0366247,
+   "stuck_runs": {
+    "max_run_samples": 38,
+    "fraction_in_runs_ge_20": 0.00498226
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 2958
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Humidity/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 595,
+   "range": [
+    26.9,
+    86.4
+   ],
+   "noise_rel_std": 0.000550916,
+   "noise_abs_std": 0.0393905,
+   "stuck_runs": {
+    "max_run_samples": 58,
+    "fraction_in_runs_ge_20": 0.0201079
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 3050
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Humidity/cdz5": {
+   "n": 262931,
+   "nan_count": 262931,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Humidity/cdz6": {
+   "n": 262933,
+   "nan_count": 262933,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Humidity/cdz1": {
+   "n": 262886,
+   "nan_count": 262886,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Humidity/cdz2": {
+   "n": 262911,
+   "nan_count": 262911,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Humidity/cdz3": {
+   "n": 262933,
+   "nan_count": 262933,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Humidity/cdz4": {
+   "n": 262932,
+   "nan_count": 262932,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Humidity/cdz5": {
+   "n": 262931,
+   "nan_count": 262931,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Humidity/cdz6": {
+   "n": 262933,
+   "nan_count": 262933,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  }
+ }
+}

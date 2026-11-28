@@ -1,0 +1,116 @@
+[
+ {
+  "file": "cineca_load_cooling_xcorr.csv",
+  "title": "CINECA cross-correlation of IT power (Tot_ict) with CRAC power, mean return air, compressor sum, chiller power",
+  "x": "lag_min",
+  "y": [
+   "r_highpass"
+  ],
+  "kind": "line",
+  "note": "1-min means, 3 h rolling-mean removed; positive lag = target lags Tot_ict",
+  "group": "series"
+ },
+ {
+  "file": "cineca_rdhx_deltaT_error_hist.csv",
+  "title": "CINECA RDHx loop: water delta-T error ((Temp_ritorno - Temp_mandata) - Delta_temp), active panel",
+  "x": "deltaT_error_degC",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "Delta_temp is a constant 6.0 degC target (pump loop)",
+  "group": "month"
+ },
+ {
+  "file": "cineca_rdhx_flow_vs_load.csv",
+  "title": "CINECA RDHx: water flow and heat removed vs IT power",
+  "x": "Tot_ict_kW",
+  "y": [
+   "heat_removed_kW",
+   "flow_m3h"
+  ],
+  "kind": "line",
+  "note": "heat = flow/3.6 * 4.186 * (Temp_ritorno - Temp_mandata); 10-min means binned by 20 kW of Tot_ict",
+  "group": "month"
+ },
+ {
+  "file": "cineca_rdhx_supply_water_error_hist.csv",
+  "title": "CINECA RDHx loop: supply water temperature error (Temp_mandata - Set_temperatura), active panel",
+  "x": "supply_water_error_degC",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "20 s samples, 0.1 degC bins (sensor resolution)",
+  "group": "month"
+ },
+ {
+  "file": "cineca_vertiv_compressor_onoff_duration_hist.csv",
+  "title": "CINECA CRAC compressor on/off run durations (all 6 units pooled)",
+  "x": "dur_bin_lo_min",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "Uncensored runs only; on = Compressor_Utilization > 0; log-spaced bins in minutes",
+  "group": "series"
+ },
+ {
+  "file": "cineca_vertiv_freecooling_vs_outdoor.csv",
+  "title": "CINECA free-cooling valve and compressor use vs outdoor temperature (weather_pub temp)",
+  "x": "outdoor_temp_degC",
+  "y": [
+   "fc_valve_mean_pct",
+   "compressor_util_mean_pct"
+  ],
+  "kind": "line",
+  "note": "10-min means, 2 degC bins (>= 1 h of data); FC valve averaged over cdz1-4 (cdz5-6 have none)",
+  "group": "month"
+ },
+ {
+  "file": "cineca_vertiv_output_vs_return_error.csv",
+  "title": "CINECA CRAC fan speed and compressor/free-cooling output vs return-air error",
+  "x": "return_air_error_degC",
+  "y": [
+   "fan_speed_mean_pct",
+   "compressor_util_mean_pct",
+   "fc_valve_mean_pct"
+  ],
+  "kind": "line",
+  "note": "0.25 degC bins of error, bins with >= 60 samples (10 min)",
+  "group": "series"
+ },
+ {
+  "file": "cineca_vertiv_return_air_error_hist.csv",
+  "title": "CINECA CRAC return-air control error (Return_Air_Temperature - Actual_Return_Air_Temperature_Set_Point)",
+  "x": "return_air_error_degC",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "0.1 degC bins, 10 s samples; one series per unit-month",
+  "group": "series"
+ },
+ {
+  "file": "cineca_vertiv_staging_units_on.csv",
+  "title": "CINECA: number of CRACs (of 6) running at once",
+  "x": "units_on",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "compressor_on: Compressor_Utilization > 0; cooling_active: compressor on or FC valve open; 10 s samples",
+  "group": "series"
+ },
+ {
+  "file": "cineca_vertiv_supply_air_error_hist.csv",
+  "title": "CINECA CRAC supply-air error (Supply_Air_Temperature - Supply_Air_Temperature_Set_Point), cooling active only",
+  "x": "supply_air_error_degC",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "Samples with Compressor_Utilization > 0 or Free_Cooling_Valve_Open_Position > 0; 0.25 degC bins",
+  "group": "series"
+ }
+]

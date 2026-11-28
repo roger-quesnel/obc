@@ -1,0 +1,1915 @@
+{
+ "nominal_interval_s": 10,
+ "dt_percentiles_s": {
+  "p1": 10.0,
+  "p50": 10.0,
+  "p99": 10.0
+ },
+ "gap_count": 5620,
+ "gap_length_s": {
+  "p50": 65.0,
+  "p90": 145.0,
+  "max": 35920.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.1,
+ "noise_rel_std": 0.000840883,
+ "stuck_runs": {
+  "max_run_samples": 2241.0,
+  "fraction_in_runs_ge_20": 0.492786
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "n/a (all NaN) (per point; count summed)",
+  "count": 4412
+ },
+ "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
+ "n": 15621380,
+ "notes": "Timestamps are aligned to 10 s multiples and shared by all 6 devices. Values are float32 with 0.1 degC steps (e.g. 25.799999). Ext_Air_Sensor_B_* is all NaN for all devices; Ext_Air_Sensor_C_* is NaN for cdz5/cdz6. Ext_Air_Sensor_C_Temperature tracks weather_pub temp (Pearson r 0.82-0.90 on 10-min means, Jan values -1.8..16.8 degC), so despite the doc text \"exit air\" it behaves as an outdoor-air probe. Files are not time-sorted on disk. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "21-06/Return_Air_Temperature/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 64,
+   "range": [
+    24.8,
+    31.1
+   ],
+   "noise_rel_std": 0.000809973,
+   "noise_abs_std": 0.0211403,
+   "stuck_runs": {
+    "max_run_samples": 376,
+    "fraction_in_runs_ge_20": 0.576254
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 14
+   }
+  },
+  "21-06/Return_Air_Temperature/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 78,
+   "range": [
+    25.2,
+    32.9
+   ],
+   "noise_rel_std": 0.000680646,
+   "noise_abs_std": 0.0181732,
+   "stuck_runs": {
+    "max_run_samples": 366,
+    "fraction_in_runs_ge_20": 0.520596
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 14
+   }
+  },
+  "21-06/Return_Air_Temperature/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 74,
+   "range": [
+    25.4,
+    32.7
+   ],
+   "noise_rel_std": 0.000722932,
+   "noise_abs_std": 0.0198083,
+   "stuck_runs": {
+    "max_run_samples": 268,
+    "fraction_in_runs_ge_20": 0.500861
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 29
+   }
+  },
+  "21-06/Return_Air_Temperature/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 72,
+   "range": [
+    28.8,
+    36.6
+   ],
+   "noise_rel_std": 0.000597786,
+   "noise_abs_std": 0.0182922,
+   "stuck_runs": {
+    "max_run_samples": 493,
+    "fraction_in_runs_ge_20": 0.707718
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1
+   }
+  },
+  "21-06/Return_Air_Temperature/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 46,
+   "range": [
+    26.7,
+    31.2
+   ],
+   "noise_rel_std": 0.000705516,
+   "noise_abs_std": 0.0196134,
+   "stuck_runs": {
+    "max_run_samples": 832,
+    "fraction_in_runs_ge_20": 0.585799
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "21-06/Return_Air_Temperature/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 44,
+   "range": [
+    26.0,
+    30.3
+   ],
+   "noise_rel_std": 0.000708703,
+   "noise_abs_std": 0.0192058,
+   "stuck_runs": {
+    "max_run_samples": 603,
+    "fraction_in_runs_ge_20": 0.614218
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 3
+   }
+  },
+  "21-06/Supply_Air_Temperature/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 152,
+   "range": [
+    13.4,
+    28.5
+   ],
+   "noise_rel_std": 0.000824867,
+   "noise_abs_std": 0.0141052,
+   "stuck_runs": {
+    "max_run_samples": 745,
+    "fraction_in_runs_ge_20": 0.393772
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 21
+   }
+  },
+  "21-06/Supply_Air_Temperature/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 147,
+   "range": [
+    12.7,
+    27.3
+   ],
+   "noise_rel_std": 0.000660162,
+   "noise_abs_std": 0.0147216,
+   "stuck_runs": {
+    "max_run_samples": 473,
+    "fraction_in_runs_ge_20": 0.433316
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1321
+   }
+  },
+  "21-06/Supply_Air_Temperature/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 105,
+   "range": [
+    17.0,
+    27.4
+   ],
+   "noise_rel_std": 0.000398241,
+   "noise_abs_std": 0.0101153,
+   "stuck_runs": {
+    "max_run_samples": 1073,
+    "fraction_in_runs_ge_20": 0.712396
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 162
+   }
+  },
+  "21-06/Supply_Air_Temperature/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 93,
+   "range": [
+    18.3,
+    27.5
+   ],
+   "noise_rel_std": 0.000789892,
+   "noise_abs_std": 0.0195103,
+   "stuck_runs": {
+    "max_run_samples": 408,
+    "fraction_in_runs_ge_20": 0.382638
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 85
+   }
+  },
+  "21-06/Supply_Air_Temperature/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 101,
+   "range": [
+    16.3,
+    26.3
+   ],
+   "noise_rel_std": 0.000777533,
+   "noise_abs_std": 0.0186608,
+   "stuck_runs": {
+    "max_run_samples": 936,
+    "fraction_in_runs_ge_20": 0.555329
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 56
+   }
+  },
+  "21-06/Supply_Air_Temperature/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 94,
+   "range": [
+    17.3,
+    26.6
+   ],
+   "noise_rel_std": 0.000270697,
+   "noise_abs_std": 0.00703812,
+   "stuck_runs": {
+    "max_run_samples": 2239,
+    "fraction_in_runs_ge_20": 0.821844
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 60
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Temperature/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 89,
+   "range": [
+    24.1,
+    33.5
+   ],
+   "noise_rel_std": 0.000916546,
+   "noise_abs_std": 0.0229136,
+   "stuck_runs": {
+    "max_run_samples": 136,
+    "fraction_in_runs_ge_20": 0.304367
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 6
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Temperature/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 81,
+   "range": [
+    23.2,
+    31.5
+   ],
+   "noise_rel_std": 0.0010816,
+   "noise_abs_std": 0.0262829,
+   "stuck_runs": {
+    "max_run_samples": 105,
+    "fraction_in_runs_ge_20": 0.229085
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 50
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Temperature/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 95,
+   "range": [
+    24.2,
+    34.0
+   ],
+   "noise_rel_std": 0.00109301,
+   "noise_abs_std": 0.0278718,
+   "stuck_runs": {
+    "max_run_samples": 206,
+    "fraction_in_runs_ge_20": 0.267502
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 20
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Temperature/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 88,
+   "range": [
+    24.2,
+    32.9
+   ],
+   "noise_rel_std": 0.000872522,
+   "noise_abs_std": 0.0227728,
+   "stuck_runs": {
+    "max_run_samples": 173,
+    "fraction_in_runs_ge_20": 0.359565
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 29
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Temperature/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 81,
+   "range": [
+    25.6,
+    33.6
+   ],
+   "noise_rel_std": 0.000761708,
+   "noise_abs_std": 0.0208708,
+   "stuck_runs": {
+    "max_run_samples": 254,
+    "fraction_in_runs_ge_20": 0.523067
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 16
+   }
+  },
+  "21-06/Ext_Air_Sensor_A_Temperature/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 101,
+   "range": [
+    25.5,
+    35.5
+   ],
+   "noise_rel_std": 0.000768192,
+   "noise_abs_std": 0.0208948,
+   "stuck_runs": {
+    "max_run_samples": 169,
+    "fraction_in_runs_ge_20": 0.425748
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 27
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Temperature/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 273,
+   "range": [
+    13.4,
+    40.6
+   ],
+   "noise_rel_std": 0.000657649,
+   "noise_abs_std": 0.0174935,
+   "stuck_runs": {
+    "max_run_samples": 240,
+    "fraction_in_runs_ge_20": 0.44071
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Temperature/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 299,
+   "range": [
+    10.1,
+    39.9
+   ],
+   "noise_rel_std": 0.000973106,
+   "noise_abs_std": 0.0234519,
+   "stuck_runs": {
+    "max_run_samples": 294,
+    "fraction_in_runs_ge_20": 0.325818
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 77
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Temperature/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 279,
+   "range": [
+    11.4,
+    39.2
+   ],
+   "noise_rel_std": 0.00070197,
+   "noise_abs_std": 0.0179704,
+   "stuck_runs": {
+    "max_run_samples": 173,
+    "fraction_in_runs_ge_20": 0.463242
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Temperature/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 266,
+   "range": [
+    14.2,
+    40.7
+   ],
+   "noise_rel_std": 0.000837357,
+   "noise_abs_std": 0.0237809,
+   "stuck_runs": {
+    "max_run_samples": 144,
+    "fraction_in_runs_ge_20": 0.354945
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Temperature/cdz5": {
+   "n": 257793,
+   "nan_count": 257793,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_C_Temperature/cdz6": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Temperature/cdz1": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Temperature/cdz2": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Temperature/cdz3": {
+   "n": 257792,
+   "nan_count": 257792,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Temperature/cdz4": {
+   "n": 257792,
+   "nan_count": 257792,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Temperature/cdz5": {
+   "n": 257793,
+   "nan_count": 257793,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "21-06/Ext_Air_Sensor_B_Temperature/cdz6": {
+   "n": 257791,
+   "nan_count": 257791,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Return_Air_Temperature/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 95,
+   "range": [
+    22.5,
+    32.1
+   ],
+   "noise_rel_std": 0.000844409,
+   "noise_abs_std": 0.0202658,
+   "stuck_runs": {
+    "max_run_samples": 524,
+    "fraction_in_runs_ge_20": 0.649095
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 4
+   }
+  },
+  "22-01/Return_Air_Temperature/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 50,
+   "range": [
+    23.2,
+    28.6
+   ],
+   "noise_rel_std": 0.000777818,
+   "noise_abs_std": 0.0193677,
+   "stuck_runs": {
+    "max_run_samples": 584,
+    "fraction_in_runs_ge_20": 0.612066
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 9
+   }
+  },
+  "22-01/Return_Air_Temperature/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 60,
+   "range": [
+    22.3,
+    28.2
+   ],
+   "noise_rel_std": 0.000882955,
+   "noise_abs_std": 0.0215441,
+   "stuck_runs": {
+    "max_run_samples": 369,
+    "fraction_in_runs_ge_20": 0.523844
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 14
+   }
+  },
+  "22-01/Return_Air_Temperature/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 47,
+   "range": [
+    24.2,
+    28.8
+   ],
+   "noise_rel_std": 0.00080746,
+   "noise_abs_std": 0.0207517,
+   "stuck_runs": {
+    "max_run_samples": 246,
+    "fraction_in_runs_ge_20": 0.507534
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 4
+   }
+  },
+  "22-01/Return_Air_Temperature/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 38,
+   "range": [
+    22.8,
+    26.5
+   ],
+   "noise_rel_std": 0.000936878,
+   "noise_abs_std": 0.0229535,
+   "stuck_runs": {
+    "max_run_samples": 347,
+    "fraction_in_runs_ge_20": 0.5432
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 12
+   }
+  },
+  "22-01/Return_Air_Temperature/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 30,
+   "range": [
+    23.2,
+    26.1
+   ],
+   "noise_rel_std": 0.000868055,
+   "noise_abs_std": 0.0210069,
+   "stuck_runs": {
+    "max_run_samples": 480,
+    "fraction_in_runs_ge_20": 0.611855
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 3
+   }
+  },
+  "22-01/Supply_Air_Temperature/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 155,
+   "range": [
+    8.7,
+    24.1
+   ],
+   "noise_rel_std": 0.000437498,
+   "noise_abs_std": 0.0100624,
+   "stuck_runs": {
+    "max_run_samples": 995,
+    "fraction_in_runs_ge_20": 0.594832
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 7
+   }
+  },
+  "22-01/Supply_Air_Temperature/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 149,
+   "range": [
+    8.4,
+    23.2
+   ],
+   "noise_rel_std": 0.00052344,
+   "noise_abs_std": 0.011568,
+   "stuck_runs": {
+    "max_run_samples": 1212,
+    "fraction_in_runs_ge_20": 0.654176
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1722
+   }
+  },
+  "22-01/Supply_Air_Temperature/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 167,
+   "range": [
+    5.8,
+    22.4
+   ],
+   "noise_rel_std": 0.00206166,
+   "noise_abs_std": 0.0338111,
+   "stuck_runs": {
+    "max_run_samples": 378,
+    "fraction_in_runs_ge_20": 0.051013
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 161
+   }
+  },
+  "22-01/Supply_Air_Temperature/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 181,
+   "range": [
+    7.3,
+    25.3
+   ],
+   "noise_rel_std": 0.00131773,
+   "noise_abs_std": 0.0168669,
+   "stuck_runs": {
+    "max_run_samples": 106,
+    "fraction_in_runs_ge_20": 0.154671
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 265
+   }
+  },
+  "22-01/Supply_Air_Temperature/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 126,
+   "range": [
+    12.8,
+    25.3
+   ],
+   "noise_rel_std": 0.000846938,
+   "noise_abs_std": 0.0188867,
+   "stuck_runs": {
+    "max_run_samples": 1052,
+    "fraction_in_runs_ge_20": 0.642785
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 23
+   }
+  },
+  "22-01/Supply_Air_Temperature/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 114,
+   "range": [
+    13.8,
+    25.1
+   ],
+   "noise_rel_std": 0.000359322,
+   "noise_abs_std": 0.00837221,
+   "stuck_runs": {
+    "max_run_samples": 2241,
+    "fraction_in_runs_ge_20": 0.83851
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 27
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Temperature/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 73,
+   "range": [
+    21.5,
+    28.9
+   ],
+   "noise_rel_std": 0.00107508,
+   "noise_abs_std": 0.0242967,
+   "stuck_runs": {
+    "max_run_samples": 108,
+    "fraction_in_runs_ge_20": 0.316198
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 43
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Temperature/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 63,
+   "range": [
+    20.7,
+    27.9
+   ],
+   "noise_rel_std": 0.00138282,
+   "noise_abs_std": 0.0302838,
+   "stuck_runs": {
+    "max_run_samples": 81,
+    "fraction_in_runs_ge_20": 0.0991476
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 47
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Temperature/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 70,
+   "range": [
+    21.2,
+    28.9
+   ],
+   "noise_rel_std": 0.00119636,
+   "noise_abs_std": 0.0269181,
+   "stuck_runs": {
+    "max_run_samples": 288,
+    "fraction_in_runs_ge_20": 0.339771
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 30
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Temperature/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 52,
+   "range": [
+    22.1,
+    27.9
+   ],
+   "noise_rel_std": 0.00107821,
+   "noise_abs_std": 0.0247988,
+   "stuck_runs": {
+    "max_run_samples": 127,
+    "fraction_in_runs_ge_20": 0.347154
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 29
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Temperature/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 44,
+   "range": [
+    23.5,
+    28.1
+   ],
+   "noise_rel_std": 0.000928705,
+   "noise_abs_std": 0.0225675,
+   "stuck_runs": {
+    "max_run_samples": 536,
+    "fraction_in_runs_ge_20": 0.57239
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 4
+   }
+  },
+  "22-01/Ext_Air_Sensor_A_Temperature/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 52,
+   "range": [
+    23.3,
+    28.8
+   ],
+   "noise_rel_std": 0.000945586,
+   "noise_abs_std": 0.0228832,
+   "stuck_runs": {
+    "max_run_samples": 181,
+    "fraction_in_runs_ge_20": 0.413946
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 16
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Temperature/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 154,
+   "range": [
+    -0.4,
+    14.9
+   ],
+   "noise_rel_std": 0.00278279,
+   "noise_abs_std": 0.0175316,
+   "stuck_runs": {
+    "max_run_samples": 159,
+    "fraction_in_runs_ge_20": 0.500696
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Temperature/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 151,
+   "range": [
+    -1.8,
+    13.2
+   ],
+   "noise_rel_std": 0.00449864,
+   "noise_abs_std": 0.019794,
+   "stuck_runs": {
+    "max_run_samples": 106,
+    "fraction_in_runs_ge_20": 0.17598
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Temperature/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 178,
+   "range": [
+    -0.9,
+    16.8
+   ],
+   "noise_rel_std": 0.00320965,
+   "noise_abs_std": 0.0189369,
+   "stuck_runs": {
+    "max_run_samples": 189,
+    "fraction_in_runs_ge_20": 0.484876
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Temperature/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 142,
+   "range": [
+    1.0,
+    15.1
+   ],
+   "noise_rel_std": 0.00388994,
+   "noise_abs_std": 0.0225617,
+   "stuck_runs": {
+    "max_run_samples": 164,
+    "fraction_in_runs_ge_20": 0.3066
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Temperature/cdz5": {
+   "n": 262931,
+   "nan_count": 262931,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_C_Temperature/cdz6": {
+   "n": 262933,
+   "nan_count": 262933,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Temperature/cdz1": {
+   "n": 262886,
+   "nan_count": 262886,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Temperature/cdz2": {
+   "n": 262911,
+   "nan_count": 262911,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Temperature/cdz3": {
+   "n": 262933,
+   "nan_count": 262933,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Temperature/cdz4": {
+   "n": 262932,
+   "nan_count": 262932,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Temperature/cdz5": {
+   "n": 262931,
+   "nan_count": 262931,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  },
+  "22-01/Ext_Air_Sensor_B_Temperature/cdz6": {
+   "n": 262933,
+   "nan_count": 262933,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "noise_rel_std": null,
+   "stuck_runs": {
+    "max_run_samples": null,
+    "fraction_in_runs_ge_20": null
+   },
+   "outliers": {
+    "method": "n/a (all NaN)",
+    "count": 0
+   }
+  }
+ }
+}

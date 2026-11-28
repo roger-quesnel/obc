@@ -1,0 +1,218 @@
+source,abs_dP_over_P_threshold,fraction_exceeding
+ORFEO hall total (195 outlets),0.001,0.881701
+ORFEO hall total (195 outlets),0.001259,0.851031
+ORFEO hall total (195 outlets),0.001585,0.813402
+ORFEO hall total (195 outlets),0.001995,0.772165
+ORFEO hall total (195 outlets),0.002512,0.716237
+ORFEO hall total (195 outlets),0.003162,0.665464
+ORFEO hall total (195 outlets),0.003981,0.599485
+ORFEO hall total (195 outlets),0.005012,0.544845
+ORFEO hall total (195 outlets),0.00631,0.473711
+ORFEO hall total (195 outlets),0.007943,0.404381
+ORFEO hall total (195 outlets),0.01,0.339691
+ORFEO hall total (195 outlets),0.012589,0.275
+ORFEO hall total (195 outlets),0.015849,0.205412
+ORFEO hall total (195 outlets),0.019953,0.149227
+ORFEO hall total (195 outlets),0.025119,0.102835
+ORFEO hall total (195 outlets),0.031623,0.0667526
+ORFEO hall total (195 outlets),0.039811,0.0404639
+ORFEO hall total (195 outlets),0.050119,0.0221649
+ORFEO hall total (195 outlets),0.063096,0.0100515
+ORFEO hall total (195 outlets),0.079433,0.00386598
+ORFEO hall total (195 outlets),0.1,0.000773196
+ORFEO hall total (195 outlets),0.125893,0.000515464
+ORFEO hall total (195 outlets),0.158489,0
+ORFEO hall total (195 outlets),0.199526,0
+ORFEO hall total (195 outlets),0.251189,0
+ORFEO hall total (195 outlets),0.316228,0
+ORFEO hall total (195 outlets),0.398107,0
+ORFEO hall total (195 outlets),0.501187,0
+ORFEO hall total (195 outlets),0.630957,0
+ORFEO hall total (195 outlets),0.794328,0
+ORFEO hall total (195 outlets),1,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.001,0.753473
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.001259,0.691362
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.001585,0.612486
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.001995,0.520996
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.002512,0.416574
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.003162,0.304966
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.003981,0.193996
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.005012,0.0972377
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.00631,0.0429507
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.007943,0.0142104
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.01,0.00415137
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.012589,0.000798339
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.015849,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.019953,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.025119,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.031623,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.039811,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.050119,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.063096,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.079433,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.1,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.125893,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.158489,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.199526,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.251189,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.316228,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.398107,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.501187,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.630957,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",0.794328,0
+"NTU TDC2 IT total (24 PDUs, longterm test)",1,0
+Google PowerData2019 pooled (57 domains),0.001,0.781313
+Google PowerData2019 pooled (57 domains),0.001259,0.720367
+Google PowerData2019 pooled (57 domains),0.001585,0.65875
+Google PowerData2019 pooled (57 domains),0.001995,0.581896
+Google PowerData2019 pooled (57 domains),0.002512,0.487788
+Google PowerData2019 pooled (57 domains),0.003162,0.380013
+Google PowerData2019 pooled (57 domains),0.003981,0.277616
+Google PowerData2019 pooled (57 domains),0.005012,0.18082
+Google PowerData2019 pooled (57 domains),0.00631,0.103294
+Google PowerData2019 pooled (57 domains),0.007943,0.0412279
+Google PowerData2019 pooled (57 domains),0.01,0.0134439
+Google PowerData2019 pooled (57 domains),0.012589,0.00336097
+Google PowerData2019 pooled (57 domains),0.015849,0.00112032
+Google PowerData2019 pooled (57 domains),0.019953,0.000448129
+Google PowerData2019 pooled (57 domains),0.025119,0.000224065
+Google PowerData2019 pooled (57 domains),0.031623,0
+Google PowerData2019 pooled (57 domains),0.039811,0
+Google PowerData2019 pooled (57 domains),0.050119,0
+Google PowerData2019 pooled (57 domains),0.063096,0
+Google PowerData2019 pooled (57 domains),0.079433,0
+Google PowerData2019 pooled (57 domains),0.1,0
+Google PowerData2019 pooled (57 domains),0.125893,0
+Google PowerData2019 pooled (57 domains),0.158489,0
+Google PowerData2019 pooled (57 domains),0.199526,0
+Google PowerData2019 pooled (57 domains),0.251189,0
+Google PowerData2019 pooled (57 domains),0.316228,0
+Google PowerData2019 pooled (57 domains),0.398107,0
+Google PowerData2019 pooled (57 domains),0.501187,0
+Google PowerData2019 pooled (57 domains),0.630957,0
+Google PowerData2019 pooled (57 domains),0.794328,0
+Google PowerData2019 pooled (57 domains),1,0
+CINECA M100 Tot_ict June 2021,0.001,0.900744
+CINECA M100 Tot_ict June 2021,0.001259,0.877034
+CINECA M100 Tot_ict June 2021,0.001585,0.846815
+CINECA M100 Tot_ict June 2021,0.001995,0.810786
+CINECA M100 Tot_ict June 2021,0.002512,0.766388
+CINECA M100 Tot_ict June 2021,0.003162,0.713622
+CINECA M100 Tot_ict June 2021,0.003981,0.647606
+CINECA M100 Tot_ict June 2021,0.005012,0.565086
+CINECA M100 Tot_ict June 2021,0.00631,0.481869
+CINECA M100 Tot_ict June 2021,0.007943,0.413529
+CINECA M100 Tot_ict June 2021,0.01,0.341004
+CINECA M100 Tot_ict June 2021,0.012589,0.273826
+CINECA M100 Tot_ict June 2021,0.015849,0.214319
+CINECA M100 Tot_ict June 2021,0.019953,0.162715
+CINECA M100 Tot_ict June 2021,0.025119,0.127848
+CINECA M100 Tot_ict June 2021,0.031623,0.0987913
+CINECA M100 Tot_ict June 2021,0.039811,0.0699675
+CINECA M100 Tot_ict June 2021,0.050119,0.049047
+CINECA M100 Tot_ict June 2021,0.063096,0.0320781
+CINECA M100 Tot_ict June 2021,0.079433,0.0188285
+CINECA M100 Tot_ict June 2021,0.1,0.0097629
+CINECA M100 Tot_ict June 2021,0.125893,0.0041841
+CINECA M100 Tot_ict June 2021,0.158489,0.00069735
+CINECA M100 Tot_ict June 2021,0.199526,0.00023245
+CINECA M100 Tot_ict June 2021,0.251189,0.00023245
+CINECA M100 Tot_ict June 2021,0.316228,0
+CINECA M100 Tot_ict June 2021,0.398107,0
+CINECA M100 Tot_ict June 2021,0.501187,0
+CINECA M100 Tot_ict June 2021,0.630957,0
+CINECA M100 Tot_ict June 2021,0.794328,0
+CINECA M100 Tot_ict June 2021,1,0
+CINECA M100 Tot_ict January 2022,0.001,0.905505
+CINECA M100 Tot_ict January 2022,0.001259,0.881422
+CINECA M100 Tot_ict January 2022,0.001585,0.858486
+CINECA M100 Tot_ict January 2022,0.001995,0.816514
+CINECA M100 Tot_ict January 2022,0.002512,0.772706
+CINECA M100 Tot_ict January 2022,0.003162,0.719037
+CINECA M100 Tot_ict January 2022,0.003981,0.659174
+CINECA M100 Tot_ict January 2022,0.005012,0.58578
+CINECA M100 Tot_ict January 2022,0.00631,0.499083
+CINECA M100 Tot_ict January 2022,0.007943,0.408257
+CINECA M100 Tot_ict January 2022,0.01,0.315826
+CINECA M100 Tot_ict January 2022,0.012589,0.224312
+CINECA M100 Tot_ict January 2022,0.015849,0.154128
+CINECA M100 Tot_ict January 2022,0.019953,0.0901376
+CINECA M100 Tot_ict January 2022,0.025119,0.0461009
+CINECA M100 Tot_ict January 2022,0.031623,0.0215596
+CINECA M100 Tot_ict January 2022,0.039811,0.00940367
+CINECA M100 Tot_ict January 2022,0.050119,0.00412844
+CINECA M100 Tot_ict January 2022,0.063096,0.00183486
+CINECA M100 Tot_ict January 2022,0.079433,0.0016055
+CINECA M100 Tot_ict January 2022,0.1,0.00137615
+CINECA M100 Tot_ict January 2022,0.125893,0.000917431
+CINECA M100 Tot_ict January 2022,0.158489,0.000688073
+CINECA M100 Tot_ict January 2022,0.199526,0.000458716
+CINECA M100 Tot_ict January 2022,0.251189,0.000229358
+CINECA M100 Tot_ict January 2022,0.316228,0.000229358
+CINECA M100 Tot_ict January 2022,0.398107,0.000229358
+CINECA M100 Tot_ict January 2022,0.501187,0
+CINECA M100 Tot_ict January 2022,0.630957,0
+CINECA M100 Tot_ict January 2022,0.794328,0
+CINECA M100 Tot_ict January 2022,1,0
+LRZ CooLMUC-3 3 racks,0.001,0.919536
+LRZ CooLMUC-3 3 racks,0.001259,0.900193
+LRZ CooLMUC-3 3 racks,0.001585,0.876596
+LRZ CooLMUC-3 3 racks,0.001995,0.852611
+LRZ CooLMUC-3 3 racks,0.002512,0.821277
+LRZ CooLMUC-3 3 racks,0.003162,0.777176
+LRZ CooLMUC-3 3 racks,0.003981,0.723017
+LRZ CooLMUC-3 3 racks,0.005012,0.660348
+LRZ CooLMUC-3 3 racks,0.00631,0.601934
+LRZ CooLMUC-3 3 racks,0.007943,0.526499
+LRZ CooLMUC-3 3 racks,0.01,0.445261
+LRZ CooLMUC-3 3 racks,0.012589,0.360155
+LRZ CooLMUC-3 3 racks,0.015849,0.271954
+LRZ CooLMUC-3 3 racks,0.019953,0.189168
+LRZ CooLMUC-3 3 racks,0.025119,0.125338
+LRZ CooLMUC-3 3 racks,0.031623,0.0874275
+LRZ CooLMUC-3 3 racks,0.039811,0.0688588
+LRZ CooLMUC-3 3 racks,0.050119,0.0487427
+LRZ CooLMUC-3 3 racks,0.063096,0.0352031
+LRZ CooLMUC-3 3 racks,0.079433,0.0263056
+LRZ CooLMUC-3 3 racks,0.1,0.0189555
+LRZ CooLMUC-3 3 racks,0.125893,0.0104449
+LRZ CooLMUC-3 3 racks,0.158489,0.0073501
+LRZ CooLMUC-3 3 racks,0.199526,0.00309478
+LRZ CooLMUC-3 3 racks,0.251189,0.000773694
+LRZ CooLMUC-3 3 racks,0.316228,0
+LRZ CooLMUC-3 3 racks,0.398107,0
+LRZ CooLMUC-3 3 racks,0.501187,0
+LRZ CooLMUC-3 3 racks,0.630957,0
+LRZ CooLMUC-3 3 racks,0.794328,0
+LRZ CooLMUC-3 3 racks,1,0
+Frontier compute 2023,0.001,0.63396
+Frontier compute 2023,0.001259,0.626834
+Frontier compute 2023,0.001585,0.619267
+Frontier compute 2023,0.001995,0.610454
+Frontier compute 2023,0.002512,0.599534
+Frontier compute 2023,0.003162,0.588193
+Frontier compute 2023,0.003981,0.576309
+Frontier compute 2023,0.005012,0.561154
+Frontier compute 2023,0.00631,0.544031
+Frontier compute 2023,0.007943,0.524921
+Frontier compute 2023,0.01,0.504105
+Frontier compute 2023,0.012589,0.479354
+Frontier compute 2023,0.015849,0.452677
+Frontier compute 2023,0.019953,0.422807
+Frontier compute 2023,0.025119,0.39344
+Frontier compute 2023,0.031623,0.361202
+Frontier compute 2023,0.039811,0.328161
+Frontier compute 2023,0.050119,0.294839
+Frontier compute 2023,0.063096,0.260995
+Frontier compute 2023,0.079433,0.226389
+Frontier compute 2023,0.1,0.191822
+Frontier compute 2023,0.125893,0.159263
+Frontier compute 2023,0.158489,0.126884
+Frontier compute 2023,0.199526,0.0974165
+Frontier compute 2023,0.251189,0.0706385
+Frontier compute 2023,0.316228,0.0449043
+Frontier compute 2023,0.398107,0.0251721
+Frontier compute 2023,0.501187,0.013108
+Frontier compute 2023,0.630957,0.00600197
+Frontier compute 2023,0.794328,0.00301102
+Frontier compute 2023,1,0.00116426

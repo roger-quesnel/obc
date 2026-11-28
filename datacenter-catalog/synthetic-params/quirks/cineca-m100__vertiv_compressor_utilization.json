@@ -1,0 +1,427 @@
+{
+ "nominal_interval_s": 10,
+ "dt_percentiles_s": {
+  "p1": 10.0,
+  "p50": 10.0,
+  "p99": 10.0
+ },
+ "gap_count": 1124,
+ "gap_length_s": {
+  "p50": 65.0,
+  "p90": 145.0,
+  "max": 35920.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 25.0,
+ "noise_rel_std": 0.000928449,
+ "stuck_runs": {
+  "max_run_samples": 199607.0,
+  "fraction_in_runs_ge_20": 0.997195
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
+  "count": 2327
+ },
+ "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
+ "n": 3124276,
+ "notes": "cdz1, cdz5, cdz6 report only 0/25/50/75/100 (4 capacity steps); cdz2-4 report intermediate integer values (modulating). Long runs of 0 are normal (off). Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "21-06/Compressor_Utilization/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 25.0,
+   "distinct_values": 5,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": 0.000928449,
+   "noise_abs_std": 0.0696337,
+   "stuck_runs": {
+    "max_run_samples": 6516,
+    "fraction_in_runs_ge_20": 0.98692
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=75",
+    "count": 0
+   }
+  },
+  "21-06/Compressor_Utilization/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 90,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.457617,
+   "stuck_runs": {
+    "max_run_samples": 8009,
+    "fraction_in_runs_ge_20": 0.853641
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 2042
+   }
+  },
+  "21-06/Compressor_Utilization/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 75,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.174535,
+   "stuck_runs": {
+    "max_run_samples": 19956,
+    "fraction_in_runs_ge_20": 0.983502
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 160
+   }
+  },
+  "21-06/Compressor_Utilization/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 57,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0896088,
+   "stuck_runs": {
+    "max_run_samples": 42980,
+    "fraction_in_runs_ge_20": 0.996404
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 107
+   }
+  },
+  "21-06/Compressor_Utilization/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 25.0,
+   "distinct_values": 5,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 8206,
+    "fraction_in_runs_ge_20": 0.997882
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=75",
+    "count": 0
+   }
+  },
+  "21-06/Compressor_Utilization/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 25.0,
+   "distinct_values": 5,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0492386,
+   "stuck_runs": {
+    "max_run_samples": 8854,
+    "fraction_in_runs_ge_20": 0.997304
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=75",
+    "count": 0
+   }
+  },
+  "22-01/Compressor_Utilization/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 25.0,
+   "distinct_values": 5,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 199607,
+    "fraction_in_runs_ge_20": 0.999072
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=75",
+    "count": 0
+   }
+  },
+  "22-01/Compressor_Utilization/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 25.0,
+   "distinct_values": 3,
+   "range": [
+    0.0,
+    50.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 18220,
+    "fraction_in_runs_ge_20": 0.924377
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=75",
+    "count": 0
+   }
+  },
+  "22-01/Compressor_Utilization/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 10,
+   "range": [
+    0.0,
+    50.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.00477697,
+   "stuck_runs": {
+    "max_run_samples": 81194,
+    "fraction_in_runs_ge_20": 0.997087
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 12
+   }
+  },
+  "22-01/Compressor_Utilization/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 23,
+   "range": [
+    0.0,
+    69.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0168891,
+   "stuck_runs": {
+    "max_run_samples": 68298,
+    "fraction_in_runs_ge_20": 0.998486
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 6
+   }
+  },
+  "22-01/Compressor_Utilization/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 25.0,
+   "distinct_values": 5,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": 0.00275799,
+   "noise_abs_std": 0.0689497,
+   "stuck_runs": {
+    "max_run_samples": 37319,
+    "fraction_in_runs_ge_20": 0.997874
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=75",
+    "count": 0
+   }
+  },
+  "22-01/Compressor_Utilization/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 25.0,
+   "distinct_values": 5,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 37319,
+    "fraction_in_runs_ge_20": 0.998425
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=75",
+    "count": 0
+   }
+  }
+ }
+}

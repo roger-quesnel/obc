@@ -1,0 +1,99 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 30.0,
+  "p50": 30.0,
+  "p99": 300.0
+ },
+ "gap_count": 13216,
+ "gap_length_s": {
+  "p50": 300.0,
+  "p90": 300.0,
+  "max": 13910100.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.0006,
+ "noise_rel_std": 0.0052015,
+ "stuck_runs": {
+  "max_run_samples": 5908.0,
+  "fraction_in_runs_ge_20": 0.460537
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 7793
+ },
+ "period_examined": "2013-05-01..2015-05-22 (local)",
+ "n": 915306,
+ "notes": "Data exist only 09:00-17:00 local each day (overnight gaps of ~16 h are by design, counted as gaps); nominal 30 s, with stretches at 300 s. 21 rows are all-zero (logger dropouts written as 0). AHU9ahuMaTemp is identical to AHU9ahuSaTemp in every row (duplicated column, not a real mixed-air reading). Zone temps contain 0.0 dropouts. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "AHU9ahuRaRH": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0006,
+   "distinct_values": 6977,
+   "range": [
+    0.0,
+    85.39
+   ],
+   "noise_rel_std": 0.00495979,
+   "noise_abs_std": 0.307904,
+   "stuck_runs": {
+    "max_run_samples": 5908,
+    "fraction_in_runs_ge_20": 0.642021
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.9488",
+    "count": 1323
+   },
+   "zero_fraction": 0.0011843
+  },
+  "AHU9ahuSaRH": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0006,
+   "distinct_values": 11923,
+   "range": [
+    0.0,
+    107.28
+   ],
+   "noise_rel_std": 0.00544322,
+   "noise_abs_std": 0.414535,
+   "stuck_runs": {
+    "max_run_samples": 5570,
+    "fraction_in_runs_ge_20": 0.279052
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.423",
+    "count": 6470
+   },
+   "zero_fraction": 0.000375831
+  }
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 24,
+ "gap_length_s": {
+  "p50": 105.5,
+  "p90": 854.0,
+  "max": 1169.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1.0,
+ "noise_rel_std": 0.00242956,
+ "stuck_runs": {
+  "max_run_samples": 2208.0,
+  "fraction_in_runs_ge_20": 0.717407
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 1
+ },
+ "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
+ "n": 3127392,
+ "notes": "Integer %RH in the second column of SATH/RATH/OATH files. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "SensorGW-2/SATH1/rh_pct": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 59,
+   "range": [
+    31.0,
+    89.0
+   ],
+   "noise_rel_std": 0.00302091,
+   "noise_abs_std": 0.169171,
+   "stuck_runs": {
+    "max_run_samples": 2063,
+    "fraction_in_runs_ge_20": 0.666995
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 0
+   }
+  },
+  "SensorGW-2/SATH2/rh_pct": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 51,
+   "range": [
+    32.0,
+    82.0
+   ],
+   "noise_rel_std": 0.00239627,
+   "noise_abs_std": 0.134191,
+   "stuck_runs": {
+    "max_run_samples": 2003,
+    "fraction_in_runs_ge_20": 0.709891
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 1
+   }
+  },
+  "SensorGW-2/RATH1/rh_pct": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 48,
+   "range": [
+    27.0,
+    74.0
+   ],
+   "noise_rel_std": 0.0024472,
+   "noise_abs_std": 0.124807,
+   "stuck_runs": {
+    "max_run_samples": 2047,
+    "fraction_in_runs_ge_20": 0.811708
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "SensorGW-2/RATH2/rh_pct": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 51,
+   "range": [
+    31.0,
+    81.0
+   ],
+   "noise_rel_std": 0.00241192,
+   "noise_abs_std": 0.123008,
+   "stuck_runs": {
+    "max_run_samples": 2208,
+    "fraction_in_runs_ge_20": 0.814115
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "SensorGW-2/OATH1/rh_pct": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 48,
+   "range": [
+    35.0,
+    82.0
+   ],
+   "noise_rel_std": 0.00250988,
+   "noise_abs_std": 0.163142,
+   "stuck_runs": {
+    "max_run_samples": 634,
+    "fraction_in_runs_ge_20": 0.724923
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "SensorGW-2/OATH2/rh_pct": {
+   "n": 521232,
+   "nan_count": 28,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 56,
+   "range": [
+    35.0,
+    90.0
+   ],
+   "noise_rel_std": 0.00175795,
+   "noise_abs_std": 0.123056,
+   "stuck_runs": {
+    "max_run_samples": 565,
+    "fraction_in_runs_ge_20": 0.706242
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  }
+ }
+}

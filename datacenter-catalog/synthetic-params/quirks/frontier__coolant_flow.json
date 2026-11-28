@@ -1,0 +1,90 @@
+{
+ "nominal_interval_s": 600.0,
+ "dt_percentiles_s": {
+  "p1": 600.0,
+  "p50": 600.0,
+  "p99": 600.0
+ },
+ "gap_count": 152,
+ "gap_length_s": {
+  "p50": 32700.0,
+  "p90": 71280.0,
+  "max": 230400.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1.5e-05,
+ "noise_rel_std": 0.0916322,
+ "stuck_runs": {
+  "max_run_samples": 125,
+  "fraction_in_runs_ge_20": 0.00238625
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median5| > 8 x max(1.4826*MAD of residual, value_resolution), per series",
+  "count": 18331
+ },
+ "period_examined": "2023-01-01 00:00:00 .. 2023-12-31 23:50:00 (US/Eastern wall clock)",
+ "n": 199476,
+ "notes": "gpm; SubLoop1-3 + Overall. Native columns: ['SubLoop1-Coolant FLow', 'SubLoop2-Coolant FLow', 'SubLoop3-Coolant FLow', 'Overall Coolant FLow']. Gaps measured on UTC-converted times (the DST-end repeated hour is absent -> one 70-min gap on 2023-11-05). Many 6-16 h gaps in May-June 2023.",
+ "extra": {
+  "n_series": 4,
+  "non_monotonic_steps": 0,
+  "nan_values": 0,
+  "constant_series": 0,
+  "max_run_samples_nonconstant_series": 125,
+  "noise_rel_std_p10_p90_over_series": [
+   0.089693,
+   0.0967975
+  ],
+  "value_resolution_mode_over_series": 1.5e-05,
+  "timestamps_with_ms_jitter": 760,
+  "rows": 49869,
+  "consecutive_repeats": {
+   "SubLoop1-Coolant FLow": {
+    "fraction_equal_to_previous": 0.042432,
+    "by_minute_of_hour": {
+     "0": 0.0459466,
+     "10": 0.0399567,
+     "20": 0.0411453,
+     "30": 0.0410398,
+     "40": 0.0411453,
+     "50": 0.0453561
+    }
+   },
+   "SubLoop2-Coolant FLow": {
+    "fraction_equal_to_previous": 0.0393038,
+    "by_minute_of_hour": {
+     "0": 0.0368054,
+     "10": 0.0382718,
+     "20": 0.0400626,
+     "30": 0.0417619,
+     "40": 0.0397016,
+     "50": 0.0392204
+    }
+   },
+   "SubLoop3-Coolant FLow": {
+    "fraction_equal_to_previous": 0.0255474,
+    "by_minute_of_hour": {
+     "0": 0.0242964,
+     "10": 0.0255145,
+     "20": 0.0282724,
+     "30": 0.024311,
+     "40": 0.0247834,
+     "50": 0.0261068
+    }
+   },
+   "Overall Coolant FLow": {
+    "fraction_equal_to_previous": 0.0137764,
+    "by_minute_of_hour": {
+     "0": 0.0144335,
+     "10": 0.0120351,
+     "20": 0.0146776,
+     "30": 0.0143218,
+     "40": 0.0123917,
+     "50": 0.0147979
+    }
+   }
+  },
+  "effective_interval_s": 600.0
+ }
+}

@@ -1,0 +1,457 @@
+[
+ {
+  "name": "ntu.it_total.weekday_weekend_ratio",
+  "value": 1.00158,
+  "unit": "ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 1044,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Asia/Singapore",
+  "notes": "holidays excluded from weekday group: 2023-01-23, 2023-01-24 (Chinese New Year)"
+ },
+ {
+  "name": "ntu.it_total.peak_over_mean",
+  "value": {
+   "hourly": 1.02788,
+   "10min": 1.03174,
+   "native": 1.04323
+  },
+  "unit": "ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 62640,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.984571,
+    1.01265
+   ],
+   "10min": [
+    0.984307,
+    1.01354
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 1044,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.daily_mean_cv",
+  "value": 0.0060681,
+  "unit": "ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 43,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Asia/Singapore",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.hourly_cv",
+  "value": 0.00832003,
+  "unit": "ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 1044,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.autocorr",
+  "value": {
+   "lag_1h": 0.938692,
+   "lag_24h": 0.859722,
+   "lag_168h": 0.620629
+  },
+  "unit": "correlation",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 1044,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0168828,
+   "peak_hour_weekday": 16,
+   "trough_hour_weekday": 6,
+   "amplitude_weekend": 0.014665
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 1044,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Asia/Singapore",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.idle_floor",
+  "value": {
+   "p1_over_max": 0.95006,
+   "min_over_max": 0.944745,
+   "p1_over_p99": 0.963454
+  },
+  "unit": "ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 62640,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.mean",
+  "value": 14.0276,
+  "unit": "native unit",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 1044,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.steps_1min",
+  "value": {
+   "std": 0.0052186,
+   "mad_scaled": 0.00501885,
+   "quantiles": {
+    "q0.001": -0.0159963,
+    "q0.01": -0.0119088,
+    "q0.05": -0.00832538,
+    "q0.25": -0.00343912,
+    "q0.5": -7.22053e-05,
+    "q0.75": 0.00333101,
+    "q0.95": 0.00871191,
+    "q0.99": 0.0132131,
+    "q0.999": 0.0183303
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.0572646,
+    "gt_0.02": 0.000590686,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 82.4611,
+    "gt_0.02": 0.850588,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 62639,
+  "method": "relative change between consecutive 1min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (43.5)",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.steps_10min",
+  "value": {
+   "std": 0.00312502,
+   "mad_scaled": 0.00308726,
+   "quantiles": {
+    "q0.001": -0.0091929,
+    "q0.01": -0.00691304,
+    "q0.05": -0.00477023,
+    "q0.25": -0.00213396,
+    "q0.5": -0.000185591,
+    "q0.75": 0.00203321,
+    "q0.95": 0.00520765,
+    "q0.99": 0.00809455,
+    "q0.999": 0.0118099
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.00415137,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 0.597797,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 6263,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (43.5)",
+  "notes": ""
+ },
+ {
+  "name": "ntu.it_total.steps_1h",
+  "value": {
+   "std": 0.00291903,
+   "mad_scaled": 0.00234886,
+   "quantiles": {
+    "q0.001": -0.00871944,
+    "q0.01": -0.00616729,
+    "q0.05": -0.00427419,
+    "q0.25": -0.00174218,
+    "q0.5": -0.000106144,
+    "q0.75": 0.0014538,
+    "q0.95": 0.00471108,
+    "q0.99": 0.00994494,
+    "q0.999": 0.0138121
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.0115053,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 0.276127,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of PM-R05xx/R06xx-PA/PB Power kW (24 PDUs), 1-min means",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 1043,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (43.5)",
+  "notes": ""
+ },
+ {
+  "name": "ntu.pdu.stat_distribution_longterm",
+  "value": {
+   "mean_kW": {
+    "p0": 0.114633,
+    "p25": 0.472674,
+    "p50": 0.76386,
+    "p75": 0.913816,
+    "p100": 1.0293
+   },
+   "max_kW": {
+    "p0": 0.129,
+    "p25": 0.55575,
+    "p50": 0.884,
+    "p75": 1.004,
+    "p100": 1.284
+   },
+   "min_kW": {
+    "p0": 0.111,
+    "p25": 0.434,
+    "p50": 0.704,
+    "p75": 0.843,
+    "p100": 0.993
+   },
+   "weekday_weekend_ratio": {
+    "p0": 0.992937,
+    "p25": 0.999072,
+    "p50": 1.00048,
+    "p75": 1.00308,
+    "p100": 1.01129
+   },
+   "peak_over_mean_hourly": {
+    "p0": 1.00162,
+    "p25": 1.01784,
+    "p50": 1.0476,
+    "p75": 1.07486,
+    "p100": 1.11085
+   },
+   "peak_over_mean_native": {
+    "p0": 1.008,
+    "p25": 1.06449,
+    "p50": 1.14224,
+    "p75": 1.18642,
+    "p100": 1.25039
+   },
+   "daily_mean_cv": {
+    "p0": 0.000123025,
+    "p25": 0.00375204,
+    "p50": 0.0101052,
+    "p75": 0.0168996,
+    "p100": 0.0310032
+   },
+   "hourly_cv": {
+    "p0": 0.00038917,
+    "p25": 0.00440764,
+    "p50": 0.012319,
+    "p75": 0.0210219,
+    "p100": 0.0344511
+   },
+   "ac_1h": {
+    "p0": 0.658147,
+    "p25": 0.846618,
+    "p50": 0.904153,
+    "p75": 0.932853,
+    "p100": 0.964648
+   },
+   "ac_24h": {
+    "p0": 0.148965,
+    "p25": 0.492974,
+    "p50": 0.645284,
+    "p75": 0.784523,
+    "p100": 0.89915
+   },
+   "ac_168h": {
+    "p0": -0.112782,
+    "p25": 0.201402,
+    "p50": 0.441468,
+    "p75": 0.530722,
+    "p100": 0.790505
+   },
+   "diurnal_amplitude_weekday": {
+    "p0": 0.000759423,
+    "p25": 0.00377126,
+    "p50": 0.0108969,
+    "p75": 0.0226252,
+    "p100": 0.0798182
+   },
+   "p1_over_max_10min": {
+    "p0": 0.844318,
+    "p25": 0.855756,
+    "p50": 0.895903,
+    "p75": 0.972762,
+    "p100": 0.996308
+   },
+   "step10_std": {
+    "p0": 0.000541273,
+    "p25": 0.00251171,
+    "p50": 0.00601572,
+    "p75": 0.010517,
+    "p100": 0.0157023
+   },
+   "step30s_std": {
+    "p0": 0.00236665,
+    "p25": 0.00763584,
+    "p50": 0.018921,
+    "p75": 0.0310456,
+    "p100": 0.0646698
+   },
+   "step30s_q0.999_abs": {
+    "p0": 0.00651464,
+    "p25": 0.0364654,
+    "p50": 0.0714669,
+    "p75": 0.1291,
+    "p100": 0.197843
+   }
+  },
+  "unit": "per-stat",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "PM-Rxxxx-Px Power kW (native 30 s)",
+  "period": "2023-01-16T12:00:00+08:00 .. 2023-02-28T23:59:00+08:00 (Longterm Reliability Test, setpoint 29 C, fan 0.7)",
+  "n": 20,
+  "method": "min/quartiles/max across the active PDUs (mean > 0.05 kW) of each per-PDU statistic",
+  "notes": "inactive (empty-rack) PDUs: ['R0501-PA', 'R0501-PB', 'R0601-PA', 'R0601-PB']"
+ },
+ {
+  "name": "ntu.pdu.active_count",
+  "value": 20,
+  "unit": "PDUs",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "PM-Rxxxx-Px",
+  "period": "2022-09-01 00:00:01 .. 2023-02-28 23:59:30 (Singapore local)",
+  "n": 24,
+  "method": "PDUs with mean Power > 0.05 kW",
+  "notes": "R0501-PA/R0601-PA read ~0.007 kW (meter self-load?), R0501-PB/R0601-PB read 0"
+ },
+ {
+  "name": "ntu.it_total.vs_cooling_setpoint",
+  "value": {
+   "all_phases": {
+    "slope_kW_per_C": 0.0495559,
+    "intercept_kW": 12.9577,
+    "r": 0.723579,
+    "n_phases": 41,
+    "slope_pct_per_C_of_mean": 0.347825,
+    "mean_kW": 14.2474
+   },
+   "Airflow-Control-Test": {
+    "slope_kW_per_C": 0.0563237,
+    "intercept_kW": 12.5045,
+    "r": 0.861578,
+    "n_phases": 7,
+    "slope_pct_per_C_of_mean": 0.401587,
+    "mean_kW": 14.0253
+   },
+   "RH-Control-Test": {
+    "slope_kW_per_C": 0.0620892,
+    "intercept_kW": 12.7222,
+    "r": 0.862722,
+    "n_phases": 20,
+    "slope_pct_per_C_of_mean": 0.434874,
+    "mean_kW": 14.2775
+   },
+   "Temperature-Control-Test": {
+    "slope_kW_per_C": 0.049315,
+    "intercept_kW": 13.0174,
+    "r": 0.932656,
+    "n_phases": 13,
+    "slope_pct_per_C_of_mean": 0.343959,
+    "mean_kW": 14.3375
+   }
+  },
+  "unit": "kW per degC",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of 24 PDU Power kW; test-plan setpoints",
+  "period": "2022-09-01 00:00:01 .. 2023-02-28 23:59:30 (Singapore local)",
+  "n": 42,
+  "method": "least-squares line of phase-mean IT power (sum of per-PDU means from start+2 h to next start) vs the phase temperature setpoint",
+  "notes": "Temperature test: fan 85%; RH test: dehumidifier setpoint varies; Airflow test: CRAC fan 0.7. The response is consistent with server fans speeding up at warm inlet air."
+ },
+ {
+  "name": "ntu.it_total.step_response_to_setpoint_change",
+  "value": {
+   "slope_kW_per_C": 0.0502315,
+   "intercept_kW": -0.0572188,
+   "r": 0.820488,
+   "n_boundaries": 39,
+   "t63_min_median": 60.0,
+   "t63_min_p25_p75": [
+    28.5,
+    107.5
+   ],
+   "n_with_t63": 14
+  },
+  "unit": "kW per degC; minutes",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T) PM-Rxxxx-Px PDU totals",
+  "points": "sum of 24 PDU Power kW",
+  "period": "2022-09-01 00:00:01 .. 2023-02-28 23:59:30 (Singapore local)",
+  "n": 39,
+  "method": "change of IT total (mean 6-12 h after minus mean 6 h before each plan boundary) regressed on the setpoint change; t63 = first 10-min mean past 63% of that change",
+  "notes": "single small testbed (~14 kW); fans only, workload appears constant"
+ }
+]

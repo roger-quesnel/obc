@@ -1,0 +1,1556 @@
+[
+ {
+  "name": "cineca_return_air_error_pooled",
+  "value": {
+   "21-06": {
+    "p1": -1.7,
+    "p5": -1.3,
+    "p25": -0.200001,
+    "p50": 0.299999,
+    "p75": 0.9,
+    "p95": 4.0,
+    "p99": 4.6,
+    "std": 1.50183
+   },
+   "22-01": {
+    "p1": -2.1,
+    "p5": -1.6,
+    "p25": -0.6,
+    "p50": 0.1,
+    "p75": 0.5,
+    "p95": 0.9,
+    "p99": 1.4,
+    "std": 0.792821
+   }
+  },
+  "unit": "degC",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Return_Air_Temperature",
+   "Actual_Return_Air_Temperature_Set_Point"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": 3124276,
+  "method": "Return_Air_Temperature - Actual_Return_Air_Temperature_Set_Point on 10 s samples, pooled across cdz1..6",
+  "notes": "The return-air setpoint is NOT tracked tightly: most units sit 1-4 degC below (June, SP 27) or around (Jan, SP 24-25) the setpoint while cdz4 sits 3-4 degC above. The error distribution is a per-unit offset (placement in the room) plus slow drift, not a symmetric control band."
+ },
+ {
+  "name": "cineca_crac_control_summary_per_unit",
+  "value": {
+   "21-06/cdz1": {
+    "return_sp_values_degC": [
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -1.9,
+     "p5": -1.7,
+     "p25": -1.4,
+     "p50": -0.9,
+     "p75": -0.299999,
+     "p95": 0.5,
+     "p99": 1.3
+    },
+    "return_err_mean_degC": -0.777113,
+    "return_err_std_degC": 0.719308,
+    "supply_err_active_pcts_degC": {
+     "p5": -1.2,
+     "p25": -0.6,
+     "p50": -0.1,
+     "p75": 6.9,
+     "p95": 10.1
+    },
+    "supply_minus_return_median_degC": -8.8,
+    "frac_comp_on": 0.551695,
+    "frac_fc_valve_open": 0.231919,
+    "frac_active": 0.781363,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 68.0,
+     "p75": 74.0,
+     "p95": 80.0,
+     "p99": 100.0
+    },
+    "fan_frac_at_60": 0.464516,
+    "n": 257791
+   },
+   "21-06/cdz2": {
+    "return_sp_values_degC": [
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -1.2,
+     "p5": -1.0,
+     "p25": -0.700001,
+     "p50": -0.299999,
+     "p75": 0.200001,
+     "p95": 1.1,
+     "p99": 2.2
+    },
+    "return_err_mean_degC": -0.16595,
+    "return_err_std_degC": 0.746223,
+    "supply_err_active_pcts_degC": {
+     "p5": -0.9,
+     "p25": 2.7,
+     "p50": 4.7,
+     "p75": 6.3,
+     "p95": 8.6
+    },
+    "supply_minus_return_median_degC": -4.7,
+    "frac_comp_on": 0.283906,
+    "frac_fc_valve_open": 0.275283,
+    "frac_active": 0.559189,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 78.0,
+     "p99": 100.0
+    },
+    "fan_frac_at_60": 0.872215,
+    "n": 257791
+   },
+   "21-06/cdz3": {
+    "return_sp_values_degC": [
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -0.9,
+     "p5": -0.5,
+     "p25": 0.0,
+     "p50": 0.4,
+     "p75": 0.700001,
+     "p95": 1.1,
+     "p99": 1.9
+    },
+    "return_err_mean_degC": 0.370783,
+    "return_err_std_degC": 0.546801,
+    "supply_err_active_pcts_degC": {
+     "p5": 5.0,
+     "p25": 7.1,
+     "p50": 8.6,
+     "p75": 9.5,
+     "p95": 10.0
+    },
+    "supply_minus_return_median_degC": -2.0,
+    "frac_comp_on": 0.0296982,
+    "frac_fc_valve_open": 0.241915,
+    "frac_active": 0.271439,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 75.0,
+     "p99": 100.0
+    },
+    "fan_frac_at_60": 0.905897,
+    "n": 257792
+   },
+   "21-06/cdz4": {
+    "return_sp_values_degC": [
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": 2.1,
+     "p5": 2.4,
+     "p25": 3.1,
+     "p50": 3.6,
+     "p75": 4.0,
+     "p95": 4.7,
+     "p99": 5.2
+    },
+    "return_err_mean_degC": 3.55045,
+    "return_err_std_degC": 0.696963,
+    "supply_err_active_pcts_degC": {
+     "p5": 6.4,
+     "p25": 8.0,
+     "p50": 8.9,
+     "p75": 10.0,
+     "p95": 10.8
+    },
+    "supply_minus_return_median_degC": -6.1,
+    "frac_comp_on": 0.00878612,
+    "frac_fc_valve_open": 0.448007,
+    "frac_active": 0.456223,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 75.0,
+     "p99": 100.0
+    },
+    "fan_frac_at_60": 0.90554,
+    "n": 257792
+   },
+   "21-06/cdz5": {
+    "return_sp_values_degC": [
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     18.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": 0.1,
+     "p5": 0.5,
+     "p25": 0.700001,
+     "p50": 0.799999,
+     "p75": 1.0,
+     "p95": 1.3,
+     "p99": 1.7
+    },
+    "return_err_mean_degC": 0.840495,
+    "return_err_std_degC": 0.29944,
+    "supply_err_active_pcts_degC": {
+     "p5": 1.7,
+     "p25": 3.6,
+     "p50": 6.0,
+     "p75": 6.8,
+     "p95": 7.1
+    },
+    "supply_minus_return_median_degC": -3.9,
+    "frac_comp_on": 0.984243,
+    "frac_fc_valve_open": 0.0,
+    "frac_active": 0.984243,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 65.0,
+     "p99": 89.0
+    },
+    "fan_frac_at_60": 0.927535,
+    "n": 257793
+   },
+   "21-06/cdz6": {
+    "return_sp_values_degC": [
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     18.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -0.6,
+     "p5": -0.200001,
+     "p25": 0.0,
+     "p50": 0.1,
+     "p75": 0.299999,
+     "p95": 0.6,
+     "p99": 0.9
+    },
+    "return_err_mean_degC": 0.132978,
+    "return_err_std_degC": 0.296863,
+    "supply_err_active_pcts_degC": {
+     "p5": 1.1,
+     "p25": 2.7,
+     "p50": 2.9,
+     "p75": 3.1,
+     "p95": 4.2
+    },
+    "supply_minus_return_median_degC": -1.0,
+    "frac_comp_on": 0.249223,
+    "frac_fc_valve_open": 0.0,
+    "frac_active": 0.249223,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 60.0,
+     "p99": 60.0
+    },
+    "fan_frac_at_60": 0.994015,
+    "n": 257791
+   },
+   "22-01/cdz1": {
+    "return_sp_values_degC": [
+     24.0,
+     25.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -2.3,
+     "p5": -1.7,
+     "p25": -1.2,
+     "p50": -1.0,
+     "p75": -0.6,
+     "p95": 0.299999,
+     "p99": 0.4
+    },
+    "return_err_mean_degC": -0.829065,
+    "return_err_std_degC": 0.658593,
+    "supply_err_active_pcts_degC": {
+     "p5": 2.5,
+     "p25": 4.9,
+     "p50": 6.0,
+     "p75": 6.9,
+     "p95": 8.3
+    },
+    "supply_minus_return_median_degC": -1.0,
+    "frac_comp_on": 0.00274593,
+    "frac_fc_valve_open": 0.153232,
+    "frac_active": 0.15346,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 60.0,
+     "p99": 60.0
+    },
+    "fan_frac_at_60": 0.996931,
+    "n": 262886
+   },
+   "22-01/cdz2": {
+    "return_sp_values_degC": [
+     24.0,
+     25.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -1.4,
+     "p5": -0.6,
+     "p25": -0.299999,
+     "p50": -0.1,
+     "p75": 0.200001,
+     "p95": 1.2,
+     "p99": 1.5
+    },
+    "return_err_mean_degC": 0.0319325,
+    "return_err_std_degC": 0.55419,
+    "supply_err_active_pcts_degC": {
+     "p5": -3.3,
+     "p25": 3.5,
+     "p50": 5.8,
+     "p75": 6.9,
+     "p95": 7.4
+    },
+    "supply_minus_return_median_degC": -2.8,
+    "frac_comp_on": 0.070371,
+    "frac_fc_valve_open": 0.219096,
+    "frac_active": 0.244954,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 60.0,
+     "p99": 75.0
+    },
+    "fan_frac_at_60": 0.95481,
+    "n": 262911
+   },
+   "22-01/cdz3": {
+    "return_sp_values_degC": [
+     24.0,
+     25.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -1.7,
+     "p5": -1.0,
+     "p25": -0.799999,
+     "p50": -0.6,
+     "p75": -0.299999,
+     "p95": 0.200001,
+     "p99": 0.5
+    },
+    "return_err_mean_degC": -0.503512,
+    "return_err_std_degC": 0.419517,
+    "supply_err_active_pcts_degC": {
+     "p5": -3.5,
+     "p25": -1.7,
+     "p50": -0.3,
+     "p75": 0.6,
+     "p95": 2.0
+    },
+    "supply_minus_return_median_degC": -7.9,
+    "frac_comp_on": 0.00298173,
+    "frac_fc_valve_open": 0.108958,
+    "frac_active": 0.110571,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 60.0,
+     "p99": 60.0
+    },
+    "fan_frac_at_60": 0.998418,
+    "n": 262933
+   },
+   "22-01/cdz4": {
+    "return_sp_values_degC": [
+     24.0,
+     25.0
+    ],
+    "supply_sp_values_degC": [
+     15.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": 0.4,
+     "p5": 0.5,
+     "p25": 0.700001,
+     "p50": 0.799999,
+     "p75": 0.9,
+     "p95": 1.3,
+     "p99": 1.8
+    },
+    "return_err_mean_degC": 0.816621,
+    "return_err_std_degC": 0.260555,
+    "supply_err_active_pcts_degC": {
+     "p5": -5.0,
+     "p25": -3.4,
+     "p50": -2.2,
+     "p75": -0.5,
+     "p95": 7.6
+    },
+    "supply_minus_return_median_degC": -12.9,
+    "frac_comp_on": 0.00270409,
+    "frac_fc_valve_open": 0.999905,
+    "frac_active": 0.999905,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 65.0,
+     "p99": 90.0
+    },
+    "fan_frac_at_60": 0.929846,
+    "n": 262932
+   },
+   "22-01/cdz5": {
+    "return_sp_values_degC": [
+     24.0,
+     26.0,
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     18.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -2.2,
+     "p5": -1.8,
+     "p25": 0.4,
+     "p50": 0.5,
+     "p75": 0.6,
+     "p95": 0.799999,
+     "p99": 0.9
+    },
+    "return_err_mean_degC": 0.198842,
+    "return_err_std_degC": 0.810145,
+    "supply_err_active_pcts_degC": {
+     "p5": 0.0,
+     "p25": 4.1,
+     "p50": 4.2,
+     "p75": 4.3,
+     "p95": 4.4
+    },
+    "supply_minus_return_median_degC": -2.2,
+    "frac_comp_on": 0.829517,
+    "frac_fc_valve_open": 0.0,
+    "frac_active": 0.829517,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 60.0,
+     "p99": 60.0
+    },
+    "fan_frac_at_60": 0.997144,
+    "n": 262931
+   },
+   "22-01/cdz6": {
+    "return_sp_values_degC": [
+     24.0,
+     26.0,
+     27.0
+    ],
+    "supply_sp_values_degC": [
+     18.0
+    ],
+    "return_err_pcts_degC": {
+     "p1": -2.2,
+     "p5": -1.9,
+     "p25": 0.0,
+     "p50": 0.1,
+     "p75": 0.200001,
+     "p95": 0.5,
+     "p99": 0.700001
+    },
+    "return_err_mean_degC": -0.126525,
+    "return_err_std_degC": 0.703058,
+    "supply_err_active_pcts_degC": {
+     "p5": -0.200001,
+     "p25": -0.1,
+     "p50": 0.200001,
+     "p75": 5.3,
+     "p95": 5.6
+    },
+    "supply_minus_return_median_degC": -0.800001,
+    "frac_comp_on": 0.1693,
+    "frac_fc_valve_open": 0.0,
+    "frac_active": 0.1693,
+    "fan_pcts_pct": {
+     "p5": 60.0,
+     "p25": 60.0,
+     "p50": 60.0,
+     "p75": 60.0,
+     "p95": 60.0,
+     "p99": 60.0
+    },
+    "fan_frac_at_60": 0.999,
+    "n": 262933
+   }
+  },
+  "unit": "mixed (see keys)",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Return_Air_Temperature",
+   "Actual_Return_Air_Temperature_Set_Point",
+   "Supply_Air_Temperature",
+   "Supply_Air_Temperature_Set_Point",
+   "Compressor_Utilization",
+   "Free_Cooling_Valve_Open_Position",
+   "Fan_Speed"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": 3124276,
+  "method": "Per unit-month percentiles on 10 s samples. active = Compressor_Utilization>0 or FC valve>0.",
+  "notes": "Supply_Air_Temperature_Set_Point (15 or 18 degC) is never reached by idle units; supply minus return median is the effective coil delta-T."
+ },
+ {
+  "name": "cineca_switching_thresholds",
+  "value": {
+   "21-06/cdz1": {
+    "comp_on_events": 69,
+    "comp_off_events": 69,
+    "return_err_at_comp_on_median_degC": 0.299999,
+    "return_err_at_comp_off_median_degC": -1.0,
+    "fc_open_events": 26,
+    "fc_close_events": 27,
+    "return_err_at_fc_open_median_degC": -0.200001,
+    "return_err_at_fc_close_median_degC": -0.299999
+   },
+   "21-06/cdz2": {
+    "comp_on_events": 881,
+    "comp_off_events": 881,
+    "return_err_at_comp_on_median_degC": -0.5,
+    "return_err_at_comp_off_median_degC": -0.6,
+    "fc_open_events": 30,
+    "fc_close_events": 31,
+    "return_err_at_fc_open_median_degC": 0.650001,
+    "return_err_at_fc_close_median_degC": 0.200001
+   },
+   "21-06/cdz3": {
+    "comp_on_events": 175,
+    "comp_off_events": 175,
+    "return_err_at_comp_on_median_degC": 0.9,
+    "return_err_at_comp_off_median_degC": 0.5,
+    "fc_open_events": 28,
+    "fc_close_events": 28,
+    "return_err_at_fc_open_median_degC": 0.349999,
+    "return_err_at_fc_close_median_degC": -0.150001
+   },
+   "21-06/cdz4": {
+    "comp_on_events": 34,
+    "comp_off_events": 34,
+    "return_err_at_comp_on_median_degC": 4.65,
+    "return_err_at_comp_off_median_degC": 3.9,
+    "fc_open_events": 34,
+    "fc_close_events": 34,
+    "return_err_at_fc_open_median_degC": 3.55,
+    "return_err_at_fc_close_median_degC": 3.5
+   },
+   "21-06/cdz5": {
+    "comp_on_events": 24,
+    "comp_off_events": 24,
+    "return_err_at_comp_on_median_degC": 0.5,
+    "return_err_at_comp_off_median_degC": 0.299999,
+    "fc_open_events": 0,
+    "fc_close_events": 0,
+    "return_err_at_fc_open_median_degC": null,
+    "return_err_at_fc_close_median_degC": null
+   },
+   "21-06/cdz6": {
+    "comp_on_events": 169,
+    "comp_off_events": 169,
+    "return_err_at_comp_on_median_degC": 0.5,
+    "return_err_at_comp_off_median_degC": 0.0,
+    "fc_open_events": 0,
+    "fc_close_events": 0,
+    "return_err_at_fc_open_median_degC": null,
+    "return_err_at_fc_close_median_degC": null
+   },
+   "22-01/cdz1": {
+    "comp_on_events": 11,
+    "comp_off_events": 11,
+    "return_err_at_comp_on_median_degC": 0.5,
+    "return_err_at_comp_off_median_degC": 0.4,
+    "fc_open_events": 177,
+    "fc_close_events": 176,
+    "return_err_at_fc_open_median_degC": 0.1,
+    "return_err_at_fc_close_median_degC": 0.0
+   },
+   "22-01/cdz2": {
+    "comp_on_events": 1082,
+    "comp_off_events": 1082,
+    "return_err_at_comp_on_median_degC": 0.9,
+    "return_err_at_comp_off_median_degC": 0.799999,
+    "fc_open_events": 1383,
+    "fc_close_events": 1382,
+    "return_err_at_fc_open_median_degC": 0.700001,
+    "return_err_at_fc_close_median_degC": 0.700001
+   },
+   "22-01/cdz3": {
+    "comp_on_events": 43,
+    "comp_off_events": 43,
+    "return_err_at_comp_on_median_degC": 0.299999,
+    "return_err_at_comp_off_median_degC": 0.200001,
+    "fc_open_events": 772,
+    "fc_close_events": 772,
+    "return_err_at_fc_open_median_degC": 0.1,
+    "return_err_at_fc_close_median_degC": 0.0
+   },
+   "22-01/cdz4": {
+    "comp_on_events": 18,
+    "comp_off_events": 18,
+    "return_err_at_comp_on_median_degC": 2.2,
+    "return_err_at_comp_off_median_degC": 2.0,
+    "fc_open_events": 4,
+    "fc_close_events": 4,
+    "return_err_at_fc_open_median_degC": 0.650001,
+    "return_err_at_fc_close_median_degC": -0.299999
+   },
+   "22-01/cdz5": {
+    "comp_on_events": 53,
+    "comp_off_events": 54,
+    "return_err_at_comp_on_median_degC": 0.5,
+    "return_err_at_comp_off_median_degC": 0.1,
+    "fc_open_events": 0,
+    "fc_close_events": 0,
+    "return_err_at_fc_open_median_degC": null,
+    "return_err_at_fc_close_median_degC": null
+   },
+   "22-01/cdz6": {
+    "comp_on_events": 72,
+    "comp_off_events": 72,
+    "return_err_at_comp_on_median_degC": 0.5,
+    "return_err_at_comp_off_median_degC": 0.0,
+    "fc_open_events": 0,
+    "fc_close_events": 0,
+    "return_err_at_fc_open_median_degC": null,
+    "return_err_at_fc_close_median_degC": null
+   }
+  },
+  "unit": "degC (return-air error at the event)",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Compressor_Utilization",
+   "Free_Cooling_Valve_Open_Position",
+   "Return_Air_Temperature"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": 5263,
+  "method": "Return-air error (RAT - return SP) at the 10 s sample where the compressor goes 0->>0 (on) and >0->0 (off), and where the FC valve opens/closes; medians per unit-month.",
+  "notes": "Effective hysteresis = err_at_on - err_at_off. If the on/off errors are similar the unit is not switching on its own return sensor (supervisory/teamwork control)."
+ },
+ {
+  "name": "cineca_compressor_cycling",
+  "value": {
+   "21-06/cdz1": {
+    "on_cycles": 70,
+    "cycles_per_hour": 0.0972226,
+    "on_min_pcts": {
+     "p5": 2.83333,
+     "p25": 5.08333,
+     "p50": 58.75,
+     "p75": 719.25,
+     "p95": 999.8
+    },
+    "off_min_pcts": {
+     "p5": 3.05,
+     "p25": 6.16667,
+     "p50": 40.8333,
+     "p75": 512.583,
+     "p95": 1018.42
+    },
+    "min_on_min": 2.83333,
+    "min_off_min": 2.0,
+    "frac_on": 0.551699
+   },
+   "21-06/cdz2": {
+    "on_cycles": 881,
+    "cycles_per_hour": 1.22362,
+    "on_min_pcts": {
+     "p5": 2.66667,
+     "p25": 3.0,
+     "p50": 4.66667,
+     "p75": 8.70833,
+     "p95": 50.9583
+    },
+    "off_min_pcts": {
+     "p5": 1.16667,
+     "p25": 4.0,
+     "p50": 7.16667,
+     "p75": 9.16667,
+     "p95": 79.4583
+    },
+    "min_on_min": 2.66667,
+    "min_off_min": 0.166667,
+    "frac_on": 0.283908
+   },
+   "21-06/cdz3": {
+    "on_cycles": 175,
+    "cycles_per_hour": 0.243056,
+    "on_min_pcts": {
+     "p5": 2.66667,
+     "p25": 2.83333,
+     "p50": 3.33333,
+     "p75": 6.0,
+     "p95": 23.15
+    },
+    "off_min_pcts": {
+     "p5": 1.66667,
+     "p25": 8.625,
+     "p50": 16.9167,
+     "p75": 129.083,
+     "p95": 1315.16
+    },
+    "min_on_min": 2.66667,
+    "min_off_min": 0.666667,
+    "frac_on": 0.0296984
+   },
+   "21-06/cdz4": {
+    "on_cycles": 34,
+    "cycles_per_hour": 0.0472224,
+    "on_min_pcts": {
+     "p5": 2.66667,
+     "p25": 2.83333,
+     "p50": 4.0,
+     "p75": 7.95833,
+     "p95": 37.5167
+    },
+    "off_min_pcts": {
+     "p5": 4.5,
+     "p25": 52.75,
+     "p50": 145.833,
+     "p75": 1246.08,
+     "p95": 3522.58
+    },
+    "min_on_min": 2.66667,
+    "min_off_min": 4.0,
+    "frac_on": 0.00878615
+   },
+   "21-06/cdz5": {
+    "on_cycles": 30,
+    "cycles_per_hour": 0.0416668,
+    "on_min_pcts": {
+     "p5": 2.83333,
+     "p25": 7.16667,
+     "p50": 12.25,
+     "p75": 32.875,
+     "p95": 288.308
+    },
+    "off_min_pcts": {
+     "p5": 3.16667,
+     "p25": 3.79167,
+     "p50": 5.58333,
+     "p75": 10.0,
+     "p95": 65.775
+    },
+    "min_on_min": 2.83333,
+    "min_off_min": 3.16667,
+    "frac_on": 0.984243
+   },
+   "21-06/cdz6": {
+    "on_cycles": 169,
+    "cycles_per_hour": 0.234723,
+    "on_min_pcts": {
+     "p5": 3.11667,
+     "p25": 12.3333,
+     "p50": 25.25,
+     "p75": 60.8333,
+     "p95": 236.475
+    },
+    "off_min_pcts": {
+     "p5": 3.33333,
+     "p25": 9.41667,
+     "p50": 26.75,
+     "p75": 101.958,
+     "p95": 1145.04
+    },
+    "min_on_min": 2.66667,
+    "min_off_min": 2.66667,
+    "frac_on": 0.249225
+   },
+   "22-01/cdz1": {
+    "on_cycles": 11,
+    "cycles_per_hour": 0.014785,
+    "on_min_pcts": {
+     "p5": 2.83333,
+     "p25": 2.91667,
+     "p50": 3.0,
+     "p75": 5.08333,
+     "p95": 44.8333
+    },
+    "off_min_pcts": {
+     "p5": 9.0,
+     "p25": 9.0,
+     "p50": 9.16667,
+     "p75": 45.6667,
+     "p95": 745.767
+    },
+    "min_on_min": 2.83333,
+    "min_off_min": 9.0,
+    "frac_on": 0.00274644
+   },
+   "22-01/cdz2": {
+    "on_cycles": 1083,
+    "cycles_per_hour": 1.45565,
+    "on_min_pcts": {
+     "p5": 2.66667,
+     "p25": 2.83333,
+     "p50": 2.83333,
+     "p75": 3.0,
+     "p95": 3.0
+    },
+    "off_min_pcts": {
+     "p5": 3.16667,
+     "p25": 4.33333,
+     "p50": 9.0,
+     "p75": 9.16667,
+     "p95": 29.2083
+    },
+    "min_on_min": 2.66667,
+    "min_off_min": 0.5,
+    "frac_on": 0.0703774
+   },
+   "22-01/cdz3": {
+    "on_cycles": 43,
+    "cycles_per_hour": 0.0577959,
+    "on_min_pcts": {
+     "p5": 2.66667,
+     "p25": 2.83333,
+     "p50": 2.83333,
+     "p75": 2.83333,
+     "p95": 3.63333
+    },
+    "off_min_pcts": {
+     "p5": 6.31667,
+     "p25": 9.0,
+     "p50": 9.33333,
+     "p75": 16.1667,
+     "p95": 87.5
+    },
+    "min_on_min": 2.66667,
+    "min_off_min": 0.5,
+    "frac_on": 0.00298175
+   },
+   "22-01/cdz4": {
+    "on_cycles": 18,
+    "cycles_per_hour": 0.0241936,
+    "on_min_pcts": {
+     "p5": 2.80833,
+     "p25": 2.83333,
+     "p50": 3.16667,
+     "p75": 5.5,
+     "p95": 24.4667
+    },
+    "off_min_pcts": {
+     "p5": 5.99167,
+     "p25": 8.54167,
+     "p50": 17.0,
+     "p75": 181.5,
+     "p95": 1107.23
+    },
+    "min_on_min": 2.66667,
+    "min_off_min": 3.33333,
+    "frac_on": 0.00270412
+   },
+   "22-01/cdz5": {
+    "on_cycles": 116,
+    "cycles_per_hour": 0.155915,
+    "on_min_pcts": {
+     "p5": 2.66667,
+     "p25": 8.66667,
+     "p50": 33.6667,
+     "p75": 79.0,
+     "p95": 479.0
+    },
+    "off_min_pcts": {
+     "p5": 3.16667,
+     "p25": 3.33333,
+     "p50": 5.5,
+     "p75": 11.8333,
+     "p95": 53.0
+    },
+    "min_on_min": 0.333333,
+    "min_off_min": 1.33333,
+    "frac_on": 0.829529
+   },
+   "22-01/cdz6": {
+    "on_cycles": 81,
+    "cycles_per_hour": 0.108871,
+    "on_min_pcts": {
+     "p5": 3.36667,
+     "p25": 10.0,
+     "p50": 25.6667,
+     "p75": 52.0833,
+     "p95": 336.1
+    },
+    "off_min_pcts": {
+     "p5": 5.85,
+     "p25": 19.4167,
+     "p50": 56.75,
+     "p75": 229.833,
+     "p95": 1044.52
+    },
+    "min_on_min": 2.83333,
+    "min_off_min": 2.16667,
+    "frac_on": 0.169302
+   }
+  },
+  "unit": "cycles/h, minutes",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Compressor_Utilization"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": 5159,
+  "method": "on = Compressor_Utilization > 0 at 10 s; runs split at data gaps > 60 s; runs touching an edge or gap are censored and excluded from duration stats but counted in cycles.",
+  "notes": "Minimum on/off times are the shortest uncensored runs (10 s resolution); they show the controller has no hard minimum run time below ~1 min for some units."
+ },
+ {
+  "name": "cineca_compressor_capacity_levels",
+  "value": {
+   "21-06/cdz1": {
+    "25": 0.0269858,
+    "50": 0.0577684,
+    "75": 0.0954346,
+    "100": 0.819811,
+    "level_changes_while_on_per_on_hour": 1.70099
+   },
+   "21-06/cdz2": {
+    "20": 0.0207272,
+    "25": 0.292599,
+    "35": 0.123926,
+    "37": 0.0238697,
+    "42": 0.007993,
+    "43": 0.00618945,
+    "48": 0.0567025,
+    "50": 0.128271,
+    "60": 0.0450751,
+    "62": 0.00575223,
+    "65": 0.022558,
+    "75": 0.00724153,
+    "90": 0.0242386,
+    "100": 0.124144,
+    "level_changes_while_on_per_on_hour": 59.6204
+   },
+   "21-06/cdz3": {
+    "25": 0.275209,
+    "35": 0.0257315,
+    "37": 0.00888192,
+    "48": 0.0184169,
+    "50": 0.293757,
+    "60": 0.0202456,
+    "65": 0.015674,
+    "75": 0.00613898,
+    "90": 0.0143678,
+    "100": 0.236808,
+    "level_changes_while_on_per_on_hour": 46.2226
+   },
+   "21-06/cdz4": {
+    "25": 0.152759,
+    "35": 0.0145695,
+    "37": 0.014128,
+    "42": 0.00662252,
+    "48": 0.0110375,
+    "50": 0.248124,
+    "60": 0.0331126,
+    "62": 0.00529801,
+    "65": 0.01766,
+    "75": 0.0110375,
+    "90": 0.0260486,
+    "100": 0.408389,
+    "level_changes_while_on_per_on_hour": 43.2318
+   },
+   "21-06/cdz5": {
+    "25": 0.318282,
+    "50": 0.626821,
+    "75": 0.0462813,
+    "100": 0.00861542,
+    "level_changes_while_on_per_on_hour": 0.456862
+   },
+   "21-06/cdz6": {
+    "25": 0.937134,
+    "50": 0.0462427,
+    "100": 0.0137903,
+    "level_changes_while_on_per_on_hour": 0.739634
+   },
+   "22-01/cdz1": {
+    "25": 0.260388,
+    "50": 0.364266,
+    "75": 0.0249307,
+    "100": 0.350416,
+    "level_changes_while_on_per_on_hour": 10.4709
+   },
+   "22-01/cdz2": {
+    "25": 0.743879,
+    "50": 0.256121,
+    "level_changes_while_on_per_on_hour": 11.8294
+   },
+   "22-01/cdz3": {
+    "25": 0.788265,
+    "35": 0.00765306,
+    "37": 0.00510204,
+    "40": 0.0114796,
+    "50": 0.182398,
+    "level_changes_while_on_per_on_hour": 14.2347
+   },
+   "22-01/cdz4": {
+    "12": 0.292546,
+    "13": 0.0154712,
+    "14": 0.00703235,
+    "15": 0.0604782,
+    "25": 0.45429,
+    "37": 0.0281294,
+    "50": 0.106892,
+    "62": 0.0112518,
+    "level_changes_while_on_per_on_hour": 33.4177
+   },
+   "22-01/cdz5": {
+    "25": 0.95947,
+    "50": 0.0387696,
+    "level_changes_while_on_per_on_hour": 0.280594
+   },
+   "22-01/cdz6": {
+    "25": 0.976165,
+    "50": 0.0214984,
+    "level_changes_while_on_per_on_hour": 0.355835
+   }
+  },
+  "unit": "fraction of on-time at each % level",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Compressor_Utilization"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": null,
+  "method": "Value counts of round(Compressor_Utilization) while > 0, levels >= 0.5 % of on-time shown; level_changes_while_on_per_on_hour counts 10 s changes between non-zero levels.",
+  "notes": "cdz1/5/6: 25 % capacity steps; cdz2-4: modulating 12..100 %."
+ },
+ {
+  "name": "cineca_fan_speed_dynamics",
+  "value": {
+   "21-06/cdz1": {
+    "changes_per_hour": 75.3541,
+    "abs_step_pcts_pct": {
+     "p50": 2.0,
+     "p90": 2.0,
+     "p99": 7.0
+    },
+    "acf_1e_time_min": 180.0,
+    "corr_fan_vs_return_err": -0.101964,
+    "corr_fan_vs_comp": 0.581691,
+    "slope_fan_per_degC_err_when_fan_gt_60": 3.45999,
+    "frac_at_60": 0.46452,
+    "frac_at_100": 0.0194887
+   },
+   "21-06/cdz2": {
+    "changes_per_hour": 16.7773,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 8.0
+    },
+    "acf_1e_time_min": 99.0,
+    "corr_fan_vs_return_err": 0.639232,
+    "corr_fan_vs_comp": 0.225843,
+    "slope_fan_per_degC_err_when_fan_gt_60": 6.55687,
+    "frac_at_60": 0.872222,
+    "frac_at_100": 0.0212614
+   },
+   "21-06/cdz3": {
+    "changes_per_hour": 9.02542,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 5.0
+    },
+    "acf_1e_time_min": 89.0,
+    "corr_fan_vs_return_err": 0.437322,
+    "corr_fan_vs_comp": 0.344536,
+    "slope_fan_per_degC_err_when_fan_gt_60": 8.56103,
+    "frac_at_60": 0.905901,
+    "frac_at_100": 0.020951
+   },
+   "21-06/cdz4": {
+    "changes_per_hour": 7.95013,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 3.0,
+     "p99": 6.0
+    },
+    "acf_1e_time_min": 89.0,
+    "corr_fan_vs_return_err": 0.24922,
+    "corr_fan_vs_comp": 0.400223,
+    "slope_fan_per_degC_err_when_fan_gt_60": 6.74589,
+    "frac_at_60": 0.905544,
+    "frac_at_100": 0.021688
+   },
+   "21-06/cdz5": {
+    "changes_per_hour": 9.29909,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 3.0,
+     "p99": 8.0
+    },
+    "acf_1e_time_min": 82.0,
+    "corr_fan_vs_return_err": 0.656646,
+    "corr_fan_vs_comp": 0.504405,
+    "slope_fan_per_degC_err_when_fan_gt_60": 21.8764,
+    "frac_at_60": 0.927535,
+    "frac_at_100": 0.00500401
+   },
+   "21-06/cdz6": {
+    "changes_per_hour": 0.74991,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 4.0,
+     "p99": 9.0
+    },
+    "acf_1e_time_min": 39.0,
+    "corr_fan_vs_return_err": 0.477215,
+    "corr_fan_vs_comp": 0.449934,
+    "slope_fan_per_degC_err_when_fan_gt_60": 14.8385,
+    "frac_at_60": 0.994022,
+    "frac_at_100": 0.00304898
+   },
+   "22-01/cdz1": {
+    "changes_per_hour": 0.254711,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 4.0,
+     "p99": 9.15
+    },
+    "acf_1e_time_min": 39.0,
+    "corr_fan_vs_return_err": 0.363055,
+    "corr_fan_vs_comp": 0.889542,
+    "slope_fan_per_degC_err_when_fan_gt_60": 4.02159,
+    "frac_at_60": 0.997117,
+    "frac_at_100": 0.00214922
+   },
+   "22-01/cdz2": {
+    "changes_per_hour": 6.14672,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "acf_1e_time_min": 100.0,
+    "corr_fan_vs_return_err": 0.474038,
+    "corr_fan_vs_comp": 0.245042,
+    "slope_fan_per_degC_err_when_fan_gt_60": 25.1254,
+    "frac_at_60": 0.954897,
+    "frac_at_100": 3.80357e-05
+   },
+   "22-01/cdz3": {
+    "changes_per_hour": 0.431289,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "acf_1e_time_min": 17.0,
+    "corr_fan_vs_return_err": 0.175576,
+    "corr_fan_vs_comp": 0.323997,
+    "slope_fan_per_degC_err_when_fan_gt_60": 8.50851,
+    "frac_at_60": 0.998425,
+    "frac_at_100": 0.000270031
+   },
+   "22-01/cdz4": {
+    "changes_per_hour": 5.74369,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 2.0,
+     "p99": 3.0
+    },
+    "acf_1e_time_min": 182.0,
+    "corr_fan_vs_return_err": 0.775616,
+    "corr_fan_vs_comp": 0.319492,
+    "slope_fan_per_degC_err_when_fan_gt_60": 37.3094,
+    "frac_at_60": 0.929856,
+    "frac_at_100": 0.00485677
+   },
+   "22-01/cdz5": {
+    "changes_per_hour": 0.821508,
+    "abs_step_pcts_pct": {
+     "p50": 2.0,
+     "p90": 4.0,
+     "p99": 10.0
+    },
+    "acf_1e_time_min": 6.0,
+    "corr_fan_vs_return_err": 0.0633831,
+    "corr_fan_vs_comp": 0.178431,
+    "slope_fan_per_degC_err_when_fan_gt_60": 14.0119,
+    "frac_at_60": 0.997159,
+    "frac_at_100": 0.000106492
+   },
+   "22-01/cdz6": {
+    "changes_per_hour": 0.28068,
+    "abs_step_pcts_pct": {
+     "p50": 1.0,
+     "p90": 3.6,
+     "p99": 10.0
+    },
+    "acf_1e_time_min": 5.0,
+    "corr_fan_vs_return_err": 0.0542341,
+    "corr_fan_vs_comp": 0.151449,
+    "slope_fan_per_degC_err_when_fan_gt_60": 13.0108,
+    "frac_at_60": 0.999007,
+    "frac_at_100": 3.0426e-05
+   }
+  },
+  "unit": "mixed (pct, min, 1/h)",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Fan_Speed",
+   "Return_Air_Temperature",
+   "Compressor_Utilization"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": null,
+  "method": "changes_per_hour: 10 s samples where Fan_Speed changes; abs_step: size of non-zero changes; acf_1e_time: lag (min) where the autocorrelation of 1-min means drops below 1/e; slope: OLS of fan on return error using samples with fan > 60 %.",
+  "notes": "Fan speed sits at the 60 % floor most of the time and rises in steps of a few % when the unit cools."
+ },
+ {
+  "name": "cineca_crac_staging",
+  "value": {
+   "21-06/compressor_on_units_distribution": {
+    "0": 0.0139221,
+    "1": 0.396337,
+    "2": 0.260703,
+    "3": 0.160506,
+    "4": 0.141975,
+    "5": 0.0189417,
+    "6": 0.0076147
+   },
+   "21-06/cooling_active_units_distribution": {
+    "0": 0.0124869,
+    "1": 0.00231195,
+    "2": 0.36452,
+    "3": 0.193091,
+    "4": 0.169676,
+    "5": 0.235125,
+    "6": 0.0227898
+   },
+   "21-06/compressor_set_changes_per_day": 89.2183,
+   "21-06/daily_lead_unit": {
+    "2021-06-01": "cdz5",
+    "2021-06-02": "cdz5",
+    "2021-06-03": "cdz5",
+    "2021-06-04": "cdz5",
+    "2021-06-05": "cdz5",
+    "2021-06-06": "cdz5",
+    "2021-06-07": "cdz5",
+    "2021-06-08": "cdz5",
+    "2021-06-09": "cdz5",
+    "2021-06-10": "cdz5",
+    "2021-06-11": "cdz5",
+    "2021-06-12": "cdz5",
+    "2021-06-13": "cdz5",
+    "2021-06-14": "cdz5",
+    "2021-06-15": "cdz5",
+    "2021-06-16": "cdz5",
+    "2021-06-17": "cdz5",
+    "2021-06-18": "cdz5",
+    "2021-06-19": "cdz5",
+    "2021-06-20": "cdz5",
+    "2021-06-21": "cdz5",
+    "2021-06-22": "cdz5",
+    "2021-06-23": "cdz5",
+    "2021-06-24": "cdz5",
+    "2021-06-25": "cdz5",
+    "2021-06-26": "cdz5",
+    "2021-06-27": "cdz5",
+    "2021-06-28": "cdz5",
+    "2021-06-29": "cdz1",
+    "2021-06-30": "cdz5",
+    "2021-07-01": "cdz5"
+   },
+   "21-06/share_of_compressor_on_time": {
+    "cdz1": 0.551699,
+    "cdz2": 0.283908,
+    "cdz3": 0.0296985,
+    "cdz4": 0.00878619,
+    "cdz5": 0.984243,
+    "cdz6": 0.249225
+   },
+   "21-06/units_with_comp_on_every_day": [
+    "cdz5"
+   ],
+   "22-01/compressor_on_units_distribution": {
+    "0": 0.1339,
+    "1": 0.684155,
+    "2": 0.153135,
+    "3": 0.0280339,
+    "4": 0.000753253,
+    "5": 2.28258e-05
+   },
+   "22-01/cooling_active_units_distribution": {
+    "1": 0.0255535,
+    "2": 0.606205,
+    "3": 0.225626,
+    "4": 0.122381,
+    "5": 0.0179031,
+    "6": 0.00233204
+   },
+   "22-01/compressor_set_changes_per_day": 83.8165,
+   "22-01/daily_lead_unit": {
+    "2022-01-01": "cdz5",
+    "2022-01-02": "cdz5",
+    "2022-01-03": "cdz5",
+    "2022-01-04": "cdz5",
+    "2022-01-05": "cdz5",
+    "2022-01-06": "cdz5",
+    "2022-01-07": "cdz5",
+    "2022-01-08": "cdz5",
+    "2022-01-09": "cdz5",
+    "2022-01-10": "cdz5",
+    "2022-01-11": "cdz5",
+    "2022-01-12": "cdz5",
+    "2022-01-13": "cdz5",
+    "2022-01-14": "cdz5",
+    "2022-01-15": "cdz5",
+    "2022-01-16": "cdz5",
+    "2022-01-17": "cdz5",
+    "2022-01-18": "cdz5",
+    "2022-01-19": "cdz5",
+    "2022-01-20": "cdz5",
+    "2022-01-21": "cdz5",
+    "2022-01-22": "cdz5",
+    "2022-01-23": "cdz5",
+    "2022-01-24": "cdz5",
+    "2022-01-25": "cdz5",
+    "2022-01-26": "cdz5",
+    "2022-01-27": "cdz5",
+    "2022-01-28": "cdz2",
+    "2022-01-29": "cdz2",
+    "2022-01-30": "cdz2",
+    "2022-01-31": "cdz2",
+    "2022-02-01": "cdz1"
+   },
+   "22-01/share_of_compressor_on_time": {
+    "cdz1": 0.00274671,
+    "cdz2": 0.0703911,
+    "cdz3": 0.00298258,
+    "cdz4": 0.00270486,
+    "cdz5": 0.829483,
+    "cdz6": 0.169345
+   },
+   "22-01/units_with_comp_on_every_day": []
+  },
+  "unit": "fraction of time / units",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Compressor_Utilization",
+   "Free_Cooling_Valve_Open_Position"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": null,
+  "method": "Count of units with output > 0 at each 10 s timestamp (only timestamps where all 6 report). Lead unit = unit with the largest compressor-on fraction per local (Europe/Rome) day.",
+  "notes": "No sign of a timed lead/lag rotation in these months: the same units carry the compressor load every day (see daily_lead_unit), so rotation, if any, is slower than a month."
+ },
+ {
+  "name": "cineca_free_cooling_by_season",
+  "value": {
+   "21-06": {
+    "T_out_pcts_degC": {
+     "p5": 17.41,
+     "p50": 23.91,
+     "p95": 32.37
+    },
+    "fc_valve_mean_pct_cdz1_4": 9.39952,
+    "fc_open_frac_cdz1_4": 0.300412,
+    "compressor_util_mean_pct_all": 19.4426,
+    "corr_fcv_vs_Tout": -0.581121,
+    "corr_comp_vs_Tout": 0.683876,
+    "per_unit_fc_open_frac": {
+     "cdz1": 0.231919,
+     "cdz2": 0.275283,
+     "cdz3": 0.241915,
+     "cdz4": 0.448007,
+     "cdz5": 0.0,
+     "cdz6": 0.0
+    },
+    "n_10min": 4146
+   },
+   "22-01": {
+    "T_out_pcts_degC": {
+     "p5": -0.11,
+     "p50": 4.25,
+     "p95": 10.4
+    },
+    "fc_valve_mean_pct_cdz1_4": 11.6119,
+    "fc_open_frac_cdz1_4": 0.369361,
+    "compressor_util_mean_pct_all": 4.76174,
+    "corr_fcv_vs_Tout": 0.3452,
+    "corr_comp_vs_Tout": -0.066105,
+    "per_unit_fc_open_frac": {
+     "cdz1": 0.153232,
+     "cdz2": 0.219096,
+     "cdz3": 0.108958,
+     "cdz4": 0.999905,
+     "cdz5": 0.0,
+     "cdz6": 0.0
+    },
+    "n_10min": 4304
+   }
+  },
+  "unit": "pct / fraction",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Free_Cooling_Valve_Open_Position",
+   "Compressor_Utilization",
+   "temp (weather_pub)"
+  ],
+  "period": "June 2021 (summer); Jan 2022 (winter)",
+  "n": 8450,
+  "method": "10-min means of vertiv points joined to weather_pub temp; FC stats over cdz1-4.",
+  "notes": "Only two months are available, so \"season\" = June vs January. In January cdz4 runs on free cooling 100 % of the time and compressor use collapses."
+ },
+ {
+  "name": "cineca_load_to_cooling_lag",
+  "value": {
+   "21-06/Tot_ict->cdz": {
+    "best_lag_min_highpass": 3,
+    "r_highpass": 0.353803,
+    "r_at_lag0_highpass": 0.274929,
+    "best_lag_min_raw": 3,
+    "r_raw": 0.492194
+   },
+   "21-06/Tot_ict->rat": {
+    "best_lag_min_highpass": 1,
+    "r_highpass": 0.501038,
+    "r_at_lag0_highpass": 0.458771,
+    "best_lag_min_raw": 1,
+    "r_raw": 0.713646
+   },
+   "21-06/Tot_ict->comp": {
+    "best_lag_min_highpass": 2,
+    "r_highpass": 0.320372,
+    "r_at_lag0_highpass": 0.255376,
+    "best_lag_min_raw": 2,
+    "r_raw": 0.418772
+   },
+   "21-06/Tot_ict->chil": {
+    "best_lag_min_highpass": 5,
+    "r_highpass": 0.277172,
+    "r_at_lag0_highpass": 0.190048,
+    "best_lag_min_raw": 4,
+    "r_raw": 0.239979
+   },
+   "21-06/hourly_regression_Tot_cdz_kW": {
+    "intercept": -198.66,
+    "per_kW_ict": 0.197007,
+    "per_degC_outdoor": 3.31761,
+    "r2": 0.693845,
+    "n_hours": 719
+   },
+   "21-06/hourly_regression_Tot_chiller_kW": {
+    "intercept": 13.7698,
+    "per_kW_ict": 0.149056,
+    "per_degC_outdoor": 7.4995
+   },
+   "21-06/means_kW": {
+    "Tot_ict": 841.095,
+    "Tot_cdz": 47.6561,
+    "Tot_chiller": 321.323
+   },
+   "22-01/Tot_ict->cdz": {
+    "best_lag_min_highpass": 4,
+    "r_highpass": 0.0632045,
+    "r_at_lag0_highpass": 0.0336478,
+    "best_lag_min_raw": 4,
+    "r_raw": 0.292416
+   },
+   "22-01/Tot_ict->rat": {
+    "best_lag_min_highpass": 2,
+    "r_highpass": 0.332744,
+    "r_at_lag0_highpass": 0.293675,
+    "best_lag_min_raw": 2,
+    "r_raw": 0.740644
+   },
+   "22-01/Tot_ict->comp": {
+    "best_lag_min_highpass": 3,
+    "r_highpass": 0.0476669,
+    "r_at_lag0_highpass": 0.0242522,
+    "best_lag_min_raw": 3,
+    "r_raw": 0.296785
+   },
+   "22-01/Tot_ict->chil": {
+    "best_lag_min_highpass": 8,
+    "r_highpass": 0.0909858,
+    "r_at_lag0_highpass": 0.0458458,
+    "best_lag_min_raw": 8,
+    "r_raw": 0.165612
+   },
+   "22-01/hourly_regression_Tot_cdz_kW": {
+    "intercept": -0.220379,
+    "per_kW_ict": 0.0262947,
+    "per_degC_outdoor": 0.0878046,
+    "r2": 0.139182,
+    "n_hours": 731
+   },
+   "22-01/hourly_regression_Tot_chiller_kW": {
+    "intercept": 41.6948,
+    "per_kW_ict": 0.0873007,
+    "per_degC_outdoor": 4.67541
+   },
+   "22-01/means_kW": {
+    "Tot_ict": 800.678,
+    "Tot_cdz": 21.2438,
+    "Tot_chiller": 133.079
+   }
+  },
+  "unit": "min / r / kW per unit",
+  "source": "CINECA M100 ExaData vertiv_pub / weather_pub / logics_pub",
+  "points": [
+   "Tot_ict",
+   "Tot_cdz",
+   "Tot_chiller",
+   "Return_Air_Temperature",
+   "Compressor_Utilization",
+   "temp"
+  ],
+  "period": "June 2021; Jan 2022",
+  "n": null,
+  "method": "Cross-correlation over lags -120..+120 min of 1-min means; \"highpass\" removes a centred 3 h rolling mean from both series first. Regression: OLS on hourly means.",
+  "notes": "Logics totals are sampled about once per 61-63 s. Zero values in Jan 2022 (meter dropouts) removed."
+ }
+]

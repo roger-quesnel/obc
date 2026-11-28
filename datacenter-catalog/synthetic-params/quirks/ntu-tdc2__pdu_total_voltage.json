@@ -1,0 +1,41 @@
+{
+ "nominal_interval_s": 30.0,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 121,
+ "gap_length_s": {
+  "p50": 119.0,
+  "p90": 1169.0,
+  "max": 141299.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.1,
+ "noise_rel_std": 0.00126195,
+ "stuck_runs": {
+  "max_run_samples": 45,
+  "fraction_in_runs_ge_20": 0.00074799
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median5| > 8 x max(1.4826*MAD of residual, value_resolution), per series",
+  "count": 184468
+ },
+ "period_examined": "2022-09-01 00:00:01 .. 2023-02-28 23:59:30 (Singapore local)",
+ "n": 12504172,
+ "notes": "Voltage V. 24 files PM-Rxxxx-PA/PB, one series per PDU over 2022-09-01..2023-02-28; timestamps 1 s resolution, samples near :00/:30 with +-1 s jitter. Native names: PM-<rack>-<PA|PB> columns 2-6.",
+ "extra": {
+  "n_series": 24,
+  "non_monotonic_steps": 0,
+  "nan_values": 0,
+  "constant_series": 0,
+  "max_run_samples_nonconstant_series": 45,
+  "noise_rel_std_p10_p90_over_series": [
+   0.00068074,
+   0.00216164
+  ],
+  "value_resolution_mode_over_series": 0.1
+ }
+}

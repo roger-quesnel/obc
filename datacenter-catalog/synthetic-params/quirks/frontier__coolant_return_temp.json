@@ -1,0 +1,90 @@
+{
+ "nominal_interval_s": 600.0,
+ "dt_percentiles_s": {
+  "p1": 600.0,
+  "p50": 600.0,
+  "p99": 600.0
+ },
+ "gap_count": 152,
+ "gap_length_s": {
+  "p50": 32700.0,
+  "p90": 71280.0,
+  "max": 230400.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1e-06,
+ "noise_rel_std": 0.0511945,
+ "stuck_runs": {
+  "max_run_samples": 21,
+  "fraction_in_runs_ge_20": 0.000105276
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median5| > 8 x max(1.4826*MAD of residual, value_resolution), per series",
+  "count": 17596
+ },
+ "period_examined": "2023-01-01 00:00:00 .. 2023-12-31 23:50:00 (US/Eastern wall clock)",
+ "n": 199476,
+ "notes": "degC; SubLoop1-3 + Overall-average (Overall-average has 122 blanks). Native columns: ['SubLoop1-Coolant Return Temp', 'SubLoop2-Coolant Return Temp', 'SubLoop3-Coolant Return Temp', 'Overall-average Coolant Return Temp']. Gaps measured on UTC-converted times (the DST-end repeated hour is absent -> one 70-min gap on 2023-11-05). Many 6-16 h gaps in May-June 2023.",
+ "extra": {
+  "n_series": 4,
+  "non_monotonic_steps": 0,
+  "nan_values": 122,
+  "constant_series": 0,
+  "max_run_samples_nonconstant_series": 21,
+  "noise_rel_std_p10_p90_over_series": [
+   0.0390477,
+   0.0590775
+  ],
+  "value_resolution_mode_over_series": 4e-06,
+  "timestamps_with_ms_jitter": 760,
+  "rows": 49869,
+  "consecutive_repeats": {
+   "SubLoop1-Coolant Return Temp": {
+    "fraction_equal_to_previous": 0.0924441,
+    "by_minute_of_hour": {
+     "0": 0.090931,
+     "10": 0.0990492,
+     "20": 0.0952839,
+     "30": 0.0974847,
+     "40": 0.0865014,
+     "50": 0.0854187
+    }
+   },
+   "SubLoop2-Coolant Return Temp": {
+    "fraction_equal_to_previous": 0.0887543,
+    "by_minute_of_hour": {
+     "0": 0.0894876,
+     "10": 0.0959201,
+     "20": 0.0945621,
+     "30": 0.0908653,
+     "40": 0.0842156,
+     "50": 0.0774783
+    }
+   },
+   "SubLoop3-Coolant Return Temp": {
+    "fraction_equal_to_previous": 0.0940082,
+    "by_minute_of_hour": {
+     "0": 0.0891268,
+     "10": 0.0992899,
+     "20": 0.098051,
+     "30": 0.10278,
+     "40": 0.0890279,
+     "50": 0.0857796
+    }
+   },
+   "Overall-average Coolant Return Temp": {
+    "fraction_equal_to_previous": 8.02118e-05,
+    "by_minute_of_hour": {
+     "0": 0.000120279,
+     "10": 0.0,
+     "20": 0.0,
+     "30": 0.0,
+     "40": 0.000120308,
+     "50": 0.000240616
+    }
+   }
+  },
+  "effective_interval_s": 600.0
+ }
+}

@@ -1,0 +1,559 @@
+{
+ "nominal_interval_s": 20,
+ "dt_percentiles_s": {
+  "p1": 20.0,
+  "p50": 20.0,
+  "p99": 20.0
+ },
+ "gap_count": 940,
+ "gap_length_s": {
+  "p50": 85.0,
+  "p90": 205.0,
+  "max": 35920.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1.0,
+ "noise_rel_std": 0.00189705,
+ "stuck_runs": {
+  "max_run_samples": 374.0,
+  "fraction_in_runs_ge_20": 0.275046
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 780
+ },
+ "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
+ "n": 2065912,
+ "notes": "Scaled integers, 0.1 degC per count (divide by 10). *_hmi copies are identical to Temp_mandata/Temp_ritorno. Q101 and Q102 both report (separate probes, Q102 reads ~0.3-0.5 degC higher). Panel timestamps are not aligned. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "21-06/T_mandata_hmi/Q101": {
+   "n": 128638,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 24,
+   "range": [
+    173.0,
+    196.0
+   ],
+   "noise_rel_std": 0.0017964,
+   "noise_abs_std": 0.323352,
+   "stuck_runs": {
+    "max_run_samples": 224,
+    "fraction_in_runs_ge_20": 0.478125
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 17
+   }
+  },
+  "21-06/T_mandata_hmi/Q102": {
+   "n": 128607,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 24,
+   "range": [
+    176.0,
+    199.0
+   ],
+   "noise_rel_std": 0.00186762,
+   "noise_abs_std": 0.341775,
+   "stuck_runs": {
+    "max_run_samples": 167,
+    "fraction_in_runs_ge_20": 0.349009
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 134
+   }
+  },
+  "21-06/T_ritorno_hmi/Q101": {
+   "n": 128638,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 19,
+   "range": [
+    233.0,
+    251.0
+   ],
+   "noise_rel_std": 0.00106358,
+   "noise_abs_std": 0.255259,
+   "stuck_runs": {
+    "max_run_samples": 346,
+    "fraction_in_runs_ge_20": 0.517654
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
+   }
+  },
+  "21-06/T_ritorno_hmi/Q102": {
+   "n": 128607,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 19,
+   "range": [
+    238.0,
+    256.0
+   ],
+   "noise_rel_std": 0.0011131,
+   "noise_abs_std": 0.272711,
+   "stuck_runs": {
+    "max_run_samples": 236,
+    "fraction_in_runs_ge_20": 0.349351
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 103
+   }
+  },
+  "21-06/Temp_mandata/Q101": {
+   "n": 128638,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 24,
+   "range": [
+    173.0,
+    196.0
+   ],
+   "noise_rel_std": 0.00179707,
+   "noise_abs_std": 0.323473,
+   "stuck_runs": {
+    "max_run_samples": 256,
+    "fraction_in_runs_ge_20": 0.488254
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 18
+   }
+  },
+  "21-06/Temp_mandata/Q102": {
+   "n": 128607,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 24,
+   "range": [
+    176.0,
+    199.0
+   ],
+   "noise_rel_std": 0.00185799,
+   "noise_abs_std": 0.340012,
+   "stuck_runs": {
+    "max_run_samples": 167,
+    "fraction_in_runs_ge_20": 0.353923
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 134
+   }
+  },
+  "21-06/Temp_ritorno/Q101": {
+   "n": 128638,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 19,
+   "range": [
+    233.0,
+    251.0
+   ],
+   "noise_rel_std": 0.00106549,
+   "noise_abs_std": 0.255719,
+   "stuck_runs": {
+    "max_run_samples": 374,
+    "fraction_in_runs_ge_20": 0.516589
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=23.72",
+    "count": 0
+   }
+  },
+  "21-06/Temp_ritorno/Q102": {
+   "n": 128607,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 49,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 70.0,
+    "max": 8900.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 19,
+   "range": [
+    238.0,
+    256.0
+   ],
+   "noise_rel_std": 0.00111248,
+   "noise_abs_std": 0.272558,
+   "stuck_runs": {
+    "max_run_samples": 230,
+    "fraction_in_runs_ge_20": 0.349359
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 103
+   }
+  },
+  "22-01/T_mandata_hmi/Q101": {
+   "n": 129724,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 71,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 340.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 58,
+   "range": [
+    149.0,
+    209.0
+   ],
+   "noise_rel_std": 0.00447235,
+   "noise_abs_std": 0.706632,
+   "stuck_runs": {
+    "max_run_samples": 160,
+    "fraction_in_runs_ge_20": 0.112739
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 61
+   }
+  },
+  "22-01/T_mandata_hmi/Q102": {
+   "n": 129509,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 66,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 350.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 59,
+   "range": [
+    151.0,
+    211.0
+   ],
+   "noise_rel_std": 0.00393718,
+   "noise_abs_std": 0.629948,
+   "stuck_runs": {
+    "max_run_samples": 151,
+    "fraction_in_runs_ge_20": 0.117976
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 0
+   }
+  },
+  "22-01/T_ritorno_hmi/Q101": {
+   "n": 129724,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 71,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 340.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 36,
+   "range": [
+    201.0,
+    239.0
+   ],
+   "noise_rel_std": 0.00239735,
+   "noise_abs_std": 0.517828,
+   "stuck_runs": {
+    "max_run_samples": 146,
+    "fraction_in_runs_ge_20": 0.116933
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 47
+   }
+  },
+  "22-01/T_ritorno_hmi/Q102": {
+   "n": 129509,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 66,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 350.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 35,
+   "range": [
+    206.0,
+    244.0
+   ],
+   "noise_rel_std": 0.00192672,
+   "noise_abs_std": 0.423878,
+   "stuck_runs": {
+    "max_run_samples": 169,
+    "fraction_in_runs_ge_20": 0.199484
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 0
+   }
+  },
+  "22-01/Temp_mandata/Q101": {
+   "n": 129724,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 71,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 340.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 58,
+   "range": [
+    149.0,
+    209.0
+   ],
+   "noise_rel_std": 0.00447931,
+   "noise_abs_std": 0.70773,
+   "stuck_runs": {
+    "max_run_samples": 159,
+    "fraction_in_runs_ge_20": 0.112816
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 58
+   }
+  },
+  "22-01/Temp_mandata/Q102": {
+   "n": 129509,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 66,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 350.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 59,
+   "range": [
+    151.0,
+    211.0
+   ],
+   "noise_rel_std": 0.00394432,
+   "noise_abs_std": 0.63109,
+   "stuck_runs": {
+    "max_run_samples": 164,
+    "fraction_in_runs_ge_20": 0.117559
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 57
+   }
+  },
+  "22-01/Temp_ritorno/Q101": {
+   "n": 129724,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 71,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 340.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 36,
+   "range": [
+    201.0,
+    239.0
+   ],
+   "noise_rel_std": 0.00239708,
+   "noise_abs_std": 0.517768,
+   "stuck_runs": {
+    "max_run_samples": 127,
+    "fraction_in_runs_ge_20": 0.115144
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3",
+    "count": 48
+   }
+  },
+  "22-01/Temp_ritorno/Q102": {
+   "n": 129509,
+   "nan_count": 0,
+   "nominal_interval_s": 20,
+   "dt_percentiles_s": {
+    "p1": 20.0,
+    "p50": 20.0,
+    "p99": 20.0
+   },
+   "gap_count": 66,
+   "gap_length_s": {
+    "p50": 100.0,
+    "p90": 350.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 35,
+   "range": [
+    206.0,
+    244.0
+   ],
+   "noise_rel_std": 0.00192647,
+   "noise_abs_std": 0.423824,
+   "stuck_runs": {
+    "max_run_samples": 123,
+    "fraction_in_runs_ge_20": 0.201083
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=11.86",
+    "count": 0
+   }
+  }
+ }
+}

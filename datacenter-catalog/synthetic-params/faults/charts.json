@@ -1,0 +1,137 @@
+[
+ {
+  "file": "csiro_fault_trace_chw_valve_proxy_stuck_open.csv",
+  "title": "CSIRO AHU9 \"CHW Valve Proxy Stuck Open\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuSaTemp_delta_degC",
+   "SaTempErr_delta_degC",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "6 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_hw_valve_proxy_stuck_open.csv",
+  "title": "CSIRO AHU9 \"HW Valve Proxy Stuck Open\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuHcValve_delta_pct",
+   "AHU9ahuSaTemp_delta_degC",
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "21 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_hw_valve_stuck_open.csv",
+  "title": "CSIRO AHU9 \"HW Valve Stuck Open\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuHcValve_delta_pct",
+   "AHU9ahuSaTemp_delta_degC",
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "4 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_oa_damper_stuck_open.csv",
+  "title": "CSIRO AHU9 \"OA Damper Stuck Open\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuOaDamper_delta_pct",
+   "AHU9ahuSaTemp_delta_degC",
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "5 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_ra_damper_stuck_open.csv",
+  "title": "CSIRO AHU9 \"RA Damper Stuck Open\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuRaDamper_delta_pct",
+   "AHU9ahuSaTemp_delta_degC",
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "22 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_sa_duct_leakage.csv",
+  "title": "CSIRO AHU9 \"SA Duct Leakage\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuSaPressure_delta_Pa",
+   "AHU9ahuSaFanSpeed_delta_pct",
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "1 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_sa_fan_belt_slip.csv",
+  "title": "CSIRO AHU9 \"SA Fan Belt Slip\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuSaFanSpeed_delta_pct",
+   "AHU9ahuSaPressure_delta_Pa",
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "27 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_untyped_hw_valve_prx_30.csv",
+  "title": "CSIRO AHU9 \"(untyped) HW Valve Prx 30%\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "2 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_zone_average_temp_drift.csv",
+  "title": "CSIRO AHU9 \"Zone Average Temp Drift\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuAvgZoneTemp_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "SaTempErr_delta_degC"
+  ],
+  "kind": "line",
+  "note": "13 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ },
+ {
+  "file": "csiro_fault_trace_zone_temp_drift.csv",
+  "title": "CSIRO AHU9 \"Zone Temp Drift\": mean change vs 1 h pre-fault, aligned on fault start",
+  "x": "t_from_fault_start_min",
+  "y": [
+   "AHU9ahuZoneTemp_delta_degC",
+   "AHU9ahuZoneTemp.1_delta_degC",
+   "SaTempErr_delta_degC",
+   "AHU9ahuCcValve_delta_pct",
+   "AHU9ahuAvgZoneTemp_delta_degC"
+  ],
+  "kind": "line",
+  "note": "7 usable events; 1-min means; delta = value - pre-fault mean; frac_events_still_in_fault shows when faults end (most last 60 min)"
+ }
+]

@@ -1,0 +1,58 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.388,
+  "p50": 30.001,
+  "p99": 30.609
+ },
+ "gap_count": 390,
+ "gap_length_s": {
+  "p50": 1454.88,
+  "p90": 2219.94,
+  "max": 2219.94
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1.0,
+ "noise_rel_std": {
+  "median_over_series": 0.0258697,
+  "p10": 0.00419458,
+  "p90": 3.20611,
+  "n_series": 194
+ },
+ "stuck_runs": {
+  "max_run_samples": 77665,
+  "fraction_in_runs_ge_20": 0.290853
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "residual r = x - centred rolling median(5); outlier if |r| > 8.0 * max(1.4826*MAD(r), value_resolution), per series; physically impossible: value_W < 0",
+  "count": {
+   "value_W": 381463
+  }
+ },
+ "period_examined": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+ "n": {
+  "series": 195,
+  "samples": 15144675
+ },
+ "notes": "Long format: one row per outlet per poll, integer W. Polls ~30 s; all PDUs share the poller timestamp (ms precision) with sub-second offsets between outlets of one poll. Two common outages of 2220 s affect every outlet. 30 s bins (floor) with >1 row for the same outlet: 0; 30 s bins missing for all outlets out of 77760: 95. PDU 3-PDU-DX-Array1-Rack02 and 4-PDU-SX-Array1-Rack02 report identical values on the same outlet numbers (0.967-1.000 of aligned samples equal; other DX/SX pairs: 0.001-0.028): very likely one stream duplicated under two PDU names. Standby PSUs read a constant 2-4 W.",
+ "pdu3_vs_pdu4_equal_fraction": {
+  "3|1 vs 4|1": 0.999472,
+  "3|2 vs 4|2": 0.999871,
+  "3|3 vs 4|3": 0.997283,
+  "3|4 vs 4|4": 0.999562,
+  "3|5 vs 4|5": 0.999137,
+  "3|6 vs 4|6": 0.979051,
+  "3|7 vs 4|7": 0.987794,
+  "3|8 vs 4|8": 0.979025,
+  "3|34 vs 4|34": 0.967849,
+  "3|35 vs 4|35": 0.967128,
+  "3|36 vs 4|36": 0.967141
+ },
+ "other_pairs_equal_fraction": {
+  "PDU5 vs PDU6": 0.0217449,
+  "PDU7 vs PDU8": 0.028178,
+  "PDU1 vs PDU2": 0.00107996,
+  "PDU11 vs PDU12": 0.00124493
+ }
+}

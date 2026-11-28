@@ -1,0 +1,652 @@
+[
+ {
+  "name": "inl.2025.weekday_weekend_ratio",
+  "value": 1.02642,
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time America/Denver",
+  "notes": "US federal holidays not excluded (about 11 days/yr)"
+ },
+ {
+  "name": "inl.2025.peak_over_mean",
+  "value": {
+   "hourly": 1.7386,
+   "1h": 1.7386,
+   "native": 1.7386
+  },
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.723691,
+    1.23756
+   ],
+   "1h": [
+    0.723691,
+    1.23756
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.daily_mean_cv",
+  "value": 0.148985,
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 363,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time America/Denver",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.hourly_cv",
+  "value": 0.169873,
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.autocorr",
+  "value": {
+   "lag_1h": 0.97283,
+   "lag_24h": 0.678635,
+   "lag_168h": 0.334441
+  },
+  "unit": "correlation",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.diurnal",
+  "value": {
+   "amplitude_weekday": 0.063434,
+   "peak_hour_weekday": 14,
+   "trough_hour_weekday": 5,
+   "amplitude_weekend": 0.0401188
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time America/Denver",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.idle_floor",
+  "value": {
+   "p1_over_max": 0.297167,
+   "min_over_max": 0.00574718,
+   "p1_over_p99": 0.38836
+  },
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "on 1h bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.mean",
+  "value": 2259.19,
+  "unit": "native unit",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025-01-01..2025-12-31 local",
+  "n": 8730,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "inl.annual_mean_kW",
+  "value": {
+   "2020": 1319.02,
+   "2021": 1355.76,
+   "2022": 1335.99,
+   "2023": 1433.93,
+   "2024": 1622.56,
+   "2025": 2259.19,
+   "2026": 2359.94
+  },
+  "unit": "kW",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 47265,
+  "method": "mean of hourly values per calendar year (local); 2020 starts 07-18 and 2026 covers January only",
+  "notes": ""
+ },
+ {
+  "name": "inl.yoy_growth_pct",
+  "value": {
+   "2020": null,
+   "2021": 2.78515,
+   "2022": -1.4581,
+   "2023": 7.33089,
+   "2024": 13.1548,
+   "2025": 39.236,
+   "2026": 4.45934
+  },
+  "unit": "%",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 7,
+  "method": "annual mean / previous annual mean - 1 (partial years 2020, 2026 are not comparable)",
+  "notes": ""
+ },
+ {
+  "name": "inl.cagr_2021_2025_pct",
+  "value": 13.6168,
+  "unit": "%/yr",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2021..2025",
+  "n": 5,
+  "method": "(mean2025/mean2021)^(1/4) - 1",
+  "notes": ""
+ },
+ {
+  "name": "inl.month_of_year_index",
+  "value": {
+   "1": 1.01285,
+   "2": 1.03393,
+   "3": 1.05499,
+   "4": 0.968759,
+   "5": 1.02522,
+   "6": 0.999295,
+   "7": 1.02156,
+   "8": 0.999734,
+   "9": 1.01398,
+   "10": 0.871949,
+   "11": 0.943021,
+   "12": 1.01888
+  },
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 55,
+  "method": "monthly mean / centred 2x12-month moving average, averaged over years (classical multiplicative decomposition, removes the growth trend); months with <80% coverage dropped",
+  "notes": "see inl_month_of_year.csv for the per-month std across years and the ratio-to-calendar-year-mean variant"
+ },
+ {
+  "name": "inl.month_of_year_amplitude",
+  "value": 0.183045,
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 12,
+  "method": "max - min of the month-of-year index",
+  "notes": ""
+ },
+ {
+  "name": "inl.month_of_year_index_dips_masked",
+  "value": {
+   "1": 0.987488,
+   "2": 1.0469,
+   "3": 1.0525,
+   "4": 1.0052,
+   "5": 1.00358,
+   "6": 0.999279,
+   "7": 0.998902,
+   "8": 0.989691,
+   "9": 0.976792,
+   "10": 0.923707,
+   "11": 0.989955,
+   "12": 0.998218
+  },
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 39,
+  "method": "as inl.month_of_year_index but hours inside dip episodes are removed before the monthly means (months with <60% remaining coverage dropped)",
+  "notes": "use with inl.dip_episodes to generate maintenance windows separately"
+ },
+ {
+  "name": "inl.fraction_of_hours_in_dip_episodes",
+  "value": 0.0642398,
+  "unit": "fraction",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 48568,
+  "method": "hours between start and end of dip episodes / all hours",
+  "notes": ""
+ },
+ {
+  "name": "inl.dip_episodes",
+  "value": {
+   "per_year": 3.97076,
+   "n": 22,
+   "span_h_quantiles": {
+    "p10": 6.5,
+    "p50": 75.5,
+    "p90": 363.0,
+    "p100": 422.0
+   },
+   "low_hours_quantiles": {
+    "p10": 4.0,
+    "p50": 50.0,
+    "p90": 183.2,
+    "p100": 351.0
+   },
+   "min_ratio_quantiles": {
+    "p0": 0.00865534,
+    "p10": 0.0368521,
+    "p50": 0.408594,
+    "p90": 0.661042
+   },
+   "long_episodes_ge_72h": [
+    {
+     "start": "2020-10-19 05:00:00-06:00",
+     "span_h": 244,
+     "min_ratio": 0.425031
+    },
+    {
+     "start": "2021-04-12 01:00:00-06:00",
+     "span_h": 367,
+     "min_ratio": 0.0340292
+    },
+    {
+     "start": "2021-11-15 10:00:00-07:00",
+     "span_h": 385,
+     "min_ratio": 0.458994
+    },
+    {
+     "start": "2022-05-31 03:00:00-06:00",
+     "span_h": 243,
+     "min_ratio": 0.371891
+    },
+    {
+     "start": "2022-10-24 05:00:00-06:00",
+     "span_h": 221,
+     "min_ratio": 0.331629
+    },
+    {
+     "start": "2023-10-15 19:00:00-06:00",
+     "span_h": 422,
+     "min_ratio": 0.360102
+    },
+    {
+     "start": "2024-04-21 20:00:00-06:00",
+     "span_h": 89,
+     "min_ratio": 0.36495
+    },
+    {
+     "start": "2024-10-06 16:00:00-06:00",
+     "span_h": 186,
+     "min_ratio": 0.0622573
+    },
+    {
+     "start": "2024-11-04 06:00:00-07:00",
+     "span_h": 97,
+     "min_ratio": 0.43101
+    },
+    {
+     "start": "2025-02-17 12:00:00-07:00",
+     "span_h": 198,
+     "min_ratio": 0.0307944
+    },
+    {
+     "start": "2025-10-16 16:00:00-06:00",
+     "span_h": 327,
+     "min_ratio": 0.00865534
+    }
+   ],
+   "months_of_long_episodes": [
+    2,
+    4,
+    4,
+    5,
+    10,
+    10,
+    10,
+    10,
+    10,
+    11,
+    11
+   ]
+  },
+  "unit": "count/yr, hours, ratio to baseline",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 22,
+  "method": "start: hourly value < 0.7 x trailing 7-day median (excl. current hour) for >= 3 h; baseline frozen at start; end = last hour < 0.9 x baseline before 24 consecutive hours >= 0.9 x baseline; low_hours = hours < 0.7 x baseline",
+  "notes": "recurring 1-3 week reductions to ~40-60% of baseline each autumn (Oct/Nov) look like annual maintenance; April 2021 shows a near-total shutdown (~50-100 kW)"
+ },
+ {
+  "name": "inl.level_steps",
+  "value": [
+   {
+    "date_local": "2020-11-03",
+    "ratio_after_before": 1.1028,
+    "step_pct": 10.2796,
+    "median_before_kW": 1304.2,
+    "median_after_kW": 1438.27,
+    "rise_10_90_h_approx": 53.0
+   },
+   {
+    "date_local": "2022-03-29",
+    "ratio_after_before": 0.845841,
+    "step_pct": -15.4159,
+    "median_before_kW": 1461.43,
+    "median_after_kW": 1236.14,
+    "rise_10_90_h_approx": null
+   },
+   {
+    "date_local": "2022-11-01",
+    "ratio_after_before": 1.14937,
+    "step_pct": 14.9372,
+    "median_before_kW": 1288.3,
+    "median_after_kW": 1480.74,
+    "rise_10_90_h_approx": 1.0
+   },
+   {
+    "date_local": "2024-05-11",
+    "ratio_after_before": 1.11587,
+    "step_pct": 11.5866,
+    "median_before_kW": 1526.67,
+    "median_after_kW": 1703.56,
+    "rise_10_90_h_approx": null
+   },
+   {
+    "date_local": "2024-11-03",
+    "ratio_after_before": 1.11147,
+    "step_pct": 11.1469,
+    "median_before_kW": 1665.46,
+    "median_after_kW": 1851.11,
+    "rise_10_90_h_approx": 20.0
+   },
+   {
+    "date_local": "2025-02-07",
+    "ratio_after_before": 1.38679,
+    "step_pct": 38.6791,
+    "median_before_kW": 1710.3,
+    "median_after_kW": 2371.82,
+    "rise_10_90_h_approx": 30.0
+   },
+   {
+    "date_local": "2025-10-31",
+    "ratio_after_before": 1.15819,
+    "step_pct": 15.8194,
+    "median_before_kW": 2300.15,
+    "median_after_kW": 2664.02,
+    "rise_10_90_h_approx": 14.0
+   }
+  ],
+  "unit": "date / ratio / kW / h",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 2024,
+  "method": "daily means with dip days masked (day < 0.85 x trailing 28-day median); ratio of the median of the 42 days after to the 42 days before each day; local extrema with |ratio-1| > 10%, >= 60 days apart; rise time 10-90% from a 6-h rolling median of hourly values within +-3 days (NaN = not reached in the window, i.e. gradual)",
+  "notes": "candidates for new-system installs or decommissions; causes are not documented in the data"
+ },
+ {
+  "name": "inl.level_steps_rate",
+  "value": {
+   "n_steps": 7,
+   "per_year": 1.26322,
+   "up": 6,
+   "down": 1,
+   "median_abs_step_pct": 14.9372
+  },
+  "unit": "count / per year / %",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 2024,
+  "method": "from inl.level_steps",
+  "notes": ""
+ },
+ {
+  "name": "inl.full_period.weekday_weekend_ratio_detrended",
+  "value": 1.00666,
+  "unit": "ratio",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 46598,
+  "method": "hourly value / centred 168-h mean; mean Mon-Fri / mean Sat-Sun",
+  "notes": "US federal holidays not excluded"
+ },
+ {
+  "name": "inl.full_period.autocorr",
+  "value": {
+   "lag_1h": 0.992798,
+   "lag_24h": 0.91568,
+   "lag_168h": 0.790185
+  },
+  "unit": "correlation",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 47265,
+  "method": "autocorrelation of the raw hourly series (includes the growth trend, so long lags are inflated)",
+  "notes": ""
+ },
+ {
+  "name": "inl.full_period.autocorr_detrended",
+  "value": {
+   "lag_1h": 0.945248,
+   "lag_24h": 0.290158,
+   "lag_168h": 0.106711
+  },
+  "unit": "correlation",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 46598,
+  "method": "autocorrelation of hourly value / centred 168-h mean",
+  "notes": ""
+ },
+ {
+  "name": "inl.full_period.steps_1h",
+  "value": {
+   "std": 0.0384686,
+   "mad_scaled": 0.0113375,
+   "quantiles": {
+    "q0.001": -0.260707,
+    "q0.01": -0.0654395,
+    "q0.05": -0.0285309,
+    "q0.25": -0.00836254,
+    "q0.5": -0.000776468,
+    "q0.75": 0.00692342,
+    "q0.95": 0.0329302,
+    "q0.99": 0.0844626,
+    "q0.999": 0.38683
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.408674,
+    "gt_0.02": 0.188378,
+    "gt_0.05": 0.0427147,
+    "gt_0.1": 0.0124496,
+    "gt_0.2": 0.00447508,
+    "gt_0.5": 0.000721103
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 9.80819,
+    "gt_0.02": 4.52106,
+    "gt_0.05": 1.02515,
+    "gt_0.1": 0.298791,
+    "gt_0.2": 0.107402,
+    "gt_0.5": 0.0173065
+   },
+   "up_fraction_of_gt_0.2": 0.677725,
+   "median_abs_size_of_gt_0.2": 0.312186
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 47150,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (1964.6)",
+  "notes": ""
+ },
+ {
+  "name": "inl.full_period.large_1h_steps_examples",
+  "value": [
+   {
+    "t_local": "2020-08-13 10:00:00-06:00",
+    "dP_over_P": 0.222502
+   },
+   {
+    "t_local": "2020-08-18 13:00:00-06:00",
+    "dP_over_P": -0.207243
+   },
+   {
+    "t_local": "2020-08-19 09:00:00-06:00",
+    "dP_over_P": 0.215382
+   },
+   {
+    "t_local": "2020-08-19 17:00:00-06:00",
+    "dP_over_P": -0.212475
+   },
+   {
+    "t_local": "2020-08-20 09:00:00-06:00",
+    "dP_over_P": 0.244516
+   },
+   {
+    "t_local": "2020-08-20 15:00:00-06:00",
+    "dP_over_P": -0.241178
+   },
+   {
+    "t_local": "2020-08-20 16:00:00-06:00",
+    "dP_over_P": 0.343065
+   },
+   {
+    "t_local": "2020-08-21 07:00:00-06:00",
+    "dP_over_P": 0.465013
+   },
+   {
+    "t_local": "2020-08-21 09:00:00-06:00",
+    "dP_over_P": -0.268628
+   },
+   {
+    "t_local": "2020-08-22 09:00:00-06:00",
+    "dP_over_P": 0.406139
+   },
+   {
+    "t_local": "2020-08-23 13:00:00-06:00",
+    "dP_over_P": 0.201069
+   },
+   {
+    "t_local": "2020-09-05 10:00:00-06:00",
+    "dP_over_P": 0.229402
+   },
+   {
+    "t_local": "2020-09-16 08:00:00-06:00",
+    "dP_over_P": 0.210692
+   },
+   {
+    "t_local": "2020-09-28 12:00:00-06:00",
+    "dP_over_P": 0.263947
+   },
+   {
+    "t_local": "2020-10-19 08:00:00-06:00",
+    "dP_over_P": -0.355423
+   },
+   {
+    "t_local": "2020-10-24 07:00:00-06:00",
+    "dP_over_P": -0.29224
+   },
+   {
+    "t_local": "2020-10-24 14:00:00-06:00",
+    "dP_over_P": 0.384085
+   },
+   {
+    "t_local": "2020-10-29 09:00:00-06:00",
+    "dP_over_P": 0.297639
+   },
+   {
+    "t_local": "2020-11-18 15:00:00-07:00",
+    "dP_over_P": 0.226294
+   },
+   {
+    "t_local": "2020-11-19 06:00:00-07:00",
+    "dP_over_P": 0.209516
+   }
+  ],
+  "unit": "fraction",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+  "n": 211,
+  "method": "first 20 hourly steps with |dP/P| > 0.2",
+  "notes": ""
+ },
+ {
+  "name": "inl.2025.steps_1h",
+  "value": {
+   "std": 0.058432,
+   "mad_scaled": 0.00978198,
+   "quantiles": {
+    "q0.001": -0.331592,
+    "q0.01": -0.089542,
+    "q0.05": -0.0266303,
+    "q0.25": -0.00709855,
+    "q0.5": -0.000770927,
+    "q0.75": 0.00609651,
+    "q0.95": 0.030758,
+    "q0.99": 0.111194,
+    "q0.999": 0.479599
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.364097,
+    "gt_0.02": 0.165342,
+    "gt_0.05": 0.0487383,
+    "gt_0.1": 0.0197027,
+    "gt_0.2": 0.00771978,
+    "gt_0.5": 0.00126743
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 8.73833,
+    "gt_0.02": 3.9682,
+    "gt_0.05": 1.16972,
+    "gt_0.1": 0.472866,
+    "gt_0.2": 0.185275,
+    "gt_0.5": 0.0304183
+   },
+   "up_fraction_of_gt_0.2": 0.671642,
+   "median_abs_size_of_gt_0.2": 0.320334
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "INL C3 c3.xlsx (IF-692 HPC Center, DC HPC Energy)",
+  "points": "IF-692 IF-692 High Performance Computing Center DC HPC Energy",
+  "period": "2025",
+  "n": 8679,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (361.6)",
+  "notes": ""
+ }
+]

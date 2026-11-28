@@ -1,0 +1,221 @@
+[
+ {
+  "file": "ntu_ab_split_hist.csv",
+  "title": "NTU A/B feed split for dual-corded positions",
+  "x": "share_A_mid",
+  "y": [
+   "fraction_30s_samples"
+  ],
+  "kind": "hist",
+  "note": "share_A = P_A/(P_A+P_B), same outlet number on PA and PB, 66 positions; n_positions_by_median gives the per-position median histogram"
+ },
+ {
+  "file": "ntu_current_consistency_vs_kw.csv",
+  "title": "NTU current check: (I - P/(V*PF)) / (P/(V*PF))",
+  "x": "kW_median",
+  "y": [
+   "rel_resid_p10",
+   "rel_resid_p50",
+   "rel_resid_p90"
+  ],
+  "kind": "line",
+  "note": "active outlets, 30 s; spread at low load is display quantisation (P 1 W, I 0.01 A, PF 0.01)"
+ },
+ {
+  "file": "ntu_dT_vs_rack_kw.csv",
+  "title": "NTU rack back-minus-front temperature vs rack power",
+  "x": "rack_kW_median",
+  "y": [
+   "dT_p10_C",
+   "dT_p50_C",
+   "dT_p90_C"
+  ],
+  "kind": "scatter",
+  "note": "hourly means, 12 racks pooled; dT = mean(THBT,THBM,THBB) - mean(THFT,THFM,THFB); rack kW = PA total + PB total"
+ },
+ {
+  "file": "ntu_outlet_mean_hist.csv",
+  "title": "NTU per-outlet 28-day mean power (active outlets)",
+  "x": "mean_kW_mid",
+  "y": [
+   "n_outlets"
+  ],
+  "kind": "hist",
+  "note": "outlets with mean >= 0.010 kW; 20 W bins"
+ },
+ {
+  "file": "ntu_outlet_power_hist.csv",
+  "title": "NTU active-outlet 30 s power distribution",
+  "x": "kW_mid",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "167 active outlets, all 30 s samples; bin 5 W. 2.395% of samples above 0.4 kW are not shown."
+ },
+ {
+  "file": "ntu_pf_vs_kw.csv",
+  "title": "NTU power factor vs load (outlet and PDU total)",
+  "x": "kW_median",
+  "y": [
+   "PF_p10",
+   "PF_p50",
+   "PF_p90"
+  ],
+  "kind": "line",
+  "note": "binned 30 s samples of active outlets (10 W bins) and PDU totals (50 W bins); PF resolution 0.01",
+  "group": "level"
+ },
+ {
+  "file": "ntu_rack_vertical_profile.csv",
+  "title": "NTU rack temperature by height and face",
+  "x": "position",
+  "y": [
+   "T_mean_C"
+  ],
+  "kind": "scatter",
+  "note": "28-day mean per sensor; group by face; one point per rack",
+  "group": "face"
+ },
+ {
+  "file": "ntu_sum_outlets_vs_pdu_total.csv",
+  "title": "NTU PDU total minus sum of outlets",
+  "x": "total_mean_kW",
+  "y": [
+   "residual_mean_kW"
+  ],
+  "kind": "scatter",
+  "note": "one point per rPDU; residual = total - sum(outlets), 30 s"
+ },
+ {
+  "file": "ntu_thermal_xcorr.csv",
+  "title": "NTU rack power vs exhaust temperature cross-correlation",
+  "x": "lag_min",
+  "y": [
+   "corr_P_back",
+   "corr_P_dT"
+  ],
+  "kind": "line",
+  "note": "mean over 12 racks; 1 min means high-passed (minus 61 min centred mean); positive lag = temperature follows power. R0501/R0601 have ~no load and add noise."
+ },
+ {
+  "file": "ntu_voltage_hist.csv",
+  "title": "NTU rPDU voltage distribution by feed",
+  "x": "V_mid",
+  "y": [
+   "fraction_PA",
+   "fraction_PB"
+  ],
+  "kind": "hist",
+  "note": "30 s PDU voltage (identical on all 24 outlets), 0.2 V bins"
+ },
+ {
+  "file": "ntu_voltage_sag.csv",
+  "title": "NTU voltage vs own PDU load (common mode removed)",
+  "x": "dP_kW_median",
+  "y": [
+   "dV_p10",
+   "dV_p50",
+   "dV_p90"
+  ],
+  "kind": "line",
+  "note": "5 min means; dV = V_pdu - median(V of other same-feed PDUs), both centred per PDU; dP = P_pdu - its mean"
+ },
+ {
+  "file": "ntuevt_power_step_response.csv",
+  "title": "NTU temperatures around rack power steps (per kW of step)",
+  "x": "lag_min",
+  "y": [
+   "P_per_kW_step",
+   "front_C_per_kW_step",
+   "back_C_per_kW_step",
+   "dT_C_per_kW_step"
+  ],
+  "kind": "line",
+  "note": "event-triggered mean, baseline = mean of -30..-11 min; step = change of 10 min mean power at lag 0; top 0.5 % steps per rack, >= 90 min apart",
+  "group": "rack"
+ },
+ {
+  "file": "ntuevt_rack_kw_vs_inlet.csv",
+  "title": "NTU rack power vs rack inlet (front) temperature",
+  "x": "front_C_median",
+  "y": [
+   "rack_kW_p50"
+  ],
+  "kind": "line",
+  "note": "hourly means over the full dataset, 1 C bins",
+  "group": "rack"
+ },
+ {
+  "file": "orfeo_line_cosphi_vs_kw.csv",
+  "title": "ORFEO line meter |cos phi| vs active power",
+  "x": "kW_median",
+  "y": [
+   "abs_cosphi_p10",
+   "abs_cosphi_p50",
+   "abs_cosphi_p90"
+  ],
+  "kind": "line",
+  "note": "live period rows, 2.5 kW bins; cos phi is negative (capacitive) in the file"
+ },
+ {
+  "file": "orfeo_line_current_imbalance_hist.csv",
+  "title": "ORFEO line meter current imbalance",
+  "x": "imbalance_pct_mid",
+  "y": [
+   "fraction"
+  ],
+  "kind": "hist",
+  "note": "100*max|I_k-I_avg|/I_avg, live period rows"
+ },
+ {
+  "file": "orfeo_outlet_power_hist_by_type.csv",
+  "title": "ORFEO outlet 30 s power by device type",
+  "x": "W_mid",
+  "y": [
+   "fraction_cpu_compute_node",
+   "fraction_gpu_node",
+   "fraction_network",
+   "fraction_service_virtualisation",
+   "fraction_storage"
+  ],
+  "kind": "hist",
+  "note": "active outlets (mean >= 10 W), all 30 s samples, 10 W bins; device types inferred from names"
+ },
+ {
+  "file": "orfeo_outlets_vs_line_15min.csv",
+  "title": "ORFEO outlet sum vs building line meter (15 min)",
+  "x": "timestamp_utc",
+  "y": [
+   "line_W",
+   "outlets_all_W",
+   "outlets_no_pdu4_W"
+  ],
+  "kind": "line",
+  "note": "live period of the line meter only; residual = unmetered load"
+ },
+ {
+  "file": "orfeo_psu_share_vs_load.csv",
+  "title": "ORFEO share of the smaller PSU vs device power",
+  "x": "device_W_median",
+  "y": [
+   "minor_share_p10",
+   "minor_share_p50",
+   "minor_share_p90"
+  ],
+  "kind": "line",
+  "note": "two-PSU devices, 30 s samples, 50 W bins of device total; minor = PSU with the lower 27-day mean",
+  "group": "mode"
+ },
+ {
+  "file": "orfeo_psu_split_hist.csv",
+  "title": "ORFEO dual-PSU split (share of the larger PSU)",
+  "x": "share_major_mid",
+  "y": [
+   "fraction_active_standby",
+   "fraction_sharing"
+  ],
+  "kind": "hist",
+  "note": "30 s samples, 0.01 bins"
+ }
+]

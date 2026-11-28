@@ -1,0 +1,65 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 30.0,
+  "p50": 30.0,
+  "p99": 300.0
+ },
+ "gap_count": 6608,
+ "gap_length_s": {
+  "p50": 300.0,
+  "p90": 300.0,
+  "max": 13910100.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.0001,
+ "noise_rel_std": 0.14226,
+ "stuck_runs": {
+  "max_run_samples": 5568.0,
+  "fraction_in_runs_ge_20": 0.0327628
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 4962
+ },
+ "period_examined": "2013-05-01..2015-05-22 (local)",
+ "n": 457653,
+ "notes": "Data exist only 09:00-17:00 local each day (overnight gaps of ~16 h are by design, counted as gaps); nominal 30 s, with stretches at 300 s. 21 rows are all-zero (logger dropouts written as 0). AHU9ahuMaTemp is identical to AHU9ahuSaTemp in every row (duplicated column, not a real mixed-air reading). Zone temps contain 0.0 dropouts. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "AHU9ahuSaPressure": {
+   "n": 457653,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 30.0,
+    "p50": 30.0,
+    "p99": 300.0
+   },
+   "gap_count": 6608,
+   "gap_length_s": {
+    "p50": 300.0,
+    "p90": 300.0,
+    "max": 13910100.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.0001,
+   "distinct_values": 5348,
+   "range": [
+    -5.6,
+    32.35
+   ],
+   "noise_rel_std": 0.14226,
+   "noise_abs_std": 0.808215,
+   "stuck_runs": {
+    "max_run_samples": 5568,
+    "fraction_in_runs_ge_20": 0.0327628
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=3.514",
+    "count": 4962
+   },
+   "zero_fraction": 0.00102261
+  }
+ }
+}

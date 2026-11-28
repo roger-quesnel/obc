@@ -1,0 +1,564 @@
+[
+ {
+  "name": "google.domain.stat_spread",
+  "value": {
+   "mean_util": {
+    "p0": 0.515754,
+    "p5": 0.610771,
+    "p25": 0.636207,
+    "p50": 0.702223,
+    "p75": 0.734189,
+    "p95": 0.775395,
+    "p100": 0.777199
+   },
+   "max_util_5min": {
+    "p0": 0.622,
+    "p5": 0.6754,
+    "p25": 0.727,
+    "p50": 0.772,
+    "p75": 0.798,
+    "p95": 0.8312,
+    "p100": 0.845
+   },
+   "min_util_5min": {
+    "p0": 0.373,
+    "p5": 0.4954,
+    "p25": 0.549,
+    "p50": 0.573,
+    "p75": 0.602,
+    "p95": 0.6782,
+    "p100": 0.695
+   },
+   "prod_mean_util": {
+    "p0": 0.49644,
+    "p5": 0.529035,
+    "p25": 0.575756,
+    "p50": 0.601244,
+    "p75": 0.612018,
+    "p95": 0.660453,
+    "p100": 0.673091
+   },
+   "weekday_weekend_ratio": {
+    "p0": 0.98677,
+    "p5": 0.988121,
+    "p25": 1.00053,
+    "p50": 1.02034,
+    "p75": 1.02893,
+    "p95": 1.04469,
+    "p100": 1.0491
+   },
+   "peak_over_mean_hourly": {
+    "p0": 1.05055,
+    "p5": 1.05664,
+    "p25": 1.06816,
+    "p50": 1.09538,
+    "p75": 1.11953,
+    "p95": 1.16846,
+    "p100": 1.20473
+   },
+   "peak_over_mean_5min": {
+    "p0": 1.0549,
+    "p5": 1.06014,
+    "p25": 1.07474,
+    "p50": 1.10572,
+    "p75": 1.1263,
+    "p95": 1.17419,
+    "p100": 1.21436
+   },
+   "p5_hourly_norm": {
+    "p0": 0.805156,
+    "p5": 0.859604,
+    "p25": 0.882748,
+    "p50": 0.905104,
+    "p75": 0.930776,
+    "p95": 0.951551,
+    "p100": 0.96062
+   },
+   "p95_hourly_norm": {
+    "p0": 1.03232,
+    "p5": 1.03917,
+    "p25": 1.05221,
+    "p50": 1.07317,
+    "p75": 1.08603,
+    "p95": 1.11669,
+    "p100": 1.1284
+   },
+   "daily_mean_cv": {
+    "p0": 0.0158882,
+    "p5": 0.0178184,
+    "p25": 0.0264214,
+    "p50": 0.0301682,
+    "p75": 0.0329609,
+    "p95": 0.0384465,
+    "p100": 0.0953194
+   },
+   "hourly_cv": {
+    "p0": 0.022143,
+    "p5": 0.0271994,
+    "p25": 0.0423549,
+    "p50": 0.0531464,
+    "p75": 0.0633116,
+    "p95": 0.0854129,
+    "p100": 0.108137
+   },
+   "ac_1h": {
+    "p0": 0.748889,
+    "p5": 0.804,
+    "p25": 0.874009,
+    "p50": 0.909334,
+    "p75": 0.943111,
+    "p95": 0.956437,
+    "p100": 0.981685
+   },
+   "ac_24h": {
+    "p0": 0.134157,
+    "p5": 0.216746,
+    "p25": 0.465876,
+    "p50": 0.608573,
+    "p75": 0.797076,
+    "p95": 0.904054,
+    "p100": 0.932953
+   },
+   "ac_168h": {
+    "p0": 0.163969,
+    "p5": 0.202398,
+    "p25": 0.304245,
+    "p50": 0.399198,
+    "p75": 0.758815,
+    "p95": 0.813645,
+    "p100": 0.859353
+   },
+   "diurnal_amplitude_weekday": {
+    "p0": 0.0321069,
+    "p5": 0.0369735,
+    "p25": 0.0504707,
+    "p50": 0.0904105,
+    "p75": 0.156917,
+    "p95": 0.193339,
+    "p100": 0.20903
+   },
+   "diurnal_peak_hour_weekday": {
+    "p0": 6.0,
+    "p5": 6.0,
+    "p25": 11.0,
+    "p50": 12.0,
+    "p75": 16.0,
+    "p95": 22.0,
+    "p100": 22.0
+   },
+   "diurnal_trough_hour_weekday": {
+    "p0": 0.0,
+    "p5": 0.0,
+    "p25": 2.0,
+    "p50": 4.0,
+    "p75": 20.0,
+    "p95": 21.0,
+    "p100": 21.0
+   },
+   "p1_over_max_10min": {
+    "p0": 0.638728,
+    "p5": 0.717785,
+    "p25": 0.755744,
+    "p50": 0.780454,
+    "p75": 0.810013,
+    "p95": 0.87138,
+    "p100": 0.890977
+   },
+   "step5_std": {
+    "p0": 0.00337532,
+    "p5": 0.00453344,
+    "p25": 0.00551259,
+    "p50": 0.00622599,
+    "p75": 0.00783763,
+    "p95": 0.0109551,
+    "p100": 0.012816
+   },
+   "step10_std": {
+    "p0": 0.00478919,
+    "p5": 0.0063675,
+    "p25": 0.00823167,
+    "p50": 0.00969391,
+    "p75": 0.0119182,
+    "p95": 0.0175203,
+    "p100": 0.0207649
+   },
+   "step60_std": {
+    "p0": 0.0113999,
+    "p5": 0.0137428,
+    "p25": 0.0185654,
+    "p50": 0.0220469,
+    "p75": 0.0255654,
+    "p95": 0.0281729,
+    "p100": 0.0287715
+   },
+   "step10_gt0.05_per_day": {
+    "p0": 0.0,
+    "p5": 0.0,
+    "p25": 0.0322653,
+    "p50": 0.193592,
+    "p75": 0.516245,
+    "p95": 1.81976,
+    "p100": 3.12973
+   },
+   "step10_gt0.1_per_day": {
+    "p0": 0.0,
+    "p5": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p95": 0.0967959,
+    "p100": 0.0967959
+   },
+   "step10_gt0.2_per_day": {
+    "p0": 0.0,
+    "p5": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p95": 0.0,
+    "p100": 0.0
+   },
+   "step10_q0.999_abs": {
+    "p0": 0.0197652,
+    "p5": 0.0266673,
+    "p25": 0.0399054,
+    "p50": 0.0526942,
+    "p75": 0.0658756,
+    "p95": 0.080419,
+    "p100": 0.0945919
+   }
+  },
+  "unit": "per-stat",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "measured_power_util (57 domains)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 57,
+  "method": "quantiles across the 57 power domains of each per-domain statistic (load_shape definitions, normalised to each domain mean); mean_util etc. in fraction of domain capacity",
+  "notes": "bad_measurement_data rows masked (none were flagged)"
+ },
+ {
+  "name": "google.pooled.weekday_weekend_ratio",
+  "value": 1.0173,
+  "unit": "ratio",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 744,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time America/Los_Angeles",
+  "notes": "Memorial Day 2019-05-27 excluded from weekday group"
+ },
+ {
+  "name": "google.pooled.peak_over_mean",
+  "value": {
+   "hourly": 1.06155,
+   "10min": 1.06567,
+   "native": 1.06628
+  },
+  "unit": "ratio",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 8928,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.94789,
+    1.04565
+   ],
+   "10min": [
+    0.946746,
+    1.0468
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 744,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.daily_mean_cv",
+  "value": 0.0194476,
+  "unit": "ratio",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 31,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time America/Los_Angeles",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.hourly_cv",
+  "value": 0.0316721,
+  "unit": "ratio",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 744,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.autocorr",
+  "value": {
+   "lag_1h": 0.958043,
+   "lag_24h": 0.828461,
+   "lag_168h": 0.724969
+  },
+  "unit": "correlation",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 744,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0620816,
+   "peak_hour_weekday": 11,
+   "trough_hour_weekday": 0,
+   "amplitude_weekend": 0.0732014
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 744,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time America/Los_Angeles",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.idle_floor",
+  "value": {
+   "p1_over_max": 0.874667,
+   "min_over_max": 0.858806,
+   "p1_over_p99": 0.882007
+  },
+  "unit": "ratio",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 8928,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.mean",
+  "value": 0.69002,
+  "unit": "native unit",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 744,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.steps_native_5min",
+  "value": {
+   "std": 0.00245394,
+   "mad_scaled": 0.0023035,
+   "quantiles": {
+    "q0.001": -0.00885709,
+    "q0.01": -0.00574166,
+    "q0.05": -0.00382316,
+    "q0.25": -0.00157907,
+    "q0.5": -7.42887e-05,
+    "q0.75": 0.00153762,
+    "q0.95": 0.00418281,
+    "q0.99": 0.00606978,
+    "q0.999": 0.00827277
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.0011202,
+    "gt_0.02": 0.00011202,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 0.322617,
+    "gt_0.02": 0.0322617,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 8927,
+  "method": "relative change between consecutive native_5min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (31.0)",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.steps_10min",
+  "value": {
+   "std": 0.00387084,
+   "mad_scaled": 0.00361224,
+   "quantiles": {
+    "q0.001": -0.0139236,
+    "q0.01": -0.00935486,
+    "q0.05": -0.00617727,
+    "q0.25": -0.00242318,
+    "q0.5": -3.80812e-05,
+    "q0.75": 0.002441,
+    "q0.95": 0.0065385,
+    "q0.99": 0.00946314,
+    "q0.999": 0.0136808
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.0134439,
+    "gt_0.02": 0.000448129,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 1.93592,
+    "gt_0.02": 0.0645306,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 4463,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (31.0)",
+  "notes": ""
+ },
+ {
+  "name": "google.pooled.steps_1h",
+  "value": {
+   "std": 0.00921008,
+   "mad_scaled": 0.00891493,
+   "quantiles": {
+    "q0.001": -0.0307028,
+    "q0.01": -0.0213513,
+    "q0.05": -0.0145999,
+    "q0.25": -0.00567581,
+    "q0.5": -0.000117623,
+    "q0.75": 0.00647684,
+    "q0.95": 0.0150585,
+    "q0.99": 0.0207348,
+    "q0.999": 0.0275721
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.277254,
+    "gt_0.02": 0.0323015,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 6.6541,
+    "gt_0.02": 0.775236,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "mean of measured_power_util over 57 domains (equal weight)",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 743,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (31.0)",
+  "notes": ""
+ },
+ {
+  "name": "google.domain.steps_10min_pooled_over_domains",
+  "value": {
+   "std": 0.0109448,
+   "quantiles": {
+    "q0.001": -0.0522111,
+    "q0.01": -0.0297454,
+    "q0.05": -0.0167364,
+    "q0.25": -0.00514328,
+    "q0.5": 0.0,
+    "q0.75": 0.00512821,
+    "q0.95": 0.0173276,
+    "q0.99": 0.0313698,
+    "q0.999": 0.0558871
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.254757,
+    "gt_0.02": 0.0691298,
+    "gt_0.05": 0.00309759,
+    "gt_0.1": 0.00012186,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   }
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "measured_power_util, each of 57 domains",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 254391,
+  "method": "relative change between consecutive 10-min means of each domain, all domains pooled",
+  "notes": ""
+ },
+ {
+  "name": "google.domain.weekday_weekend_ratio_fraction_gt1",
+  "value": 0.754386,
+  "unit": "fraction",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "measured_power_util",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 57,
+  "method": "share of domains whose weekday mean exceeds weekend mean",
+  "notes": ""
+ },
+ {
+  "name": "google.domain.utilisation_level",
+  "value": {
+   "p0": 0.515754,
+   "p25": 0.636207,
+   "p50": 0.702223,
+   "p75": 0.734189,
+   "p100": 0.777199
+  },
+  "unit": "fraction of capacity",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "measured_power_util",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 57,
+  "method": "quantiles across domains of the monthly mean utilisation",
+  "notes": ""
+ },
+ {
+  "name": "google.domain.production_share",
+  "value": 0.865856,
+  "unit": "ratio",
+  "source": "Google PowerData2019 (gs://powerdata_2019)",
+  "points": "production_power_util / measured_power_util",
+  "period": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+  "n": 57,
+  "method": "median across domains of monthly means ratio",
+  "notes": ""
+ }
+]

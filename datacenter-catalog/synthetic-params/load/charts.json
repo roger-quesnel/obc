@@ -1,0 +1,498 @@
+[
+ {
+  "file": "cineca_hourly_totals_temp.csv",
+  "title": "CINECA hourly PUE vs outdoor temperature",
+  "x": "temp_C",
+  "y": [
+   "Pue"
+  ],
+  "kind": "scatter",
+  "note": "one point per hour; colour by month",
+  "group": "month"
+ },
+ {
+  "file": "cineca_how_profiles.csv",
+  "title": "CINECA M100 Tot_ict hour-of-week profile, June 2021 vs January 2022",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm",
+   "p5_10min_norm",
+   "p95_10min_norm"
+  ],
+  "kind": "line",
+  "note": "hour 0 = Monday 00:00 Europe/Rome; each month normalised to its own mean",
+  "group": "series"
+ },
+ {
+  "file": "cineca_overhead_vs_outdoor_temp.csv",
+  "title": "CINECA overhead ratios vs outdoor temperature (2 degC bins)",
+  "x": "temp_bin_C",
+  "y": [
+   "Pue_mean",
+   "Tot_over_ict_mean",
+   "Tot_chiller_over_ict_mean",
+   "Tot_cdz_over_ict_mean"
+  ],
+  "kind": "line",
+  "note": "hourly means of June 2021 and January 2022 pooled; bins with >=3 hours"
+ },
+ {
+  "file": "cineca_seasonal_summary.csv",
+  "title": "CINECA June vs January means",
+  "x": "month",
+  "y": [
+   "Pue_reported",
+   "cdz_over_ict",
+   "chiller_over_ict",
+   "qpompe_over_ict"
+  ],
+  "kind": "step",
+  "note": "two rows: 21-06, 22-01"
+ },
+ {
+  "file": "cineca_step_ccdf.csv",
+  "title": "CINECA Tot_ict tail of |dP/P|",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-x suggested; filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "cineca_step_hist.csv",
+  "title": "CINECA Tot_ict distribution of relative steps dP/P",
+  "x": "dP_over_P_bin_center",
+  "y": [
+   "fraction_of_steps"
+  ],
+  "kind": "hist",
+  "note": "filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "frontier_daily.csv",
+  "title": "Frontier daily means",
+  "x": "date_local",
+  "y": [
+   "compute_MW",
+   "waste_heat_MW",
+   "supply_temp_C"
+  ],
+  "kind": "line",
+  "note": "mixed units"
+ },
+ {
+  "file": "frontier_how_profiles.csv",
+  "title": "Frontier compute power hour-of-week profile (2023)",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm",
+   "p5_10min_norm",
+   "p95_10min_norm"
+  ],
+  "kind": "line",
+  "note": "hour 0 = Monday 00:00 US/Eastern; normalised to annual mean"
+ },
+ {
+  "file": "frontier_monthly.csv",
+  "title": "Frontier monthly means: PUE and accessory power",
+  "x": "month",
+  "y": [
+   "Power Usage Effectiveness (-)",
+   "PUE_energy_weighted (-)",
+   "Frontier Facility accessory Power (MW)"
+  ],
+  "kind": "line",
+  "note": "two y scales; coverage column shows May/June gaps"
+ },
+ {
+  "file": "frontier_monthly.csv",
+  "title": "Frontier monthly coolant temperatures",
+  "x": "month",
+  "y": [
+   "Overall Coolant Supply Temp (degC)",
+   "Overall-average Coolant Return Temp (degC)",
+   "SubLoop1-Coolant Return Temp (degC)",
+   "SubLoop2-Coolant Return Temp (degC)",
+   "SubLoop3-Coolant Return Temp (degC)"
+  ],
+  "kind": "line",
+  "note": ""
+ },
+ {
+  "file": "frontier_monthly.csv",
+  "title": "Frontier monthly coolant flows",
+  "x": "month",
+  "y": [
+   "SubLoop1-Coolant FLow (gpm)",
+   "SubLoop2-Coolant FLow (gpm)",
+   "SubLoop3-Coolant FLow (gpm)",
+   "Overall Coolant FLow (gpm)"
+  ],
+  "kind": "line",
+  "note": ""
+ },
+ {
+  "file": "frontier_monthly.csv",
+  "title": "Frontier monthly compute power and waste heat",
+  "x": "month",
+  "y": [
+   "Frontier Compute Power (MW)",
+   "Overall_WasteHeat (MW)"
+  ],
+  "kind": "line",
+  "note": ""
+ },
+ {
+  "file": "frontier_step_ccdf.csv",
+  "title": "Frontier tail of |dP/P|",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-x suggested; filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "frontier_step_hist.csv",
+  "title": "Frontier compute power distribution of relative steps dP/P",
+  "x": "dP_over_P_bin_center",
+  "y": [
+   "fraction_of_steps"
+  ],
+  "kind": "hist",
+  "note": "filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "google_how_profiles.csv",
+  "title": "Google PowerData2019 hour-of-week profile per power domain and pooled",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm",
+   "p5_10min_norm",
+   "p95_10min_norm"
+  ],
+  "kind": "line",
+  "note": "hour 0 = Monday 00:00 PT; 57 domains + pooled_mean_57; each normalised to its own May-2019 mean",
+  "group": "series"
+ },
+ {
+  "file": "google_per_domain_stats.csv",
+  "title": "Google: per-domain weekday/weekend ratio vs mean utilisation",
+  "x": "mean_util",
+  "y": [
+   "weekday_weekend_ratio"
+  ],
+  "kind": "scatter",
+  "note": "one point per domain",
+  "group": "cell"
+ },
+ {
+  "file": "google_step_ccdf.csv",
+  "title": "Google tail of |dP/P|",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-x suggested; filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "google_step_hist.csv",
+  "title": "Google distribution of relative load steps dP/P",
+  "x": "dP_over_P_bin_center",
+  "y": [
+   "fraction_of_steps"
+  ],
+  "kind": "hist",
+  "note": "filter by lag; each_domain_pooled = all domains individually",
+  "group": "series"
+ },
+ {
+  "file": "inl_daily.csv",
+  "title": "INL C3 daily mean power with level-step detector ratio",
+  "x": "date_local",
+  "y": [
+   "mean_kW",
+   "ratio_42d_after_before_dips_masked"
+  ],
+  "kind": "line",
+  "note": "steps in inl_level_steps.csv, dips in inl_dip_episodes.csv; two y scales"
+ },
+ {
+  "file": "inl_how_profiles.csv",
+  "title": "INL C3 hour-of-week profile",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm",
+   "p5_1h_norm",
+   "p95_1h_norm"
+  ],
+  "kind": "line",
+  "note": "hour 0 = Monday 00:00 America/Denver; year_2025 normalised to its mean; full_period_detrended = hourly / centred 168-h mean",
+  "group": "series"
+ },
+ {
+  "file": "inl_month_of_year.csv",
+  "title": "INL C3 month-of-year index (ratio to centred 12-month MA)",
+  "x": "month",
+  "y": [
+   "ratio_to_centred_MA_mean",
+   "ratio_to_year_mean_mean",
+   "ratio_to_centred_MA_dips_masked_mean"
+  ],
+  "kind": "line",
+  "note": "std across years in *_std columns; dips_masked removes maintenance/outage episodes"
+ },
+ {
+  "file": "inl_monthly.csv",
+  "title": "INL C3 monthly mean power and trailing-12-month growth",
+  "x": "month_start_local",
+  "y": [
+   "mean_kW",
+   "trailing12_mean_kW"
+  ],
+  "kind": "line",
+  "note": "kW as displayed by the workbook number format"
+ },
+ {
+  "file": "inl_step_ccdf.csv",
+  "title": "INL C3 tail of hourly |dP/P|",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-x suggested",
+  "group": "series"
+ },
+ {
+  "file": "inl_step_hist.csv",
+  "title": "INL C3 distribution of hourly relative steps dP/P",
+  "x": "dP_over_P_bin_center",
+  "y": [
+   "fraction_of_steps"
+  ],
+  "kind": "hist",
+  "note": "full period vs 2025",
+  "group": "series"
+ },
+ {
+  "file": "inl_yearly_stats.csv",
+  "title": "INL C3 annual mean power and YoY growth",
+  "x": "year",
+  "y": [
+   "mean_kW",
+   "yoy_growth_pct"
+  ],
+  "kind": "step",
+  "note": "2020 (from 07-18) and 2026 (January) are partial years"
+ },
+ {
+  "file": "load_how_headline.csv",
+  "title": "Hour-of-week load profile, headline series of each source",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm"
+  ],
+  "kind": "line",
+  "note": "each normalised to its own period mean; local time of each site; hour 0 = Monday 00:00",
+  "group": "source"
+ },
+ {
+  "file": "load_step_ccdf_10min_headline.csv",
+  "title": "Tail of 10-min |dP/P| by source",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-log suggested; Frontier power is a 15-min source held on 10 min",
+  "group": "source"
+ },
+ {
+  "file": "load_summary_by_series.csv",
+  "title": "Idle floor (p1/max of 10-min means, %) by source",
+  "x": "series",
+  "y": [
+   "idle_floor_p1_over_max_pct"
+  ],
+  "kind": "step",
+  "note": "INL uses hourly values"
+ },
+ {
+  "file": "lrz_hourly_rack_power.csv",
+  "title": "LRZ hourly rack power (sum of 15 powerXnn channels)",
+  "x": "hour_local",
+  "y": [
+   "rack0_kW",
+   "rack1_kW",
+   "rack2_kW"
+  ],
+  "kind": "line",
+  "note": "W assumed for raw values"
+ },
+ {
+  "file": "lrz_how_profiles.csv",
+  "title": "LRZ CooLMUC-3 hour-of-week rack power (18 days, Dec 2019)",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm",
+   "p5_10min_norm",
+   "p95_10min_norm"
+  ],
+  "kind": "line",
+  "note": "hour 0 = Monday 00:00 Europe/Berlin; only 2-3 samples per hour-of-week bin; Christmas break included",
+  "group": "series"
+ },
+ {
+  "file": "lrz_step_ccdf.csv",
+  "title": "LRZ tail of |dP/P|",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-x suggested; filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "lrz_step_hist.csv",
+  "title": "LRZ distribution of relative rack-power steps dP/P",
+  "x": "dP_over_P_bin_center",
+  "y": [
+   "fraction_of_steps"
+  ],
+  "kind": "hist",
+  "note": "filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "ntu_daily_it_total.csv",
+  "title": "NTU daily mean IT total and setpoint",
+  "x": "date_local",
+  "y": [
+   "it_total_kW",
+   "setpoint_C_at_noon"
+  ],
+  "kind": "line",
+  "note": "two y scales needed"
+ },
+ {
+  "file": "ntu_how_profiles.csv",
+  "title": "NTU TDC2 hour-of-week IT load (Longterm Reliability Test)",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm",
+   "p5_10min_norm",
+   "p95_10min_norm"
+  ],
+  "kind": "line",
+  "note": "hour 0 = Monday 00:00 Asia/Singapore; series = it_total and each active PDU",
+  "group": "series"
+ },
+ {
+  "file": "ntu_setpoint_boundary_steps.csv",
+  "title": "NTU change in IT power vs change in setpoint at each plan boundary",
+  "x": "d_setpoint_C",
+  "y": [
+   "d_it_kW"
+  ],
+  "kind": "scatter",
+  "note": "6 h before vs 6-12 h after each boundary"
+ },
+ {
+  "file": "ntu_setpoint_phases_it_power.csv",
+  "title": "NTU IT total power vs cooling setpoint (phase means)",
+  "x": "setpoint_C",
+  "y": [
+   "it_total_kW"
+  ],
+  "kind": "scatter",
+  "note": "one point per test-plan phase; colour by test",
+  "group": "test"
+ },
+ {
+  "file": "ntu_step_ccdf.csv",
+  "title": "NTU tail of |dP/P|",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-x suggested; filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "ntu_step_hist.csv",
+  "title": "NTU distribution of relative IT-load steps dP/P",
+  "x": "dP_over_P_bin_center",
+  "y": [
+   "fraction_of_steps"
+  ],
+  "kind": "hist",
+  "note": "filter by lag",
+  "group": "series"
+ },
+ {
+  "file": "orfeo_daily_hall_total.csv",
+  "title": "ORFEO hall total daily mean (sum of 195 outlets)",
+  "x": "date_local",
+  "y": [
+   "hall_total_kW"
+  ],
+  "kind": "line",
+  "note": "local days Europe/Rome; last row (03-29) covers 1 h only (coverage_fraction)"
+ },
+ {
+  "file": "orfeo_how_profiles.csv",
+  "title": "ORFEO hour-of-week load profile (normalised to period mean)",
+  "x": "hour_of_week",
+  "y": [
+   "mean_norm",
+   "p5_10min_norm",
+   "p95_10min_norm"
+  ],
+  "kind": "line",
+  "note": "hour 0 = Monday 00:00 Europe/Rome; series = hall_total and device-class sums; envelope from 10-min means",
+  "group": "series"
+ },
+ {
+  "file": "orfeo_per_outlet_stats.csv",
+  "title": "ORFEO per-outlet hourly CV vs mean power",
+  "x": "mean_W",
+  "y": [
+   "hourly_cv"
+  ],
+  "kind": "scatter",
+  "note": "one point per outlet (mean>=5 W have stats); colour by device_class",
+  "group": "device_class"
+ },
+ {
+  "file": "orfeo_step_ccdf.csv",
+  "title": "ORFEO tail of |dP/P| (fraction of steps exceeding)",
+  "x": "abs_dP_over_P_threshold",
+  "y": [
+   "fraction_exceeding"
+  ],
+  "kind": "line",
+  "note": "log-x suggested; filter by lag",
+  "group": "series_lag"
+ },
+ {
+  "file": "orfeo_step_hist.csv",
+  "title": "ORFEO distribution of relative load steps dP/P",
+  "x": "dP_over_P_bin_center",
+  "y": [
+   "fraction_of_steps"
+  ],
+  "kind": "hist",
+  "note": "tails beyond +/-0.2 are clipped into the edge bins; filter by lag",
+  "group": "series_lag"
+ }
+]

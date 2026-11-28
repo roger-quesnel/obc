@@ -1,0 +1,27 @@
+units_on,series,fraction
+0,21-06 compressor_on,0.0139221
+1,21-06 compressor_on,0.396337
+2,21-06 compressor_on,0.260703
+3,21-06 compressor_on,0.160506
+4,21-06 compressor_on,0.141975
+5,21-06 compressor_on,0.0189417
+6,21-06 compressor_on,0.0076147
+0,21-06 cooling_active,0.0124869
+1,21-06 cooling_active,0.00231195
+2,21-06 cooling_active,0.36452
+3,21-06 cooling_active,0.193091
+4,21-06 cooling_active,0.169676
+5,21-06 cooling_active,0.235125
+6,21-06 cooling_active,0.0227898
+0,22-01 compressor_on,0.1339
+1,22-01 compressor_on,0.684155
+2,22-01 compressor_on,0.153135
+3,22-01 compressor_on,0.0280339
+4,22-01 compressor_on,0.000753253
+5,22-01 compressor_on,2.28258e-05
+1,22-01 cooling_active,0.0255535
+2,22-01 cooling_active,0.606205
+3,22-01 cooling_active,0.225626
+4,22-01 cooling_active,0.122381
+5,22-01 cooling_active,0.0179031
+6,22-01 cooling_active,0.00233204

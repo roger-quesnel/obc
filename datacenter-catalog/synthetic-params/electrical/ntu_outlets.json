@@ -1,0 +1,607 @@
+[
+ {
+  "name": "outlet_class_fractions",
+  "value": {
+   "unused": 0.682292,
+   "active": 0.289931,
+   "low": 0.0277778
+  },
+  "unit": "fraction of outlets",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM01..PM24 col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 576,
+  "method": "unused = Power exactly 0.000 kW for every 30 s sample; low = mean < 0.010 kW but not all zero; active = mean >= 0.010 kW. 24 rPDUs x 24 outlets.",
+  "notes": "counts {'unused': 393, 'active': 167, 'low': 16}. Unused outlets report Voltage = PDU voltage, Current 0.00, PF 0.00, Energy frozen (0.0 or a small constant such as 0.2 kWh)."
+ },
+ {
+  "name": "active_outlets_per_pdu",
+  "value": {
+   "mean": 8.35,
+   "min": 2,
+   "max": 12,
+   "pdus_with_zero_active": 4
+  },
+  "unit": "outlets",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM01..PM24",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 24,
+  "method": "count of active outlets per rPDU",
+  "notes": "R0501 and R0601 carry no load."
+ },
+ {
+  "name": "active_outlet_mean_kW_distribution",
+  "value": {
+   "p10": 0.0251706,
+   "p25": 0.056296,
+   "p50": 0.0722815,
+   "p75": 0.0952211,
+   "p90": 0.136153,
+   "max": 0.45513,
+   "mean": 0.0838373
+  },
+  "unit": "kW",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 167,
+  "method": "per-outlet 28-day mean of 30 s Power, active outlets only, then quantiles across outlets",
+  "notes": ""
+ },
+ {
+  "name": "active_outlet_cv_30s",
+  "value": {
+   "p10": 0.00881882,
+   "p50": 0.0328672,
+   "p90": 0.123443
+  },
+  "unit": "1",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 167,
+  "method": "per-outlet std/mean of 30 s Power, quantiles across active outlets",
+  "notes": ""
+ },
+ {
+  "name": "active_outlet_idle_floor_kW",
+  "value": {
+   "p1_kW_median": 0.065,
+   "p1_over_mean_median": 0.953669,
+   "p1_over_mean_p10": 0.806482,
+   "p1_over_mean_p90": 0.994721
+  },
+  "unit": "kW and ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 167,
+  "method": "idle floor = 1st percentile of 30 s Power per active outlet; ratio to the outlet mean",
+  "notes": "Servers in this hall idle most of the time; the floor is close to the mean."
+ },
+ {
+  "name": "active_outlet_dynamic_range_p99_over_p1",
+  "value": {
+   "p10": 1.03125,
+   "p50": 1.15556,
+   "p90": 1.61897,
+   "max": 2.49254
+  },
+  "unit": "ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 167,
+  "method": "p99 / p1 of 30 s Power per active outlet",
+  "notes": ""
+ },
+ {
+  "name": "low_outlet_mean_kW",
+  "value": {
+   "p50": 0.00597912,
+   "min": 0.000120722,
+   "max": 0.00916747
+  },
+  "unit": "kW",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 16,
+  "method": "outlets with 0 < mean < 0.010 kW (standby devices, e.g. 0.003-0.009 kW)",
+  "notes": ""
+ },
+ {
+  "name": "outlet_position_feed_pattern",
+  "value": {
+   "unused": 183,
+   "dual": 66,
+   "A_only": 17,
+   "mixed_low": 13,
+   "B_only": 9
+  },
+  "unit": "positions",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PA/PMnn and PB/PMnn of the same rack",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 288,
+  "method": "For each rack and outlet number nn: dual = both PA-PMnn and PB-PMnn active (mean >= 0.010 kW); A_only/B_only = one side active, other < 0.002 kW; mixed_low = other combinations with a low (<0.010 kW) side",
+  "notes": "Pairing by same outlet number is an assumption; the high correlations below support it for most positions."
+ },
+ {
+  "name": "ab_share_A",
+  "value": {
+   "median_of_position_medians": 0.5,
+   "p10_of_position_medians": 0.440454,
+   "p90_of_position_medians": 0.559195,
+   "std_of_position_medians": 0.0543315,
+   "within_position_std_30s_median": 0.0118125,
+   "pooled_30s_p5": 0.423313,
+   "pooled_30s_p50": 0.5,
+   "pooled_30s_p95": 0.580247
+  },
+  "unit": "fraction (P_A / (P_A + P_B))",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PA-PMnn, PB-PMnn col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 66,
+  "method": "share_A = P_A/(P_A+P_B) per 30 s sample for dual-fed positions; median per position, then across positions",
+  "notes": ""
+ },
+ {
+  "name": "ab_correlation",
+  "value": {
+   "corr_30s_median": 0.278528,
+   "corr_5min_median": 0.503827,
+   "corr_5min_p10": -0.0652881,
+   "corr_5min_p90": 0.933175,
+   "corr_5min_diff_median": 0.1285,
+   "n_positions_corr_5min_below_0": 14
+  },
+  "unit": "Pearson r",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PA-PMnn, PB-PMnn col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 66,
+  "method": "Pearson correlation of P_A and P_B: 30 s samples, 5 min means, and first differences of 5 min means",
+  "notes": ""
+ },
+ {
+  "name": "ab_cv_sum_vs_single",
+  "value": {
+   "cv_A_median": 0.0359925,
+   "cv_B_median": 0.0380068,
+   "cv_sum_median": 0.0351405
+  },
+  "unit": "1",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PA-PMnn, PB-PMnn",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 66,
+  "method": "coefficient of variation of the 30 s series of each PSU and of their sum",
+  "notes": ""
+ },
+ {
+  "name": "pdu_total_minus_sum_outlets",
+  "value": {
+   "residual_mean_kW_median": -0.00244804,
+   "residual_std_kW_median": 0.00753355,
+   "residual_mean_pct_of_total_median": -0.317332,
+   "residual_mean_pct_of_total_min": -1.05323,
+   "residual_mean_pct_of_total_max": 0.0167216,
+   "residual_std_pct_of_total_median": 1.05916,
+   "frac_samples_exact_match_median": 0.060026,
+   "current_residual_mean_A_median": 1.34549e-05
+  },
+  "unit": "kW / % / A",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM-Rxxxx-Px vs sum(PM01..PM24) col Power, Current",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 20,
+  "method": "residual = PDU total Power - sum of the 24 outlet Powers per 30 s sample (same timestamp), per rPDU; statistics over rPDUs with total mean > 0.05 kW",
+  "notes": "exact match means |residual| < 0.5 W. Energy: compare energy_total_dE_kWh and energy_sum_outlets_dE_kWh in ntu_sum_outlets_vs_pdu_total.csv."
+ },
+ {
+  "name": "pdu_energy_total_vs_sum_outlets",
+  "value": {
+   "ratio_dE_total_over_sum_median": 1.0,
+   "ratio_min": 1.0,
+   "ratio_max": 1.27883
+  },
+  "unit": "ratio",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM-Rxxxx-Px vs PMnn col Energy",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 20,
+  "method": "increase of the PDU-total Energy counter over 28 days divided by the summed increase of the 24 outlet counters",
+  "notes": ""
+ },
+ {
+  "name": "pf_vs_outlet_kW_logfit",
+  "value": {
+   "a": 1.35555,
+   "b_per_ln_kW": 0.186054,
+   "rmse": 0.0985341,
+   "pf_cap": 0.99
+  },
+  "unit": "PF",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Power Factor vs Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 13466388,
+  "method": "least squares PF = a + b*ln(P_kW) on 30 s samples of active outlets with P > 0.005 kW; clip at 0.99 (max observed PF on outlets)",
+  "notes": "Use the binned curve ntu_pf_vs_kw.csv for the shape; the fit is a convenience."
+ },
+ {
+  "name": "current_vs_P_over_V_PF",
+  "value": {
+   "rel_resid_median": 0.000190458,
+   "rel_resid_p5": -0.00799557,
+   "rel_resid_p95": 0.0122792,
+   "rel_resid_std_above_0p1kW": 0.00219781,
+   "abs_resid_A_median": 0.00128242
+  },
+  "unit": "fraction / A",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn Current vs 1000*Power/(Voltage*PF)",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 13466569,
+  "method": "relative residual (I_meas - I_pred)/I_pred with I_pred = 1000 P_kW / (V * PF); 30 s samples, active outlets",
+  "notes": ""
+ },
+ {
+  "name": "energy_counter_vs_integrated_power",
+  "value": {
+   "drift_pct_median": 1.36992,
+   "drift_pct_p10": -0.00801933,
+   "drift_pct_p90": 3.31004,
+   "drift_pct_median_outlets_ge_0p1kW": 0.900122,
+   "counter_resolution_kWh": 0.1,
+   "outlets_with_counter_decrease": 0,
+   "pdu_total_drift_pct_median": 1.7529,
+   "pdu_total_drift_pct_min": 0.875192,
+   "pdu_total_drift_pct_max": 3.62297
+  },
+  "unit": "% / kWh / count",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Energy vs col Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 165,
+  "method": "drift = (E_last - E_first - sum(P*dt)) / sum(P*dt) over 28 days per active outlet (dead registers excluded); dt capped at 90 s (no gaps occurred); counter decreases counted when a step < -0.05 kWh",
+  "notes": "Counter values are cumulative since an unknown start (offsets differ per outlet: E_start_kWh in the census). The counter runs ~1-2 % ahead of the integral of the 30 s Power snapshots on PDU totals too, so it is not only 1 W display rounding. Generator: E = cumsum(P*dt)*(1+drift), quantised to 0.1 kWh, never decreasing."
+ },
+ {
+  "name": "energy_register_dead_outlets",
+  "value": [
+   "R0502-PA/PM10",
+   "R0502-PB/PM10"
+  ],
+  "unit": "outlet ids",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn col Energy",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 2,
+  "method": "active outlets (mean >= 0.010 kW) whose Energy stays exactly 0.0 kWh for the whole window",
+  "notes": "A real fault/quirk template: power is metered but the energy register never counts. The rPDU total still counts their energy, so dE(total) > sum dE(outlets) on those PDUs (R0502: ratio 1.18 PA, 1.28 PB)."
+ },
+ {
+  "name": "pdu_total_energy_with_zero_power",
+  "value": {
+   "R0501-PB": 1.4,
+   "R0601-PB": 2.1
+  },
+  "unit": "kWh",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM-Rxxxx-Px Energy and Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 2,
+  "method": "rPDUs whose total Power reads 0.000 kW all window but whose Energy counter increases",
+  "notes": "Implies a small load (~2 W) below the Power display threshold that the energy register still counts."
+ },
+ {
+  "name": "voltage_corr_across_pdus",
+  "value": {
+   "same_rack_A_vs_B": {
+    "corr_30s_median": -0.00368356,
+    "corr_5min_median": -0.0234581,
+    "corr_5min_min": -0.117713,
+    "corr_1h_median": -0.102488,
+    "corr_1h_min": -0.443264,
+    "n_pairs": 12
+   },
+   "same_feed_A": {
+    "corr_30s_median": 0.0453877,
+    "corr_5min_median": 0.301211,
+    "corr_5min_min": 0.151446,
+    "corr_1h_median": 0.807079,
+    "corr_1h_min": 0.706399,
+    "n_pairs": 66
+   },
+   "same_feed_B": {
+    "corr_30s_median": 0.000363476,
+    "corr_5min_median": -0.00192751,
+    "corr_5min_min": -0.216702,
+    "corr_1h_median": 0.0272946,
+    "corr_1h_min": -0.686341,
+    "n_pairs": 66
+   },
+   "cross_feed_other_rack": {
+    "corr_30s_median": -0.00284976,
+    "corr_5min_median": -0.021056,
+    "corr_5min_min": -0.179671,
+    "corr_1h_median": -0.102277,
+    "corr_1h_min": -0.520494,
+    "n_pairs": 132
+   }
+  },
+  "unit": "Pearson r",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM-Rxxxx-Px col Voltage",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 24,
+  "method": "pairwise Pearson correlation of PDU voltage series (30 s, 5 min and 1 h means), grouped by pair type",
+  "notes": "Voltage is UPS-regulated (30 s std ~0.3 V at 0.1 V resolution); short-term fluctuations are mostly independent per PDU, slow (hourly) variations are shared within a feed."
+ },
+ {
+  "name": "voltage_same_pdu_outlets",
+  "value": {
+   "max_abs_diff_outlet_vs_total_V": 0.0,
+   "corr": 1.0
+  },
+  "unit": "V / r",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PMnn and PM-Rxxxx-Px col Voltage",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 600,
+  "method": "compared each outlet Voltage with the PDU-total Voltage at the same timestamp",
+  "notes": "Every outlet carries exactly the PDU voltage (one measurement per rPDU, replicated). Generator: copy the PDU voltage to all 24 outlets, including unused ones."
+ },
+ {
+  "name": "voltage_by_feed",
+  "value": {
+   "PA": {
+    "mean": 230.607,
+    "pdu_mean_min": 229.967,
+    "pdu_mean_max": 231.195,
+    "std_30s_median": 0.297775,
+    "p1_min": 229.0,
+    "p99_max": 231.6
+   },
+   "PB": {
+    "mean": 230.672,
+    "pdu_mean_min": 229.565,
+    "pdu_mean_max": 231.246,
+    "std_30s_median": 0.326164,
+    "p1_min": 226.0,
+    "p99_max": 231.7
+   }
+  },
+  "unit": "V",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM-Rxxxx-Px col Voltage",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 24,
+  "method": "per-rPDU statistics of 30 s Voltage, summarised per feed",
+  "notes": ""
+ },
+ {
+  "name": "voltage_sag_slope",
+  "value": {
+   "pooled_slope_V_per_kW": -0.766697,
+   "per_pdu_slope_median": -0.361438,
+   "per_pdu_slope_p10": -1.27365,
+   "per_pdu_slope_p90": 0.00988152,
+   "per_pdu_corr_median": -0.0468916,
+   "raw_slope_median": -0.240361
+  },
+  "unit": "V/kW",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "PM-Rxxxx-Px Voltage vs Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 12,
+  "method": "OLS of 5 min mean dV (own PDU V minus median of the other same-feed PDUs) on own PDU kW; centred per PDU",
+  "notes": "PDU loads vary by only ~0.03-0.1 kW (std), so the slope is weakly identified; see corr."
+ },
+ {
+  "name": "rack_dT_vs_kW_between_racks",
+  "value": {
+   "slope_C_per_kW": -0.110847,
+   "intercept_C": 4.65163,
+   "corr": -0.0531887,
+   "dT_mean_C_by_rack": {
+    "R0501": 2.60761,
+    "R0502": 5.27875,
+    "R0503": 4.25905,
+    "R0504": 2.47919,
+    "R0505": 4.19473,
+    "R0506": 3.92951,
+    "R0601": 1.50393,
+    "R0602": 4.46242,
+    "R0603": 4.24808,
+    "R0604": 4.47971,
+    "R0605": 4.62284,
+    "R0606": 7.00693
+   },
+   "rack_kW_by_rack": {
+    "R0501": 0.00743508,
+    "R0502": 0.868273,
+    "R0503": 1.3753,
+    "R0504": 1.89832,
+    "R0505": 1.67095,
+    "R0506": 1.53263,
+    "R0601": 0.00776531,
+    "R0602": 1.57883,
+    "R0603": 0.323362,
+    "R0604": 2.04034,
+    "R0605": 0.90704,
+    "R0606": 1.83405
+   }
+  },
+  "unit": "C/kW, C",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "THB* - THF* Temp vs PM-Rxxxx-PA+PB Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 10,
+  "method": "OLS across racks (28-day means, racks with > 0.1 kW) of dT = mean back - mean front vs rack kW",
+  "notes": ""
+ },
+ {
+  "name": "rack_dT_vs_kW_within_rack",
+  "value": {
+   "slope_C_per_kW_median": 1.40573,
+   "slope_min": -27.8441,
+   "slope_max": 4.17294,
+   "corr_1h_median": 0.0579751
+  },
+  "unit": "C/kW",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "THB*/THF* Temp, rack Power",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 10,
+  "method": "per rack OLS of hourly mean dT on hourly mean rack kW, then median over racks with > 0.1 kW",
+  "notes": ""
+ },
+ {
+  "name": "rack_power_to_exhaust_lag",
+  "value": {
+   "best_lag_min_P_to_back_by_rack": {
+    "R0502": 8,
+    "R0503": 3,
+    "R0504": 3,
+    "R0505": 5,
+    "R0506": -5,
+    "R0602": 7,
+    "R0603": 3,
+    "R0604": 2,
+    "R0605": 6,
+    "R0606": 9
+   },
+   "peak_corr_P_back_by_rack": {
+    "R0502": 0.056974,
+    "R0503": 0.0460379,
+    "R0504": 0.126204,
+    "R0505": 0.0547972,
+    "R0506": 0.0399544,
+    "R0602": 0.0748323,
+    "R0603": 0.0305376,
+    "R0604": 0.0646965,
+    "R0605": 0.0168607,
+    "R0606": 0.011536
+   },
+   "best_lag_min_P_to_dT_by_rack": {
+    "R0502": 26,
+    "R0503": 16,
+    "R0504": 15,
+    "R0505": 27,
+    "R0506": 28,
+    "R0602": 7,
+    "R0603": 4,
+    "R0604": 15,
+    "R0605": 30,
+    "R0606": -18
+   },
+   "peak_corr_P_dT_by_rack": {
+    "R0502": 0.0469529,
+    "R0503": 0.0478797,
+    "R0504": 0.11084,
+    "R0505": 0.0296816,
+    "R0506": 0.06698,
+    "R0602": 0.0411912,
+    "R0603": 0.0310177,
+    "R0604": 0.0433768,
+    "R0605": 0.014565,
+    "R0606": 0.0176777
+   },
+   "mean_curve_best_lag_min_P_back": 3,
+   "mean_curve_peak_corr_P_back": 0.0358085
+  },
+  "unit": "min / r",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "rack Power vs THB* Temp",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 10,
+  "method": "cross-correlation of high-passed 1 min series (x - 61 min centred mean), lags -30..+30 min; positive lag = temperature follows power",
+  "notes": ""
+ },
+ {
+  "name": "rack_vertical_gradient",
+  "value": {
+   "front_top_minus_bottom_C_median": 1.54667,
+   "front_middle_minus_bottom_C_median": 1.28772,
+   "back_top_minus_bottom_C_median": 0.0199628,
+   "back_middle_minus_bottom_C_median": 0.162631,
+   "front_top_minus_bottom_C_range": [
+    -2.19991,
+    4.52659
+   ],
+   "back_top_minus_bottom_C_range": [
+    -1.73915,
+    2.76571
+   ]
+  },
+  "unit": "C",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "THFT/THFM/THFB, THBT/THBM/THBB Temp",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 10,
+  "method": "28-day mean per sensor; differences per rack; median and range over racks with > 0.1 kW",
+  "notes": "No containment during the Longterm test; front top sensors see recirculated hot air."
+ },
+ {
+  "name": "rack_front_back_mean_C",
+  "value": {
+   "front_mean": 31.4359,
+   "back_mean": 35.5253,
+   "front_by_rack": {
+    "R0501": 31.2097,
+    "R0502": 30.7369,
+    "R0503": 31.3558,
+    "R0504": 32.4564,
+    "R0505": 31.4956,
+    "R0506": 32.0861,
+    "R0601": 31.9181,
+    "R0602": 30.7041,
+    "R0603": 30.4397,
+    "R0604": 31.3685,
+    "R0605": 31.1519,
+    "R0606": 32.3086
+   },
+   "back_by_rack": {
+    "R0501": 33.8173,
+    "R0502": 36.0157,
+    "R0503": 35.6149,
+    "R0504": 34.9356,
+    "R0505": 35.6904,
+    "R0506": 36.0156,
+    "R0601": 33.4221,
+    "R0602": 35.1665,
+    "R0603": 34.6878,
+    "R0604": 35.8482,
+    "R0605": 35.7747,
+    "R0606": 39.3155
+   }
+  },
+  "unit": "C",
+  "source": "NTU TDC2.0 (doi:10.21979/N9/BLBQ2T), TDC2.zip",
+  "points": "THF*/THB* Temp",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 12,
+  "method": "28-day means of the 3 front and 3 back sensors per rack",
+  "notes": "cold setpoint 29 C in this test"
+ },
+ {
+  "name": "holidays_in_window",
+  "value": [
+   "2023-01-22 Chinese New Year (Sun)",
+   "2023-01-23 Chinese New Year (Mon)",
+   "2023-01-24 holiday in lieu (Tue)"
+  ],
+  "unit": "dates",
+  "source": "Singapore public holidays",
+  "points": "-",
+  "period": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+  "n": 3,
+  "method": "calendar",
+  "notes": "Weekends: Jan 21-22, 28-29, Feb 4-5, 11-12. Outlet loads are mostly flat so no weekday split is reported."
+ }
+]

@@ -1,0 +1,435 @@
+[
+ {
+  "name": "outlet_class_fractions",
+  "value": {
+   "active": 0.758974,
+   "standby": 0.235897,
+   "unused": 0.00512821
+  },
+  "unit": "fraction of outlets",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "value_W",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 195,
+  "method": "unused = all samples 0 W; standby = mean < 10 W; active = mean >= 10 W",
+  "notes": "Only connected outlets are in the dataset (195 of the PDUs outlets), so \"unused\" is nearly empty here; standby = idle redundant PSU or a powered-off node (2-4 W)."
+ },
+ {
+  "name": "active_outlet_stats_by_device_type",
+  "value": {
+   "cpu_compute_node": {
+    "n_outlets": 47,
+    "mean_W_p10": 12.1786,
+    "mean_W_p50": 150.493,
+    "mean_W_p90": 414.26,
+    "cv_p50": 0.234201,
+    "cv_p90": 4.19743,
+    "p1_over_mean_p50": 0.8182,
+    "p99_over_mean_p50": 2.03423
+   },
+   "gpu_node": {
+    "n_outlets": 28,
+    "mean_W_p10": 337.347,
+    "mean_W_p50": 428.129,
+    "mean_W_p90": 548.177,
+    "cv_p50": 0.299137,
+    "cv_p90": 0.435761,
+    "p1_over_mean_p50": 0.668306,
+    "p99_over_mean_p50": 1.8904
+   },
+   "network": {
+    "n_outlets": 25,
+    "mean_W_p10": 47.2934,
+    "mean_W_p50": 82.2122,
+    "mean_W_p90": 175.264,
+    "cv_p50": 0.00908533,
+    "cv_p90": 0.0296828,
+    "p1_over_mean_p50": 0.980187,
+    "p99_over_mean_p50": 1.01438
+   },
+   "service_virtualisation": {
+    "n_outlets": 13,
+    "mean_W_p10": 162.889,
+    "mean_W_p50": 205.031,
+    "mean_W_p90": 251.898,
+    "cv_p50": 0.0218313,
+    "cv_p90": 0.0304496,
+    "p1_over_mean_p50": 0.978603,
+    "p99_over_mean_p50": 1.06471
+   },
+   "storage": {
+    "n_outlets": 35,
+    "mean_W_p10": 207.768,
+    "mean_W_p50": 369.335,
+    "mean_W_p90": 460.034,
+    "cv_p50": 0.0168606,
+    "cv_p90": 0.159068,
+    "p1_over_mean_p50": 0.978082,
+    "p99_over_mean_p50": 1.05527
+   }
+  },
+  "unit": "W / ratio",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "value_W",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 148,
+  "method": "per active outlet: 27-day mean, CV of 30 s samples, p1/mean (idle floor) and p99/mean; quantiles across outlets of each device type",
+  "notes": "gpu_node: gpu00x, dgx00x/DGX00x (NVIDIA DGX); cpu_compute_node: genoa*, epyc*, thin*, fat*; storage: ceph* (incl. ceph-svc), nfs01, Powervault ME, Disk Enclosures; network: inband* and outband modulo* (management switches), infiniband* (IB switches), pfsense* (firewalls); service_virtualisation: pve-* (Proxmox), kdevel-*, k01-k03, kub01/02 (Kubernetes), ondemand. Inferred from connected_device names only."
+ },
+ {
+  "name": "standby_outlet_W",
+  "value": {
+   "p50_of_means": 2.87998,
+   "min": 2.00012,
+   "max": 6.73624,
+   "cv_p50": 0.0939918
+  },
+  "unit": "W",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "value_W",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 46,
+  "method": "outlets with mean < 10 W (redundant PSU in standby, or node off)",
+  "notes": ""
+ },
+ {
+  "name": "psu_mode_counts",
+  "value": {
+   "active_standby": 43,
+   "sharing": 32,
+   "mixed": 5
+  },
+  "unit": "devices",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "value_W of outlets with the same connected_device",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 80,
+  "method": "per multi-outlet device: sharing = every PSU outlet mean >= 30 W; active_standby = one >= 30 W and the others < 10 W; mixed = otherwise. PDU 4 (duplicate of PDU 3) excluded, so epyc001-008 and DGX003 are counted with 1 or 3 outlets",
+  "notes": "By type: cpu_compute_node: {'sharing': 11, 'mixed': 5, 'active_standby': 3}; gpu_node: {'sharing': 5, 'active_standby': 4}; network: {'sharing': 10}; service_virtualisation: {'active_standby': 13}; storage: {'active_standby': 23, 'sharing': 6}"
+ },
+ {
+  "name": "psu_sharing_split",
+  "value": {
+   "share_major_median_p50": 0.550336,
+   "share_major_median_min": 0.475584,
+   "share_major_median_max": 0.992268,
+   "share_major_std_p50": 0.0138887,
+   "corr_5min_p50": 0.24018,
+   "corr_5min_min": -0.986322,
+   "corr_5min_max": 0.997506,
+   "n_negative_corr_5min": 12,
+   "devices": [
+    "Disk Enclosures 1",
+    "Disk Enclosures 2",
+    "Powervault ME disk+controller",
+    "ceph08",
+    "ceph11",
+    "ceph12",
+    "genoa002",
+    "genoa004",
+    "genoa005",
+    "genoa006",
+    "genoa007",
+    "genoa008",
+    "genoa009",
+    "genoa010",
+    "genoa011",
+    "inband03",
+    "inband04",
+    "inband05",
+    "inband06",
+    "inband07",
+    "inband08",
+    "inband09",
+    "inband10",
+    "infiniband01",
+    "infiniband02",
+    "thin002",
+    "thin003"
+   ]
+  },
+  "unit": "fraction / r",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "value_W",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 27,
+  "method": "two-PSU devices in sharing mode: share of the larger PSU (P_major / (P_a + P_b)) per 30 s sample, median per device; Pearson r of 5 min means",
+  "notes": "Negative r means load moves between the two PSUs while the device total stays flat (e.g. inband09/10 r ~ -0.99)."
+ },
+ {
+  "name": "psu_active_standby",
+  "value": {
+   "standby_W_p50": 3.0,
+   "standby_W_min": 0.0,
+   "standby_W_max": 4.0,
+   "n_devices": 43,
+   "n_with_standby_waking_gt_1pct_time": 0,
+   "wake_devices": {
+    "fat001": {
+     "frac_time_awake": 0.00498294,
+     "device_W_awake_p10": 345.6,
+     "device_W_asleep_p99": 438.0
+    },
+    "gpu001": {
+     "frac_time_awake": 0.00105582,
+     "device_W_awake_p10": 409.0,
+     "device_W_asleep_p99": 650.0
+    }
+   }
+  },
+  "unit": "W / fraction",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "value_W",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 43,
+  "method": "active_standby devices: the idle PSU draws a constant few W; \"awake\" = idle-side outlet > 50 W",
+  "notes": "genoa nodes: when the node draws ~800+ W the idle PSU wakes and both carry ~50 %; below that one PSU carries all. Generator: per device choose mode; for hot-spare devices switch to 50/50 above a threshold (device_W_awake_p10 .. device_W_asleep_p99 brackets it)."
+ },
+ {
+  "name": "multi_psu_dgx",
+  "value": {
+   "DGX003": {
+    "n_psu": 3,
+    "share_means": "0.335;0.331;0.335",
+    "share_std_median": 0.00204793,
+    "corr_5min_mean": 0.999739,
+    "device_mean_W": 1568.75
+   },
+   "DGX004": {
+    "n_psu": 6,
+    "share_means": "0.166;0.173;0.166;0.165;0.165;0.165",
+    "share_std_median": 0.00431448,
+    "corr_5min_mean": 0.998194,
+    "device_mean_W": 3310.38
+   },
+   "DGX005": {
+    "n_psu": 6,
+    "share_means": "0.166;0.164;0.178;0.163;0.164;0.164",
+    "share_std_median": 0.0019483,
+    "corr_5min_mean": 0.976699,
+    "device_mean_W": 2589.78
+   },
+   "dgx001": {
+    "n_psu": 3,
+    "share_means": "0.346;0.352;0.303",
+    "share_std_median": 0.0131374,
+    "corr_5min_mean": 0.99668,
+    "device_mean_W": 1087.3
+   },
+   "dgx002": {
+    "n_psu": 3,
+    "share_means": "0.365;0.275;0.360",
+    "share_std_median": 0.0122851,
+    "corr_5min_mean": 0.990253,
+    "device_mean_W": 1092.35
+   }
+  },
+  "unit": "fraction / r / W",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "value_W",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 5,
+  "method": "devices with 3 or 6 PSU outlets (DGX): each PSU share of the device total, its std over time, mean pairwise r of 5 min means",
+  "notes": "DGX003 counted on PDU 3 only (PDU 4 duplicate)."
+ },
+ {
+  "name": "device_total_W_by_type",
+  "value": {
+   "cpu_compute_node": {
+    "count": 19.0,
+    "mean": 388.021,
+    "50%": 436.928,
+    "min": 243.721,
+    "max": 462.24
+   },
+   "gpu_node": {
+    "count": 9.0,
+    "mean": 1225.72,
+    "50%": 1087.3,
+    "min": 331.33,
+    "max": 3310.38
+   },
+   "network": {
+    "count": 10.0,
+    "mean": 199.367,
+    "50%": 160.322,
+    "min": 146.708,
+    "max": 367.971
+   },
+   "service_virtualisation": {
+    "count": 13.0,
+    "mean": 207.89,
+    "50%": 205.469,
+    "min": 153.833,
+    "max": 312.194
+   },
+   "storage": {
+    "count": 29.0,
+    "mean": 434.908,
+    "50%": 442.844,
+    "min": 187.022,
+    "max": 1025.19
+   }
+  },
+  "unit": "W",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "sum of value_W per device",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 80,
+  "method": "device total = sum of its PSU outlets (multi-outlet devices only), 27-day mean; stats across devices",
+  "notes": ""
+ },
+ {
+  "name": "line_meter_frozen_period",
+  "value": {
+   "start": "2026-03-02 00:00:00.025000+00:00",
+   "end": "2026-03-02 00:01:30.024000+00:00",
+   "value_W": 54313.9,
+   "days": 0.00104166
+  },
+  "unit": "dates / W / days",
+  "source": "ORFEO energy_meter (Zenodo 19453592)",
+  "points": "all 16 energy_meter descriptions",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 1,
+  "method": "first change of P. attiva after the window start",
+  "notes": "Totaliser jump at recovery 0 Wh. Fault template: stale meter (all channels constant) followed by a counter catch-up step."
+ },
+ {
+  "name": "line_meter_refresh_interval",
+  "value": {
+   "p10_s": 29.992,
+   "p50_s": 30.001,
+   "p90_s": 210.004,
+   "mean_s": 83.6435
+  },
+  "unit": "s",
+  "source": "ORFEO energy_meter (Zenodo 19453592)",
+  "points": "P. attiva",
+  "period": "2026-03-02 00:01:30.024000+00:00 to 2026-03-29 00:00 UTC",
+  "n": 27888,
+  "method": "time between successive changes of P. attiva in the live period (30 s rows hold the last value)",
+  "notes": ""
+ },
+ {
+  "name": "outlet_sum_vs_line_meter",
+  "value": {
+   "outlets_all_W": {
+    "ratio_outlets_over_line_mean": 0.724527,
+    "ratio_p5": 0.661603,
+    "ratio_p95": 0.78698,
+    "residual_line_minus_outlets_kW_mean": 15.0076,
+    "residual_kW_std": 2.26046,
+    "corr_15min": 0.419267,
+    "corr_15min_diff": 0.409325
+   },
+   "outlets_no_pdu4_W": {
+    "ratio_outlets_over_line_mean": 0.6788,
+    "ratio_p5": 0.623117,
+    "ratio_p95": 0.736527,
+    "residual_line_minus_outlets_kW_mean": 17.4989,
+    "residual_kW_std": 2.12146,
+    "corr_15min": 0.396108,
+    "corr_15min_diff": 0.384303
+   }
+  },
+  "unit": "ratio / kW / r",
+  "source": "ORFEO pdu_power (Zenodo 19456383) + ORFEO energy_meter (Zenodo 19453592)",
+  "points": "sum(value_W) vs P. attiva",
+  "period": "2026-03-02 00:01:30.024000+00:00 to 2026-03-29 00:00 UTC (line meter live)",
+  "n": 2591,
+  "method": "15 min means; outlet sum uses 30 s bins where all outlets reported, averaged to 1 min then 15 min; outlets_no_pdu4 drops the duplicated PDU 4 stream",
+  "notes": "The line feeds more than the 195 metered outlets (cooling, unmetered loads, PDU losses), so the residual is the unmetered share. Best lag of 1 min diffs (line vs outlets): 3 min (r=0.06)."
+ },
+ {
+  "name": "line_meter_phase_balance",
+  "value": {
+   "current_imbalance_pct_p50": 1.3528,
+   "current_imbalance_pct_p95": 2.26154,
+   "current_imbalance_pct_max": 3.91133,
+   "phase_current_share_mean": {
+    "Corrente L1": 0.342201,
+    "Corrente L2": 0.341331,
+    "Corrente L3": 0.336679
+   },
+   "voltage_LN_spread_V_p50": 0.524689,
+   "voltage_LN_spread_V_p95": 1.39961,
+   "voltage_unbalance_pct_p50": 0.118039,
+   "voltage_unbalance_pct_p95": 0.347011,
+   "V_LN_mean": {
+    "Tensione L1-N": 236.688,
+    "Tensione L2-N": 236.489,
+    "Tensione L3-N": 236.981
+   },
+   "V_LN_std": {
+    "Tensione L1-N": 0.997932,
+    "Tensione L2-N": 0.889349,
+    "Tensione L3-N": 0.908995
+   },
+   "V_LL_mean": {
+    "Tensione L1-L2": 409.811,
+    "Tensione L2-L3": 410.336,
+    "Tensione L3-L1": 409.872
+   },
+   "cosphi_p50": -0.986928,
+   "cosphi_p5": -0.989695,
+   "cosphi_p95": -0.985055
+  },
+  "unit": "% / V / fraction",
+  "source": "ORFEO energy_meter (Zenodo 19453592)",
+  "points": "Corrente L1..L3, Tensione Lx-N, Tensione Lx-Ly, Cosphi",
+  "period": "2026-03-02 00:01:30.024000+00:00 to 2026-03-29 00:00 UTC",
+  "n": 90365,
+  "method": "current imbalance = 100*max|I_k - I_avg|/I_avg per row; voltage unbalance likewise on L-N; spread = max-min L-N",
+  "notes": "Rows are held values (refresh ~ every few minutes), statistics are over rows."
+ },
+ {
+  "name": "line_meter_internal_consistency",
+  "value": {
+   "C_trifase_over_sqrt3_Iavg_p50": 0.999991,
+   "C_trifase_over_sqrt3_Iavg_p1": 0.986422,
+   "C_trifase_over_sqrt3_Iavg_p99": 1.01457,
+   "T_stellata_minus_mean_VLN_p50": -1.01725e-05,
+   "T_concatenata_minus_mean_VLL_p50": -3.05176e-05,
+   "P_rel_resid_vs_sqrt3_VLL_I_cosphi_p50": -1.14808e-06,
+   "P_rel_resid_p5": -0.00101635,
+   "P_rel_resid_p95": 0.00198085,
+   "Q_sign_negative_frac": 0.860189,
+   "cosphi_negative_frac": 0.8602
+  },
+  "unit": "ratio / V / fraction",
+  "source": "ORFEO energy_meter (Zenodo 19453592)",
+  "points": "C. trifase, T. stellata, T. concatenata, P. attiva",
+  "period": "2026-03-02 00:01:30.024000+00:00 to end",
+  "n": 90365,
+  "method": "row-wise identities checked on held values",
+  "notes": "C. trifase is sqrt(3) x the mean phase current (not the sum or mean); T. stellata / T. concatenata are the mean L-N / L-L voltages. Generator: derive these from the per-phase points."
+ },
+ {
+  "name": "line_totaliser_vs_integrated_power",
+  "value": {
+   "dE_Wh": 39133900.0,
+   "integral_P_Wh": null,
+   "drift_pct": null,
+   "totaliser_resolution_Wh": null
+  },
+  "unit": "Wh / %",
+  "source": "ORFEO energy_meter (Zenodo 19453592)",
+  "points": "Totalizzatore Attiva vs P. attiva",
+  "period": "2026-03-02 00:01:30.024000+00:00 to end",
+  "n": 90365,
+  "method": "counter increase vs sum(P*dt) with dt capped at 180 s over the live period",
+  "notes": ""
+ },
+ {
+  "name": "timezone_note",
+  "value": "Europe/Rome = UTC+1 for the whole window (DST starts 2026-03-29 01:00 UTC)",
+  "unit": "-",
+  "source": "ORFEO pdu_power (Zenodo 19456383)",
+  "points": "-",
+  "period": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+  "n": 0,
+  "method": "calendar",
+  "notes": "No Italian public holiday in the window."
+ }
+]

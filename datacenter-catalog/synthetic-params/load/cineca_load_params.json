@@ -1,0 +1,787 @@
+[
+ {
+  "name": "cineca.21-06.Tot_ict.weekday_weekend_ratio",
+  "value": 0.988608,
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": "holidays excluded from weekday group: ['2021-06-02']; 0 dropout/glitch samples removed (<0.3x or >3x median)"
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.peak_over_mean",
+  "value": {
+   "hourly": 1.27028,
+   "10min": 1.2935,
+   "native": 1.34157
+  },
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 41138,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.915876,
+    1.11368
+   ],
+   "10min": [
+    0.912842,
+    1.12341
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.daily_mean_cv",
+  "value": 0.0489658,
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 28,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.hourly_cv",
+  "value": 0.0698837,
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.autocorr",
+  "value": {
+   "lag_1h": 0.865243,
+   "lag_24h": 0.243101,
+   "lag_168h": -0.308328
+  },
+  "unit": "correlation",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0479811,
+   "peak_hour_weekday": 20,
+   "trough_hour_weekday": 4,
+   "amplitude_weekend": 0.061984
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.idle_floor",
+  "value": {
+   "p1_over_max": 0.584441,
+   "min_over_max": 0.498333,
+   "p1_over_p99": 0.614355
+  },
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 41138,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.mean",
+  "value": 841.104,
+  "unit": "native unit",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.steps_native_1min",
+  "value": {
+   "std": 0.0201507,
+   "mad_scaled": 0.0125456,
+   "quantiles": {
+    "q0.001": -0.101446,
+    "q0.01": -0.0487278,
+    "q0.05": -0.0264526,
+    "q0.25": -0.00875598,
+    "q0.5": -0.000523451,
+    "q0.75": 0.00818072,
+    "q0.95": 0.0274203,
+    "q0.99": 0.0615384,
+    "q0.999": 0.159522
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.434572,
+    "gt_0.02": 0.17556,
+    "gt_0.05": 0.023993,
+    "gt_0.1": 0.00515351,
+    "gt_0.2": 0.000607725,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 598.01,
+    "gt_0.02": 241.586,
+    "gt_0.05": 33.0165,
+    "gt_0.1": 7.09169,
+    "gt_0.2": 0.836284,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.88,
+   "median_abs_size_of_gt_0.2": 0.227048
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 41137,
+  "method": "relative change between consecutive native_1min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (29.9)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.steps_10min",
+  "value": {
+   "std": 0.0231234,
+   "mad_scaled": 0.00888602,
+   "quantiles": {
+    "q0.001": -0.120829,
+    "q0.01": -0.0733181,
+    "q0.05": -0.0285268,
+    "q0.25": -0.00633205,
+    "q0.5": -0.000481257,
+    "q0.75": 0.00567499,
+    "q0.95": 0.0328063,
+    "q0.99": 0.0830478,
+    "q0.999": 0.150131
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.341004,
+    "gt_0.02": 0.16225,
+    "gt_0.05": 0.0495119,
+    "gt_0.1": 0.0097629,
+    "gt_0.2": 0.00023245,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 49.1046,
+    "gt_0.02": 23.364,
+    "gt_0.05": 7.12971,
+    "gt_0.1": 1.40586,
+    "gt_0.2": 0.0334728,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 1.0,
+   "median_abs_size_of_gt_0.2": 0.300734
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 4302,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (29.9)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict.steps_1h",
+  "value": {
+   "std": 0.0361181,
+   "mad_scaled": 0.0177828,
+   "quantiles": {
+    "q0.001": -0.128915,
+    "q0.01": -0.100326,
+    "q0.05": -0.0503121,
+    "q0.25": -0.0126563,
+    "q0.5": -0.00101951,
+    "q0.75": 0.0114494,
+    "q0.95": 0.0566194,
+    "q0.99": 0.106673,
+    "q0.999": 0.21946
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.563636,
+    "gt_0.02": 0.342657,
+    "gt_0.05": 0.118881,
+    "gt_0.1": 0.0251748,
+    "gt_0.2": 0.0027972,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 13.5273,
+    "gt_0.02": 8.22378,
+    "gt_0.05": 2.85315,
+    "gt_0.1": 0.604196,
+    "gt_0.2": 0.0671329,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 1.0,
+   "median_abs_size_of_gt_0.2": 0.228634
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 715,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (29.8)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Pue_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.0128742,
+   "intercept": 1.15671,
+   "r": 0.909031
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Pue; weather_pub temp",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.0128396,
+   "intercept": 1.15725,
+   "r": 0.908426
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_over_ict; weather_pub temp",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_chiller_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.00884513,
+   "intercept": 0.168149,
+   "r": 0.800386
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_chiller_over_ict; weather_pub temp",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_cdz_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.00390876,
+   "intercept": -0.039414,
+   "r": 0.769441
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_cdz_over_ict; weather_pub temp",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 702,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.Tot_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.618063,
+   "intercept": 826.091,
+   "r": 0.049993
+  },
+  "unit": "kW per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict; weather_pub temp",
+  "period": "2021-06-01T00:00:39+00:00 .. 2021-06-30T23:59:10+00:00",
+  "n": 717,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.weekday_weekend_ratio",
+  "value": 0.986007,
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": "holidays excluded from weekday group: ['2022-01-06']; 1 dropout/glitch samples removed (<0.3x or >3x median)"
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.peak_over_mean",
+  "value": {
+   "hourly": 1.14819,
+   "10min": 1.16119,
+   "native": 1.18513
+  },
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 42598,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.911238,
+    1.07125
+   ],
+   "10min": [
+    0.907254,
+    1.07473
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.daily_mean_cv",
+  "value": 0.0352776,
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 28,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.hourly_cv",
+  "value": 0.0599492,
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.autocorr",
+  "value": {
+   "lag_1h": 0.930706,
+   "lag_24h": -0.0454605,
+   "lag_168h": -0.15464
+  },
+  "unit": "correlation",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0495301,
+   "peak_hour_weekday": 14,
+   "trough_hour_weekday": 11,
+   "amplitude_weekend": 0.0338398
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.idle_floor",
+  "value": {
+   "p1_over_max": 0.617416,
+   "min_over_max": 0.530631,
+   "p1_over_p99": 0.634929
+  },
+  "unit": "ratio",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 42598,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.mean",
+  "value": 800.843,
+  "unit": "native unit",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "logics_pub Tot_ict (panel generals, device pue), kW",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.steps_native_1min",
+  "value": {
+   "std": 0.0197442,
+   "mad_scaled": 0.0137257,
+   "quantiles": {
+    "q0.001": -0.0659023,
+    "q0.01": -0.0415876,
+    "q0.05": -0.025457,
+    "q0.25": -0.00931787,
+    "q0.5": -0.000238707,
+    "q0.75": 0.00917308,
+    "q0.95": 0.026879,
+    "q0.99": 0.0435428,
+    "q0.999": 0.0711796
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.46785,
+    "gt_0.02": 0.183229,
+    "gt_0.05": 0.00962509,
+    "gt_0.1": 0.000586896,
+    "gt_0.2": 0.000164331,
+    "gt_0.5": 2.34758e-05
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 657.404,
+    "gt_0.02": 257.466,
+    "gt_0.05": 13.5248,
+    "gt_0.1": 0.824683,
+    "gt_0.2": 0.230911,
+    "gt_0.5": 0.0329873
+   },
+   "up_fraction_of_gt_0.2": 0.714286,
+   "median_abs_size_of_gt_0.2": 0.278708
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 42597,
+  "method": "relative change between consecutive native_1min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (30.3)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.steps_10min",
+  "value": {
+   "std": 0.0148336,
+   "mad_scaled": 0.00919443,
+   "quantiles": {
+    "q0.001": -0.0580917,
+    "q0.01": -0.0279216,
+    "q0.05": -0.0185381,
+    "q0.25": -0.00667665,
+    "q0.5": -0.000515431,
+    "q0.75": 0.00575611,
+    "q0.95": 0.0201312,
+    "q0.99": 0.0364713,
+    "q0.999": 0.0677439
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.315826,
+    "gt_0.02": 0.0901376,
+    "gt_0.05": 0.00412844,
+    "gt_0.1": 0.00137615,
+    "gt_0.2": 0.000458716,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 45.4789,
+    "gt_0.02": 12.9798,
+    "gt_0.05": 0.594495,
+    "gt_0.1": 0.198165,
+    "gt_0.2": 0.066055,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.5,
+   "median_abs_size_of_gt_0.2": 0.350587
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 4360,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (30.3)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict.steps_1h",
+  "value": {
+   "std": 0.025992,
+   "mad_scaled": 0.0127858,
+   "quantiles": {
+    "q0.001": -0.0671405,
+    "q0.01": -0.0494905,
+    "q0.05": -0.0301481,
+    "q0.25": -0.00939691,
+    "q0.5": -0.00100095,
+    "q0.75": 0.00765514,
+    "q0.95": 0.0330741,
+    "q0.99": 0.0628087,
+    "q0.999": 0.221334
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.450276,
+    "gt_0.02": 0.220994,
+    "gt_0.05": 0.0262431,
+    "gt_0.1": 0.00276243,
+    "gt_0.2": 0.00138122,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 10.8066,
+    "gt_0.02": 5.30387,
+    "gt_0.05": 0.629834,
+    "gt_0.1": 0.0662983,
+    "gt_0.2": 0.0331492,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 1.0,
+   "median_abs_size_of_gt_0.2": 0.470905
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 724,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (30.2)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Pue_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.00587027,
+   "intercept": 1.19914,
+   "r": 0.661832
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Pue; weather_pub temp",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 729,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.00586003,
+   "intercept": 1.19898,
+   "r": 0.663305
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_over_ict; weather_pub temp",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_chiller_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.00577472,
+   "intercept": 0.140147,
+   "r": 0.680571
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_chiller_over_ict; weather_pub temp",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_cdz_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 8.87883e-05,
+   "intercept": 0.0260996,
+   "r": 0.0735781
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_cdz_over_ict; weather_pub temp",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.Tot_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": -0.147454,
+   "intercept": 801.521,
+   "r": -0.00959203
+  },
+  "unit": "kW per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_ict; weather_pub temp",
+  "period": "2022-01-01T00:00:22+00:00 .. 2022-01-31T23:59:09+00:00",
+  "n": 728,
+  "method": "least squares on hourly means within the month (local time)",
+  "notes": ""
+ },
+ {
+  "name": "cineca.21-06.seasonal_summary",
+  "value": {
+   "Tot_ict_kW": 841.104,
+   "Tot_kW": 1235.37,
+   "Pue_reported": 1.46944,
+   "Tot_over_ict": 1.46874,
+   "Tot_cdz_kW": 47.2611,
+   "Tot_chiller_kW": 321.271,
+   "Tot_qpompe_kW": 22.9007,
+   "Tot_servizi_kW": null,
+   "cdz_over_ict": 0.0561893,
+   "chiller_over_ict": 0.381964,
+   "qpompe_over_ict": 0.027227,
+   "residual_over_ict": 0.00305287,
+   "temp_mean_C": 24.2717,
+   "temp_p5_C": 17.41,
+   "temp_p95_C": 32.37,
+   "n_hours": 717
+  },
+  "unit": "kW / ratio / degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot, Tot_ict, Tot_cdz, Tot_chiller, Tot_qpompe, Tot_servizi, Pue (device pue); weather_pub temp",
+  "period": "21-06",
+  "n": 717,
+  "method": "means of hourly means (after dropout removal); ratios = ratio of monthly means; residual = Tot - ict - cdz - chiller - qpompe - servizi",
+  "notes": ""
+ },
+ {
+  "name": "cineca.22-01.seasonal_summary",
+  "value": {
+   "Tot_ict_kW": 800.843,
+   "Tot_kW": 981.042,
+   "Pue_reported": 1.22613,
+   "Tot_over_ict": 1.22501,
+   "Tot_cdz_kW": 21.2261,
+   "Tot_chiller_kW": 133.208,
+   "Tot_qpompe_kW": 22.7014,
+   "Tot_servizi_kW": 3.76707,
+   "cdz_over_ict": 0.0265047,
+   "chiller_over_ict": 0.166335,
+   "qpompe_over_ict": 0.0283469,
+   "residual_over_ict": 0.00311384,
+   "temp_mean_C": 4.60606,
+   "temp_p5_C": -0.0925,
+   "temp_p95_C": 10.4,
+   "n_hours": 728
+  },
+  "unit": "kW / ratio / degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot, Tot_ict, Tot_cdz, Tot_chiller, Tot_qpompe, Tot_servizi, Pue (device pue); weather_pub temp",
+  "period": "22-01",
+  "n": 728,
+  "method": "means of hourly means (after dropout removal); ratios = ratio of monthly means; residual = Tot - ict - cdz - chiller - qpompe - servizi",
+  "notes": ""
+ },
+ {
+  "name": "cineca.pooled.Pue_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.0121254,
+   "intercept": 1.17262,
+   "r": 0.976488
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Pue; weather_pub temp",
+  "period": "June 2021 + January 2022",
+  "n": 1446,
+  "method": "least squares on hourly means of both months pooled",
+  "notes": "two months only: confounded with any other seasonal change (e.g. free-cooling mode, IT load level)"
+ },
+ {
+  "name": "cineca.pooled.Tot_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.012117,
+   "intercept": 1.17249,
+   "r": 0.976493
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_over_ict; weather_pub temp",
+  "period": "June 2021 + January 2022",
+  "n": 1445,
+  "method": "least squares on hourly means of both months pooled",
+  "notes": "two months only: confounded with any other seasonal change (e.g. free-cooling mode, IT load level)"
+ },
+ {
+  "name": "cineca.pooled.Tot_chiller_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.010546,
+   "intercept": 0.122488,
+   "r": 0.968038
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_chiller_over_ict; weather_pub temp",
+  "period": "June 2021 + January 2022",
+  "n": 1445,
+  "method": "least squares on hourly means of both months pooled",
+  "notes": "two months only: confounded with any other seasonal change (e.g. free-cooling mode, IT load level)"
+ },
+ {
+  "name": "cineca.pooled.Tot_cdz_over_ict_vs_outdoor_temp",
+  "value": {
+   "slope_per_C": 0.00164805,
+   "intercept": 0.0171956,
+   "r": 0.78068
+  },
+  "unit": "ratio per degC",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Tot_cdz_over_ict; weather_pub temp",
+  "period": "June 2021 + January 2022",
+  "n": 1430,
+  "method": "least squares on hourly means of both months pooled",
+  "notes": "two months only: confounded with any other seasonal change (e.g. free-cooling mode, IT load level)"
+ },
+ {
+  "name": "cineca.Pue_reported_vs_Tot_over_ict",
+  "value": 0.000130049,
+  "unit": "PUE units",
+  "source": "CINECA Marconi100 ExaData logics_pub (Zenodo 7589131 / 7589942)",
+  "points": "Pue (device pue) vs Tot/Tot_ict",
+  "period": "both months",
+  "n": 1445,
+  "method": "median hourly difference between the reported PUE and Tot/Tot_ict",
+  "notes": ""
+ }
+]

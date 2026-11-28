@@ -1,0 +1,64 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 2,
+ "gap_length_s": {
+  "p50": 630.5,
+  "p90": 1061.3,
+  "max": 1169.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.01,
+ "noise_rel_std": 0.0228834,
+ "stuck_runs": {
+  "max_run_samples": 103.0,
+  "fraction_in_runs_ge_20": 0.05953
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 38557
+ },
+ "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
+ "n": 521233,
+ "notes": "SAT1, 0.01 degC resolution (values like 20.87, 20.91: ~0.04 degC ADC steps). Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "SensorGW-1/SAT1/t_degC": {
+   "n": 521233,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 630.5,
+    "p90": 1061.3,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 597,
+   "range": [
+    13.83,
+    42.44
+   ],
+   "noise_rel_std": 0.0228834,
+   "noise_abs_std": 0.607784,
+   "stuck_runs": {
+    "max_run_samples": 103,
+    "fraction_in_runs_ge_20": 0.05953
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.423",
+    "count": 38557
+   }
+  }
+ }
+}

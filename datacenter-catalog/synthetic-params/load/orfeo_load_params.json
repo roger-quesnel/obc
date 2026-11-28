@@ -1,0 +1,1345 @@
+[
+ {
+  "name": "orfeo.hall_total.weekday_weekend_ratio",
+  "value": 0.966299,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": "no national holiday in window (19 Mar St Joseph is not a holiday in Italy)"
+ },
+ {
+  "name": "orfeo.hall_total.peak_over_mean",
+  "value": {
+   "hourly": 1.17356,
+   "10min": 1.19208,
+   "native": 1.22859
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.914031,
+    1.08931
+   ],
+   "10min": [
+    0.911561,
+    1.09276
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.daily_mean_cv",
+  "value": 0.0373479,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 27,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.hourly_cv",
+  "value": 0.0558632,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.autocorr",
+  "value": {
+   "lag_1h": 0.890243,
+   "lag_24h": 0.363344,
+   "lag_168h": 0.0550693
+  },
+  "unit": "correlation",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0808051,
+   "peak_hour_weekday": 16,
+   "trough_hour_weekday": 6,
+   "amplitude_weekend": 0.0492116
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.idle_floor",
+  "value": {
+   "p1_over_max": 0.748375,
+   "min_over_max": 0.743815,
+   "p1_over_p99": 0.777669
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.mean",
+  "value": 39419.2,
+  "unit": "native unit",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.steps_native_30s",
+  "value": {
+   "std": 0.0121397,
+   "mad_scaled": 0.00689125,
+   "quantiles": {
+    "q0.001": -0.0720192,
+    "q0.01": -0.0360324,
+    "q0.05": -0.0179023,
+    "q0.25": -0.00461222,
+    "q0.5": 2.62522e-05,
+    "q0.75": 0.0046829,
+    "q0.95": 0.0181709,
+    "q0.99": 0.0368352,
+    "q0.999": 0.0693556
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.247348,
+    "gt_0.02": 0.0809384,
+    "gt_0.05": 0.00808611,
+    "gt_0.1": 0.000115884,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 712.324,
+    "gt_0.02": 233.091,
+    "gt_0.05": 23.2868,
+    "gt_0.1": 0.333728,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77664,
+  "method": "relative change between consecutive native_30s bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (27.0)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.steps_10min",
+  "value": {
+   "std": 0.0167287,
+   "mad_scaled": 0.00852251,
+   "quantiles": {
+    "q0.001": -0.0818626,
+    "q0.01": -0.0482599,
+    "q0.05": -0.0254242,
+    "q0.25": -0.00565244,
+    "q0.5": 4.08053e-05,
+    "q0.75": 0.00584337,
+    "q0.95": 0.0257492,
+    "q0.99": 0.0537342,
+    "q0.999": 0.0932915
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.339691,
+    "gt_0.02": 0.148969,
+    "gt_0.05": 0.0224227,
+    "gt_0.1": 0.000773196,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 48.9155,
+    "gt_0.02": 21.4515,
+    "gt_0.05": 3.22887,
+    "gt_0.1": 0.11134,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 3880,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (26.9)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.hall_total.steps_1h",
+  "value": {
+   "std": 0.0260284,
+   "mad_scaled": 0.0175906,
+   "quantiles": {
+    "q0.001": -0.112436,
+    "q0.01": -0.0650454,
+    "q0.05": -0.0401523,
+    "q0.25": -0.0118595,
+    "q0.5": -0.000331598,
+    "q0.75": 0.0120504,
+    "q0.95": 0.0463408,
+    "q0.99": 0.0768962,
+    "q0.999": 0.0959796
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.553323,
+    "gt_0.02": 0.313756,
+    "gt_0.05": 0.0803709,
+    "gt_0.1": 0.00309119,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 13.2798,
+    "gt_0.02": 7.53014,
+    "gt_0.05": 1.9289,
+    "gt_0.1": 0.0741886,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 647,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (27.0)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.weekday_weekend_ratio",
+  "value": 1.02604,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.peak_over_mean",
+  "value": {
+   "hourly": 1.41902,
+   "10min": 1.61891,
+   "native": 1.66667
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.880553,
+    1.23685
+   ],
+   "10min": [
+    0.880097,
+    1.23982
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.daily_mean_cv",
+  "value": 0.0610773,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 27,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.hourly_cv",
+  "value": 0.108292,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.autocorr",
+  "value": {
+   "lag_1h": 0.879506,
+   "lag_24h": 0.38832,
+   "lag_168h": 0.0190027
+  },
+  "unit": "correlation",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.diurnal",
+  "value": {
+   "amplitude_weekday": 0.177517,
+   "peak_hour_weekday": 16,
+   "trough_hour_weekday": 6,
+   "amplitude_weekend": 0.126949
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.idle_floor",
+  "value": {
+   "p1_over_max": 0.538373,
+   "min_over_max": 0.534645,
+   "p1_over_p99": 0.639948
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.mean",
+  "value": 9217.21,
+  "unit": "native unit",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.cpu_compute.steps_10min",
+  "value": {
+   "std": 0.0311271,
+   "mad_scaled": 0.00860577,
+   "quantiles": {
+    "q0.001": -0.163944,
+    "q0.01": -0.0833404,
+    "q0.05": -0.0394003,
+    "q0.25": -0.00652307,
+    "q0.5": -0.000197084,
+    "q0.75": 0.00509547,
+    "q0.95": 0.0409255,
+    "q0.99": 0.0950539,
+    "q0.999": 0.297031
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.376031,
+    "gt_0.02": 0.224485,
+    "gt_0.05": 0.0670103,
+    "gt_0.1": 0.0162371,
+    "gt_0.2": 0.00309278,
+    "gt_0.5": 0.000257732
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 54.1485,
+    "gt_0.02": 32.3258,
+    "gt_0.05": 9.64948,
+    "gt_0.1": 2.33814,
+    "gt_0.2": 0.445361,
+    "gt_0.5": 0.0371134
+   },
+   "up_fraction_of_gt_0.2": 0.916667,
+   "median_abs_size_of_gt_0.2": 0.271408
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "54 outlets of class cpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 3880,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (26.9)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.weekday_weekend_ratio",
+  "value": 0.881498,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.peak_over_mean",
+  "value": {
+   "hourly": 1.4324,
+   "10min": 1.50618,
+   "native": 1.54958
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.797903,
+    1.27932
+   ],
+   "10min": [
+    0.792886,
+    1.28832
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.daily_mean_cv",
+  "value": 0.115727,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 27,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.hourly_cv",
+  "value": 0.148332,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.autocorr",
+  "value": {
+   "lag_1h": 0.894971,
+   "lag_24h": 0.308052,
+   "lag_168h": 0.119113
+  },
+  "unit": "correlation",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.diurnal",
+  "value": {
+   "amplitude_weekday": 0.129899,
+   "peak_hour_weekday": 23,
+   "trough_hour_weekday": 6,
+   "amplitude_weekend": 0.104228
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.idle_floor",
+  "value": {
+   "p1_over_max": 0.505676,
+   "min_over_max": 0.491689,
+   "p1_over_p99": 0.560923
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.mean",
+  "value": 12598.3,
+  "unit": "native unit",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.gpu_compute.steps_10min",
+  "value": {
+   "std": 0.0454806,
+   "mad_scaled": 0.0188098,
+   "quantiles": {
+    "q0.001": -0.222176,
+    "q0.01": -0.131468,
+    "q0.05": -0.0666738,
+    "q0.25": -0.0126698,
+    "q0.5": 0.000341535,
+    "q0.75": 0.012604,
+    "q0.95": 0.0738483,
+    "q0.99": 0.151705,
+    "q0.999": 0.262042
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.567784,
+    "gt_0.02": 0.372423,
+    "gt_0.05": 0.160825,
+    "gt_0.1": 0.0507732,
+    "gt_0.2": 0.00618557,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 81.7608,
+    "gt_0.02": 53.6289,
+    "gt_0.05": 23.1588,
+    "gt_0.1": 7.31134,
+    "gt_0.2": 0.890722,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.666667,
+   "median_abs_size_of_gt_0.2": 0.225958
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "32 outlets of class gpu_compute",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 3880,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (26.9)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.weekday_weekend_ratio",
+  "value": 1.00017,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.peak_over_mean",
+  "value": {
+   "hourly": 1.01503,
+   "10min": 1.0193,
+   "native": 1.04492
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.993085,
+    1.00839
+   ],
+   "10min": [
+    0.992548,
+    1.00887
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.daily_mean_cv",
+  "value": 0.00220095,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 27,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.hourly_cv",
+  "value": 0.00474346,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.autocorr",
+  "value": {
+   "lag_1h": 0.859733,
+   "lag_24h": 0.545349,
+   "lag_168h": 0.438304
+  },
+  "unit": "correlation",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0116867,
+   "peak_hour_weekday": 15,
+   "trough_hour_weekday": 6,
+   "amplitude_weekend": 0.00665051
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.idle_floor",
+  "value": {
+   "p1_over_max": 0.970339,
+   "min_over_max": 0.960269,
+   "p1_over_p99": 0.976325
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.mean",
+  "value": 2702.59,
+  "unit": "native unit",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.infra_virt.steps_10min",
+  "value": {
+   "std": 0.00218804,
+   "mad_scaled": 0.0018968,
+   "quantiles": {
+    "q0.001": -0.00784334,
+    "q0.01": -0.00582843,
+    "q0.05": -0.00348065,
+    "q0.25": -0.00128331,
+    "q0.5": 1.85672e-05,
+    "q0.75": 0.00127768,
+    "q0.95": 0.00351333,
+    "q0.99": 0.0055292,
+    "q0.999": 0.0100504
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.00128866,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 0.185567,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "26 outlets of class infra_virt",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 3880,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (26.9)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.weekday_weekend_ratio",
+  "value": 0.998832,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.peak_over_mean",
+  "value": {
+   "hourly": 1.00859,
+   "10min": 1.01178,
+   "native": 1.06611
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.99256,
+    1.00685
+   ],
+   "10min": [
+    0.992488,
+    1.00721
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.daily_mean_cv",
+  "value": 0.00213646,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 27,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.hourly_cv",
+  "value": 0.00505677,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.autocorr",
+  "value": {
+   "lag_1h": 0.907795,
+   "lag_24h": 0.570285,
+   "lag_168h": 0.540021
+  },
+  "unit": "correlation",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.diurnal",
+  "value": {
+   "amplitude_weekday": 0.00894606,
+   "peak_hour_weekday": 14,
+   "trough_hour_weekday": 4,
+   "amplitude_weekend": 0.0102383
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.idle_floor",
+  "value": {
+   "p1_over_max": 0.98039,
+   "min_over_max": 0.979595,
+   "p1_over_p99": 0.983725
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.mean",
+  "value": 2288.69,
+  "unit": "native unit",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.network.steps_10min",
+  "value": {
+   "std": 0.00180605,
+   "mad_scaled": 0.000742856,
+   "quantiles": {
+    "q0.001": -0.00963557,
+    "q0.01": -0.00596052,
+    "q0.05": -0.0027614,
+    "q0.25": -0.00050603,
+    "q0.5": -2.18166e-05,
+    "q0.75": 0.000484275,
+    "q0.95": 0.00292558,
+    "q0.99": 0.00618817,
+    "q0.999": 0.00885485
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.000257732,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 0.0371134,
+    "gt_0.02": 0.0,
+    "gt_0.05": 0.0,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "25 outlets of class network",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 3880,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (26.9)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.weekday_weekend_ratio",
+  "value": 1.00323,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.peak_over_mean",
+  "value": {
+   "hourly": 1.05058,
+   "10min": 1.07105,
+   "native": 1.11739
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.990386,
+    1.01784
+   ],
+   "10min": [
+    0.98945,
+    1.01766
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.daily_mean_cv",
+  "value": 0.00684477,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 27,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.hourly_cv",
+  "value": 0.008862,
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.autocorr",
+  "value": {
+   "lag_1h": 0.852024,
+   "lag_24h": 0.234373,
+   "lag_168h": 0.357325
+  },
+  "unit": "correlation",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0060333,
+   "peak_hour_weekday": 10,
+   "trough_hour_weekday": 7,
+   "amplitude_weekend": 0.00639874
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Rome",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.idle_floor",
+  "value": {
+   "p1_over_max": 0.920502,
+   "min_over_max": 0.915591,
+   "p1_over_p99": 0.957454
+  },
+  "unit": "ratio",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 77665,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.mean",
+  "value": 12612.4,
+  "unit": "native unit",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W, 58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 648,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class.storage.steps_10min",
+  "value": {
+   "std": 0.00421499,
+   "mad_scaled": 0.00277979,
+   "quantiles": {
+    "q0.001": -0.0306814,
+    "q0.01": -0.0104036,
+    "q0.05": -0.00515862,
+    "q0.25": -0.00190287,
+    "q0.5": -5.59971e-05,
+    "q0.75": 0.0018455,
+    "q0.95": 0.00536927,
+    "q0.99": 0.010856,
+    "q0.999": 0.0311917
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.0221649,
+    "gt_0.02": 0.00412371,
+    "gt_0.05": 0.000773196,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 3.19175,
+    "gt_0.02": 0.593814,
+    "gt_0.05": 0.11134,
+    "gt_0.1": 0.0,
+    "gt_0.2": 0.0,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": null,
+   "median_abs_size_of_gt_0.2": null
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "58 outlets of class storage",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 3880,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (26.9)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.outlet.category_fractions",
+  "value": {
+   "variable(>=10%)": 0.328205,
+   "flat(hourly_cv<2%)": 0.297436,
+   "near_zero(<5W)": 0.230769,
+   "mild(2-10%)": 0.14359
+  },
+  "unit": "fraction of outlets",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 195,
+  "method": "near_zero: mean<5 W; flat: hourly-mean CV<2%; mild: 2-10%; variable: >=10% (CV = std/mean of hourly means)",
+  "notes": "near-zero outlets are idle/unused or standby PSUs (e.g. second PSU of a pair reading 0-4 W)"
+ },
+ {
+  "name": "orfeo.outlet.category_counts",
+  "value": {
+   "variable(>=10%)": 64,
+   "flat(hourly_cv<2%)": 58,
+   "near_zero(<5W)": 45,
+   "mild(2-10%)": 28
+  },
+  "unit": "outlets",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 195,
+  "method": "as above",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.outlet.stat_distribution",
+  "value": {
+   "mean_W": {
+    "p5": 13.0055,
+    "p25": 88.6274,
+    "p50": 254.71,
+    "p75": 416.536,
+    "p95": 524.76
+   },
+   "weekday_weekend_ratio": {
+    "p5": 0.758034,
+    "p25": 0.994021,
+    "p50": 1.00002,
+    "p75": 1.01601,
+    "p95": 2.36279
+   },
+   "peak_over_mean_hourly": {
+    "p5": 1.00813,
+    "p25": 1.04753,
+    "p50": 1.37611,
+    "p75": 1.96273,
+    "p95": 29.9136
+   },
+   "peak_over_mean_native": {
+    "p5": 1.07096,
+    "p25": 1.16225,
+    "p50": 1.43573,
+    "p75": 2.26666,
+    "p95": 31.8827
+   },
+   "daily_mean_cv": {
+    "p5": 0.00135064,
+    "p25": 0.00592116,
+    "p50": 0.0324876,
+    "p75": 0.183841,
+    "p95": 1.67268
+   },
+   "hourly_cv": {
+    "p5": 0.00280503,
+    "p25": 0.0110184,
+    "p50": 0.0635824,
+    "p75": 0.269494,
+    "p95": 3.04747
+   },
+   "ac_1h": {
+    "p5": 0.525968,
+    "p25": 0.743423,
+    "p50": 0.82336,
+    "p75": 0.892774,
+    "p95": 0.954758
+   },
+   "ac_24h": {
+    "p5": 0.0178094,
+    "p25": 0.0869671,
+    "p50": 0.21735,
+    "p75": 0.473309,
+    "p95": 0.676879
+   },
+   "ac_168h": {
+    "p5": -0.157687,
+    "p25": -0.0184048,
+    "p50": 0.097056,
+    "p75": 0.244727,
+    "p95": 0.546053
+   },
+   "diurnal_amplitude_weekday": {
+    "p5": 0.00414207,
+    "p25": 0.0116095,
+    "p50": 0.0579419,
+    "p75": 0.17034,
+    "p95": 3.09633
+   },
+   "p1_over_max_10min": {
+    "p5": 0.0073221,
+    "p25": 0.333677,
+    "p50": 0.645003,
+    "p75": 0.908873,
+    "p95": 0.9793
+   },
+   "step10_std": {
+    "p5": 0.00151589,
+    "p25": 0.0059321,
+    "p50": 0.0239665,
+    "p75": 0.0975598,
+    "p95": 3.70908
+   },
+   "step10_gt0.2_per_day": {
+    "p5": 0.0,
+    "p25": 0.0,
+    "p50": 0.259794,
+    "p75": 5.64415,
+    "p95": 9.28577
+   }
+  },
+  "unit": "per-stat (see load_shape)",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 150,
+  "method": "quantiles across outlets with mean>=5 W of each per-outlet statistic (same definitions as hall_total)",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.outlet.median_by_device_class",
+  "value": {
+   "cpu_compute": {
+    "mean_W": 140.778,
+    "hourly_cv": 0.20286,
+    "weekday_weekend_ratio": 1.03078,
+    "peak_over_mean_hourly": 2.00282,
+    "p1_over_max_10min": 0.443951,
+    "daily_mean_cv": 0.170996,
+    "n_outlets_active": 49.0,
+    "n_outlets_all": 54.0
+   },
+   "gpu_compute": {
+    "mean_W": 428.129,
+    "hourly_cv": 0.27141,
+    "weekday_weekend_ratio": 0.859705,
+    "peak_over_mean_hourly": 1.92693,
+    "p1_over_max_10min": 0.330171,
+    "daily_mean_cv": 0.184785,
+    "n_outlets_active": 28.0,
+    "n_outlets_all": 32.0
+   },
+   "infra_virt": {
+    "mean_W": 205.031,
+    "hourly_cv": 0.0127629,
+    "weekday_weekend_ratio": 0.999374,
+    "peak_over_mean_hourly": 1.03054,
+    "p1_over_max_10min": 0.928016,
+    "daily_mean_cv": 0.00455685,
+    "n_outlets_active": 13.0,
+    "n_outlets_all": 26.0
+   },
+   "network": {
+    "mean_W": 82.2122,
+    "hourly_cv": 0.00636918,
+    "weekday_weekend_ratio": 0.999582,
+    "peak_over_mean_hourly": 1.01401,
+    "p1_over_max_10min": 0.965141,
+    "daily_mean_cv": 0.00321206,
+    "n_outlets_active": 25.0,
+    "n_outlets_all": 25.0
+   },
+   "storage": {
+    "mean_W": 369.335,
+    "hourly_cv": 0.0121077,
+    "weekday_weekend_ratio": 1.00013,
+    "peak_over_mean_hourly": 1.07557,
+    "p1_over_max_10min": 0.895243,
+    "daily_mean_cv": 0.00691407,
+    "n_outlets_active": 35.0,
+    "n_outlets_all": 58.0
+   }
+  },
+  "unit": "mixed",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 150,
+  "method": "median over active outlets (mean>=5 W) per device class; classes from connected_device name",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.outlet.mean_W_distribution_all",
+  "value": {
+   "p5": 2.09345,
+   "p10": 2.69008,
+   "p25": 10.2774,
+   "p50": 170.981,
+   "p75": 377.023,
+   "p90": 455.198,
+   "p95": 521.442
+  },
+  "unit": "W",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 195,
+  "method": "quantiles of per-outlet mean power over all 195 outlets",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.class_share_of_hall_power",
+  "value": {
+   "cpu_compute": 0.23383,
+   "gpu_compute": 0.319625,
+   "infra_virt": 0.0685551,
+   "network": 0.0580562,
+   "storage": 0.319933
+  },
+  "unit": "fraction",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 195,
+  "method": "sum of outlet means per class / sum over all outlets",
+  "notes": ""
+ },
+ {
+  "name": "orfeo.outlet.power_share_by_category",
+  "value": {
+   "flat(hourly_cv<2%)": 0.340685,
+   "mild(2-10%)": 0.224276,
+   "near_zero(<5W)": 0.0032395,
+   "variable(>=10%)": 0.4318
+  },
+  "unit": "fraction of hall power",
+  "source": "ORFEO (Zenodo 19456383) pdu_power",
+  "points": "value_W (all 195 outlets: pdu|port|outlet_num)",
+  "period": "2026-03-02T00:00:03.316000+00:00 .. 2026-03-28T23:59:33.738000+00:00 (UTC)",
+  "n": 195,
+  "method": "sum of outlet means per category / total",
+  "notes": ""
+ }
+]

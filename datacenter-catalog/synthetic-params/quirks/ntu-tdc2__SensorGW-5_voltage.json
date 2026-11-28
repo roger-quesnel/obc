@@ -1,0 +1,922 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 238,
+ "gap_length_s": {
+  "p50": 150.0,
+  "p90": 1937.2,
+  "max": 5010.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.01,
+ "noise_rel_std": 0.000579098,
+ "stuck_runs": {
+  "max_run_samples": 5.0,
+  "fraction_in_runs_ge_20": 0.0
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 2712
+ },
+ "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
+ "n": 13973625,
+ "notes": "Phase voltages L1/L2/L3 (three-phase meters) or V (single-phase), 0.01 V. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "SensorGW-5/PCU-4-P-CM/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-4-P-CM/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-4-P-CM/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP1/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP1/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP1/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP2/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP2/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP2/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-4-P-EF/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-4-P-EF/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-4-P-EF/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-4-P-CF/v_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-5-P-CM/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-5-P-CM/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-5-P-CM/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP1/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP1/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP1/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP2/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP2/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP2/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-5-P-EF/l1_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/PCU-5-P-EF/l2_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1104,
+   "range": [
+    232.17,
+    243.8
+   ],
+   "noise_rel_std": 0.000574922,
+   "noise_abs_std": 0.137096,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 58
+   }
+  },
+  "SensorGW-5/PCU-5-P-EF/l3_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1134,
+   "range": [
+    233.83,
+    246.53
+   ],
+   "noise_rel_std": 0.000591589,
+   "noise_abs_std": 0.143011,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.067",
+    "count": 196
+   }
+  },
+  "SensorGW-5/PCU-5-P-CF/v_V": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000579098,
+   "noise_abs_std": 0.137594,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 63
+   }
+  },
+  "SensorGW-5/DEHUM01/v_V": {
+   "n": 426975,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 92.0,
+    "p90": 132.6,
+    "max": 150.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 1191,
+   "range": [
+    230.51,
+    242.9
+   ],
+   "noise_rel_std": 0.000573177,
+   "noise_abs_std": 0.136215,
+   "stuck_runs": {
+    "max_run_samples": 5,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=1.186",
+    "count": 50
+   }
+  }
+ }
+}

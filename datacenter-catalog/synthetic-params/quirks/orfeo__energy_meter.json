@@ -1,0 +1,238 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.991,
+  "p50": 30.0,
+  "p99": 30.009
+ },
+ "gap_count": 16,
+ "gap_length_s": {
+  "p50": 720.002,
+  "p90": 720.002,
+  "max": 720.002
+ },
+ "duplicate_timestamps": 96,
+ "value_resolution": {
+  "C. trifase": 1.52e-05,
+  "Corrente L1": 1.52e-05,
+  "Corrente L2": 7.6e-06,
+  "Corrente L3": 1.52e-05,
+  "Cosphi": 1e-07,
+  "P. attiva": 0.0039062,
+  "P. reattiva": 0.0004882,
+  "T. concatenata": 3.05e-05,
+  "T. stellata": 1.52e-05,
+  "Tensione L1-L2": 3.05e-05,
+  "Tensione L1-N": 1.52e-05,
+  "Tensione L2-L3": 3.05e-05,
+  "Tensione L2-N": 1.52e-05,
+  "Tensione L3-L1": 3.05e-05,
+  "Tensione L3-N": 1.52e-05,
+  "Totalizzatore Attiva": 30.0
+ },
+ "noise_rel_std": {
+  "C. trifase": {
+   "median_over_series": 0.00105851,
+   "p10": 0.00105851,
+   "p90": 0.00105851,
+   "n_series": 1
+  },
+  "Corrente L1": {
+   "median_over_series": 0.00124813,
+   "p10": 0.00124813,
+   "p90": 0.00124813,
+   "n_series": 1
+  },
+  "Corrente L2": {
+   "median_over_series": 0.00115869,
+   "p10": 0.00115869,
+   "p90": 0.00115869,
+   "n_series": 1
+  },
+  "Corrente L3": {
+   "median_over_series": 0.00120865,
+   "p10": 0.00120865,
+   "p90": 0.00120865,
+   "n_series": 1
+  },
+  "Cosphi": {
+   "median_over_series": 3.68208e-05,
+   "p10": 3.68208e-05,
+   "p90": 3.68208e-05,
+   "n_series": 1
+  },
+  "P. attiva": {
+   "median_over_series": 0.00109503,
+   "p10": 0.00109503,
+   "p90": 0.00109503,
+   "n_series": 1
+  },
+  "P. reattiva": {
+   "median_over_series": 0.00118949,
+   "p10": 0.00118949,
+   "p90": 0.00118949,
+   "n_series": 1
+  },
+  "T. concatenata": {
+   "median_over_series": 0.000182079,
+   "p10": 0.000182079,
+   "p90": 0.000182079,
+   "n_series": 1
+  },
+  "T. stellata": {
+   "median_over_series": 0.000182095,
+   "p10": 0.000182095,
+   "p90": 0.000182095,
+   "n_series": 1
+  },
+  "Tensione L1-L2": {
+   "median_over_series": 0.000181036,
+   "p10": 0.000181036,
+   "p90": 0.000181036,
+   "n_series": 1
+  },
+  "Tensione L1-N": {
+   "median_over_series": 0.000184087,
+   "p10": 0.000184087,
+   "p90": 0.000184087,
+   "n_series": 1
+  },
+  "Tensione L2-L3": {
+   "median_over_series": 0.000180908,
+   "p10": 0.000180908,
+   "p90": 0.000180908,
+   "n_series": 1
+  },
+  "Tensione L2-N": {
+   "median_over_series": 0.000177903,
+   "p10": 0.000177903,
+   "p90": 0.000177903,
+   "n_series": 1
+  },
+  "Tensione L3-L1": {
+   "median_over_series": 0.000182228,
+   "p10": 0.000182228,
+   "p90": 0.000182228,
+   "n_series": 1
+  },
+  "Tensione L3-N": {
+   "median_over_series": 0.000185613,
+   "p10": 0.000185613,
+   "p90": 0.000185613,
+   "n_series": 1
+  },
+  "Totalizzatore Attiva": null
+ },
+ "stuck_runs": {
+  "C. trifase": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Corrente L1": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Corrente L2": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Corrente L3": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Cosphi": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "P. attiva": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "P. reattiva": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "T. concatenata": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "T. stellata": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Tensione L1-L2": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Tensione L1-N": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Tensione L2-L3": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Tensione L2-N": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Tensione L3-L1": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Tensione L3-N": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.68678
+  },
+  "Totalizzatore Attiva": {
+   "max_run_samples": 50149,
+   "fraction_in_runs_ge_20": 0.692942
+  }
+ },
+ "counter_resets": {
+  "Totalizzatore Attiva": {
+   "count": 0,
+   "drop_size_median": null,
+   "drop_size_max": null
+  }
+ },
+ "outliers": {
+  "method": "residual r = x - centred rolling median(5); outlier if |r| > 8.0 * max(1.4826*MAD(r), value_resolution), per series",
+  "count": {
+   "C. trifase": 224,
+   "Corrente L1": 238,
+   "Corrente L2": 268,
+   "Corrente L3": 230,
+   "Cosphi": 240,
+   "P. attiva": 238,
+   "P. reattiva": 278,
+   "T. concatenata": 264,
+   "T. stellata": 264,
+   "Tensione L1-L2": 258,
+   "Tensione L1-N": 258,
+   "Tensione L2-L3": 268,
+   "Tensione L2-N": 254,
+   "Tensione L3-L1": 266,
+   "Tensione L3-N": 268
+  }
+ },
+ "period_examined": "2026-03-02 00:00 to 2026-03-29 00:00 UTC (27 days)",
+ "n": {
+  "series": 16,
+  "samples": 1243856
+ },
+ "notes": "Long format, 16 descriptions of one 3-phase line meter (Basovizza Linea Orfeo 2), 30 s rows. ALL values are frozen from 2026-03-02 00:00:00.025000+00:00 to 2026-03-02 00:01:30.024000+00:00 (0.0 days; P. attiva held at 54314 W); the Wh totaliser then jumps by 0.00 MWh at recovery. After recovery values are refreshed only every 30 s (median; p10 30 s, p90 210 s) and held in between, so 30 s rows repeat. Cosphi is signed (negative with negative P. reattiva: capacitive). C. trifase = sqrt(3) x mean phase current (checked below).",
+ "frozen_period": {
+  "start": "2026-03-02 00:00:00.025000+00:00",
+  "end": "2026-03-02 00:01:30.024000+00:00",
+  "value_W": 54313.9,
+  "days": 0.00104166
+ },
+ "totaliser_jump_at_recovery_Wh": 0.0,
+ "refresh_interval_s_live": {
+  "p10": 29.992,
+  "p50": 30.001,
+  "p90": 210.004,
+  "n_updates": 27888
+ }
+}

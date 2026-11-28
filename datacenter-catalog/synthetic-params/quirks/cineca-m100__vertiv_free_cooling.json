@@ -1,0 +1,1219 @@
+{
+ "nominal_interval_s": 10,
+ "dt_percentiles_s": {
+  "p1": 10.0,
+  "p50": 10.0,
+  "p99": 10.0
+ },
+ "gap_count": 3372,
+ "gap_length_s": {
+  "p50": 65.0,
+  "p90": 145.0,
+  "max": 35920.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1.0,
+ "noise_rel_std": 0.00036006,
+ "stuck_runs": {
+  "max_run_samples": 262933.0,
+  "fraction_in_runs_ge_20": 0.882242
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution) (per point; count summed)",
+  "count": 11660
+ },
+ "period_examined": "2021-06-01..2021-06-30 (UTC), 2022-01-01..2022-01-31 (UTC)",
+ "n": 9372828,
+ "notes": "Free_Cooling_Status is a 0/1 flag with many NaN samples for cdz1-3 (coverage 3-98 %); cdz5/cdz6 never use free cooling (valve 0, status 0). Valve position is integer percent. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "21-06/Free_Cooling_Valve_Open_Position/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 75,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.303406,
+   "stuck_runs": {
+    "max_run_samples": 24973,
+    "fraction_in_runs_ge_20": 0.922391
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 192
+   }
+  },
+  "21-06/Free_Cooling_Valve_Open_Position/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 74,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.316748,
+   "stuck_runs": {
+    "max_run_samples": 23863,
+    "fraction_in_runs_ge_20": 0.905672
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 347
+   }
+  },
+  "21-06/Free_Cooling_Valve_Open_Position/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 76,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.309588,
+   "stuck_runs": {
+    "max_run_samples": 24577,
+    "fraction_in_runs_ge_20": 0.91729
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 108
+   }
+  },
+  "21-06/Free_Cooling_Valve_Open_Position/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 93,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.416924,
+   "stuck_runs": {
+    "max_run_samples": 14858,
+    "fraction_in_runs_ge_20": 0.850395
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 646
+   }
+  },
+  "21-06/Free_Cooling_Valve_Open_Position/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 257793,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Valve_Open_Position/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 257791,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Status/cdz1": {
+   "n": 257791,
+   "nan_count": 30644,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 2,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.00363416,
+   "stuck_runs": {
+    "max_run_samples": 25001,
+    "fraction_in_runs_ge_20": 0.881097
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Status/cdz2": {
+   "n": 257791,
+   "nan_count": 6261,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 2,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 23871,
+    "fraction_in_runs_ge_20": 0.975678
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Status/cdz3": {
+   "n": 257792,
+   "nan_count": 33470,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 2,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.00435274,
+   "stuck_runs": {
+    "max_run_samples": 24605,
+    "fraction_in_runs_ge_20": 0.869965
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Status/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 2,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 7271,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Status/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 257793,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Status/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 257791,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Fluid_Temperature/cdz1": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 149,
+   "range": [
+    13.7,
+    28.5
+   ],
+   "noise_rel_std": 0.000655145,
+   "noise_abs_std": 0.0110064,
+   "stuck_runs": {
+    "max_run_samples": 989,
+    "fraction_in_runs_ge_20": 0.525426
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 26
+   }
+  },
+  "21-06/Free_Cooling_Fluid_Temperature/cdz2": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 147,
+   "range": [
+    13.8,
+    28.4
+   ],
+   "noise_rel_std": 0.000312158,
+   "noise_abs_std": 0.00746058,
+   "stuck_runs": {
+    "max_run_samples": 870,
+    "fraction_in_runs_ge_20": 0.481208
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 119
+   }
+  },
+  "21-06/Free_Cooling_Fluid_Temperature/cdz3": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 137,
+   "range": [
+    15.7,
+    29.3
+   ],
+   "noise_rel_std": 0.000193711,
+   "noise_abs_std": 0.00521081,
+   "stuck_runs": {
+    "max_run_samples": 1531,
+    "fraction_in_runs_ge_20": 0.81738
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 37
+   }
+  },
+  "21-06/Free_Cooling_Fluid_Temperature/cdz4": {
+   "n": 257792,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 107,
+   "range": [
+    18.6,
+    29.2
+   ],
+   "noise_rel_std": 0.000281506,
+   "noise_abs_std": 0.0075725,
+   "stuck_runs": {
+    "max_run_samples": 928,
+    "fraction_in_runs_ge_20": 0.718327
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 41
+   }
+  },
+  "21-06/Free_Cooling_Fluid_Temperature/cdz5": {
+   "n": 257793,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 92,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 104,
+   "range": [
+    17.6,
+    27.9
+   ],
+   "noise_rel_std": 0.000446088,
+   "noise_abs_std": 0.00905558,
+   "stuck_runs": {
+    "max_run_samples": 1273,
+    "fraction_in_runs_ge_20": 0.80072
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "21-06/Free_Cooling_Fluid_Temperature/cdz6": {
+   "n": 257791,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 91,
+   "gap_length_s": {
+    "p50": 60.0,
+    "p90": 60.0,
+    "max": 8880.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 75,
+   "range": [
+    18.7,
+    26.1
+   ],
+   "noise_rel_std": 0.000239524,
+   "noise_abs_std": 0.00596415,
+   "stuck_runs": {
+    "max_run_samples": 1759,
+    "fraction_in_runs_ge_20": 0.804799
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1
+   }
+  },
+  "22-01/Free_Cooling_Valve_Open_Position/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 81,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.296295,
+   "stuck_runs": {
+    "max_run_samples": 72945,
+    "fraction_in_runs_ge_20": 0.916272
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 487
+   }
+  },
+  "22-01/Free_Cooling_Valve_Open_Position/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 89,
+   "range": [
+    0.0,
+    93.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.313181,
+   "stuck_runs": {
+    "max_run_samples": 17018,
+    "fraction_in_runs_ge_20": 0.883386
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 1135
+   }
+  },
+  "22-01/Free_Cooling_Valve_Open_Position/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 76,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.259512,
+   "stuck_runs": {
+    "max_run_samples": 37836,
+    "fraction_in_runs_ge_20": 0.909692
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 155
+   }
+  },
+  "22-01/Free_Cooling_Valve_Open_Position/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 90,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "noise_rel_std": 0.0180864,
+   "noise_abs_std": 0.723454,
+   "stuck_runs": {
+    "max_run_samples": 1132,
+    "fraction_in_runs_ge_20": 0.435402
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 7393
+   }
+  },
+  "22-01/Free_Cooling_Valve_Open_Position/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 262931,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Valve_Open_Position/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 262933,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Status/cdz1": {
+   "n": 262886,
+   "nan_count": 237582,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 2,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "noise_rel_std": 0.0208502,
+   "noise_abs_std": 0.0208502,
+   "stuck_runs": {
+    "max_run_samples": 6211,
+    "fraction_in_runs_ge_20": 0.0960036
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Status/cdz2": {
+   "n": 262911,
+   "nan_count": 208151,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 2,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "noise_rel_std": 0.0541859,
+   "noise_abs_std": 0.0541859,
+   "stuck_runs": {
+    "max_run_samples": 3285,
+    "fraction_in_runs_ge_20": 0.206804
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Status/cdz3": {
+   "n": 262933,
+   "nan_count": 253572,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 1.0,
+   "distinct_values": 2,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "noise_rel_std": 0.029254,
+   "noise_abs_std": 0.029254,
+   "stuck_runs": {
+    "max_run_samples": 2029,
+    "fraction_in_runs_ge_20": 0.03464
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=3",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Status/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    1.0,
+    1.0
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 262932,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Status/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 262931,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Status/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": null,
+   "distinct_values": 1,
+   "range": [
+    0.0,
+    0.0
+   ],
+   "noise_rel_std": null,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 262933,
+    "fraction_in_runs_ge_20": 1.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=inf",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Fluid_Temperature/cdz1": {
+   "n": 262886,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 98,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 233.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 178,
+   "range": [
+    6.8,
+    24.5
+   ],
+   "noise_rel_std": 0.000261328,
+   "noise_abs_std": 0.00603667,
+   "stuck_runs": {
+    "max_run_samples": 1205,
+    "fraction_in_runs_ge_20": 0.863808
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 19
+   }
+  },
+  "22-01/Free_Cooling_Fluid_Temperature/cdz2": {
+   "n": 262911,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 163,
+   "range": [
+    8.3,
+    24.5
+   ],
+   "noise_rel_std": 0.00036006,
+   "noise_abs_std": 0.00856942,
+   "stuck_runs": {
+    "max_run_samples": 3037,
+    "fraction_in_runs_ge_20": 0.69592
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 528
+   }
+  },
+  "22-01/Free_Cooling_Fluid_Temperature/cdz3": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 156,
+   "range": [
+    8.8,
+    24.3
+   ],
+   "noise_rel_std": 0.000257614,
+   "noise_abs_std": 0.00607969,
+   "stuck_runs": {
+    "max_run_samples": 2277,
+    "fraction_in_runs_ge_20": 0.905767
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 10
+   }
+  },
+  "22-01/Free_Cooling_Fluid_Temperature/cdz4": {
+   "n": 262932,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 96,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 231,
+   "range": [
+    0.9,
+    23.9
+   ],
+   "noise_rel_std": 0.0012857,
+   "noise_abs_std": 0.0132427,
+   "stuck_runs": {
+    "max_run_samples": 140,
+    "fraction_in_runs_ge_20": 0.184131
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 415
+   }
+  },
+  "22-01/Free_Cooling_Fluid_Temperature/cdz5": {
+   "n": 262931,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35920.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 107,
+   "range": [
+    15.6,
+    26.2
+   ],
+   "noise_rel_std": 0.000515252,
+   "noise_abs_std": 0.0105111,
+   "stuck_runs": {
+    "max_run_samples": 1005,
+    "fraction_in_runs_ge_20": 0.846154
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "22-01/Free_Cooling_Fluid_Temperature/cdz6": {
+   "n": 262933,
+   "nan_count": 0,
+   "nominal_interval_s": 10,
+   "dt_percentiles_s": {
+    "p1": 10.0,
+    "p50": 10.0,
+    "p99": 10.0
+   },
+   "gap_count": 95,
+   "gap_length_s": {
+    "p50": 70.0,
+    "p90": 230.0,
+    "max": 35910.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 94,
+   "range": [
+    15.8,
+    25.1
+   ],
+   "noise_rel_std": 0.000341351,
+   "noise_abs_std": 0.00768039,
+   "stuck_runs": {
+    "max_run_samples": 2307,
+    "fraction_in_runs_ge_20": 0.86619
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(resid), 3*resolution); thr=0.3",
+    "count": 1
+   }
+  }
+ }
+}

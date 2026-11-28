@@ -1,0 +1,43 @@
+{
+ "nominal_interval_s": 300.0,
+ "dt_percentiles_s": {
+  "p1": 300.0,
+  "p50": 300.0,
+  "p99": 300.0
+ },
+ "gap_count": 0,
+ "gap_length_s": {
+  "p50": null,
+  "p90": null,
+  "max": null
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.001,
+ "noise_rel_std": 0.00380556,
+ "stuck_runs": {
+  "max_run_samples": 31,
+  "fraction_in_runs_ge_20": 0.000186679
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median5| > 8 x max(1.4826*MAD of residual, value_resolution), per series",
+  "count": 5208
+ },
+ "period_examined": "2019-05-01T00:00:00-07:00 .. 2019-05-31T23:55-07:00 (5-min intervals, PT)",
+ "n": 508896,
+ "notes": "estimated production share of power (fraction of capacity), derived by Google from CPU usage (interpolated idle/busy machine power) - a model output, not a meter",
+ "extra": {
+  "n_series": 57,
+  "non_monotonic_steps": 255024,
+  "nan_values": 0,
+  "constant_series": 0,
+  "max_run_samples_nonconstant_series": 31,
+  "noise_rel_std_p10_p90_over_series": [
+   0.00291005,
+   0.00579893
+  ],
+  "value_resolution_mode_over_series": 0.001,
+  "bad_production_power_data_true": 116517,
+  "rows": 508896
+ }
+}

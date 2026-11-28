@@ -1,0 +1,57 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 0,
+ "gap_length_s": {
+  "p50": null,
+  "p90": null,
+  "max": null
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": {
+  "T": 0.1,
+  "RH": 1.0
+ },
+ "noise_rel_std": {
+  "T": {
+   "median_over_series": 0.000821468,
+   "p10": 0.000750156,
+   "p90": 0.000917977,
+   "n_series": 72
+  },
+  "RH": {
+   "median_over_series": 0.00286717,
+   "p10": 0.00234074,
+   "p90": 0.00332505,
+   "n_series": 72
+  }
+ },
+ "stuck_runs": {
+  "T": {
+   "max_run_samples": 935,
+   "fraction_in_runs_ge_20": 0.358314
+  },
+  "RH": {
+   "max_run_samples": 3260,
+   "fraction_in_runs_ge_20": 0.794515
+  }
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "residual r = x - centred rolling median(5); outlier if |r| > 8.0 * max(1.4826*MAD(r), value_resolution), per series; physically impossible: RH outside [0,100]; T outside [-10,70] C",
+  "count": {
+   "T": 3,
+   "RH": 0
+  }
+ },
+ "period_examined": "2023-01-17 00:00 to 2023-02-14 00:00 Asia/Singapore (28 days, Longterm Reliability Test)",
+ "n": {
+  "series": 72,
+  "samples": 5806080
+ },
+ "notes": "THFT/THFM/THFB/THBB files live in the PA folder, THBM/THBT in the PB folder. Temp 0.1 C, Humidity 1 % (integer-valued in files). 12 racks x 6 sensors."
+}

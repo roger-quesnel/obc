@@ -1,0 +1,1300 @@
+[
+ {
+  "name": "lrz.rack0.weekday_weekend_ratio",
+  "value": 0.947205,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Berlin",
+  "notes": "holidays excluded from weekday group: 12-24, 12-25, 12-26, 12-31; 23 Dec - 6 Jan is a university break, so 7 of the 12 weekdays fall in it; 168 h autocorrelation rests on ~11 days of overlap"
+ },
+ {
+  "name": "lrz.rack0.peak_over_mean",
+  "value": {
+   "hourly": 1.38769,
+   "10min": 1.44327,
+   "native": 1.68635
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.783855,
+    1.29533
+   ],
+   "10min": [
+    0.778078,
+    1.31947
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.daily_mean_cv",
+  "value": 0.121081,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 18,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.hourly_cv",
+  "value": 0.144013,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.autocorr",
+  "value": {
+   "lag_1h": 0.905637,
+   "lag_24h": 0.192979,
+   "lag_168h": 0.0463013
+  },
+  "unit": "correlation",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.diurnal",
+  "value": {
+   "amplitude_weekday": 0.102208,
+   "peak_hour_weekday": 23,
+   "trough_hour_weekday": 4,
+   "amplitude_weekend": 0.115995
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.idle_floor",
+  "value": {
+   "p1_over_max": 0.45324,
+   "min_over_max": 0.421014,
+   "p1_over_p99": 0.476374
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.mean",
+  "value": 8276.46,
+  "unit": "native unit",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.steps_native_10s",
+  "value": {
+   "std": 0.0404652,
+   "mad_scaled": 0.0404941,
+   "quantiles": {
+    "q0.001": -0.164446,
+    "q0.01": -0.0889941,
+    "q0.05": -0.0588792,
+    "q0.25": -0.0273646,
+    "q0.5": 0.0,
+    "q0.75": 0.0272534,
+    "q0.95": 0.0626774,
+    "q0.99": 0.101556,
+    "q0.999": 0.177618
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.762759,
+    "gt_0.02": 0.60301,
+    "gt_0.05": 0.189969,
+    "gt_0.1": 0.0173086,
+    "gt_0.2": 0.00119903,
+    "gt_0.5": 1.28928e-05
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 6590.07,
+    "gt_0.02": 5209.88,
+    "gt_0.05": 1641.29,
+    "gt_0.1": 149.543,
+    "gt_0.2": 10.3594,
+    "gt_0.5": 0.111391
+   },
+   "up_fraction_of_gt_0.2": 0.510753,
+   "median_abs_size_of_gt_0.2": 0.242187
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155125,
+  "method": "relative change between consecutive native_10s bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.steps_1min",
+  "value": {
+   "std": 0.0244875,
+   "mad_scaled": 0.0136192,
+   "quantiles": {
+    "q0.001": -0.1828,
+    "q0.01": -0.0711756,
+    "q0.05": -0.0303732,
+    "q0.25": -0.00893923,
+    "q0.5": 0.000222859,
+    "q0.75": 0.00945742,
+    "q0.95": 0.0315623,
+    "q0.99": 0.0655707,
+    "q0.999": 0.21066
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.470679,
+    "gt_0.02": 0.226598,
+    "gt_0.05": 0.0348136,
+    "gt_0.1": 0.00850998,
+    "gt_0.2": 0.001702,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 677.778,
+    "gt_0.02": 326.3,
+    "gt_0.05": 50.1315,
+    "gt_0.1": 12.2544,
+    "gt_0.2": 2.45087,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.704545,
+   "median_abs_size_of_gt_0.2": 0.231224
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 25852,
+  "method": "relative change between consecutive 1min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.steps_10min",
+  "value": {
+   "std": 0.0363404,
+   "mad_scaled": 0.0122286,
+   "quantiles": {
+    "q0.001": -0.231803,
+    "q0.01": -0.116762,
+    "q0.05": -0.036672,
+    "q0.25": -0.00770439,
+    "q0.5": 0.000347881,
+    "q0.75": 0.00885496,
+    "q0.95": 0.0333561,
+    "q0.99": 0.135281,
+    "q0.999": 0.276644
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.452611,
+    "gt_0.02": 0.244487,
+    "gt_0.05": 0.0572534,
+    "gt_0.1": 0.0309478,
+    "gt_0.2": 0.00696325,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 65.176,
+    "gt_0.02": 35.2062,
+    "gt_0.05": 8.24449,
+    "gt_0.1": 4.45648,
+    "gt_0.2": 1.00271,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.666667,
+   "median_abs_size_of_gt_0.2": 0.259786
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 2585,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack0.steps_1h",
+  "value": {
+   "std": 0.0602372,
+   "mad_scaled": 0.0106125,
+   "quantiles": {
+    "q0.001": -0.259695,
+    "q0.01": -0.167929,
+    "q0.05": -0.0921884,
+    "q0.25": -0.00776198,
+    "q0.5": -0.000586603,
+    "q0.75": 0.00655948,
+    "q0.95": 0.108383,
+    "q0.99": 0.206822,
+    "q0.999": 0.295536
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.404651,
+    "gt_0.02": 0.297674,
+    "gt_0.05": 0.190698,
+    "gt_0.1": 0.1,
+    "gt_0.2": 0.0186047,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 9.71163,
+    "gt_0.02": 7.14419,
+    "gt_0.05": 4.57674,
+    "gt_0.1": 2.4,
+    "gt_0.2": 0.446512,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.75,
+   "median_abs_size_of_gt_0.2": 0.255434
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 430,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (17.9)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.weekday_weekend_ratio",
+  "value": 0.909427,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Berlin",
+  "notes": "holidays excluded from weekday group: 12-24, 12-25, 12-26, 12-31; 23 Dec - 6 Jan is a university break, so 7 of the 12 weekdays fall in it; 168 h autocorrelation rests on ~11 days of overlap"
+ },
+ {
+  "name": "lrz.rack1.peak_over_mean",
+  "value": {
+   "hourly": 1.36109,
+   "10min": 1.41615,
+   "native": 1.54064
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.803854,
+    1.29514
+   ],
+   "10min": [
+    0.797211,
+    1.30011
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.daily_mean_cv",
+  "value": 0.104578,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 18,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.hourly_cv",
+  "value": 0.126743,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.autocorr",
+  "value": {
+   "lag_1h": 0.913191,
+   "lag_24h": 0.19072,
+   "lag_168h": -0.0954831
+  },
+  "unit": "correlation",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0851827,
+   "peak_hour_weekday": 23,
+   "trough_hour_weekday": 7,
+   "amplitude_weekend": 0.126749
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.idle_floor",
+  "value": {
+   "p1_over_max": 0.45007,
+   "min_over_max": 0.444083,
+   "p1_over_p99": 0.469602
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.mean",
+  "value": 8083.67,
+  "unit": "native unit",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.steps_native_10s",
+  "value": {
+   "std": 0.0328752,
+   "mad_scaled": 0.0259409,
+   "quantiles": {
+    "q0.001": -0.129341,
+    "q0.01": -0.0785193,
+    "q0.05": -0.0481406,
+    "q0.25": -0.0178469,
+    "q0.5": -0.00160015,
+    "q0.75": 0.0174853,
+    "q0.95": 0.0553114,
+    "q0.99": 0.0929588,
+    "q0.999": 0.153805
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.685789,
+    "gt_0.02": 0.453183,
+    "gt_0.05": 0.109247,
+    "gt_0.1": 0.0113844,
+    "gt_0.2": 0.000721998,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 5925.06,
+    "gt_0.02": 3915.4,
+    "gt_0.05": 943.873,
+    "gt_0.1": 98.3584,
+    "gt_0.2": 6.23791,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.607143,
+   "median_abs_size_of_gt_0.2": 0.236434
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155125,
+  "method": "relative change between consecutive native_10s bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.steps_1min",
+  "value": {
+   "std": 0.0272191,
+   "mad_scaled": 0.0161488,
+   "quantiles": {
+    "q0.001": -0.149516,
+    "q0.01": -0.0708977,
+    "q0.05": -0.0421324,
+    "q0.25": -0.0106803,
+    "q0.5": 0.000292668,
+    "q0.75": 0.0110598,
+    "q0.95": 0.0430299,
+    "q0.99": 0.0765149,
+    "q0.999": 0.174589
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.52522,
+    "gt_0.02": 0.314405,
+    "gt_0.05": 0.0680798,
+    "gt_0.1": 0.00584094,
+    "gt_0.2": 0.000967043,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 756.317,
+    "gt_0.02": 452.743,
+    "gt_0.05": 98.035,
+    "gt_0.1": 8.41095,
+    "gt_0.2": 1.39254,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.6,
+   "median_abs_size_of_gt_0.2": 0.220727
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 25852,
+  "method": "relative change between consecutive 1min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.steps_10min",
+  "value": {
+   "std": 0.0339539,
+   "mad_scaled": 0.0142971,
+   "quantiles": {
+    "q0.001": -0.22711,
+    "q0.01": -0.0946627,
+    "q0.05": -0.0416756,
+    "q0.25": -0.00915903,
+    "q0.5": 0.000509383,
+    "q0.75": 0.0100412,
+    "q0.95": 0.0371406,
+    "q0.99": 0.116567,
+    "q0.999": 0.241894
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.490909,
+    "gt_0.02": 0.273114,
+    "gt_0.05": 0.0754352,
+    "gt_0.1": 0.0201161,
+    "gt_0.2": 0.00580271,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 70.6909,
+    "gt_0.02": 39.3284,
+    "gt_0.05": 10.8627,
+    "gt_0.1": 2.89671,
+    "gt_0.2": 0.83559,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.6,
+   "median_abs_size_of_gt_0.2": 0.223161
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 2585,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack1.steps_1h",
+  "value": {
+   "std": 0.0531693,
+   "mad_scaled": 0.0111807,
+   "quantiles": {
+    "q0.001": -0.220064,
+    "q0.01": -0.151223,
+    "q0.05": -0.073045,
+    "q0.25": -0.00819327,
+    "q0.5": -0.000282286,
+    "q0.75": 0.00693747,
+    "q0.95": 0.0893304,
+    "q0.99": 0.177235,
+    "q0.999": 0.31749
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.446512,
+    "gt_0.02": 0.330233,
+    "gt_0.05": 0.176744,
+    "gt_0.1": 0.0697674,
+    "gt_0.2": 0.00930233,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 10.7163,
+    "gt_0.02": 7.92558,
+    "gt_0.05": 4.24186,
+    "gt_0.1": 1.67442,
+    "gt_0.2": 0.223256,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.5,
+   "median_abs_size_of_gt_0.2": 0.222876
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack1.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 430,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (17.9)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.weekday_weekend_ratio",
+  "value": 0.98441,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Berlin",
+  "notes": "holidays excluded from weekday group: 12-24, 12-25, 12-26, 12-31; 23 Dec - 6 Jan is a university break, so 7 of the 12 weekdays fall in it; 168 h autocorrelation rests on ~11 days of overlap"
+ },
+ {
+  "name": "lrz.rack2.peak_over_mean",
+  "value": {
+   "hourly": 1.37377,
+   "10min": 1.40728,
+   "native": 1.46133
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.740522,
+    1.19434
+   ],
+   "10min": [
+    0.725944,
+    1.203
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.daily_mean_cv",
+  "value": 0.096036,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 18,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.hourly_cv",
+  "value": 0.121402,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.autocorr",
+  "value": {
+   "lag_1h": 0.912184,
+   "lag_24h": 0.243974,
+   "lag_168h": -0.0315847
+  },
+  "unit": "correlation",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.diurnal",
+  "value": {
+   "amplitude_weekday": 0.115364,
+   "peak_hour_weekday": 22,
+   "trough_hour_weekday": 5,
+   "amplitude_weekend": 0.0982878
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.idle_floor",
+  "value": {
+   "p1_over_max": 0.486074,
+   "min_over_max": 0.471614,
+   "p1_over_p99": 0.541478
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.mean",
+  "value": 7591.69,
+  "unit": "native unit",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.steps_native_10s",
+  "value": {
+   "std": 0.0380037,
+   "mad_scaled": 0.0298948,
+   "quantiles": {
+    "q0.001": -0.131992,
+    "q0.01": -0.0869702,
+    "q0.05": -0.0597363,
+    "q0.25": -0.0207145,
+    "q0.5": -0.000580248,
+    "q0.75": 0.0196186,
+    "q0.95": 0.0669311,
+    "q0.99": 0.102199,
+    "q0.999": 0.157984
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.713476,
+    "gt_0.02": 0.503529,
+    "gt_0.05": 0.182588,
+    "gt_0.1": 0.0158002,
+    "gt_0.2": 0.000419017,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 6164.28,
+    "gt_0.02": 4350.38,
+    "gt_0.05": 1577.52,
+    "gt_0.1": 136.51,
+    "gt_0.2": 3.62021,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.630769,
+   "median_abs_size_of_gt_0.2": 0.224306
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155125,
+  "method": "relative change between consecutive native_10s bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.steps_1min",
+  "value": {
+   "std": 0.0273462,
+   "mad_scaled": 0.0153246,
+   "quantiles": {
+    "q0.001": -0.131938,
+    "q0.01": -0.0781399,
+    "q0.05": -0.0434037,
+    "q0.25": -0.010274,
+    "q0.5": 0.000206904,
+    "q0.75": 0.0104243,
+    "q0.95": 0.0442417,
+    "q0.99": 0.0833062,
+    "q0.999": 0.158569
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.51087,
+    "gt_0.02": 0.287753,
+    "gt_0.05": 0.0784852,
+    "gt_0.1": 0.00696271,
+    "gt_0.2": 0.000502862,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 735.652,
+    "gt_0.02": 414.365,
+    "gt_0.05": 113.019,
+    "gt_0.1": 10.0263,
+    "gt_0.2": 0.724122,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.692308,
+   "median_abs_size_of_gt_0.2": 0.22815
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 25852,
+  "method": "relative change between consecutive 1min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.steps_10min",
+  "value": {
+   "std": 0.0318539,
+   "mad_scaled": 0.0137119,
+   "quantiles": {
+    "q0.001": -0.21601,
+    "q0.01": -0.0929422,
+    "q0.05": -0.0402444,
+    "q0.25": -0.00851253,
+    "q0.5": 0.000609331,
+    "q0.75": 0.0099806,
+    "q0.95": 0.0342168,
+    "q0.99": 0.103919,
+    "q0.999": 0.229061
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.482398,
+    "gt_0.02": 0.251064,
+    "gt_0.05": 0.0622824,
+    "gt_0.1": 0.0193424,
+    "gt_0.2": 0.00348162,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 69.4654,
+    "gt_0.02": 36.1532,
+    "gt_0.05": 8.96867,
+    "gt_0.1": 2.7853,
+    "gt_0.2": 0.501354,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.555556,
+   "median_abs_size_of_gt_0.2": 0.223154
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 2585,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack2.steps_1h",
+  "value": {
+   "std": 0.0524882,
+   "mad_scaled": 0.0108993,
+   "quantiles": {
+    "q0.001": -0.203022,
+    "q0.01": -0.1697,
+    "q0.05": -0.0732891,
+    "q0.25": -0.00897476,
+    "q0.5": -0.000943862,
+    "q0.75": 0.00605029,
+    "q0.95": 0.0980716,
+    "q0.99": 0.155064,
+    "q0.999": 0.318034
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.425581,
+    "gt_0.02": 0.304651,
+    "gt_0.05": 0.167442,
+    "gt_0.1": 0.0883721,
+    "gt_0.2": 0.00930233,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 10.214,
+    "gt_0.02": 7.31163,
+    "gt_0.05": 4.0186,
+    "gt_0.1": 2.12093,
+    "gt_0.2": 0.223256,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.75,
+   "median_abs_size_of_gt_0.2": 0.258039
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack2.powerA01..C05 (15 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 430,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (17.9)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.weekday_weekend_ratio",
+  "value": 0.945789,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means Mon-Fri (holidays excluded) / mean of hourly means Sat-Sun; local time Europe/Berlin",
+  "notes": "holidays excluded from weekday group: 12-24, 12-25, 12-26, 12-31; 23 Dec - 6 Jan is a university break, so 7 of the 12 weekdays fall in it; 168 h autocorrelation rests on ~11 days of overlap"
+ },
+ {
+  "name": "lrz.hall_3racks.peak_over_mean",
+  "value": {
+   "hourly": 1.32145,
+   "10min": 1.36301,
+   "native": 1.51316
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "max of bin means (hourly / sub-hourly / native samples) divided by mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.envelope_p5_p95",
+  "value": {
+   "hourly": [
+    0.781845,
+    1.23652
+   ],
+   "10min": [
+    0.780221,
+    1.24916
+   ]
+  },
+  "unit": "fraction of period mean",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "p5 and p95 of bin means divided by period mean (whole period, all hours)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.daily_mean_cv",
+  "value": 0.101635,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 18,
+  "method": "std/mean of local-day means over days with >=90% native coverage; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.hourly_cv",
+  "value": 0.119402,
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "std/mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.autocorr",
+  "value": {
+   "lag_1h": 0.920848,
+   "lag_24h": 0.264149,
+   "lag_168h": 0.00397178
+  },
+  "unit": "correlation",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "Pearson autocorrelation of the hourly-mean series at lags 1 h, 24 h, 168 h (pairwise complete)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.diurnal",
+  "value": {
+   "amplitude_weekday": 0.0885471,
+   "peak_hour_weekday": 23,
+   "trough_hour_weekday": 4,
+   "amplitude_weekend": 0.109284
+  },
+  "unit": "fraction of period mean / local hour",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "max-min of mean hour-of-day profile of normalised hourly means; local time Europe/Berlin",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.idle_floor",
+  "value": {
+   "p1_over_max": 0.515057,
+   "min_over_max": 0.48704,
+   "p1_over_p99": 0.534696
+  },
+  "unit": "ratio",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155126,
+  "method": "on 10min bin means: p1/max, min/max, p1/p99",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.mean",
+  "value": 23951.8,
+  "unit": "native unit",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 431,
+  "method": "mean of hourly means",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.steps_native_10s",
+  "value": {
+   "std": 0.0230029,
+   "mad_scaled": 0.0193836,
+   "quantiles": {
+    "q0.001": -0.0970798,
+    "q0.01": -0.0539285,
+    "q0.05": -0.0327013,
+    "q0.25": -0.0132492,
+    "q0.5": -0.00192693,
+    "q0.75": 0.0139171,
+    "q0.95": 0.0365217,
+    "q0.99": 0.0609688,
+    "q0.999": 0.106461
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.614795,
+    "gt_0.02": 0.318595,
+    "gt_0.05": 0.0353392,
+    "gt_0.1": 0.00218533,
+    "gt_0.2": 0.000451249,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 5311.69,
+    "gt_0.02": 2752.59,
+    "gt_0.05": 305.323,
+    "gt_0.1": 18.8808,
+    "gt_0.2": 3.89869,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.557143,
+   "median_abs_size_of_gt_0.2": 0.240969
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 155125,
+  "method": "relative change between consecutive native_10s bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.steps_1min",
+  "value": {
+   "std": 0.0211237,
+   "mad_scaled": 0.0140096,
+   "quantiles": {
+    "q0.001": -0.137283,
+    "q0.01": -0.052,
+    "q0.05": -0.030901,
+    "q0.25": -0.00935414,
+    "q0.5": 0.000315011,
+    "q0.75": 0.00953063,
+    "q0.95": 0.030805,
+    "q0.99": 0.0535917,
+    "q0.999": 0.153389
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.480156,
+    "gt_0.02": 0.229228,
+    "gt_0.05": 0.0233251,
+    "gt_0.1": 0.00440972,
+    "gt_0.2": 0.000580226,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 691.425,
+    "gt_0.02": 330.088,
+    "gt_0.05": 33.5881,
+    "gt_0.1": 6.34999,
+    "gt_0.2": 0.835525,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.666667,
+   "median_abs_size_of_gt_0.2": 0.222736
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 25852,
+  "method": "relative change between consecutive 1min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.steps_10min",
+  "value": {
+   "std": 0.0288932,
+   "mad_scaled": 0.0127998,
+   "quantiles": {
+    "q0.001": -0.205961,
+    "q0.01": -0.0842659,
+    "q0.05": -0.0289898,
+    "q0.25": -0.00856426,
+    "q0.5": 0.000266704,
+    "q0.75": 0.00868988,
+    "q0.95": 0.0280015,
+    "q0.99": 0.104127,
+    "q0.999": 0.230121
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.445261,
+    "gt_0.02": 0.189168,
+    "gt_0.05": 0.0487427,
+    "gt_0.1": 0.0189555,
+    "gt_0.2": 0.00309478,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 64.1176,
+    "gt_0.02": 27.2402,
+    "gt_0.05": 7.01896,
+    "gt_0.1": 2.72959,
+    "gt_0.2": 0.445648,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.625,
+   "median_abs_size_of_gt_0.2": 0.244865
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 2585,
+  "method": "relative change between consecutive 10min bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (18.0)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.hall_3racks.steps_1h",
+  "value": {
+   "std": 0.0462641,
+   "mad_scaled": 0.00972411,
+   "quantiles": {
+    "q0.001": -0.225598,
+    "q0.01": -0.140175,
+    "q0.05": -0.0574691,
+    "q0.25": -0.00809184,
+    "q0.5": -0.000866295,
+    "q0.75": 0.0056095,
+    "q0.95": 0.0719503,
+    "q0.99": 0.17256,
+    "q0.999": 0.246029
+   },
+   "abs_exceed_fraction": {
+    "gt_0.01": 0.437209,
+    "gt_0.02": 0.309302,
+    "gt_0.05": 0.148837,
+    "gt_0.1": 0.0604651,
+    "gt_0.2": 0.00930233,
+    "gt_0.5": 0.0
+   },
+   "abs_exceed_per_day": {
+    "gt_0.01": 10.493,
+    "gt_0.02": 7.42326,
+    "gt_0.05": 3.57209,
+    "gt_0.1": 1.45116,
+    "gt_0.2": 0.223256,
+    "gt_0.5": 0.0
+   },
+   "up_fraction_of_gt_0.2": 0.5,
+   "median_abs_size_of_gt_0.2": 0.229349
+  },
+  "unit": "fraction (dP/P_prev)",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack0..2 powerA01..C05 (45 channels) summed",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 430,
+  "method": "relative change between consecutive 1h bin means, (P_k - P_k-1)/P_k-1, bins with >=50% native coverage; P_k-1 < 5% of mean excluded; per_day = count / covered days (17.9)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.channel.stat_distribution",
+  "value": {
+   "mean_W": {
+    "p0": 390.371,
+    "p25": 493.251,
+    "p50": 524.772,
+    "p75": 581.906,
+    "p100": 636.634
+   },
+   "hourly_cv": {
+    "p0": 0.102284,
+    "p25": 0.139722,
+    "p50": 0.155722,
+    "p75": 0.165832,
+    "p100": 0.194357
+   },
+   "peak_over_mean_hourly": {
+    "p0": 1.2706,
+    "p25": 1.34854,
+    "p50": 1.42483,
+    "p75": 1.47064,
+    "p100": 1.68721
+   },
+   "p1_over_max_10min": {
+    "p0": 0.363333,
+    "p25": 0.394424,
+    "p50": 0.407791,
+    "p75": 0.429978,
+    "p100": 0.544409
+   },
+   "ac_1h": {
+    "p0": 0.864278,
+    "p25": 0.888147,
+    "p50": 0.899725,
+    "p75": 0.915918,
+    "p100": 0.926307
+   },
+   "ac_24h": {
+    "p0": -0.197638,
+    "p25": 0.157226,
+    "p50": 0.244754,
+    "p75": 0.278017,
+    "p100": 0.342679
+   },
+   "step10_std": {
+    "p0": 0.0257831,
+    "p25": 0.0406323,
+    "p50": 0.0439851,
+    "p75": 0.0467968,
+    "p100": 0.0572589
+   },
+   "step10_gt0.2_per_day": {
+    "p0": 0.334236,
+    "p25": 1.05841,
+    "p50": 1.39265,
+    "p75": 1.72689,
+    "p100": 2.17253
+   }
+  },
+  "unit": "per-stat",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rackN.powerA01..C05",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 45,
+  "method": "quantiles across the 45 channels of each per-channel statistic (W assumed)",
+  "notes": ""
+ },
+ {
+  "name": "lrz.channel.within_rack_corr_median",
+  "value": {
+   "rack0": 0.840391,
+   "rack1": 0.665051,
+   "rack2": 0.461529
+  },
+  "unit": "Pearson r",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rackN.powerA01..C05",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 15,
+  "method": "median pairwise correlation of 10-min means between the 15 channels of a rack",
+  "notes": ""
+ },
+ {
+  "name": "lrz.rack.between_rack_corr",
+  "value": {
+   "rack0": {
+    "rack0": 1.0,
+    "rack1": 0.71927,
+    "rack2": 0.805843
+   },
+   "rack1": {
+    "rack0": 0.71927,
+    "rack1": 1.0,
+    "rack2": 0.683455
+   },
+   "rack2": {
+    "rack0": 0.805843,
+    "rack1": 0.683455,
+    "rack2": 1.0
+   }
+  },
+  "unit": "Pearson r",
+  "source": "LRZ HPC-ODA CooLMUC-3 infrastructure (Zenodo 4671477)",
+  "points": "rack sums",
+  "period": "2019-12-14T00:00:10Z .. 2019-12-31T22:59:50Z",
+  "n": 3,
+  "method": "correlation of 10-min means of rack sums",
+  "notes": ""
+ }
+]

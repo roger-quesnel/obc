@@ -1,0 +1,130 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 12,
+ "gap_length_s": {
+  "p50": 105.5,
+  "p90": 854.0,
+  "max": 1169.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.1,
+ "noise_rel_std": 0.0863223,
+ "stuck_runs": {
+  "max_run_samples": 639.0,
+  "fraction_in_runs_ge_20": 0.00121251
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 3242
+ },
+ "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
+ "n": 1563696,
+ "notes": "DPS1-3, unit not stated (0.1 resolution; DPS3 goes negative). Values carry float artefacts such as 7.300000000000001. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "SensorGW-2/DPS1/dp": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 563,
+   "range": [
+    -2.2,
+    77.8
+   ],
+   "noise_rel_std": 0.0761794,
+   "noise_abs_std": 1.16554,
+   "stuck_runs": {
+    "max_run_samples": 632,
+    "fraction_in_runs_ge_20": 0.00121251
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=8.303",
+    "count": 189
+   }
+  },
+  "SensorGW-2/DPS2/dp": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 485,
+   "range": [
+    -4.0,
+    57.1
+   ],
+   "noise_rel_std": 0.0863223,
+   "noise_abs_std": 1.26031,
+   "stuck_runs": {
+    "max_run_samples": 639,
+    "fraction_in_runs_ge_20": 0.00122594
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=10.67",
+    "count": 76
+   }
+  },
+  "SensorGW-2/DPS3/dp": {
+   "n": 521232,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 105.5,
+    "p90": 854.0,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 419,
+   "range": [
+    -19.0,
+    39.4
+   ],
+   "noise_rel_std": 1.625,
+   "noise_abs_std": 1.3,
+   "stuck_runs": {
+    "max_run_samples": 491,
+    "fraction_in_runs_ge_20": 0.0011703
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=5.93",
+    "count": 2977
+   }
+  }
+ }
+}

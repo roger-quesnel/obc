@@ -1,0 +1,71 @@
+{
+ "nominal_interval_s": 61.0,
+ "dt_percentiles_s": {
+  "p1": 60.0,
+  "p50": 61.0,
+  "p99": 66.0
+ },
+ "gap_count": 51,
+ "gap_length_s": {
+  "p50": 357.0,
+  "p90": 8875.0,
+  "max": 35971.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.0001,
+ "noise_rel_std": 0.00788963,
+ "stuck_runs": {
+  "max_run_samples": 2,
+  "fraction_in_runs_ge_20": 0.0
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median5| > 8 x max(1.4826*MAD of residual, value_resolution), per series",
+  "count": 1590
+ },
+ "period_examined": "2021-06-01..06-30 and 2022-01-01..01-31 (UTC)",
+ "n": 167275,
+ "notes": "logics_pub Pue, panel generals, device(s) ['pue', 'pue_sala_n']; unit dimensionless; rows are not time-ordered in the parquet; nominal ~61 s (per-month dt in extra). Dropouts to 0 and glitch spikes (e.g. Pue 565 in 22-01) present; see extra.",
+ "extra": {
+  "n_series": 4,
+  "non_monotonic_steps": 0,
+  "nan_values": 0,
+  "constant_series": 0,
+  "max_run_samples_nonconstant_series": 2,
+  "noise_rel_std_p10_p90_over_series": [
+   0.00597965,
+   0.0467173
+  ],
+  "value_resolution_mode_over_series": 0.0001,
+  "per_month_device": {
+   "21-06_pue": {
+    "n": 41076,
+    "median": 1.4639,
+    "zeros": 0,
+    "below_0.3x_median": 0,
+    "above_3x_median": 0
+   },
+   "21-06_pue_sala_n": {
+    "n": 41162,
+    "median": 1.7156,
+    "zeros": 0,
+    "below_0.3x_median": 0,
+    "above_3x_median": 0
+   },
+   "22-01_pue": {
+    "n": 42530,
+    "median": 1.2144,
+    "zeros": 1,
+    "below_0.3x_median": 1,
+    "above_3x_median": 0
+   },
+   "22-01_pue_sala_n": {
+    "n": 42507,
+    "median": 1.3419,
+    "zeros": 2,
+    "below_0.3x_median": 2,
+    "above_3x_median": 3
+   }
+  }
+ }
+}

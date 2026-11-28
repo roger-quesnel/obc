@@ -1,0 +1,405 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 94,
+ "gap_length_s": {
+  "p50": 150.0,
+  "p90": 1937.2,
+  "max": 5010.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.1,
+ "noise_rel_std": 0.0,
+ "stuck_runs": {
+  "max_run_samples": 308883.0,
+  "fraction_in_runs_ge_20": 0.526779
+ },
+ "counter_resets": 0,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 0
+ },
+ "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
+ "n": 5637225,
+ "notes": "kWh counters with 0.1 kWh resolution; counter_resets counts decreases. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "SensorGW-5/PCU-4-P-CM/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 158279,
+   "range": [
+    2687.3,
+    18609.0
+   ],
+   "noise_rel_std": 5.54101e-09,
+   "noise_abs_std": 6.92692e-05,
+   "stuck_runs": {
+    "max_run_samples": 31,
+    "fraction_in_runs_ge_20": 0.473292
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP1/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 100117,
+   "range": [
+    882.1,
+    10895.7
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 42,
+    "fraction_in_runs_ge_20": 0.473931
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-4-P-CP2/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 13583,
+   "range": [
+    1129.5,
+    2488.3
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 138,
+    "fraction_in_runs_ge_20": 0.919818
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-4-P-EF/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 62014,
+   "range": [
+    1070.2,
+    7272.6
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 159,
+    "fraction_in_runs_ge_20": 0.473672
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-4-P-CF/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 11589,
+   "range": [
+    318.6,
+    1477.5
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 102,
+    "fraction_in_runs_ge_20": 0.999964
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-5-P-CM/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 169872,
+   "range": [
+    3963.0,
+    21311.6
+   ],
+   "noise_rel_std": 4.71884e-09,
+   "noise_abs_std": 6.92692e-05,
+   "stuck_runs": {
+    "max_run_samples": 44,
+    "fraction_in_runs_ge_20": 0.434423
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP1/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 99473,
+   "range": [
+    1283.3,
+    11230.7
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 71,
+    "fraction_in_runs_ge_20": 0.526779
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-5-P-CP2/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 10814,
+   "range": [
+    1026.3,
+    2107.6
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 457,
+    "fraction_in_runs_ge_20": 0.934001
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-5-P-EF/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 55923,
+   "range": [
+    1760.1,
+    7352.3
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 320,
+    "fraction_in_runs_ge_20": 0.526407
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/PCU-5-P-CF/e_kWh": {
+   "n": 521025,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 9,
+   "gap_length_s": {
+    "p50": 150.0,
+    "p90": 1937.2,
+    "max": 5010.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 11469,
+   "range": [
+    337.2,
+    1484.0
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 112,
+    "fraction_in_runs_ge_20": 0.999973
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  },
+  "SensorGW-5/DEHUM01/e_kWh": {
+   "n": 426975,
+   "nan_count": 0,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 4,
+   "gap_length_s": {
+    "p50": 92.0,
+    "p90": 132.6,
+    "max": 150.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.1,
+   "distinct_values": 8931,
+   "range": [
+    0.8,
+    893.8
+   ],
+   "noise_rel_std": 0.0,
+   "noise_abs_std": 0.0,
+   "stuck_runs": {
+    "max_run_samples": 308883,
+    "fraction_in_runs_ge_20": 0.772738
+   },
+   "counter_resets": 0,
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.3",
+    "count": 0
+   }
+  }
+ }
+}

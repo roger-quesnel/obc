@@ -1,0 +1,51 @@
+{
+ "nominal_interval_s": 3600.0,
+ "dt_percentiles_s": {
+  "p1": 3600.0,
+  "p50": 3600.0,
+  "p99": 3600.0
+ },
+ "gap_count": 0,
+ "gap_length_s": {
+  "p50": null,
+  "p90": null,
+  "max": null
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.000122,
+ "noise_rel_std": 0.0183735,
+ "stuck_runs": {
+  "max_run_samples": 3,
+  "fraction_in_runs_ge_20": 0.0
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median5| > 8 x max(1.4826*MAD of residual, value_resolution), per series",
+  "count": 2341
+ },
+ "period_examined": "2020-07-18 09:00:00 .. 2026-01-31 23:00:00 (US/Mountain wall clock)",
+ "n": 48568,
+ "notes": "native name \"IF-692 IF-692 High Performance Computing Center DC HPC Energy\"; unit not stated in the header but the value cells carry number format 0.0\"kW\" (hourly mean kW; an hourly energy in kWh would be numerically equal). Timestamps are wall-clock US/Mountain with the cell style marking MDT vs MST; converted to UTC for dt statistics. Missing values are empty shared-string cells (nan_values).",
+ "extra": {
+  "n_series": 1,
+  "non_monotonic_steps": 0,
+  "nan_values": 1303,
+  "constant_series": 0,
+  "max_run_samples_nonconstant_series": 3,
+  "noise_rel_std_p10_p90_over_series": [
+   0.0183735,
+   0.0183735
+  ],
+  "value_resolution_mode_over_series": 0.000122,
+  "timestamp_jitter_s_abs_max": 1e-06,
+  "timestamp_jitter_s_values": [
+   -1e-06,
+   0.0
+  ],
+  "wall_clock_duplicates_at_DST_end": 6,
+  "utc_duplicates": 0,
+  "missing_value_cells": 1303,
+  "zero_values": 0,
+  "negative_values": 0
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "nominal_interval_s": 30,
+ "dt_percentiles_s": {
+  "p1": 29.0,
+  "p50": 30.0,
+  "p99": 31.0
+ },
+ "gap_count": 4,
+ "gap_length_s": {
+  "p50": 630.5,
+  "p90": 1061.3,
+  "max": 1169.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 0.01,
+ "noise_rel_std": 0.277388,
+ "stuck_runs": {
+  "max_run_samples": 84.0,
+  "fraction_in_runs_ge_20": 0.000161156
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution) (per point; count summed)",
+  "count": 94226
+ },
+ "period_examined": "2022-09-01..2023-02-28 (Singapore local time, all days present in the zip)",
+ "n": 1042466,
+ "notes": "SAAV1/SAAV2 contain \"-\" tokens (no reading), read as NaN: about 3 % of SAAV1 and 30 % of SAAV2 samples. Values bimodal (~0.7-1.3 m/s and ~2.3-2.7 m/s), jumping between levels from sample to sample. Aggregation across points: dt percentiles, gap p50/p90, resolution, noise and stuck fraction are medians over points; gap max and max run are maxima; counts are sums. Per-point values in per_point.",
+ "per_point": {
+  "SensorGW-1/SAAV1/v_ms": {
+   "n": 521233,
+   "nan_count": 14093,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 630.5,
+    "p90": 1061.3,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 194,
+   "range": [
+    0.47,
+    2.72
+   ],
+   "noise_rel_std": 0.480249,
+   "noise_abs_std": 0.619522,
+   "stuck_runs": {
+    "max_run_samples": 84,
+    "fraction_in_runs_ge_20": 0.000322313
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.5337",
+    "count": 82272
+   }
+  },
+  "SensorGW-1/SAAV2/v_ms": {
+   "n": 521233,
+   "nan_count": 158677,
+   "nominal_interval_s": 30,
+   "dt_percentiles_s": {
+    "p1": 29.0,
+    "p50": 30.0,
+    "p99": 31.0
+   },
+   "gap_count": 2,
+   "gap_length_s": {
+    "p50": 630.5,
+    "p90": 1061.3,
+    "max": 1169.0
+   },
+   "duplicate_timestamps": 0,
+   "value_resolution": 0.01,
+   "distinct_values": 187,
+   "range": [
+    0.5,
+    2.73
+   ],
+   "noise_rel_std": 0.0745266,
+   "noise_abs_std": 0.160232,
+   "stuck_runs": {
+    "max_run_samples": 11,
+    "fraction_in_runs_ge_20": 0.0
+   },
+   "outliers": {
+    "method": "|x - rolling_median(11)| > max(8*1.4826*MAD(non-zero resid), 3*resolution); thr=0.4151",
+    "count": 11954
+   }
+  }
+ }
+}

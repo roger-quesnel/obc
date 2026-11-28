@@ -1,0 +1,90 @@
+{
+ "nominal_interval_s": 600.0,
+ "dt_percentiles_s": {
+  "p1": 600.0,
+  "p50": 600.0,
+  "p99": 600.0
+ },
+ "gap_count": 152,
+ "gap_length_s": {
+  "p50": 32700.0,
+  "p90": 71280.0,
+  "max": 230400.0
+ },
+ "duplicate_timestamps": 0,
+ "value_resolution": 1e-06,
+ "noise_rel_std": 0.153983,
+ "stuck_runs": {
+  "max_run_samples": 126,
+  "fraction_in_runs_ge_20": 0.00405061
+ },
+ "counter_resets": null,
+ "outliers": {
+  "method": "|x - rolling_median5| > 8 x max(1.4826*MAD of residual, value_resolution), per series",
+  "count": 9074
+ },
+ "period_examined": "2023-01-01 00:00:00 .. 2023-12-31 23:50:00 (US/Eastern wall clock)",
+ "n": 199476,
+ "notes": "MW; SubLoop1-3 + Overall (derived from flow x dT per the readme description). Native columns: ['SubLoop1_WasteHeat', 'SubLoop2_WasteHeat', 'SubLoop3_WasteHeat', 'Overall_WasteHeat']. Gaps measured on UTC-converted times (the DST-end repeated hour is absent -> one 70-min gap on 2023-11-05). Many 6-16 h gaps in May-June 2023.",
+ "extra": {
+  "n_series": 4,
+  "non_monotonic_steps": 0,
+  "nan_values": 0,
+  "constant_series": 0,
+  "max_run_samples_nonconstant_series": 126,
+  "noise_rel_std_p10_p90_over_series": [
+   0.120724,
+   0.179527
+  ],
+  "value_resolution_mode_over_series": 1e-06,
+  "timestamps_with_ms_jitter": 760,
+  "rows": 49869,
+  "consecutive_repeats": {
+   "SubLoop1_WasteHeat": {
+    "fraction_equal_to_previous": 0.00868292,
+    "by_minute_of_hour": {
+     "0": 0.00962232,
+     "10": 0.00854495,
+     "20": 0.0075794,
+     "30": 0.0086653,
+     "40": 0.00866218,
+     "50": 0.0090231
+    }
+   },
+   "SubLoop2_WasteHeat": {
+    "fraction_equal_to_previous": 0.00898372,
+    "by_minute_of_hour": {
+     "0": 0.00950204,
+     "10": 0.00830425,
+     "20": 0.00866218,
+     "30": 0.00902636,
+     "40": 0.00926372,
+     "50": 0.00914341
+    }
+   },
+   "SubLoop3_WasteHeat": {
+    "fraction_equal_to_previous": 0.00360953,
+    "by_minute_of_hour": {
+     "0": 0.00312726,
+     "10": 0.00276808,
+     "20": 0.00397016,
+     "30": 0.00409195,
+     "40": 0.00409047,
+     "50": 0.00360924
+    }
+   },
+   "Overall_WasteHeat": {
+    "fraction_equal_to_previous": 0.00248656,
+    "by_minute_of_hour": {
+     "0": 0.00240558,
+     "10": 0.00216633,
+     "20": 0.00264678,
+     "30": 0.00252738,
+     "40": 0.00264678,
+     "50": 0.00252647
+    }
+   }
+  },
+  "effective_interval_s": 600.0
+ }
+}
