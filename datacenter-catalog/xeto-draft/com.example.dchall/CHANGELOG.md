@@ -1,9 +1,43 @@
-# com.example.dchall - change log vs. the 2026-11-28 handoff draft
+# com.example.dchall - change log
+
+## 0.2.0 (2026-11-29) - close the crosswalk slot gaps
+
+Every point in haystack-crosswalk.csv that targets a lib equip now has a
+template slot (xeto_slot).  Only rows on bare ph:: equips and the two
+CINECA humidity rows with no Haystack home stay unslotted.
+
+- ThreePhaseMeter: +33 slots - totalCurrent, lineAvgCurrent, lineAvgVoltage,
+  lineToLineAvgVoltage, l1/l2/l3 Power, ApparentPower, ReactivePower,
+  ExportReactivePower, Pf, VoltageThd, CurrentThd; totalExportReactivePower,
+  totalActiveDemand, totalApparentDemand, l1/l2/l3/lineAvg CurrentDemand,
+  dataQuality.
+- RackPdu: +totalCurrent (NTU PM-Rxxxx-Px Current, CINECA Corrente).
+- DxCrac: +outsideAirTemp, outsideAirHumidity (NTU OATHx), dischargeAirPressure
+  (CINECA Underflow_Static_Pressure), dehumidifierPower (NTU DEHUM01),
+  freeCoolingEnabled (CINECA Free_Cooling_Status), reheatValve (CINECA
+  Hot_Water___Hot_Gas_Valve_Open_Position).
+- RearDoorHxLoop: +valvePidOutput, pumpPidOutput, waterTempLimitSp (CINECA
+  Out_pid_val, Out_pid_pompe, Max/Min_t_*).
+- RackCoolingUnit: waterFlow renamed primaryWaterFlow and moved to
+  primaryLoop; the LRZ step-4 heat balance puts cool-flow on the facility
+  side.  BREAKING for any rec already deployed from 0.1.0 waterFlow.
+- Crosswalk-side rules (not lib changes): drop `load` from the dehumidifier /
+  humidifier utilisation rows (ph `load` is a chiller load-factor marker);
+  add `thermal` to LRZ cool-power; add `primaryLoop` to LRZ cool-flow;
+  LRZ rcu-power is W, multiply_by 0.001.
+- examples.xeto is sample data, not part of the built lib.  The xeto CLI
+  compiles every .xeto in the folder and its instance refs do not pass the
+  CLI, so keep it as examples.xeto.txt in a source tree; load it with
+  ioReadXeto().
+- Upstream ph.elec quantity-choice conflict (see 0.1.0 below) now also
+  applies to the new per-line apparent / reactive slots and totalApparentDemand.
+
+## 0.1.0 (2026-11-28) - vs. the handoff draft
 
 Compiled and validated in SkySpark against ph / ph.points / ph.points.x /
 ph.elec / ph.elec.x 5.0.0.  Validation: examples.xeto (18 recs) and a test
 rack (DcRack + 2 RackPdu x 24 RackPduOutlet + dual-PSU ServerComputer +
-DxCrac with all 33 points; 415 recs) = 0 errors from this lib.
+DxCrac with all 32 points; 415 recs) = 0 errors from this lib.
 
 ## Syntax / compile fixes
 - C0  examples.xeto: MultiRef list syntax is `elecRef: { @a, @b }`; the draft's

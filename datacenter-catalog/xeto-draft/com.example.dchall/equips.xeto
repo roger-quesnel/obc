@@ -95,6 +95,10 @@ RackPdu: ElecPanel {
       minVal: 0
       maxVal: 1
     }
+    totalCurrent: ElecAcRmsCurrentSensor? {
+      total
+      unit: "A"
+    }
     l1Current: ElecAcRmsCurrentSensor? {
       elecL1
       unit: "A"
@@ -314,6 +318,28 @@ DxCrac: Crac {
       unit: "kWh"
       minVal: 0
     }
+    outsideAirTemp: OutsideAirTempSensor? {
+      unit: "°C"
+    }
+    outsideAirHumidity: OutsideAirHumiditySensor? {
+      minVal: 0
+      maxVal: 100
+    }
+    dischargeAirPressure: DischargeAirPressureSensor? {
+      unit: "Pa"
+    }
+    dehumidifierPower: ElecAcTotalImportActivePowerSensor? {
+      dehumidifier
+      unit: "kW"
+    }
+    freeCoolingEnabled: BoolPoint? <notHaystack> {
+      sensor
+      cool
+      enable
+    }
+    reheatValve: WaterValveModulatingSensor? {
+      reheat
+    }
     remoteAirTemp: RemoteAirTempSensor? {
       unit: "°C"
     }
@@ -356,6 +382,24 @@ RearDoorHxLoop: HeatExchanger {
     valve2: WaterValveModulatingSensor?
     pumpSpeedCmd: MotorSpeedModulatingCmd? {
       pump
+    }
+    valvePidOutput: NumberPoint? <notHaystack> {
+      cmd
+      valve
+      water
+      unit: "unitless"
+    }
+    pumpPidOutput: NumberPoint? <notHaystack> {
+      cmd
+      pump
+      unit: "unitless"
+    }
+    waterTempLimitSp: NumberPoint? <notHaystack> {
+      sp
+      water
+      temp
+      alarm
+      unit: "°C"
     }
     alarm: CoolingAlarmSensor?
   }
@@ -418,8 +462,8 @@ RackCoolingUnit: HeatExchanger {
       leaving
       unit: "bar"
     }
-    waterFlow: PipeWaterFlowSensor? {
-      secondaryLoop
+    primaryWaterFlow: PipeWaterFlowSensor? {
+      primaryLoop
       entering
       unit: "m³/h"
       minVal: 0
@@ -550,6 +594,141 @@ ThreePhaseMeter: AcElecMeter {
       elecL3L1
       unit: "V"
     }
+    totalCurrent: ElecAcRmsCurrentSensor? {
+      total
+      unit: "A"
+    }
+    lineAvgCurrent: ElecAcLineAvgRmsCurrentSensor? {
+      unit: "A"
+    }
+    lineAvgVoltage: ElecAcLineAvgRmsVoltageSensor? {
+      unit: "V"
+    }
+    lineToLineAvgVoltage: ElecAcLineToLineAvgRmsVoltageSensor? {
+      unit: "V"
+    }
+    l1Power: ElecAcActivePowerSensor? {
+      import
+      elecL1
+      unit: "kW"
+    }
+    l2Power: ElecAcActivePowerSensor? {
+      import
+      elecL2
+      unit: "kW"
+    }
+    l3Power: ElecAcActivePowerSensor? {
+      import
+      elecL3
+      unit: "kW"
+    }
+    l1ApparentPower: ElecAcApparentPowerSensor? {
+      elecL1
+      unit: "kVA"
+    }
+    l2ApparentPower: ElecAcApparentPowerSensor? {
+      elecL2
+      unit: "kVA"
+    }
+    l3ApparentPower: ElecAcApparentPowerSensor? {
+      elecL3
+      unit: "kVA"
+    }
+    l1ReactivePower: ElecAcReactivePowerSensor? {
+      import
+      elecL1
+      unit: "kVAR"
+    }
+    l2ReactivePower: ElecAcReactivePowerSensor? {
+      import
+      elecL2
+      unit: "kVAR"
+    }
+    l3ReactivePower: ElecAcReactivePowerSensor? {
+      import
+      elecL3
+      unit: "kVAR"
+    }
+    l1ExportReactivePower: ElecAcReactivePowerSensor? {
+      export
+      elecL1
+      unit: "kVAR"
+    }
+    l2ExportReactivePower: ElecAcReactivePowerSensor? {
+      export
+      elecL2
+      unit: "kVAR"
+    }
+    l3ExportReactivePower: ElecAcReactivePowerSensor? {
+      export
+      elecL3
+      unit: "kVAR"
+    }
+    totalExportReactivePower: ElecAcTotalExportReactivePowerSensor? {
+      unit: "kVAR"
+    }
+    l1Pf: ElecAcPfSensor? {
+      elecL1
+      minVal: "-1"
+      maxVal: 1
+    }
+    l2Pf: ElecAcPfSensor? {
+      elecL2
+      minVal: "-1"
+      maxVal: 1
+    }
+    l3Pf: ElecAcPfSensor? {
+      elecL3
+      minVal: "-1"
+      maxVal: 1
+    }
+    l1VoltageThd: ElecAcQualityVoltageSensor? {
+      elecThd
+      elecL1
+    }
+    l2VoltageThd: ElecAcQualityVoltageSensor? {
+      elecThd
+      elecL2
+    }
+    l3VoltageThd: ElecAcQualityVoltageSensor? {
+      elecThd
+      elecL3
+    }
+    l1CurrentThd: ElecAcQualityCurrentSensor? {
+      elecThd
+      elecL1
+    }
+    l2CurrentThd: ElecAcQualityCurrentSensor? {
+      elecThd
+      elecL2
+    }
+    l3CurrentThd: ElecAcQualityCurrentSensor? {
+      elecThd
+      elecL3
+    }
+    totalActiveDemand: ElecAcTotalImportActiveDemandSensor? {
+      unit: "kW"
+    }
+    totalApparentDemand: ElecAcTotalImportApparentDemandSensor? {
+      unit: "kVA"
+    }
+    l1CurrentDemand: ElecAcCurrentDemandSensor? {
+      elecL1
+      unit: "A"
+    }
+    l2CurrentDemand: ElecAcCurrentDemandSensor? {
+      elecL2
+      unit: "A"
+    }
+    l3CurrentDemand: ElecAcCurrentDemandSensor? {
+      elecL3
+      unit: "A"
+    }
+    lineAvgCurrentDemand: ElecAcCurrentDemandSensor? {
+      elecLineAvg
+      unit: "A"
+    }
+    dataQuality: DataQualityFlag?
     freq: ElecAcFreqSensor? {
       unit: "Hz"
       minVal: 0

@@ -12,7 +12,7 @@
 
 pragma: Lib <
   doc: "Data center hall model: rack PDUs, outlets, rack sensors, CRACs, liquid cooling loops and facility meters"
-  version: "0.1.0"
+  version: "0.2.0"
   depends: {
     { lib: "sys" }
     { lib: "ph" }

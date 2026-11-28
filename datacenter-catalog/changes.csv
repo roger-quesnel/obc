@@ -207,3 +207,49 @@ ORNL Frontier HPC & facility data,Frontier Compute Power,xeto_slot,,com.example.
 ORNL Frontier HPC & facility data,Frontier Facility accessory Power,xeto_slot,,com.example.dchall::HallPowerRollup.points.auxiliaryPower,3
 ORNL Frontier HPC & facility data,Frontier Total Power,xeto_slot,,com.example.dchall::HallPowerRollup.points.totalPower,3
 ORNL Frontier HPC & facility data,Power Usage Effectiveness,xeto_slot,,com.example.dchall::HallPowerRollup.points.pue,3
+ORFEO,T. stellata <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.lineAvgVoltage,4
+ORFEO,T. concatenata <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.lineToLineAvgVoltage,4
+ORFEO,C. trifase <line name>,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.lineAvgCurrent,4
+NTU TDC2.0,"PM-Rxxxx-Px-YYYY-MM-DD.csv col ""Current""",xeto_slot,,com.example.dchall::RackPdu.points.totalCurrent,4
+NTU TDC2.0,OATHx Temp,xeto_slot,,com.example.dchall::DxCrac.points.outsideAirTemp,4
+NTU TDC2.0,OATHx Humidity,xeto_slot,,com.example.dchall::DxCrac.points.outsideAirHumidity,4
+NTU TDC2.0,DEHUM01 col Power,xeto_slot,,com.example.dchall::DxCrac.points.dehumidifierPower,4
+CINECA M100 ExaData,Dehumidifier_Utilization,xeto_markers,dehumidifier load sensor,dehumidifier sensor,4
+CINECA M100 ExaData,Dehumidifier_Utilization,xeto_slot,,com.example.dchall::DxCrac.points.dehumidifierOutput,4
+CINECA M100 ExaData,Humidifier_Utilization,xeto_markers,humidifier load sensor,humidifier sensor,4
+CINECA M100 ExaData,Humidifier_Utilization,xeto_slot,,com.example.dchall::DxCrac.points.humidifierOutput,4
+CINECA M100 ExaData,Free_Cooling_Status,xeto_slot,,com.example.dchall::DxCrac.points.freeCoolingEnabled,4
+CINECA M100 ExaData,Hot_Water___Hot_Gas_Valve_Open_Position,xeto_slot,,com.example.dchall::DxCrac.points.reheatValve,4
+CINECA M100 ExaData,Underflow_Static_Pressure,xeto_spec,DuctAirPressureSensor,DischargeAirPressureSensor,4
+CINECA M100 ExaData,Underflow_Static_Pressure,xeto_markers,discharge,,4
+CINECA M100 ExaData,Underflow_Static_Pressure,xeto_slot,,com.example.dchall::DxCrac.points.dischargeAirPressure,4
+CINECA M100 ExaData,PLC_PLC_Q101.Out_pid_val,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.valvePidOutput,4
+CINECA M100 ExaData,PLC_PLC_Q101.Out_pid_pompe,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.pumpPidOutput,4
+CINECA M100 ExaData,PLC_PLC_Q101.Max_t_mandata / Min_t_mandata / Max_t_ritorno,xeto_slot,,com.example.dchall::RearDoorHxLoop.points.waterTempLimitSp,4
+CINECA M100 ExaData,Corrente,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalCurrent,4
+CINECA M100 ExaData,Bad_values / Comlost / Status,xeto_spec,BoolPoint <notHaystack>,DataQualityFlag,4
+CINECA M100 ExaData,Bad_values / Comlost / Status,xeto_markers,alarm dataQuality sensor,,4
+CINECA M100 ExaData,Bad_values / Comlost / Status,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.dataQuality,4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-flow,xeto_markers,entering,"entering, primaryLoop",4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-flow,xeto_slot,,com.example.dchall::RackCoolingUnit.points.primaryWaterFlow,4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-flow,haystack4_point_tags,point his sensor water flow,point his sensor water flow primary,4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-flow,haystack4_nonstandard_tags,,primary,4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-power,xeto_markers,cool power sensor water,cool power sensor thermal water,4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.cool-power,xeto_slot,,com.example.dchall::RackCoolingUnit.points.removedHeat,4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.rcu-power,multiply_by,1,0.001,4
+LRZ HPC-ODA CooLMUC-3 infrastructure,rackN.rcu-power,haystack_unit,W,kW,4
+Kasetsart DC energy,L1_Active_Power / L2_ / L3_,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Power | com.example.dchall::ThreePhaseMeter.points.l2Power | com.example.dchall::ThreePhaseMeter.points.l3Power,4
+Kasetsart DC energy,L1_Apparent_Power / L2 / L3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1ApparentPower | com.example.dchall::ThreePhaseMeter.points.l2ApparentPower | com.example.dchall::ThreePhaseMeter.points.l3ApparentPower,4
+Kasetsart DC energy,L1_Inductive_Power / L2 / L3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1ReactivePower | com.example.dchall::ThreePhaseMeter.points.l2ReactivePower | com.example.dchall::ThreePhaseMeter.points.l3ReactivePower,4
+Kasetsart DC energy,L1_Capacitive_Power / L2 / L3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1ExportReactivePower | com.example.dchall::ThreePhaseMeter.points.l2ExportReactivePower | com.example.dchall::ThreePhaseMeter.points.l3ExportReactivePower,4
+Kasetsart DC energy,Capacitive_Threephase_Powe,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalExportReactivePower,4
+Kasetsart DC energy,L1_Power_Factor / L2_Power_Factor / L3Power_Factor,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Pf | com.example.dchall::ThreePhaseMeter.points.l2Pf | com.example.dchall::ThreePhaseMeter.points.l3Pf,4
+Kasetsart DC energy,Cos_L1 / Cos_L2 / Cos_L3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1Pf | com.example.dchall::ThreePhaseMeter.points.l2Pf | com.example.dchall::ThreePhaseMeter.points.l3Pf,4
+Kasetsart DC energy,"L1/L2/L3_voltage__THD, L1/L2/L3_current__THD",xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1VoltageThd | com.example.dchall::ThreePhaseMeter.points.l2VoltageThd | com.example.dchall::ThreePhaseMeter.points.l3VoltageThd | com.example.dchall::ThreePhaseMeter.points.l1CurrentThd | com.example.dchall::ThreePhaseMeter.points.l2CurrentThd | com.example.dchall::ThreePhaseMeter.points.l3CurrentThd,4
+Kasetsart DC energy,Maximum_demand_kW_III,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalActiveDemand,4
+Kasetsart DC energy,Maximum_demand_kVA_III,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.totalApparentDemand,4
+Kasetsart DC energy,Maximum_demand_I_L1 / I_L2 / I_L3,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.l1CurrentDemand | com.example.dchall::ThreePhaseMeter.points.l2CurrentDemand | com.example.dchall::ThreePhaseMeter.points.l3CurrentDemand,4
+Kasetsart DC energy,Maximum_demand_I_AVG,xeto_slot,,com.example.dchall::ThreePhaseMeter.points.lineAvgCurrentDemand,4
+ORNL Frontier HPC & facility data,SubLoopN_WasteHeat / Overall_WasteHeat,xeto_markers,cool power sensor water,cool power sensor thermal water,4
+Google PowerData2019,bad_measurement_data / bad_production_power_data,xeto_spec,BoolPoint <notHaystack>,DataQualityFlag,4
+Google PowerData2019,bad_measurement_data / bad_production_power_data,xeto_markers,dataQuality sensor,,4

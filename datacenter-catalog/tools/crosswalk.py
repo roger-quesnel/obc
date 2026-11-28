@@ -240,10 +240,10 @@ for native, nunit, sc, hu, tags, conf in [
     ('cool-setTemp', 'not stated (4500000)', 1e-5, '°C', 'sp entering water temp secondary', 'inferred'),
     ('cool-secInletPres', 'not stated (170)', 0.01, 'bar', 'sensor entering water pressure secondary', 'inferred'),
     ('cool-secReturnPres', 'not stated (120)', 0.01, 'bar', 'sensor leaving water pressure secondary', 'inferred'),
-    ('cool-flow', 'not stated (130, max 180)', 0.01, 'm³/h', 'sensor water flow', 'inferred'),
+    ('cool-flow', 'not stated (130, max 180)', 0.01, 'm³/h', 'sensor water flow primary', 'inferred'),
     ('cool-valve', 'not stated (1000..10000)', 0.01, '%', 'sensor valve water', 'inferred'),
     ('cool-power', 'not stated (median 810)', 0.01, 'kW (removed heat)', 'sensor water cool power', 'inferred'),
-    ('rcu-power', 'not stated (median 130)', 1, 'W', 'sensor elec ac active power', 'inferred'),
+    ('rcu-power', 'not stated (median 130)', 0.001, 'kW', 'sensor elec ac active power', 'inferred'),
 ]:
     P(S, 'rack cooling unit', 'rackN.' + native, nunit, sc if sc is not None else '', hu, tags, conf,
       'Units undocumented in the readme; scales inferred from value ranges (warm-water inlet ~40 °C, setpoint 45 °C). cool-flow (x0.01 m³/h, primary side) and cool-power (x10 W) checked by heat balance: cool-power = 1.15 x flow x primary delta-T on all racks (step 4 cooling). Confirm before use. primary/secondary are custom markers (Xeto: primaryLoop/secondaryLoop).')
@@ -437,6 +437,14 @@ NAME_LOC = {'neutral': 'Neutral', 'elecLineAvg': 'LineAvg', 'elecLineToLineAvg':
 def _join(*parts):
     return ' '.join(p for p in parts if p)
 
+# Haystack 4 tags that are never carried onto a Xeto marker list: point / his
+# are implied by the spec, and ph `load` is a chiller load-factor marker, not a
+# generic "output" marker.
+_NOT_MARKERS = {'point', 'his', 'load'}
+
+def _generic(T, *drop):
+    return ' '.join(sorted(T - _NOT_MARKERS - set(drop)))
+
 def elec_spec(T, vals):
     extras = ' '.join(m for m in EXTRAS if m in T)
     direction = 'export' if ('capacitive' in T or 'leading' in T) else 'import'
@@ -484,7 +492,7 @@ def elec_spec(T, vals):
         return 'ElecAcRms' + q + 'Sensor', _join(locm, extras)
     kind = 'Energy' if 'energy' in T else 'Demand' if 'demand' in T else 'Power' if 'power' in T else None
     if kind is None:
-        return 'NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))
+        return 'NumberPoint <notHaystack>', _generic(T)
     quantity = 'Reactive' if 'reactive' in T else 'Apparent' if 'apparent' in T else 'Active'
     has_dir = not (quantity == 'Apparent' and kind in ('Power', 'Energy'))
     cand = 'ElecAc' + total + (direction.title() if has_dir else '') + quantity + kind + 'Sensor'
@@ -503,8 +511,12 @@ def xeto_spec(tags):
         for k, v in [('dewPoint', 'WeatherDewPointPoint'), ('humidity', 'WeatherHumidityPoint'), ('pressure', 'WeatherAtmosphericPressurePoint'),
                      ('wind', 'WeatherWindSpeedPoint'), ('cloudage', 'WeatherCloudagePoint'), ('temp', 'WeatherTempPoint')]:
             if k in T: return v, ''
-    if {'pue', 'dcie', 'dataQuality', 'pid', 'limit'} & T or ('cool' in T and 'power' in T):
-        return ('BoolPoint <notHaystack>' if 'dataQuality' in T else 'NumberPoint <notHaystack>'), ' '.join(sorted(T - {'point', 'his', 'efficiency'}))
+    if 'dataQuality' in T:
+        return 'DataQualityFlag', ''            # lib spec: BoolPoint <notHaystack> {sensor, dataQuality}
+    if 'cool' in T and 'power' in T:            # removed / waste heat is thermal power, not electrical
+        return 'NumberPoint <notHaystack>', _generic(T | {'thermal'}, 'efficiency')
+    if {'pue', 'dcie', 'pid', 'limit'} & T:
+        return 'NumberPoint <notHaystack>', _generic(T, 'efficiency')
     if 'refrig' in T:
         sec = next((s for s in ['suction', 'discharge', 'liquid', 'expansion'] if s in T), '')
         return ('RefrigTempSensor' if 'temp' in T else 'RefrigPressureSensor'), sec
@@ -520,14 +532,14 @@ def xeto_spec(tags):
         if 'discharge' in T:
             if h: return ('DischargeAirHumiditySp' if sp else 'DischargeAirHumiditySensor'), ''
             return ('DischargeAirTempSp' if sp else 'DischargeAirTempSensor'), ''
-        return ('NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))) if h else (('AirTempSp' if sp else 'AirTempSensor'), '')
+        return ('NumberPoint <notHaystack>', _generic(T)) if h else (('AirTempSp' if sp else 'AirTempSensor'), '')
     if 'air' in T and 'velocity' in T: return 'NumberPoint <notHaystack>', 'sensor air velocity discharge'
     if 'air' in T and 'pressure' in T:
         if 'filter' in T: return 'AirPressureSensor', 'filter delta'                       # C3
         if 'differential' in T: return 'NumberPoint <notHaystack>', 'sensor air pressure delta'
-        return 'DuctAirPressureSensor', 'discharge'
+        return 'DischargeAirPressureSensor', ''   # sugar for DuctAirPressureSensor {discharge}
+    loop = 'primaryLoop' if 'primary' in T else 'secondaryLoop' if 'secondary' in T else ''
     if 'water' in T and 'temp' in T:
-        loop = 'primaryLoop' if 'primary' in T else 'secondaryLoop' if 'secondary' in T else ''
         sec = 'entering' if 'entering' in T else 'leaving' if 'leaving' in T else ''
         if 'economizer' in T: return 'WaterTempSensor', 'cool'                             # C1
         if 'delta' in T: return 'NumberPoint <notHaystack>', 'sensor water temp delta'     # C7 (unit in D)
@@ -535,7 +547,8 @@ def xeto_spec(tags):
         return ('PipeWaterTempSp' if 'sp' in T else 'PipeWaterTempSensor'), ', '.join(x for x in [sec, loop, 'avg' if 'avg' in T else ''] if x)
     if 'water' in T and 'pressure' in T:
         return 'PipeWaterPressureSensor', ', '.join(x for x in ['entering' if 'entering' in T else 'leaving', 'secondaryLoop' if 'secondary' in T else ''] if x)
-    if 'water' in T and 'flow' in T: return 'PipeWaterFlowSensor', 'entering' + (', total' if 'total' in T else '')
+    if 'water' in T and 'flow' in T:
+        return 'PipeWaterFlowSensor', ', '.join(x for x in ['entering', loop, 'total' if 'total' in T else ''] if x)
     if 'valve' in T:   # C1: free cooling -> cool; carry through cool / reheat / heat
         return 'WaterValveModulatingSensor', ' '.join(m for m in ('cool', 'reheat', 'heat') if m in T or (m == 'cool' and 'economizer' in T))
     if 'fan' in T and 'speed' in T: return 'DischargeFanSpeedModulatingCmd', ''
@@ -547,8 +560,7 @@ def xeto_spec(tags):
     if 'compressor' in T and 'load' in T: return 'CoolModulatingSensor', 'compressor'
     if 'reheat' in T and 'load' in T: return 'HeatModulatingSensor', 'reheat'              # C2
     if 'economizer' in T and 'enable' in T: return 'BoolPoint <notHaystack>', 'sensor cool enable'  # C1
-    if 'load' in T or 'economizer' in T: return 'NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))
-    return 'NumberPoint <notHaystack>', ' '.join(sorted(T - {'point', 'his'}))
+    return 'NumberPoint <notHaystack>', _generic(T)
 
 # Keep only markers defined in the target SkySpark vocabulary.  Undefined
 # markers are dropped and noted; the point's dis name carries that meaning.
@@ -629,6 +641,8 @@ for r in points:
     # 'unresolved'): it cannot be instantiated until the unit is settled.
     if r['xeto_spec'].startswith('NumberPoint') and r['haystack_unit'] == '' and r['confidence'] != 'unresolved':
         _errors.append(f"NumberPoint with a blank unit: {r['native_name']}")
+    if 'load' in r['xeto_markers'].replace('|', ' ').replace(',', ' ').split():
+        _errors.append(f"`load` on a Xeto marker list: {r['native_name']}")
 for r in points:
     for q in filter(None, r['xeto_slot'].split(' | ')):
         pre = f"{LIB}::{r['xeto_equip']}.points."
@@ -636,6 +650,11 @@ for r in points:
             _errors.append(f"xeto_slot {q!r} does not belong to xeto_equip {r['xeto_equip']!r}: {r['native_name']}")
         elif q[len(pre):] not in TEMPLATES.get(r['xeto_equip'], {}):
             _errors.append(f"xeto_slot {q!r} is not a slot in the lib source: {r['native_name']}")
+        else:
+            # a slot that fixes a unit must get that unit from the crosswalk
+            su = TEMPLATES[r['xeto_equip']][q[len(pre):]]['unit']
+            if su not in ('', r['haystack_unit']):
+                _errors.append(f"unit {r['haystack_unit']!r} differs from slot {q[len(pre):]} {su!r}: {r['native_name']}")
 for tok in sorted(_dropped_all - EXPECTED_DROPS):
     _errors.append(f'marker {tok!r} is emitted by the rules but is not a global in xeto-vocab.csv (incomplete export?)')
 if not 172 <= len(points) <= 176:
@@ -670,11 +689,6 @@ with open(f'{OUT}/xeto-slot-gaps.csv', 'w', newline='') as f:
 _filled = sum(1 for r in points if r['xeto_slot'])
 _bare = sum(1 for r in points if r['xeto_equip'] not in TEMPLATES)
 print(f'xeto_slot: {_filled} rows filled; {_bare} blank (bare ph:: equip, no template); {len(_slot_gaps)} blank (template has no matching slot, see xeto-slot-gaps.csv)')
-_unit_diff = [(r['native_name'], r['haystack_unit'], TEMPLATES[r['xeto_equip']][q.rsplit('.', 1)[1]]['unit'], q.rsplit('.', 1)[1])
-              for r in points for q in filter(None, r['xeto_slot'].split(' | '))
-              if TEMPLATES[r['xeto_equip']][q.rsplit('.', 1)[1]]['unit'] not in ('', r['haystack_unit'])]
-for n, u, su, sl in _unit_diff:
-    print(f'  unit differs from slot: {n}: crosswalk {u!r}, slot {sl} {su!r}')
 allns = sorted({t for r in points + equips for t in r['haystack4_nonstandard_tags'].split() if t})
 print(len(points), 'point rows;', len(equips), 'equip rows')
 print('markers dropped (not in vocabulary):', ' '.join(sorted(_dropped_all)) or 'none')
