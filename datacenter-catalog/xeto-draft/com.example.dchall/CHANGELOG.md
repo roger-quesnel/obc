@@ -1,5 +1,21 @@
 # com.example.dchall - change log
 
+## 0.4.0 (2026-11-28) - summary alarm on the rear-door loop
+
+- RearDoorHxLoop: +summaryAlarm (CoolingAlarmSensor) for the controller
+  summary alarm (CINECA Allarme_on).  `alarm` stays the per-condition bit
+  (Alm_max_t_mandata, Alm_min_portata, Alm_TY141, ...): the generator
+  deploys one `alarm` point per bit, the same multi-instance pattern as
+  RdhxLoopPump for p101..p104.  Additive; 0.3.0 recs still validate.
+- Crosswalk aliases confirmed (same sensor, several registers): waterFlow
+  (Portata_attiva / Portata_1,2 / _hmi), valve1,2 (Pos_valvola / Posizione_ty),
+  runtime (Ore_lavoro / V_ore_tot), l1Voltage (Tensione / Volt1-3).
+- Crosswalk data corrections (CINECA): Pos_valvola1/2 are raw counts, not
+  % x100 - treat Posizione_ty141/142 as the deployable point and mark
+  Pos_valvola unresolved; Tensione and Volt1-3 read 384-407 V on the qe-cdz
+  and qe-pc panels, i.e. line-to-line, so the generator must pick the
+  l1l2/l2l3/l3l1 slots there and the l1/l2/l3 slots only on smartlink.
+
 ## 0.3.0 (2026-11-28) - true vs displacement power factor
 
 Kasetsart meters report both true power factor (L1_Power_Factor, Threephase_

@@ -402,6 +402,9 @@ RearDoorHxLoop: HeatExchanger {
       unit: "°C"
     }
     alarm: CoolingAlarmSensor?
+    // Loop controller summary alarm (CINECA Allarme_on).  `alarm` is the
+    // per-condition alarm bit (Alm_*), one point per bit.
+    summaryAlarm: CoolingAlarmSensor?
   }
 }
 

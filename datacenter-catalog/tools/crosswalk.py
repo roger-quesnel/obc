@@ -170,7 +170,8 @@ for native, unit, tags, hu in [
       'vertiv.md; 10 s per device. Ext_Air_Sensor_* documented as "exit air" remote probes (`remote` custom marker), but step 4 found Ext_Air_Sensor_C tracks outdoor temperature (r 0.82-0.90) and Ext_Air_Sensor_B is all NaN.' if 'Ext_' in native else 'vertiv.md; 10 s per device.')
 E(S, 'RDHx water loop (panels Q101, Q102)', 'heatExchanger rdhx', 'panel column -> equip; pumps p101..p104 and valves ty141/ty142 as sub-equips (pump-motor, valve)',
   'Schneider PLC for the rear-door heat-exchanger liquid circuit. Two redundant panels. rdhx is custom.')
-for native, unit, sc, hu, tags in [
+# Optional 6th and 7th fields: confidence and a note for that row only.
+for native, unit, sc, hu, tags, *more in [
     ('Temp_mandata', '°C (x10)', 0.1, '°C', 'sensor entering water temp'),
     ('T_mandata_hmi', '°C (x10)', 0.1, '°C', 'sensor entering water temp hmi'),
     ('Temp_ritorno', '°C (x10)', 0.1, '°C', 'sensor leaving water temp'),
@@ -180,29 +181,41 @@ for native, unit, sc, hu, tags in [
     ('Portata_attiva', 'm3/h (x10)', 0.1, 'm³/h', 'sensor water flow'),
     ('Portata_1 / Portata_2', 'm3/h (x50)', 0.02, 'm³/h', 'sensor water flow'),
     ('Portata_1_hmi / Portata_2_hmi', 'm3/h (x10)', 0.1, 'm³/h', 'sensor water flow hmi'),
-    ('Pos_valvola1 / Pos_valvola_2', '% (x100)', 0.01, '%', 'sensor valve water'),
+    ('Pos_valvola1 / Pos_valvola_2', 'raw analog counts', '', '%', 'sensor valve water', 'unresolved',
+     'Raw analog position feedback, not % x100 as schneider.md states (x0.01 reads about 7 points high). Fitted against Posizione_ty141 / ty142 at p5, p50 and p95 in both months: '
+     'valve 1 % = (raw - 2137) / (9952 - 2137) x 100; valve 2 % = (raw - 2207) / (9975 - 2207) x 100 (the Min_ana_pos / Max_ana_pos registers). '
+     'No single multiplier applies, so multiply_by is blank. Deploy Posizione_ty141 / ty142 as the valve position.'),
     ('Posizione_ty141 / ty142', '%', 1, '%', 'sensor valve water'),
     ('Out_pid_val', '(raw)', 1, 'unitless', 'cmd valve water pid'),
     ('Out_pid_pompe', '(raw)', 1, 'unitless', 'cmd pump pid'),
     ('Rif_inverter', '% (x100)', 0.01, '%', 'cmd pump vfd speed'),
     ('In_marcia_p101..p104 / P10x_in_marcia', '(bool int)', 1, '', 'sensor pump run'),
     ('P10x_fault', '(bool int)', 1, '', 'sensor pump alarm'),
-    ('Alm_* (e.g. Alm_max_t_mandata, Alm_min_portata, Alm_TY141)', '(bool int)', 1, '', 'sensor alarm'),
-    ('Allarme_on', '(bool int)', 1, '', 'sensor alarm'),
+    ('Alm_* (e.g. Alm_max_t_mandata, Alm_min_portata, Alm_TY141)', '(bool int)', 1, '', 'sensor alarm', 'documented',
+     'Stands for one point per alarm bit; each deploys through the alarm slot (multi-instance, like the pumps).'),
+    ('Allarme_on', '(bool int)', 1, '', 'sensor alarm summary', 'documented',
+     'Summary alarm of the loop controller. summary: custom marker that selects the summaryAlarm slot.'),
     ('Max_t_mandata / Min_t_mandata / Max_t_ritorno', '°C (x10)', 0.1, '°C', 'sp water temp alarm limit'),
     ('Ore_lavoro_p10x', 'hours (documented) but counts MINUTES (equals Min_lavoro_p10x, step 4)', 1/60, 'h', 'sensor pump run hisTotalized'),
     ('V_ore_tot_p10x', 'hours', 1, 'h', 'sensor pump run hisTotalized'),
 ]:
-    P(S, 'RDHx water loop (panels Q101, Q102)', 'PLC_PLC_Q101.' + native, unit, sc, hu, tags, 'documented',
-      'schneider.md. mandata = supply to the doors (entering the RDHx), ritorno = return (leaving). Metric set changes between months. hmi, pid, limit: custom markers.')
+    conf, own = more or ('documented', '')
+    P(S, 'RDHx water loop (panels Q101, Q102)', 'PLC_PLC_Q101.' + native, unit, sc, hu, tags, conf,
+      (own + ' ' if own else '') + 'schneider.md. mandata = supply to the doors (entering the RDHx), ritorno = return (leaving). Metric set changes between months. hmi, pid, limit: custom markers.')
 E(S, 'electrical panels and meters (qe-cdz-1, qe-cdz-2, smartlink_180/181 ...)', 'elec panel / ac elec meter submeter', 'panel column -> elec-panel; device column (i10, i11 ...) -> circuit with ac-elec-meter points; elecRef->panel',
   'Logics Modbus multimeters, ~61 s. 53 devices on 4 panels in 22-01. qe-cdz = CRAC panels.')
-for native, unit, sc, hu, tags in [
+# The mapping of Tensione and Volt1-3 shows the line-to-neutral slots; which
+# slots a panel deploys through depends on the values it reports.
+_VOLT_LOC = ('Voltage location differs by panel: Tensione (every panel that reports it) and Volt1-3 on the qe-cdz and qe-pc panels read 384-407 V, '
+             'which is line-to-line, so deploy them through l1l2/l2l3/l3l1Voltage; Volt1-3 on the smartlink panels read about 221 V, '
+             'which is line-to-neutral, so deploy them through l1/l2/l3Voltage. The generator selects per panel from the data.')
+# Optional 6th field: a note for that row only.
+for native, unit, sc, hu, tags, *more in [
     ('Potenza_attiva / Potenza', 'kW', 1, 'kW', 'sensor elec ac active power'),
     ('Corrente', 'A', 1, 'A', 'sensor elec ac current'),
     ('Corrente_L1 / L2 / L3', 'A', 1, 'A', 'sensor elec ac current lineCurrent:"L1"|"L2"|"L3"'),
-    ('Tensione', 'V', 1, 'V', 'sensor elec ac volt'),
-    ('Volt1 / Volt2 / Volt3', 'not stated', 1, 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"'),
+    ('Tensione', 'V', 1, 'V', 'sensor elec ac volt', _VOLT_LOC),
+    ('Volt1 / Volt2 / Volt3', 'not stated', 1, 'V', 'sensor elec ac volt phaseVolt:"L1-N"|"L2-N"|"L3-N"', _VOLT_LOC),
     ('Fattore_di_potenza', 'COS', 1, 'pf', 'sensor elec ac pf'),
     ('Frequenza', 'Hz', 1, 'Hz', 'sensor elec ac freq'),
     ('Energia', 'kWh', 1, 'kWh', 'sensor elec ac active energy hisTotalized'),
@@ -221,7 +234,7 @@ for native, unit, sc, hu, tags in [
     ('Bad_values / Comlost / Status', 'flag', 1, '', 'sensor alarm dataQuality'),
 ]:
     P(S, 'electrical panels and meters', native, unit, sc, hu, tags, 'inferred' if unit == 'not stated' else 'documented',
-      'logics.md. Totals (Tot*) are facility-level and belong on a site-level meter/rollup equip. Watch pue outliers.')
+      (more[0] + ' ' if more else '') + 'logics.md. Totals (Tot*) are facility-level and belong on a site-level meter/rollup equip. Watch pue outliers.')
 E(S, 'weather', 'weatherStation', 'siteRef: weatherStationRef on site', 'OpenWeatherMap current values for Casalecchio di Reno, 10 min.')
 for native, unit, tags in [('temp', '°C', 'weather outside air temp'), ('humidity', '%', 'weather outside air humidity'),
                            ('dew_point', '°C', 'weather outside air dewPoint'), ('pressure', 'hPa', 'weather outside air pressure'),
@@ -359,6 +372,8 @@ def read_templates(path):
             in_points = True; out[tpl] = {}
         elif in_points and ln == '  }':
             in_points = False
+        elif in_points and ln.strip().startswith('//'):
+            continue                             # doc comment on a slot
         elif in_points:
             m = re.match(r'^    ([a-z][A-Za-z0-9]*): ([A-Z][A-Za-z0-9]*)\?( <notHaystack>)?( \{)?$', ln)
             if m:
@@ -386,7 +401,14 @@ TEMPLATES = read_templates(_LIB_SRC)
 # elecPfTrue is only stated where the template states it.
 _PF_SCOPED = {t for t, slots in TEMPLATES.items() if any('elecPfTrue' in sl['markers'] for sl in slots.values())}
 
-def slot_for(equip, spec, markers):
+# Qualities the lib states only in a slot's name, not in its markers (lib 0.4.0:
+# RearDoorHxLoop.alarm and .summaryAlarm have the same type and no markers).
+# Among the slots that match a row by type and markers, those whose name starts
+# with the word are taken only by rows carrying the Haystack 4 tag of that name;
+# rows without the tag take the others.
+SLOT_QUALIFIERS = ['summary']
+
+def slot_for(equip, spec, markers, tags=()):
     """Slots of template `equip` whose type and marker set equal the row's.
 
     Returns (slot names, reason, closest slot of the same type).  A row that stands for several points
@@ -406,6 +428,10 @@ def slot_for(equip, spec, markers):
     for ty in types:
         for ms in combos:
             hits = [n for n, s in slots.items() if s['type'] == ty and s['notHaystack'] == nh and s['markers'] == ms]
+            for q in SLOT_QUALIFIERS:
+                named = [h for h in hits if h.startswith(q)]
+                if named:
+                    hits = named if q in tags else [h for h in hits if h not in named]
             found += [h for h in hits if h not in found]
             missing += not hits
     if found and not missing:
@@ -622,7 +648,7 @@ for r in points:
         r['notes'] = (r['notes'] + ' ' if r['notes'] else '') + f'Xeto: marker(s) {dropped} not in xeto-vocab.csv globals, dropped; use dis to carry the meaning.'
     r['xeto_spec'] = s
     r['xeto_markers'] = m
-    names, why, near = slot_for(r['xeto_equip'], s, m)
+    names, why, near = slot_for(r['xeto_equip'], s, m, T)
     r['xeto_slot'] = ' | '.join(f"{LIB}::{r['xeto_equip']}.points.{n}" for n in names)
     if r['xeto_equip'] in TEMPLATES and not names:
         _slot_gaps.append(dict(source=r['source'].split(' (')[0], native_name=r['native_name'], xeto_equip=r['xeto_equip'],
@@ -669,7 +695,9 @@ for r in points:
 # source may deploy through the same slot only when all but one of them are
 # HMI copies (hmi tag) or the rows are a documented alias below.  Anything
 # else is two different quantities on one slot (as true power factor and
-# cos-phi were before lib 0.3.0) and fails.
+# cos-phi were before lib 0.3.0, and the summary alarm and the alarm bits
+# before 0.4.0) and fails.  A new entry starts as 'proposed' and is printed
+# on every run until it is confirmed.
 # (source prefix, native names, why the rows may share a slot, status)
 SLOT_ALIASES = [
     ('NTU', {'SATHx Temp', 'SAT1 Temperature'},
@@ -680,18 +708,16 @@ SLOT_ALIASES = [
      'active energy; the register name depends on the meter model', 'approved'),
     ('LRZ', {'rackN.powerA01..A05 / B01..B05 / C01..C05', 'rackN.pb-powerA / pb-powerB / pb-powerC', 'rackN.cs1-power / cs2-power'},
      'PDU channels, power-bus phases and chassis supplies, all read as rack PDU power (inferred)', 'approved'),
-    # Found by this check in revision 5 and not in the approved list.  Each is
-    # backed by the acquired data (xeto-handoff/point-ranges.csv); confirm or reject.
+    # Found by this check in revision 5 and confirmed against the acquired data
+    # (xeto-handoff/point-ranges.csv): the same sensor in several registers.
     ('CINECA', {'PLC_PLC_Q101.Portata_attiva', 'PLC_PLC_Q101.Portata_1 / Portata_2'},
-     'Portata_attiva repeats the active flow sensor (same percentiles as Portata_2_hmi in both months)', 'proposed'),
+     'Portata_attiva repeats the active flow sensor (same percentiles as Portata_2_hmi in both months)', 'approved'),
     ('CINECA', {'PLC_PLC_Q101.Pos_valvola1 / Pos_valvola_2', 'PLC_PLC_Q101.Posizione_ty141 / ty142'},
-     'raw analog feedback and scaled % of the same valve position', 'proposed'),
+     'raw analog feedback and scaled % of the same valve position', 'approved'),
     ('CINECA', {'PLC_PLC_Q101.Ore_lavoro_p10x', 'PLC_PLC_Q101.V_ore_tot_p10x'},
-     'the same run-hours counter, in minutes and in hours', 'proposed'),
-    ('CINECA', {'PLC_PLC_Q101.Alm_* (e.g. Alm_max_t_mandata, Alm_min_portata, Alm_TY141)', 'PLC_PLC_Q101.Allarme_on'},
-     'individual alarm bits and the summary alarm of the same controller', 'proposed'),
+     'the same run-hours counter, in minutes and in hours', 'approved'),
     ('CINECA', {'Tensione', 'Volt1 / Volt2 / Volt3'},
-     'voltage; the register name depends on the meter model (no panel reports both)', 'proposed'),
+     'voltage; the register name depends on the meter model (no panel reports both)', 'approved'),
 ]
 _by_slot = collections.defaultdict(list)
 for r in points:
@@ -744,7 +770,7 @@ with open(f'{OUT}/xeto-slot-gaps.csv', 'w', newline='') as f:
 _filled = sum(1 for r in points if r['xeto_slot'])
 _bare = sum(1 for r in points if r['xeto_equip'] not in TEMPLATES)
 print(f'xeto_slot: {_filled} rows filled; {_bare} blank (bare ph:: equip, no template); {len(_slot_gaps)} blank (template has no matching slot, see xeto-slot-gaps.csv)')
-print(f"shared slots: {sum(a[3] == 'approved' for a in SLOT_ALIASES)} approved alias groups; {sum(a[3] == 'proposed' for a in SLOT_ALIASES)} proposed, awaiting confirmation:")
+print(f"shared slots: {sum(a[3] == 'approved' for a in SLOT_ALIASES)} approved alias groups; {sum(a[3] == 'proposed' for a in SLOT_ALIASES)} proposed, awaiting confirmation")
 for a in SLOT_ALIASES:
     if a[3] == 'proposed':
         print(f'  {sorted(a[1])}: {a[2]}')
